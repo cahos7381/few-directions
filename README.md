@@ -8,7 +8,7 @@
 
 **Review status.** This is a research draft. The verification covers the formal declarations. The exposition, its correspondence with the geometric problem and the question of priority remain open to independent review. The proof uses Mathlib and [credited third-party work](THIRD_PARTY.md).
 
-[Read the paper](paper/rigidity.pdf) · [Inspect the definitions](Directions/Mantle27LiteralStatement.lean) · [Read the theorem](Directions/JamisonLiteral.lean) · [Browse the proof](Directions/README.md) · [Verify the results](VERIFICATION.md) · [Licences and citation](#open-research-and-attribution)
+[Read the paper](paper/rigidity.pdf) · [Results and citations](RESULTS.md) · [Inspect the definitions](Directions/Mantle27LiteralStatement.lean) · [Read the theorem](Directions/JamisonLiteral.lean) · [Browse the proof](Directions/README.md) · [Verify the results](VERIFICATION.md) · [Licences and citation](#open-research-and-attribution)
 
 ## The theorem
 
@@ -86,7 +86,9 @@ If your research builds on our results, constructions, proof techniques or forma
 
 > Few Directions Project (2026). *The Sharp Rigidity Theorem for Planar Point Sets with Few Directions*. Research manuscript and Lean 4 formalization, version 0.2.0. https://github.com/cahos7381/few-directions
 
-Use **Cite this repository** on GitHub to copy a citation generated from [CITATION.cff](CITATION.cff).
+The [results index](RESULTS.md) lists the relevant theorem numbers and links to the Lean declarations. The [BibTeX file](citation.bib) has separate entries for the manuscript and the Lean formalization. For the explicit interval above $3/2$, cite [the formal classification](RESULTS.md#r5-an-explicit-classification-range).
+
+For the project as a whole, use **Cite this repository** on GitHub to copy a citation generated from [CITATION.cff](CITATION.cff).
 
 ## Related work and feedback
 
