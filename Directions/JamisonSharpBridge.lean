@@ -1,7 +1,7 @@
 module
 
-public import Directions.Trace27SharpBridge
-public import Directions.JamisonCubicCenter
+public import Directions.Reduction.Trace27SharpBridge
+public import Directions.Reduction.JamisonCubicCenter
 
 /-!
 # Three analytic inputs suffice for the sharp rigidity theorem

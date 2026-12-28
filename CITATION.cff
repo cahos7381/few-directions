@@ -7,7 +7,7 @@ authors:
     website: "https://github.com/cahos7381/few-directions"
 repository-code: "https://github.com/cahos7381/few-directions"
 url: "https://github.com/cahos7381/few-directions"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-28"
 abstract: >-
   A Lean 4 formalization and accompanying manuscript on finite sets in

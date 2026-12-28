@@ -1,22 +1,28 @@
 # The Sharp Rigidity Theorem for Planar Point Sets with Few Directions
 
-[Read the manuscript](rigidity.pdf) · [Main TeX file](rigidity.tex) · [Formal statements](../Directions/JamisonLiteral.lean)
+[Read the 72-page paper](rigidity.pdf) · [Open the TeX source](rigidity.tex) · [Browse the Lean proof](../Directions/README.md) · [Check the statements](../VERIFICATION.md)
 
 This is a research draft. The [contribution statement](../README.md#contributions) describes the human and AI roles. Independent mathematical review is welcome.
 
-| Pages | Argument |
-| --- | --- |
-| 1–3 | The statement, two configurations at the boundary and the proof outline |
-| 4–13 | Predictions from short blocks of consecutive directions |
-| 13–23 | Normalization, compactness, small balls and direction measures |
-| 23–41 | Two families of Hankel determinants, a common centre and ordinary slices |
-| 41–51 | Traces near the central slice and a contradiction using quantiles |
-| 52–59 | From a principal conic to the two exceptional families, equality and the first failure |
-| 60–70 | Potential theory, grids and logarithmic minima |
-| 71–72 | Comparison with the Lean proof and references |
+## From the paper to Lean
 
-The manuscript proves the classification for some positive margin. The Lean development additionally supplies a [specific interval of ratios](../CLASSIFICATION.md). The size threshold is existential in both versions. Appendix C describes where the formal and written arguments follow different routes.
+The proof reduces the problem to a principal conic containing all but at most two points. For a first reading, start with the introduction and the finite classification on pages 52–59. Then return to the argument that forces the conic.
 
-## Build
+| Pages | Argument | Selected Lean sources |
+| --- | --- | --- |
+| 1–3 | Statement, sharp examples and proof outline | [Definitions](../Directions/Mantle27LiteralStatement.lean) · [Theorem](../Directions/JamisonLiteral.lean) |
+| 4–13 | Prediction from blocks of consecutive directions | [Partners](../Directions/Conic/LoomPartners.lean) · [Local rectangles](../Directions/Reduction/LoomLocalRectangle.lean) |
+| 13–23 | Normalization, compactness, small balls and direction measures | [Normalization](../Directions/Reduction/BandGapCloudExtract.lean) · [Power bounds](../Directions/Reduction/JamisonBandGapTangent.lean) · [Direction laws](../Directions/Reduction/JamisonBandGapAngular.lean) |
+| 23–41 | Two Hankel determinants, a common centre and ordinary slices | [Hankel bounds](../Directions/Reduction/JamisonHankelWindow.lean) · [Centre](../Directions/Reduction/JamisonCubicCenter.lean) · [Slices](../Directions/Rigidity/JamisonOrdinaryBridge.lean) |
+| 41–51 | A central trace and a contradiction using quantiles | [Central trace](../Directions/Reduction/JamisonCentralTrace.lean) · [Two tails](../Directions/Reduction/JamisonSlice.lean) |
+| 52–59 | The two exceptional families, equality and first failure | [Conic classification](../Directions/JamisonFirstFailure.lean) · [Sharp rigidity](../Directions/JamisonSharpRigidity.lean) |
+| 60–70 | Potential theory, grids and logarithmic minima | [Grid estimate](../Directions/Rigidity/Trace27EntropySmall.lean) · [Finite length](../Directions/Rigidity/TideCarried.lean) |
+| 71–72 | Guide to the formal proof and references | [Module index](../MODULES.md) · [Source notes](../THIRD_PARTY.md) |
 
-Run `tectonic rigidity.tex` from this directory. All three vector figures are included. The source uses a standard LaTeX article class and the required packages are listed in [rigidity.tex](rigidity.tex). The optional `python figures.py` regenerates the three illustrations with ReportLab and either the Windows or DejaVu fonts listed in the script. The README uses a PNG rendering of [the two model families](families.pdf).
+The source links in Appendix C open the corresponding files on GitHub. The paper proves a positive margin above $3/2$. The [wider classification](../CLASSIFICATION.md) gives the explicit interval proved in Lean. Both size thresholds are existential.
+
+## Build the paper
+
+Run `tectonic rigidity.tex` from this directory. The three vector figures are included. The source uses the standard LaTeX article class and lists the required packages in [rigidity.tex](rigidity.tex).
+
+The optional command `python figures.py` regenerates the illustrations with ReportLab and either the Windows or DejaVu fonts listed in the script. The project README uses a PNG rendering of [the two model families](families.pdf).

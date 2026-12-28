@@ -1,6 +1,6 @@
 module
 
-public import Directions.Escape28
+public import Directions.Classification.Escape28
 public import Directions.JamisonExplicitMargin
 
 /-!

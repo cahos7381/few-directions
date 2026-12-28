@@ -40,7 +40,7 @@ python scripts/sharpness.py
 python scripts/proof_index.py
 ```
 
-The [integer calculation](scripts/sharpness.py) checks the two 21-direction diagrams and the centred examples of all odd orders from 3 to 101. The [index check](scripts/proof_index.py) follows local imports from both entry points and checks the [module list](MODULES.md). Neither script is needed to prove the theorem.
+The [integer calculation](scripts/sharpness.py) checks the two 21-direction diagrams and the centred examples of all odd orders from 3 to 101. The [index check](scripts/proof_index.py) follows imports from the two public results. It rejects cycles, unreachable files and misplaced modules, and verifies the [alphabetical index](MODULES.md) and [stage guides](Directions/README.md). To refresh the guides after changing the layout or a source heading, run `python scripts/proof_index.py --write` and review the diff.
 
 ## Recorded run
 
@@ -56,7 +56,7 @@ On 28 December 2026 the project was built from source in a separate directory on
 The source digest printed by `verify.py` is
 
 ```text
-0a80d644f0b602ff1e34447568bef5e17adbf8de09509948f83c049dfe505110
+abdd28eba39fa507187ebee70ab8d12477f8555f5ad59c10ff861947d4e5ee02
 ```
 
 It covers the 2,438 Lean files below `Directions/`, then `Directions.lean`, `Check.lean`, `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` in that order. The script sorts the module paths by case-folded path components, uses forward slashes, reads UTF-8 with normalized line endings, and hashes each relative path and text separated and terminated by zero bytes. The separate scripts, manuscript and logs are outside this digest. The Git commit identifies the whole repository.

@@ -1,6 +1,6 @@
 module
 
-public import Directions.Breeze28Frequency
+public import Directions.Margin.Breeze28Frequency
 
 /-!
 # Complete classification and distance gap up to 751 n / 500

@@ -8,6 +8,6 @@ The copy contains [Bound.lean](Bound.lean) and its dependencies. The original na
 
 - Imports now use the prefix `Directions.Vendor`. The end-of-file axiom queries have been replaced by the project audit in [Check.lean](../../../Check.lean).
 - [Lifts.lean](Lifts.lean) omits the unused projection argument. It retains the definitions, the doubling map and the diagonal case of Scherk–Kemperman.
-- [Spectrum.lean](Spectrum.lean) omits the character construction over an algebraic closure. The complex-valued character used here is constructed in [FiniteImage.lean](../../FiniteImage.lean).
+- [Spectrum.lean](Spectrum.lean) omits the character construction over an algebraic closure. The complex-valued character used here is constructed in [FiniteImage.lean](../../Occupancy/FiniteImage.lean).
 
-[Approximation.lean](../../Approximation.lean) models the required finite subsets of the circle and their products in a group of roots of unity. [GapSix.lean](../../GapSix.lean) uses the transferred bound in the one-interior-point problem. Kneser's theorem is supplied separately by [PaperLib](../PaperLib/README.md).
+[Approximation.lean](../../Occupancy/Approximation.lean) models the required finite subsets of the circle and their products in a group of roots of unity. [GapSix.lean](../../Occupancy/GapSix.lean) uses the transferred bound in the one-interior-point problem. Kneser's theorem is supplied separately by [PaperLib](../PaperLib/README.md).

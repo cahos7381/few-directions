@@ -1,0 +1,459 @@
+# Sharp rigidity and equality
+
+[Proof guide](../README.md) · [Paper guide](../../paper/README.md) · [All modules](../../MODULES.md)
+
+Follow the analytic argument to the rigidity theorem and the first failure in each residue class.
+
+**Entry point** · [JamisonSharpRigidity.lean](../JamisonSharpRigidity.lean)
+
+## Supporting modules (423)
+
+Descriptions use the source headings where available. Otherwise the list shows the first few declaration names.
+
+[B](#b) · [D](#d) · [J](#j) · [M](#m) · [O](#o) · [S](#s) · [T](#t)
+
+### B
+
+- [BandGapAbsoluteArc](BandGapAbsoluteArc.lean) — Arc length dominates the active law on the whole code circle
+- [BandGapAbsoluteCompact](BandGapAbsoluteCompact.lean) — Regular approximation transfers the compact estimate to each uniform stratum
+- [BandGapAbsoluteControl](BandGapAbsoluteControl.lean) — Absolute continuity of the active angle law from all-scale tangents
+- [BandGapAbsoluteCover](BandGapAbsoluteCover.lean) — A directed countable cover by uniform angular scales
+- [BandGapAbsoluteExtract](BandGapAbsoluteExtract.lean) — Angular absolute continuity and zero one-dimensional density in either cloud
+- [BandGapAbsoluteFlat](BandGapAbsoluteFlat.lean) — Full-scale flat tangents imply the fixed two-ratio gap inequality
+- [BandGapAbsoluteMass](BandGapAbsoluteMass.lean) — Absolute continuity of every positive-separation pair distribution
+- [BandGapAbsolutePair](BandGapAbsolutePair.lean) — The countable union over positive horizontal separations recovers the full pair law
+- [BandGapAbsoluteRational](BandGapAbsoluteRational.lean) — The uniform gap condition is measurable by testing only rational radii
+- [BandGapAbsoluteReduction](BandGapAbsoluteReduction.lean) — Sharp and general extractions through arc length and zero one-density
+- [BandGapAbsoluteTurn](BandGapAbsoluteTurn.lean) — One complete turn parametrizes the direction circle by arc length
+- [BandGapBalanceControlled](BandGapBalanceControlled.lean) — The two monotone sides control the right fraction
+- [BandGapBalanceCount](BandGapBalanceCount.lean) — Countably many centers can satisfy an incompatible two-center test
+- [BandGapBalanceDense](BandGapBalanceDense.lean) — An uncountable collection of side reversals produces a dense additive group
+- [BandGapBalanceFlat](BandGapBalanceFlat.lean) — Every symmetric power tangent of an atomless angle measure is flat almost everywhere
+- [BandGapBalanceGroup](BandGapBalanceGroup.lean) — Composing two reflected scalings gives one side-preserving scaling
+- [BandGapBalanceInterpolate](BandGapBalanceInterpolate.lean) — Monotone interpolation of a power law from a dense scaling group
+- [BandGapBalanceLinear](BandGapBalanceLinear.lean) — A monotone scaling law is linear in logarithmic coordinates
+- [BandGapBalancePower](BandGapBalancePower.lean) — A common power exponent and a balanced side fraction
+- [BandGapBalanceShare](BandGapBalanceShare.lean) — Transferring a side fraction along an arbitrary positive scale
+- [BandGapBalanceSigned](BandGapBalanceSigned.lean) — Full-scale flat tangents from uncountably many sign-reversing scales
+- [BandGapBalanceStep](BandGapBalanceStep.lean) — Positive radius scaling and changes of the right-side mass fraction
+- [BandGapBalanceSwap](BandGapBalanceSwap.lean) — Swapping centers rules out simultaneous one-sided excess or deficiency
+- [BandGapBalanceWindows](BandGapBalanceWindows.lean) — Symmetric windows are the sum of their two monotone sides
+- [BandGapCauchyIncrement](BandGapCauchyIncrement.lean) — The radial bounds give the first variation of the logarithmic potential
+- [BandGapCauchyIterate](BandGapCauchyIterate.lean) — A scale-explicit quadratic-tail bound using only local density and total mass
+- [BandGapCauchyKernel](BandGapCauchyKernel.lean) — Truncated Cauchy transforms control logarithmic increments up to explicit radial errors
+- [BandGapCauchyLimit](BandGapCauchyLimit.lean) — Vanishing linear density at a potential minimum forces the Cauchy principal value to vanish
+- [BandGapCauchyLog](BandGapCauchyLog.lean) — Elementary logarithmic perturbation estimates for near and far sources
+- [BandGapCauchyMinimum](BandGapCauchyMinimum.lean) — Choosing the most negative first variation at a point of minimum potential
+- [BandGapCauchyNear](BandGapCauchyNear.lean) — The near logarithmic error is bounded by the local linear density
+- [BandGapCauchyScale](BandGapCauchyScale.lean) — Dyadic contraction of the quadratic remainder away from the central ball
+- [BandGapCauchyShell](BandGapCauchyShell.lean) — Local one-dimensional density estimates pass to all scales on a restricted ball
+- [BandGapCauchyTail](BandGapCauchyTail.lean) — Uniformly bounded quadratic caps for the Cauchy remainder
+- [BandGapChartActive](BandGapChartActive.lean) — The real slope chart preserves the active angular measure away from the vertical atom
+- [BandGapChartBound](BandGapChartBound.lean) — Support observers and the pair distribution remain controlled in the slope chart
+- [BandGapChartControl](BandGapChartControl.lean) — From the circle control to full-scale angular tangents and near strips
+- [BandGapChartExtract](BandGapChartExtract.lean) — Normal slope fibers and flat tangents in the sharp and general limit problems
+- [BandGapCompareBounds](BandGapCompareBounds.lean) — Positive finite two-sided bounds at every fixed positive scale
+- [BandGapCompareContinuity](BandGapCompareContinuity.lean) — Agreement of the envelopes outside a countable set
+- [BandGapCompareDouble](BandGapCompareDouble.lean) — One nontrivial comparison scale forces a finite doubling bound
+- [BandGapCompareEnvelope](BandGapCompareEnvelope.lean) — Monotone upper and lower scaling functions
+- [BandGapCompareError](BandGapCompareError.lean) — Error transfer between signed windows after a fixed rescaling
+- [BandGapCompareFlat](BandGapCompareFlat.lean) — Signed observer comparisons imply full-scale flat angle tangents
+- [BandGapCompareFloor](BandGapCompareFloor.lean) — The required linear lower density is automatic at almost every direction
+- [BandGapCompareLower](BandGapCompareLower.lean) — A linear lower density rules out uniformly superpolynomial decay
+- [BandGapCompareOscillation](BandGapCompareOscillation.lean) — Sandwiching an intermediate signed window by nearby scales
+- [BandGapComparePositive](BandGapComparePositive.lean) — The second observer must see positive conditional mass
+- [BandGapCompareReflect](BandGapCompareReflect.lean) — A regular comparison scale reverses the right-hand fraction
+- [BandGapCompareSigned](BandGapCompareSigned.lean) — The same separator controls the total mass and the reversed side
+- [BandGapCompareSqueeze](BandGapCompareSqueeze.lean) — A finite positive constant separates the small and large scale ratios
+- [BandGapCompareStable](BandGapCompareStable.lean) — A continuous comparison scale gives a stable reversed side
+- [BandGapCompareTest](BandGapCompareTest.lean) — Signed differentiation and reversed window inclusions
+- [BandGapDifferentiateJoint](BandGapDifferentiateJoint.lean) — Joint measurability of the observer and angular windows
+- [BandGapDifferentiateObserver](BandGapDifferentiateObserver.lean) — Conditional horizontal interval laws give normal observers in almost every direction
+- [BandGapDifferentiateProduct](BandGapDifferentiateProduct.lean) — Swapping the almost-everywhere quantifiers for observer differentiation
+- [BandGapDifferentiateRational](BandGapDifferentiateRational.lean) — A countable rational test for right-continuous normalized errors
+- [BandGapDifferentiateReady](BandGapDifferentiateReady.lean) — A measurable set of jointly normal observers and directions
+- [BandGapDifferentiateRight](BandGapDifferentiateRight.lean) — Right continuity of all closed observer windows
+- [BandGapDifferentiateSide](BandGapDifferentiateSide.lean) — Differentiation on both sides with the common symmetric denominator
+- [BandGapDifferentiateTest](BandGapDifferentiateTest.lean) — The rational test is measurable and suffices for all real radii
+- [BandGapDifferentiateWeight](BandGapDifferentiateWeight.lean) — Differentiating weighted angle measures on rational horizontal target intervals
+- [BandGapJensenBound](BandGapJensenBound.lean) — A logarithmic majorant controls absolute circle integrals without bounded support
+- [BandGapJensenCompare](BandGapJensenCompare.lean) — Local comparison of potentials controls logarithmic gains after harmonic terms cancel
+- [BandGapJensenContact](BandGapJensenContact.lean) — Local maxima of a difference of log potentials force comparison at every small scale
+- [BandGapJensenControl](BandGapJensenControl.lean) — Absolute continuity and vanishing mass on upper contact sets
+- [BandGapJensenDerivative](BandGapJensenDerivative.lean) — A local comparison of Jensen excesses yields a pointwise density bound
+- [BandGapJensenDomination](BandGapJensenDomination.lean) — Pointwise comparison of logarithmic masses yields domination or absolute continuity
+- [BandGapJensenExcess](BandGapJensenExcess.lean) — Radial Jensen excess stays positive and inherits small-ball domination
+- [BandGapJensenFubini](BandGapJensenFubini.lean) — Fubini and the Jensen formula for an arbitrary finite logarithmic potential
+- [BandGapJensenGain](BandGapJensenGain.lean) — Ordinary logarithmic potentials give finite radial masses with the expected gain
+- [BandGapJensenLayer](BandGapJensenLayer.lean) — Layer cake identifies the radial excess with the circular logarithmic gain
+- [BandGapJensenPoint](BandGapJensenPoint.lean) — The point-source circular mean is the logarithm of the larger radius
+- [BandGapJensenRatio](BandGapJensenRatio.lean) — Singular measures have arbitrarily small relative mass on all sufficiently small balls
+- [BandGapLaplaceHat](BandGapLaplaceHat.lean) — The unit disk area and support of the radial Laplacian profile
+- [BandGapLaplaceLayer](BandGapLaplaceLayer.lean) — Every positive superlevel set of the radial profile is a disk
+- [BandGapLaplaceLocal](BandGapLaplaceLocal.lean) — A localization inequality: all sources whose disks fit into a set contribute their full mass
+- [BandGapLaplaceMass](BandGapLaplaceMass.lean) — Exact total planar mass of the quartic smoothing Laplacian
+- [BandGapLaplaceProduct](BandGapLaplaceProduct.lean) — Total mass is preserved for arbitrary measurable positive source radii
+- [BandGapLaplaceWindow](BandGapLaplaceWindow.lean) — A fixed amount of Laplacian mass remains in the low-gradient part of the square
+- [BandGapLengthCarried](BandGapLengthCarried.lean) — Length-diffuse measures are singular to every measure carried by sigma-finite length
+- [BandGapLengthCloud](BandGapLengthCloud.lean) — The projected mass left over by a maximizing submeasure is length diffuse
+- [BandGapLengthCover](BandGapLengthCover.lean) — Countably many uniform length bounds cover the points of zero density
+- [BandGapLengthDiameter](BandGapLengthDiameter.lean) — Uniform small-ball control bounds the scaled restricted measure by diameter
+- [BandGapLengthDiffuse](BandGapLengthDiffuse.lean) — Length diffuseness is stable under weighting, truncation and inverse-Lipschitz maps
+- [BandGapLengthHausdorff](BandGapLengthHausdorff.lean) — Hausdorff length of all sets seen by the point law
+- [BandGapLengthInfinite](BandGapLengthInfinite.lean) — Zero one-dimensional density forces infinite length on every positive-mass set
+- [BandGapLengthProject](BandGapLengthProject.lean) — Nonreal projection of all controlled point weights preserves length diffuseness
+- [BandGapLengthReduction](BandGapLengthReduction.lean) — Sharp cloud extraction through vanishing mass on all sets of sigma-finite length
+- [BandGapLengthSigma](BandGapLengthSigma.lean) — No set of sigma-finite length can carry mass
+- [BandGapMassGlobal](BandGapMassGlobal.lean) — Total and regional upper bounds for the actual potential Laplacian
+- [BandGapMassLocal](BandGapMassLocal.lean) — A fixed positive mass remains in the part of the square near E
+- [BandGapMassRegion](BandGapMassRegion.lean) — The low-gradient region itself retains the same mass
+- [BandGapOuterBox](BandGapOuterBox.lean) — Integration of variable-radius angular windows
+- [BandGapOuterIntegral](BandGapOuterIntegral.lean) — Total integrals for fixed-width and distance-normalized windows
+- [BandGapOuterIntegrated](BandGapOuterIntegrated.lean) — The integrated window estimate loses only the mass of a shrinking outer shell
+- [BandGapOuterLimit](BandGapOuterLimit.lean) — The angular mass bound after collapsing the outer neighborhood
+- [BandGapOuterLocal](BandGapOuterLocal.lean) — Pointwise domination by the normalized outer-shell kernel
+- [BandGapOuterMajor](BandGapOuterMajor.lean) — Converting the local projection-window estimate into an integrated upper bound
+- [BandGapOuterShell](BandGapOuterShell.lean) — Charging a small angular window to the outer neighborhood of a closed set
+- [BandGapProjectionClosed](BandGapProjectionClosed.lean) — Closed dependence of the distant-partner set on the direction and tolerance
+- [BandGapProjectionCover](BandGapProjectionCover.lean) — Long projection intervals covered by short windows centered at contributing points
+- [BandGapProjectionEstimate](BandGapProjectionEstimate.lean) — The local gap estimate for the actual distant-pair slope measure
+- [BandGapProjectionExtra](BandGapProjectionExtra.lean) — The cost of approximate partners is linear in their excess mass
+- [BandGapProjectionGood](BandGapProjectionGood.lean) — An integrated bound for pairs whose first endpoint has an exact partner
+- [BandGapProjectionLong](BandGapProjectionLong.lean) — A uniform bound in the ratio of long to short projection widths
+- [BandGapProjectionMate](BandGapProjectionMate.lean) — An observer with a horizontally distant partner in a given direction
+- [BandGapProjectionNull](BandGapProjectionNull.lean) — A compact null set carrying uniform local estimates has small distant-pair mass
+- [BandGapProjectionRows](BandGapProjectionRows.lean) — Flat angle tangents give a uniform short projection bound
+- [BandGapProjectionShort](BandGapProjectionShort.lean) — Each short projection window is covered by two observer angle windows
+- [BandGapProjectionSplit](BandGapProjectionSplit.lean) — Every contributing distant pair belongs to the exact or excess partner class
+- [BandGapProjectionTail](BandGapProjectionTail.lean) — The mass of approximate but non-exact partner points tends to zero
+- [BandGapQuantileClean](BandGapQuantileClean.lean) — A pointwise ordered measurable version of all cut densities
+- [BandGapQuantileCut](BandGapQuantileCut.lean) — Densities of rational horizontal cuts relative to the observation measure
+- [BandGapQuantileExistence](BandGapQuantileExistence.lean) — Construction of the full slope law from observer domination alone
+- [BandGapQuantileGraph](BandGapQuantileGraph.lean) — Subgraphs on a single auxiliary real interval realize the rational cuts
+- [BandGapQuantileKernel](BandGapQuantileKernel.lean) — Disintegration with a lower bounded real target and measurable reconstruction
+- [BandGapQuantileMeasurable](BandGapQuantileMeasurable.lean) — Measurability of the horizontal quantile map
+- [BandGapQuantileOrder](BandGapQuantileOrder.lean) — Simultaneous ordering and boundedness of the rational cuts
+- [BandGapQuantileRectangle](BandGapQuantileRectangle.lean) — All open half-line rectangles have the prescribed joint mass
+- [BandGapQuantileSample](BandGapQuantileSample.lean) — Conditional subprobability measures from the horizontal quantile
+- [BandGapQuantileSlopes](BandGapQuantileSlopes.lean) — The scalar target is the abscissa and its observation marginal is dominated
+- [BandGapQuantileUnique](BandGapQuantileUnique.lean) — The conditional quantile has the exact prescribed joint distribution
+- [BandGapQuantileValue](BandGapQuantileValue.lean) — A real-valued conditional quantile on the accepted part of the auxiliary interval
+- [BandGapSightAbsolute](BandGapSightAbsolute.lean) — Absolute continuity converts the narrow-strip estimate into zero linear density
+- [BandGapSightBall](BandGapSightBall.lean) — A finite angular density and negligible strips force zero linear point density
+- [BandGapSightBand](BandGapSightBand.lean) — Almost every intermediate target yields a comparison scale
+- [BandGapSightDiffuse](BandGapSightDiffuse.lean) — A diffuse intermediate conditional mass provides uncountably many scales
+- [BandGapSightFactor](BandGapSightFactor.lean) — Two collinear observers see opposite deviations from the common slope
+- [BandGapSightFlatWindow](BandGapSightFlatWindow.lean) — Small target neighborhoods and exact window limits at a flat angle
+- [BandGapSightLine](BandGapSightLine.lean) — A single diffuse normal fiber suffices at each direction
+- [BandGapSightNear](BandGapSightNear.lean) — Negligibility of nearby targets without disintegrating the parallel lines
+- [BandGapSightPick](BandGapSightPick.lean) — An interior support point gives positive conditional mass between observers
+- [BandGapSightSecond](BandGapSightSecond.lean) — Choosing a second normal observer from the conditional law
+- [BandGapSightSide](BandGapSightSide.lean) — Signed interval inclusions at two observers
+- [BandGapSightStrip](BandGapSightStrip.lean) — A same-line observer sees a narrow strip through a bounded slope window
+- [BandGapSightStripBound](BandGapSightStripBound.lean) — The narrow strip is covered by the two observer sides
+- [BandGapSightWindow](BandGapSightWindow.lean) — Horizontal target intervals produce the signed observer witnesses
+- [BandGapSlopesAtoms](BandGapSlopesAtoms.lean) — No reconstruction implies atomless slope conditionals
+- [BandGapSlopesExchange](BandGapSlopesExchange.lean) — Exchange of arbitrary almost-sure observation properties via measurable envelopes
+- [BandGapSlopesLaw](BandGapSlopesLaw.lean) — Joint disintegration over observers and real slopes
+- [BandGapSlopesLine](BandGapSlopesLine.lean) — The conditional targets lie on a nonvertical line through the observer
+- [BandGapSlopesMarginal](BandGapSlopesMarginal.lean) — The angle marginal has density equal to the total conditional mass
+- [BandGapSlopesNear](BandGapSlopesNear.lean) — Negligible near targets and zero linear density under angle absolute continuity
+- [BandGapSlopesNormal](BandGapSlopesNormal.lean) — The existence of a normal fiber and the full-scale flat angle theorem
+- [BandGapSlopesRational](BandGapSlopesRational.lean) — Equality of finite slope measures from countably many half-line tests
+- [BandGapSlopesRectangle](BandGapSlopesRectangle.lean) — The product disintegration on rectangles of observers, slopes and targets
+- [BandGapSlopesTarget](BandGapSlopesTarget.lean) — Conditional target identities at almost every observer
+- [BandGapSlopesTransfer](BandGapSlopesTransfer.lean) — Transferring normality to the second observer by exchange of the original pair
+- [BandGapSmoothPartial](BandGapSmoothPartial.lean) — Uniform real-partial bounds for potentials of compactly supported measures
+- [BandGapSmoothPositive](BandGapSmoothPositive.lean) — Square and positive mass chosen independently of the gradient threshold
+- [BandGapSmoothSquare](BandGapSmoothSquare.lean) — Smooth witnesses with fixed mass in regions of arbitrarily small gradient
+- [BandGapSurfaceContinuity](BandGapSurfaceContinuity.lean) — Uniform logarithmic approximation and continuity for arbitrary power-bounded measures
+- [BandGapSurfaceData](BandGapSurfaceData.lean) — Projected data and an intrinsic level principle for planar logarithmic potentials
+- [BandGapSurfaceLevel](BandGapSurfaceLevel.lean) — The sample-independent planar principle supplies the entire level principle
+- [BandGapSurfaceLift](BandGapSurfaceLift.lean) — Analytic neighborhoods and logarithmic potentials pull back along nonreal projections
+- [BandGapSurfacePower](BandGapSurfacePower.lean) — Power estimates and compact essential bounds for all admissible weights
+- [BandGapSurfaceProject](BandGapSurfaceProject.lean) — Every nonreal projection of a triple-dominated cloud has the intrinsic surface data
+- [BandGapSurfaceRegular](BandGapSurfaceRegular.lean) — Power-bounded planar laws have everywhere regular logarithms and uniform cutoff error
+- [BandGapUpperContent](BandGapUpperContent.lean) — A diameter estimate for upper-density sets at each covering scale
+- [BandGapUpperCover](BandGapUpperCover.lean) — Besicovitch covers of the points with a fixed positive upper density
+- [BandGapUpperLength](BandGapUpperLength.lean) — A quantitative one-dimensional Hausdorff bound and the vanishing-density complement
+- [BandGapUpperTransfer](BandGapUpperTransfer.lean) — Upper-density criteria for length support and Cauchy limits on any diffuse observer law
+- [BandGapVariableBound](BandGapVariableBound.lean) — A single global bound for every positive smoothing parameter
+- [BandGapVariableCompare](BandGapVariableCompare.lean) — The pointwise soft-to-hard kernel comparison and integrability
+- [BandGapVariableData](BandGapVariableData.lean) — Integrated soft Cauchy transform and uniform vanishing-density input
+- [BandGapVariableDistance](BandGapVariableDistance.lean) — Comparison between the variable source radius and the observer truncation scale
+- [BandGapVariableFar](BandGapVariableFar.lean) — Outside the observer disk the soft kernel is unmodified and has quadratic variation
+- [BandGapVariableIntegral](BandGapVariableIntegral.lean) — Integrated comparison of a regularized gradient with a nearest-site Cauchy truncation
+- [BandGapVariableKernel](BandGapVariableKernel.lean) — Gradient of a quartic logarithmic smoothing with source-dependent radius
+- [BandGapVariableLocal](BandGapVariableLocal.lean) — A uniform near-set gradient bound with an explicit vanishing error
+- [BandGapVariableSize](BandGapVariableSize.lean) — Uniform bounds on the quartic soft kernel and agreement at the matching radius
+- [BandGapVariableSmall](BandGapVariableSmall.lean) — Uniform gradient decay in shrinking neighborhoods of the low-density minimum set
+
+### D
+
+- [DeltaLengthGreen](DeltaLengthGreen.lean) — The sole remaining assertion is length carriage of logarithmic equilibrium
+
+### J
+
+- [JamisonBandGapCauchy](JamisonBandGapCauchy.lean) — Quantitative Cauchy control and vanishing principal value at light equilibrium points
+- [JamisonBandGapSmooth](JamisonBandGapSmooth.lean) — Smooth potentials from low-density minima of logarithmic potentials
+- [JamisonBandGapSurface](JamisonBandGapSurface.lean) — Reduction to level sets for intrinsic planar log potentials
+- [JamisonBandGapUpper](JamisonBandGapUpper.lean) — Upper density, length support and vanishing principal values
+- [JamisonBandGapVariable](JamisonBandGapVariable.lean) — Uniform control of the quartic regularized Cauchy field
+- [JamisonCapacity](JamisonCapacity.lean) — Maximizing probability for logarithmic energy on a compact set
+- [JamisonChargedCut](JamisonChargedCut.lean) — From a holomorphic pencil to the two-sided angular inequality
+- [JamisonContinuousPencils](JamisonContinuousPencils.lean) — Continuity sets, compact growth and the global angular inequality
+- [JamisonDiscGreen](JamisonDiscGreen.lean) — Comparison with a Green function on a punctured disk
+- [JamisonEquilibrium](JamisonEquilibrium.lean) — Lower bound, equilibrium and comparison at compact contacts
+- [JamisonGridEuler](JamisonGridEuler.lean) — Finite Euler inequality and its weighted form on arbitrary square grids
+- [JamisonGridIntegral](JamisonGridIntegral.lean) — Uniform signed mixed derivative bound from elementary planar grid counting
+- [JamisonLayerWindow](JamisonLayerWindow.lean) — Passing from angular forms to successful rows in each intercept window
+- [JamisonLevelReduction](JamisonLevelReduction.lean) — Sharp rigidity and the exact first failure spectrum from one level-set principle
+- [JamisonLocalEquilibrium](JamisonLocalEquilibrium.lean) — Rigidity from a length-carried equilibrium probability on a compact contact set
+- [JamisonMixedGrid](JamisonMixedGrid.lean) — Convergence of the signed mixed differences on a compact square
+- [JamisonOrdinaryBridge](JamisonOrdinaryBridge.lean) — Simultaneous row tests and the reduction to a family of analytic pencils
+- [JamisonProportion](JamisonProportion.lean) — Ordinary cuts of exact prescribed proportions from a countable set of masks
+- [JamisonSignedBounds](JamisonSignedBounds.lean) — Uniform growth and the exact charged exponent
+- [JamisonSignedLimit](JamisonSignedLimit.lean) — Asymptotic formula for the signed Hankel determinant under rank perturbations
+- [JamisonSquareFlux](JamisonSquareFlux.lean) — Uniform increasing neighbors and boundary flux on a square
+- [JamisonWolff](JamisonWolff.lean) — The sharp threshold and the first failure spectrum from Wolff's theorem
+
+### M
+
+- [Mantle27Admissible](Mantle27Admissible.lean) — Constant-density competitors and zero-mass masks
+- [Mantle27AllMasks](Mantle27AllMasks.lean) — From countable masks to every disjoint Borel pair
+- [Mantle27AngleForm](Mantle27AngleForm.lean) — Elementary stability of an angular pairing
+- [Mantle27AngleLaw](Mantle27AngleLaw.lean) — A common angular limit simultaneous in both test densities
+- [Mantle27AngleLimit](Mantle27AngleLimit.lean) — Full right limits of angular pairings and marginal bounds
+- [Mantle27Arc](Mantle27Arc.lean) — The boundary submean from nonreal witness limits
+- [Mantle27Away](Mantle27Away.lean) — Uniform logarithmic estimates away from the real axis
+- [Mantle27Best](Mantle27Best.lean) — Attainment and uniqueness of projected optimizers
+- [Mantle27Blanket](Mantle27Blanket.lean) — A local measure test forces a pointwise lower-limit bound
+- [Mantle27Boundary](Mantle27Boundary.lean) — Pointwise symmetric means imply a tested estimate with no limit interchange
+- [Mantle27BoundaryRule](Mantle27BoundaryRule.lean) — The local real normal comparison from the submean property
+- [Mantle27BoxBridge](Mantle27BoxBridge.lean) — From strict subharmonicity to vanishing mass of the small-gradient region
+- [Mantle27BoxEntropy](Mantle27BoxEntropy.lean) — Vanishing of the small-gradient mass from uniform grid bounds on strict perturbations
+- [Mantle27BoxFlux](Mantle27BoxFlux.lean) — Boundary flux bounds for first partial derivatives on a square
+- [Mantle27BoxWitness](Mantle27BoxWitness.lean) — The uniform entropy estimate rules out small-gradient witnesses
+- [Mantle27BudgetMove](Mantle27BudgetMove.lean) — Perturbation of the angular budget under Borel approximation
+- [Mantle27Cap](Mantle27Cap.lean) — Fixed-mass subdensities of an arbitrary mask
+- [Mantle27Chart](Mantle27Chart.lean) — Moving the almost-everywhere trace identity through real circles
+- [Mantle27ChordSeries](Mantle27ChordSeries.lean) — Monotone partial sums for the singular chord logarithm
+- [Mantle27Clamp](Mantle27Clamp.lean) — A globally continuous version of each locally holomorphic field
+- [Mantle27Compare](Mantle27Compare.lean) — Comparison of the edge and interval kernels at a good slope
+- [Mantle27Continuity](Mantle27Continuity.lean) — A countable measure-dense family with null boundary
+- [Mantle27Coordinate](Mantle27Coordinate.lean) — Masked real projections and supported integrals
+- [Mantle27Cost](Mantle27Cost.lean) — The angular cut and its change under density adjustment
+- [Mantle27CostMotion](Mantle27CostMotion.lean) — Moving density masks under angular and ambient mass estimates
+- [Mantle27Decompose](Mantle27Decompose.lean) — Radon–Nikodym data for the projected measures
+- [Mantle27DenseDelete](Mantle27DenseDelete.lean) — Deleting masks from a fixed countable measure-dense family
+- [Mantle27DenseMask](Mantle27DenseMask.lean) — Countable maximization on a weakly dense family of feasible fractions
+- [Mantle27DiscBarrier](Mantle27DiscBarrier.lean) — Comparison across an arbitrary closed subset of a disk
+- [Mantle27DiscBlend](Mantle27DiscBlend.lean) — Convex perturbation of a regularized logarithmic energy
+- [Mantle27DiscCapacity](Mantle27DiscCapacity.lean) — The exact capacity condition for all Borel probability competitors
+- [Mantle27DiscChoice](Mantle27DiscChoice.lean) — A maximizing probability for the common lower bound of all regularizations
+- [Mantle27DiscContact](Mantle27DiscContact.lean) — Equilibrium probability and upper contact for a local analytic level set
+- [Mantle27DiscEdge](Mantle27DiscEdge.lean) — Uniform lower trace at an arbitrary compact carrier via a nearest point
+- [Mantle27DiscEnergy](Mantle27DiscEnergy.lean) — Regularized interaction energies of compactly supported measures
+- [Mantle27DiscEquilibrium](Mantle27DiscEquilibrium.lean) — The equilibrium condition and local upper contact at its regular boundary points
+- [Mantle27DiscExcess](Mantle27DiscExcess.lean) — Vanishing of the positive part of the excess potential
+- [Mantle27DiscFatou](Mantle27DiscFatou.lean) — A uniform lower probe bound rules out point masses and infinite logarithmic defects
+- [Mantle27DiscFloor](Mantle27DiscFloor.lean) — Lower bounds of every clipped potential on the support
+- [Mantle27DiscGreen](Mantle27DiscGreen.lean) — Uniform exterior comparison for an equilibrium probability on a small compact set
+- [Mantle27DiscKernel](Mantle27DiscKernel.lean) — Circle averages of the logarithmic kernel including poles on the circle
+- [Mantle27DiscMaximum](Mantle27DiscMaximum.lean) — A circle maximum principle using a strictly subharmonic quadratic
+- [Mantle27DiscMean](Mantle27DiscMean.lean) — Circle means of positive logarithmic potentials and their local defects
+- [Mantle27DiscMin](Mantle27DiscMin.lean) — The logarithmic minimum principle for a compactly supported probability
+- [Mantle27DiscOutside](Mantle27DiscOutside.lean) — Continuity and exact mean identities off a charged compact set
+- [Mantle27DiscPart](Mantle27DiscPart.lean) — Finite logarithmic energy passes to all nonzero restrictions
+- [Mantle27DiscProbability](Mantle27DiscProbability.lean) — Compactly supported probabilities and continuous regularized energy
+- [Mantle27DiscRegular](Mantle27DiscRegular.lean) — Continuity is unnecessary at the support for the equilibrium inequalities
+- [Mantle27DiscVary](Mantle27DiscVary.lean) — The capacity maximizer bounds its potential on every finite-energy measure
+- [Mantle27DiscWeighted](Mantle27DiscWeighted.lean) — The logarithmic obstacle with a locally analytic field
+- [Mantle27Displace](Mantle27Displace.lean) — Exact integration of the translated potential and level-set terms
+- [Mantle27Drop](Mantle27Drop.lean) — One-sided loss and the first-order cut at a fixed real optimizer
+- [Mantle27Dual](Mantle27Dual.lean) — Strong convergence from one-sided weak tests
+- [Mantle27Erase](Mantle27Erase.lean) — Deleting an approximation to the singular intercepts
+- [Mantle27External](Mantle27External.lean) — External field at a prescribed projected density
+- [Mantle27Family](Mantle27Family.lean) — Universal countable holomorphic fields for real projection optimizers
+- [Mantle27Feature](Mantle27Feature.lean) — Vanishing of all continuous tests generated by spherical features
+- [Mantle27FibreGap](Mantle27FibreGap.lean) — Testing changes of the projected mask against their own sign
+- [Mantle27FibreMove](Mantle27FibreMove.lean) — Extending exact fibre proportions across arbitrary Borel changes
+- [Mantle27Field](Mantle27Field.lean) — Holomorphic continuation of the polynomial density field
+- [Mantle27Filter](Mantle27Filter.lean) — Restricting a power-controlled sample to a continuity mask
+- [Mantle27FixedMask](Mantle27FixedMask.lean) — Simultaneously realizing all retained cuts on a fixed triple of masks
+- [Mantle27Frost](Mantle27Frost.lean) — Obtaining planar logarithmic bounds from the finite power estimate
+- [Mantle27Gram](Mantle27Gram.lean) — Tensor powers of the chord kernel as sums of squares
+- [Mantle27GramZero](Mantle27GramZero.lean) — Propagation of equality through every tensor degree
+- [Mantle27Growth](Mantle27Growth.lean) — Automatic logarithmic growth of the charged extremum
+- [Mantle27HankelCharge](Mantle27HankelCharge.lean) — The charged pencil and the two-sided angular cut
+- [Mantle27HankelCut](Mantle27HankelCut.lean) — From the determinant pencil to an optimizer satisfying the angular cut
+- [Mantle27Height](Mantle27Height.lean) — Real limits of the maximal energy from two one-sided estimates
+- [Mantle27HeightTrace](Mantle27HeightTrace.lean) — Matching the unnormalized maximal energy to the vertical loss
+- [Mantle27Horizontal](Mantle27Horizontal.lean) — The symmetric horizontal displacement has no first-order effect
+- [Mantle27Jensen](Mantle27Jensen.lean) — Poisson–Jensen inequality specialized to a holomorphic determinant
+- [Mantle27KernelTest](Mantle27KernelTest.lean) — Moving bounded tests against the logarithmic kernel
+- [Mantle27KernelWeak](Mantle27KernelWeak.lean) — Weak convergence of the vertical logarithmic increments as measures
+- [Mantle27Landscape](Mantle27Landscape.lean) — The projected optimization problem as a measurable function of the chart
+- [Mantle27LandscapeAway](Mantle27LandscapeAway.lean) — Continuity of the extremal energy off the real axis
+- [Mantle27LandscapeBound](Mantle27LandscapeBound.lean) — Two-sided estimates for all small heights
+- [Mantle27LandscapeHeight](Mantle27LandscapeHeight.lean) — Verifying the real-trace hypotheses for the projected energy
+- [Mantle27LandscapeShift](Mantle27LandscapeShift.lean) — The concrete height shift and its angular bound
+- [Mantle27Level](Mantle27Level.lean) — Selecting heights from rational lower levels without a liminf interchange
+- [Mantle27MarkedLimit](Mantle27MarkedLimit.lean) — Dominated convergence on a dense class of angular tests
+- [Mantle27Mask](Mantle27Mask.lean) — A countable external family controlling all masked projection optimizers
+- [Mantle27Near](Mantle27Near.lean) — From concrete near-normal values to the real cut
+- [Mantle27Negative](Mantle27Negative.lean) — Conditional negative definiteness of planar logarithmic distance
+- [Mantle27Neighbor](Mantle27Neighbor.lean) — Uniform neighbor growth on a strictly subharmonic compact square
+- [Mantle27Normal](Mantle27Normal.lean) — The vertical height inequality from finite pencils
+- [Mantle27Observer](Mantle27Observer.lean) — Direction measures as seen from a marked observer
+- [Mantle27Pencil](Mantle27Pencil.lean) — From nonreal determinant bounds to a genuine real-centered mean
+- [Mantle27Perturb](Mantle27Perturb.lean) — Exact derivatives of a quadratic perturbation of a real potential
+- [Mantle27PerturbControl](Mantle27PerturbControl.lean) — A strict perturbation preserving small gradients on arbitrary marked subsets
+- [Mantle27ProjectLog](Mantle27ProjectLog.lean) — Decomposing a projected logarithm into distance and angle
+- [Mantle27Proportion](Mantle27Proportion.lean) — The proportion-constrained cut for almost every ordinary slope
+- [Mantle27Proxy](Mantle27Proxy.lean) — Integration of the upper bound for a symmetric mean
+- [Mantle27Push](Mantle27Push.lean) — Recovering the projected density of a feasible submeasure
+- [Mantle27PushField](Mantle27PushField.lean) — The exact external field after passing to a masked projection
+- [Mantle27PushMax](Mantle27PushMax.lean) — Transferring a maximizer and imposing an exact fibre proportion
+- [Mantle27PushPair](Mantle27PushPair.lean) — Bilinear projection of the covered logarithmic kernel
+- [Mantle27Quiet](Mantle27Quiet.lean) — Uniform first-order field control over a whole slope interval
+- [Mantle27RatRadius](Mantle27RatRadius.lean) — Measurability of full angular differentiation via rational radii
+- [Mantle27RayGrowth](Mantle27RayGrowth.lean) — Logarithmic growth of the normalized angular factor
+- [Mantle27RayTrace](Mantle27RayTrace.lean) — Local integrability of real normalized direction potentials
+- [Mantle27RealCut](Mantle27RealCut.lean) — The limiting cut at an optimal real subdensity
+- [Mantle27Response](Mantle27Response.lean) — A common limiting operator and its symmetric form
+- [Mantle27Restore](Mantle27Restore.lean) — Restoring all removed fibres at the target proportion
+- [Mantle27RestoreCost](Mantle27RestoreCost.lean) — The angular cost of filling a deleted set
+- [Mantle27Retained](Mantle27Retained.lean) — Exact proportions with a retained denominator mask
+- [Mantle27Roof](Mantle27Roof.lean) — Piecewise linear tests of a closed interval
+- [Mantle27RowLimit](Mantle27RowLimit.lean) — Recovering a common operator from a countable class of tests
+- [Mantle27RowLog](Mantle27RowLog.lean) — Uniform logarithmic row bounds pass to every projected mask
+- [Mantle27Rows](Mantle27Rows.lean) — Symmetric positive kernels with bounded row sums
+- [Mantle27Separation](Mantle27Separation.lean) — Separation of projected pairs in real and nonreal charts
+- [Mantle27SetCompact](Mantle27SetCompact.lean) — Diagonal selection on a countable measure-dense algebra
+- [Mantle27SetLimit](Mantle27SetLimit.lean) — Recovering the limiting density by dominated countable additivity
+- [Mantle27Sight](Mantle27Sight.lean) — Rows of a bounded angular average
+- [Mantle27SlopeCharge](Mantle27SlopeCharge.lean) — Angular densities of masked pairs and the same-side charge
+- [Mantle27SoftAverage](Mantle27SoftAverage.lean) — Differentiating a compact average with continuous source-dependent scales
+- [Mantle27SoftBasic](Mantle27SoftBasic.lean) — The source-wise quartic regularization and its scalar profile
+- [Mantle27SoftFormula](Mantle27SoftFormula.lean) — Integrated gradient and Laplacian for compactly supported variable smoothing
+- [Mantle27SoftProfile](Mantle27SoftProfile.lean) — The C² radial profile for the quartic smoothing of log
+- [Mantle27SoftRay](Mantle27SoftRay.lean) — Directional derivatives of the radial log kernel up to second order
+- [Mantle27SoftSmooth](Mantle27SoftSmooth.lean) — Continuous second derivatives and directional formulas for the soft potential
+- [Mantle27SoftTrace](Mantle27SoftTrace.lean) — Identification of the Cauchy kernel and of the positive Laplacian density
+- [Mantle27Sphere](Mantle27Sphere.lean) — A finite Gram factorization of the spherical chord kernel
+- [Mantle27Stable](Mantle27Stable.lean) — Uniform variation of a constrained objective
+- [Mantle27Strict](Mantle27Strict.lean) — Strictness of logarithmic energy for projected measures
+- [Mantle27Strong](Mantle27Strong.lean) — Strong limits of integral operators and weak convergence of energies
+- [Mantle27Support](Mantle27Support.lean) — Supporting planes and an exact shift formula
+- [Mantle27Surface](Mantle27Surface.lean) — A quadratic objective with two background masks
+- [Mantle27Sweep](Mantle27Sweep.lean) — Three limits for a symmetric family of displacements
+- [Mantle27SweepLimit](Mantle27SweepLimit.lean) — Averaging the moving tests before approaching the real line
+- [Mantle27SweepRule](Mantle27SweepRule.lean) — The tested mean inequality forces domination on each uniform level
+- [Mantle27Target](Mantle27Target.lean) — The target and background potentials of two projected pieces
+- [Mantle27TraceMove](Mantle27TraceMove.lean) — Exact integration of a horizontal second difference
+- [Mantle27Travel](Mantle27Travel.lean) — Integrable tests with a parameter-dependent horizontal translation
+- [Mantle27Turn](Mantle27Turn.lean) — The real angular averaging measure and nonvanishing on circles
+- [Mantle27TurnCoords](Mantle27TurnCoords.lean) — Reflection of the lower half-circle and the logarithmic angular bound
+- [Mantle27Universal](Mantle27Universal.lean) — A full real-slope cut from determinant tests on continuity masks
+- [Mantle27Upper](Mantle27Upper.lean) — An integrated upper limit with one-sided domination
+- [Mantle27Value](Mantle27Value.lean) — Normalized potential of the maximal energy and its exact real trace
+- [Mantle27Weak](Mantle27Weak.lean) — Sequential weak-star compactness for bounded densities
+- [Mantle27WeakCross](Mantle27WeakCross.lean) — The mixed limit of the angular form with one varying density
+- [Mantle27Witness](Mantle27Witness.lean) — One sequence of holomorphic witnesses at a nonreal point
+- [MastBoundary](MastBoundary.lean) — Pointwise upper limit at every nonreal boundary point
+- [MastBridge](MastBridge.lean) — Rigidity reduces to the nullity of harmonic level sets
+- [MastData](MastData.lean) — A fixed perturbation family and a matching continuous limit
+- [MastInterior](MastInterior.lean) — Attainment at one nonreal parameter by a fixed analytic sequence
+- [MastPair](MastPair.lean) — Two disjoint signed samples and their masked limits
+- [MastPencil](MastPencil.lean) — A genuine pencil on every real-centered disk inside the bound
+- [MastSequence](MastSequence.lean) — The same sequence works at every nonreal point in the parameter disk
+- [MastSpectrum](MastSpectrum.lean) — One analytic input for the sharp theorem, equality and the first failure spectrum
+
+### O
+
+- [OasisContact](OasisContact.lean) — A logarithmic Green function carried by finite length pieces excludes the level
+- [OasisLocal](OasisLocal.lean) — A positive level contains a compact piece with room for a holomorphic neighborhood
+- [OrchardBest](OrchardBest.lean) — The exchange threshold already attains the continuous maximum
+- [OrchardHarmonic](OrchardHarmonic.lean) — One logarithmic level condition for both families of weights
+- [OrchardLinear](OrchardLinear.lean) — Linear and quadratic terms on a capped surface
+- [OrchardMass](OrchardMass.lean) — Recovering a capped density from a limit of marked points
+- [OrchardPair](OrchardPair.lean) — Absolute logarithmic pair integrability from cloud estimates
+- [OrchardPatches](OrchardPatches.lean) — Data for a signed Hankel matrix with an analytic external field
+- [OrchardRates](OrchardRates.lean) — Limit of the optimal signed Hankel rate
+- [OrchardSupport](OrchardSupport.lean) — Passing a supporting threshold to all feasible variations
+- [OrchardSymbol](OrchardSymbol.lean) — Identifying the continuum score and the derivative of the signed field
+- [OrchardWitness](OrchardWitness.lean) — One sublinear-rank perturbation realizes the rate
+
+### S
+
+- [SailDistort](SailDistort.lean) — Uniform logarithmic loss as the projection approaches the real axis
+- [SailMajor](SailMajor.lean) — Upper bounds for the angular products
+- [SailMirror](SailMirror.lean) — Reflection of the analytic field and the variational supremum
+- [SailRays](SailRays.lean) — Identifying the real-slope kernel with the nonreal direction form
+- [SailRows](SailRows.lean) — A factorial-free row estimate for perturbed Hankel determinants
+- [SailSides](SailSides.lean) — The angular charge on one side equals its difference of logarithmic energies
+- [SailUniform](SailUniform.lean) — A single integrable upper bound for all finite corrected determinants
+- [SailWeights](SailWeights.lean) — Control of each signed Hankel weight up to the boundary
+
+### T
+
+- [TideCarried](TideCarried.lean) — A finite-length carrier at equilibrium, with no external harmonic measure theorem
+- [TideTicks](TideTicks.lean) — A measurable sequence of density ratios that captures all radii
+- [TideUniform](TideUniform.lean) — A positive compact piece with uniform decay of mass over radius
+- [TideVanishing](TideVanishing.lean) — Uniformly light compact sets of logarithmic minima have zero mass
+- [Trace27AffineBridge](Trace27AffineBridge.lean) — The direction-law obstruction for AffineCloud without the strict sharp hypotheses
+- [Trace27AngleDomain](Trace27AngleDomain.lean) — Ordinary cuts imply all closed tests on a joint full area set
+- [Trace27AngleMasks](Trace27AngleMasks.lean) — A countable determining family of complex rectangles
+- [Trace27AnglePair](Trace27AnglePair.lean) — Simultaneous equality with the angular row pairing for all Borel fractions
+- [Trace27AtomicPass](Trace27AtomicPass.lean) — A singleton always satisfies every proportional row test
+- [Trace27ClosedWindow](Trace27ClosedWindow.lean) — Almost-everywhere closed tests without measurable minimizers
+- [Trace27CodedPass](Trace27CodedPass.lean) — Closed coding of a single test and continuity at atomless limits
+- [Trace27EdgeDensity](Trace27EdgeDensity.lean) — The fixed-slope edge law as a Radon–Nikodym derivative
+- [Trace27EnergyBill](Trace27EnergyBill.lean) — Integrability and accounting for the angular budget
+- [Trace27EntropyAngle](Trace27EntropyAngle.lean) — Pointwise limit of the off-diagonal coefficient in the divergence
+- [Trace27EntropyBasic](Trace27EntropyBasic.lean) — Real partial derivatives and the four-corner Euler difference
+- [Trace27EntropyDifferential](Trace27EntropyDifferential.lean) — Directional mean value identities for real functions on the complex plane
+- [Trace27EntropyDivergence](Trace27EntropyDivergence.lean) — Divergence of the regularized vector field composed with the gradient
+- [Trace27EntropyField](Trace27EntropyField.lean) — A smooth field extracting the logarithm of the gradient by divergence
+- [Trace27EntropyGrid](Trace27EntropyGrid.lean) — An integral bound on the signed mixed derivative from local grid estimates
+- [Trace27EntropyIncrement](Trace27EntropyIncrement.lean) — Two-way mixed derivative limit and stability of edge signs
+- [Trace27EntropyLimit](Trace27EntropyLimit.lean) — The integral of the mixed remainder is controlled by the Euler bound
+- [Trace27EntropyLocal](Trace27EntropyLocal.lean) — The Euler difference of an additive array vanishes
+- [Trace27EntropyLower](Trace27EntropyLower.lean) — Uniform entropy lower bound on a fixed square
+- [Trace27EntropyNull](Trace27EntropyNull.lean) — On a zero set the two transverse partials vanish almost everywhere
+- [Trace27EntropyPoint](Trace27EntropyPoint.lean) — A signed mixed derivative as the pointwise limit of normalized Euler differences
+- [Trace27EntropySmall](Trace27EntropySmall.lean) — Uniform Laplacian mass control on measurable sets of small gradient
+- [Trace27EntropyUniform](Trace27EntropyUniform.lean) — Uniform bounds for the regularized field and its mixed coefficient
+- [Trace27EveryWindow](Trace27EveryWindow.lean) — Finding a successful row in each positive-measure intercept window
+- [Trace27GridAverage](Trace27GridAverage.lean) — Neighbor differences and the integral estimate for meshes that tile the square
+- [Trace27GridCoarea](Trace27GridCoarea.lean) — Integrating the counts of all lower levels
+- [Trace27GridDeficit](Trace27GridDeficit.lean) — A square's Euler difference as a combination of deficits
+- [Trace27GridExterior](Trace27GridExterior.lean) — The stream function is constant around each omitted vertex
+- [Trace27GridMap](Trace27GridMap.lean) — An injection from edge currents to sublevel vertex and face data
+- [Trace27GridMesh](Trace27GridMesh.lean) — Sublevel vertices, edges and faces on a square lattice
+- [Trace27GridOffset](Trace27GridOffset.lean) — Transfer of continuous neighbor growth to a translated grid
+- [Trace27GridSign](Trace27GridSign.lean) — The mixed derivative inequality on any strictly subharmonic square
+- [Trace27GridSlope](Trace27GridSlope.lean) — Controlling the boundary by a nearest-neighbor Lipschitz bound
+- [Trace27GridStream](Trace27GridStream.lean) — Stream function for a flow supported on the sublevel edges
+- [Trace27GridStrip](Trace27GridStrip.lean) — Exact averaging over all lattice offsets in one dimension
+- [Trace27GridTile](Trace27GridTile.lean) — Offset averages on a square covered by n by n cells
+- [Trace27GridWalls](Trace27GridWalls.lean) — Boundary terms for sums of adjacent grid values
+- [Trace27GridZero](Trace27GridZero.lean) — Zero flow when all retained faces and vertices have zero output
+- [Trace27LayerPair](Trace27LayerPair.lean) — Slicing the complex edge measure in a fixed slope chart
+- [Trace27LayerWeight](Trace27LayerWeight.lean) — Transporting an arbitrary dominated mass to almost every ordinary slice
+- [Trace27NullLevel](Trace27NullLevel.lean) — Angular incidence vanishes on every null set of intercepts
+- [Trace27OneRow](Trace27OneRow.lean) — A single successful row supplies the desired submeasure
+- [Trace27OrdinaryBand](Trace27OrdinaryBand.lean) — Restoring ordinary slices to the complex plane
+- [Trace27OrdinaryInput](Trace27OrdinaryInput.lean) — The ordinary proportional cut gives the input for central traces
+- [Trace27OrdinarySharp](Trace27OrdinarySharp.lean) — The limiting counterexample is impossible given the potential and ordinary-cut statements
+- [Trace27PartEnergy](Trace27PartEnergy.lean) — Product weights and distance energy on ordinary slices
+- [Trace27ProjectedMass](Trace27ProjectedMass.lean) — Exact projected proportions in almost every ordinary row
+- [Trace27ProjectTests](Trace27ProjectTests.lean) — Indicators on translated intercept intervals and sharp projected mass
+- [Trace27Restore](Trace27Restore.lean) — Reconstructing complex endpoints from centered slope and intercept coordinates
+- [Trace27RowBudget](Trace27RowBudget.lean) — Cost and budget on a single intercept
+- [Trace27RowMeasure](Trace27RowMeasure.lean) — Extension of the angular row pairing in its second variable
+- [Trace27ScreenAtom](Trace27ScreenAtom.lean) — Every ordinary row with an atom is concentrated at that point
+- [Trace27Stencil](Trace27Stencil.lean) — Borel masks selecting arbitrary rows and horizontal pieces
+
+<!-- Generated by scripts/proof_index.py -->

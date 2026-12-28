@@ -1,4 +1,4 @@
-2440 Lean files, source and lockfile SHA-256 0a80d644f0b602ff1e34447568bef5e17adbf8de09509948f83c049dfe505110
+2440 Lean files, source and lockfile SHA-256 abdd28eba39fa507187ebee70ab8d12477f8555f5ad59c10ff861947d4e5ee02
 + lake build
 Build completed successfully (12147 jobs).
 + lake env lean Check.lean
@@ -7,26 +7,27 @@ Build completed successfully (12147 jobs).
 Exporting 7323 declarations and their dependencies
 Reading the export list from a file
 {'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
-Export 1,055,965,524 bytes, SHA-256 7a2127d06217258a0d98743a19556c31e9099fbc0ba05b39e7c65a7e387882be
+Export 1,055,982,422 bytes, SHA-256 bd9bde10349b51f8a04b56e608675be8b174a8337c1c97f380725c7a7672374a
 Running leanchecker
-Passed leanchecker (171.0s)
+Passed leanchecker (212.0s)
 Running leanchecker-paranoid
-Passed leanchecker-paranoid (201.7s)
+Passed leanchecker-paranoid (231.2s)
 Running lean4lean
-[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 51348
-[anonymous]:thmDecl _private.Mathlib.Combinatorics.SimpleGraph.Regularity.Chunk.0.SzemerediRegularity.edgeDensity_star_not_uniform._proof_1_10: lean4lean took 1016
-[anonymous]:thmDecl _private.Directions.HalfExceptions.0.Directions.Solo.Eligible.four._proof_1_2: lean4lean took 1203
-[anonymous]:thmDecl _private.Directions.BoundaryFormula.0.Directions.Solo.odd_indices._proof_1_3: lean4lean took 2012
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 56030
+[anonymous]:thmDecl _private.Mathlib.Combinatorics.SimpleGraph.Regularity.Chunk.0.SzemerediRegularity.edgeDensity_star_not_uniform._proof_1_10: lean4lean took 1079
+[anonymous]:thmDecl _private.Directions.Conic.GateMiddle.0.Directions.Turn.Shapes.peak_twins._proof_1_4: lean4lean took 1092
+[anonymous]:thmDecl _private.Directions.NearMinimum.HalfExceptions.0.Directions.Solo.Eligible.four._proof_1_2: lean4lean took 1281
+[anonymous]:thmDecl _private.Directions.NearMinimum.BoundaryFormula.0.Directions.Solo.odd_indices._proof_1_3: lean4lean took 2016
 checked 96344 declarations
-Passed lean4lean (350.3s)
+Passed lean4lean (379.5s)
 Running nanoda_bin
-Passed nanoda_bin (45.1s)
+Passed nanoda_bin (48.1s)
 Running con-leche
-con-leche: stats: phases: parse 1.0s (index 0.0s), check 5.3s
-con-leche: stats: check pool: 5.360s wall, 32 workers, 96347 records, busy 158.787s (92.5%); tail 0.422s after the last start, 32 busy then, 0.959s worker-time in it (7.0%)
+con-leche: stats: phases: parse 1.1s (index 0.0s), check 6.0s
+con-leche: stats: check pool: 6.022s wall, 32 workers, 96347 records, busy 178.867s (92.8%); tail 0.454s after the last start, 32 busy then, 0.918s worker-time in it (6.3%)
 con-leche: accepted 96347 declarations (--verified)
-Passed con-leche (6.5s)
+Passed con-leche (7.5s)
 Running con-ron
 con-ron: accepted 96347 declarations (--verified)
-Passed con-ron (10.2s)
+Passed con-ron (11.5s)
 All 6 requested kernel checks passed.

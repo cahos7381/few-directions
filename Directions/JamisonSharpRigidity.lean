@@ -1,6 +1,6 @@
 module
 
-public import Directions.TideCarried
+public import Directions.Rigidity.TideCarried
 
 /-!
 # The sharp rigidity theorem for planar point sets with few directions

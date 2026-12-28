@@ -37,12 +37,12 @@ For any particular $m\le cn$, a failure of size $n$ exists exactly when $3\mid m
 
 The [manuscript](paper/rigidity.pdf) proves the classification for an unspecified positive margin above $3/2$. The formal development also gives the interval in this note. It does not assign a numerical value to $N(c)$ or assert optimality of the upper endpoint.
 
-The geometric reduction produces a principal conic containing all but at most two points. If this fails for arbitrarily large configurations, the [compactness argument](Directions/Escape28.lean) produces a continuous limit without increasing the limiting direction ratio. The [rotation bound](Directions/JamisonRotationBudget.lean) excludes these limits below the displayed endpoint. The [finite classification](Directions/JamisonFirstFailure.lean) then identifies the two models.
+The geometric reduction produces a principal conic containing all but at most two points. If this fails for arbitrarily large configurations, the [compactness argument](Directions/Classification/Escape28.lean) produces a continuous limit without increasing the limiting direction ratio. The [rotation bound](Directions/JamisonRotationBudget.lean) excludes these limits below the displayed endpoint. The [finite classification](Directions/JamisonFirstFailure.lean) then identifies the two models.
 
 | Formal statement | Location |
 | --- | --- |
 | Strict rigidity and infinitely many counterexamples | [JamisonLiteral.lean](Directions/JamisonLiteral.lean) |
-| Meaning of the five conclusions | [RimSpectrumLimit.lean](Directions/RimSpectrumLimit.lean) |
+| Meaning of the five conclusions | [RimSpectrumLimit.lean](Directions/Conic/RimSpectrumLimit.lean) |
 | Classification with some positive margin | [JamisonSharpRigidity.lean](Directions/JamisonSharpRigidity.lean) |
 | Classification throughout the displayed range | [JamisonEscapeClassification.lean](Directions/JamisonEscapeClassification.lean) |
 | Coordinate reformulation of the models, equality and minimum | [CheckStatement.lean](scripts/CheckStatement.lean) |

@@ -1,6 +1,6 @@
 module
 
-public import Directions.WireLimit
+public import Directions.NearMinimum.WireLimit
 
 /-!
 # A four-sevenths range for the few-directions problem

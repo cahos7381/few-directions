@@ -1,6 +1,6 @@
 module
 
-public import Directions.OccupancyResidue
+public import Directions.Occupancy.OccupancyResidue
 
 /-!
 # A direction deficit identity on every marked subset

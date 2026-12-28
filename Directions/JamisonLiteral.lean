@@ -1,6 +1,6 @@
 module
 
-public import Directions.Mantle27LiteralThreshold
+public import Directions.Coordinates.Mantle27LiteralThreshold
 public import Directions.JamisonSharpRigidity
 
 /-!

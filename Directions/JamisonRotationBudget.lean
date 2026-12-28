@@ -1,6 +1,6 @@
 module
 
-public import Directions.Kinetic27Conclusion
+public import Directions.Rotation.Kinetic27Conclusion
 
 /-!
 # The full half-turn forces at least 69880/45961 units of slope mass

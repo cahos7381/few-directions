@@ -1,6 +1,6 @@
 module
 
-public import Directions.RimSpectrumUniform
+public import Directions.Conic.RimSpectrumUniform
 
 /-!
 # Equality and the first failure by residue class under the principal conic criterion

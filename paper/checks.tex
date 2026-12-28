@@ -1,11 +1,13 @@
 \clearpage
 \section{Guide to the formal proof}\label{guide:lean}
+\newcommand{\proofmodule}[2][]{%
+  \href{https://github.com/cahos7381/few-directions/blob/main/Directions/#1#2.lean}{\texttt{#2}}}
 
 The companion Lean development uses the real vector space underlying
 \(\mathbb C\). Its coordinate statement is
 \texttt{Directions.jamison\_explicit} in
-\texttt{Directions/JamisonLiteral.lean}. For an audit of the statement
-alone, the definitions in \texttt{Mantle27LiteralStatement.lean}
+\href{https://github.com/cahos7381/few-directions/blob/main/Directions/JamisonLiteral.lean}{\texttt{Directions/JamisonLiteral.lean}}. For an audit of the statement
+alone, the definitions in \href{https://github.com/cahos7381/few-directions/blob/main/Directions/Mantle27LiteralStatement.lean}{\texttt{Mantle27LiteralStatement.lean}}
 require only Mathlib. General position is expressed by nonvanishing
 area determinants, the vertical direction has a separate slope value,
 and an affinely regular polygon is parametrized by cosine and sine
@@ -13,41 +15,40 @@ in a real basis with an arbitrary translation. The number of directions
 is the cardinality of the actual slope set. The strict test on natural
 numbers is \(2m+3<3n\).
 
-The table lists entry modules in \texttt{Directions/}. The
-prefix \texttt{Jamison} and the suffix \texttt{.lean} are omitted
-in the right column. For the main statement with the direction
-space defined using one-dimensional subspaces, start with
-\texttt{jamison\_sharp\_threshold}. The classification theorem
-\texttt{jamison\_uniform\_classification} packages the conclusions
-in \texttt{RimSpectrum.Conclusions}. Its fields \texttt{counts} and
-\texttt{least} give the two parts of Theorem~\ref{end:first}, the
-second with no upper bound on \(m\).
+Each name in the table links to a Lean source file. The
+\href{https://github.com/cahos7381/few-directions/blob/main/MODULES.md}{module index}
+groups the files by proof stage. For a statement in which directions
+are one-dimensional subspaces, see \texttt{jamison\_sharp\_threshold}.
+The theorem \texttt{jamison\_uniform\_classification} proves the
+classification in \texttt{RimSpectrum.Conclusions}. Its \texttt{counts}
+and \texttt{least} fields give the two parts of Theorem~\ref{end:first}.
+The second part places no upper bound on \(m\).
 
 \begin{center}
+\renewcommand{\arraystretch}{1.16}
 \small
-\renewcommand{\arraystretch}{1.14}
-\begin{tabular}{@{}ll@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \hline
-Result or stage & Entry modules\\
+\textbf{Argument} & \multicolumn{2}{l}{\textbf{Lean source files}}\\
 \hline
-Theorems~\ref{intro:sharp}, \ref{intro:chief}, \ref{end:uniform}
- & \texttt{SharpRigidity}, \texttt{Literal}\\
-Finite classification with a principal conic & \texttt{FirstFailure}\\
-Theorem~\ref{end:first} & \texttt{SharpRigidity}\\
-Blocks and prediction & \texttt{Partners}, \texttt{LocalRectangle}\\
-Normalization and separation & \texttt{BandGapRadius}, \texttt{BandGapAtom}\\
-Power bounds and compactness & \texttt{BandGapTangent}, \texttt{BandGapCloud}\\
-Direction laws & \texttt{BandGapAngular}, \texttt{BandGapAbsolute}\\
-Hankel matrices and common centre & \texttt{HankelWindow}, \texttt{CubicCenter}\\
-Signed poles and asymptotics & \texttt{SignedPoles}, \texttt{SignedLimit}\\
-Real variation and prescribed masses & \texttt{RealCut}, \texttt{Proportion}\\
-Ordinary slices and the trace & \texttt{OrdinaryBridge}, \texttt{TraceAtlas}\\
-Central slice and two tails & \texttt{CentralTrace}, \texttt{Slice}\\
-Final contradiction & \texttt{LevelReduction}, \texttt{SharpRigidity}\\
-Logarithmic levels & \texttt{Wolff}, \texttt{LocalEquilibrium}\\
-Grid and logarithmic minima & \texttt{Entropy}, \texttt{BandGapMinima}\\
+Theorems~\ref{intro:sharp}, \ref{intro:chief}, \ref{end:uniform} & \proofmodule{JamisonSharpRigidity} & \proofmodule{JamisonLiteral}\\
+Principal conic and first failure & \proofmodule{JamisonFirstFailure} & \\
+Theorem~\ref{end:first} & \proofmodule{JamisonSharpRigidity} & \\
+Blocks and prediction & \proofmodule[Conic/]{LoomPartners} & \proofmodule[Reduction/]{LoomLocalRectangle}\\
+Normalization and separation & \proofmodule[Reduction/]{BandGapRadiusBound} & \proofmodule[Reduction/]{BandGapAtomPure}\\
+Power bounds and compactness & \proofmodule[Reduction/]{JamisonBandGapTangent} & \proofmodule[Reduction/]{BandGapCloudExtract}\\
+Direction laws & \proofmodule[Reduction/]{JamisonBandGapAngular} & \proofmodule[Rigidity/]{BandGapAbsoluteExtract}\\
+Hankel matrices and common centre & \proofmodule[Reduction/]{JamisonHankelWindow} & \proofmodule[Reduction/]{JamisonCubicCenter}\\
+Signed poles and asymptotics & \proofmodule[Reduction/]{JamisonSignedPoles} & \proofmodule[Rigidity/]{JamisonSignedLimit}\\
+Variation and prescribed masses & \proofmodule[Rigidity/]{Mantle27RealCut} & \proofmodule[Rigidity/]{JamisonProportion}\\
+Ordinary slices and the trace & \proofmodule[Rigidity/]{JamisonOrdinaryBridge} & \proofmodule[Reduction/]{Trace27Atlas}\\
+Central slice and two tails & \proofmodule[Reduction/]{JamisonCentralTrace} & \proofmodule[Reduction/]{JamisonSlice}\\
+Final contradiction & \proofmodule[Rigidity/]{JamisonLevelReduction} & \proofmodule{JamisonSharpRigidity}\\
+Logarithmic levels & \proofmodule[Rigidity/]{JamisonWolff} & \proofmodule[Rigidity/]{JamisonLocalEquilibrium}\\
+Grid and logarithmic minima & \proofmodule[Rigidity/]{Trace27EntropySmall} & \proofmodule[Rigidity/]{TideCarried}\\
 \hline
-\end{tabular}
+\end{tabular*}
 \end{center}
 
 In \texttt{PlexComplex} the projection is \(vx-y=-f_v(x,y)\).
@@ -69,7 +70,7 @@ development}, with provenance and licence in
 \texttt{Directions/Vendor/Bajnok/}.
 
 This paper gives some \(\eta>0\). A separate proof in
-\texttt{JamisonExplicitMargin.lean} gives \(\eta=1/500\) in
+\href{https://github.com/cahos7381/few-directions/blob/main/Directions/JamisonExplicitMargin.lean}{\texttt{JamisonExplicitMargin.lean}} gives \(\eta=1/500\) in
 \texttt{jamison\_classification\_1502}. In both results the size
 threshold \(N\) is existential.
 
