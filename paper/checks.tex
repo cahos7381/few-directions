@@ -1,0 +1,80 @@
+\clearpage
+\section{Guide to the formal proof}\label{guide:lean}
+
+The companion Lean development uses the real vector space underlying
+\(\mathbb C\). Its coordinate statement is
+\texttt{Directions.jamison\_explicit} in
+\texttt{Directions/JamisonLiteral.lean}. For an audit of the statement
+alone, the definitions in \texttt{Mantle27LiteralStatement.lean}
+require only Mathlib. General position is expressed by nonvanishing
+area determinants, the vertical direction has a separate slope value,
+and an affinely regular polygon is parametrized by cosine and sine
+in a real basis with an arbitrary translation. The number of directions
+is the cardinality of the actual slope set. The strict test on natural
+numbers is \(2m+3<3n\).
+
+The table lists entry modules in \texttt{Directions/}. The
+prefix \texttt{Jamison} and the suffix \texttt{.lean} are omitted
+in the right column. For the main statement with the direction
+space defined using one-dimensional subspaces, start with
+\texttt{jamison\_sharp\_threshold}. The classification theorem
+\texttt{jamison\_uniform\_classification} packages the conclusions
+in \texttt{RimSpectrum.Conclusions}. Its fields \texttt{counts} and
+\texttt{least} give the two parts of Theorem~\ref{end:first}, the
+second with no upper bound on \(m\).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\hline
+Result or stage & Entry modules\\
+\hline
+Theorems~\ref{intro:sharp}, \ref{intro:chief}, \ref{end:uniform}
+ & \texttt{SharpRigidity}, \texttt{Literal}\\
+Finite classification with a principal conic & \texttt{FirstFailure}\\
+Theorem~\ref{end:first} & \texttt{SharpRigidity}\\
+Blocks and prediction & \texttt{Partners}, \texttt{LocalRectangle}\\
+Normalization and separation & \texttt{BandGapRadius}, \texttt{BandGapAtom}\\
+Power bounds and compactness & \texttt{BandGapTangent}, \texttt{BandGapCloud}\\
+Direction laws & \texttt{BandGapAngular}, \texttt{BandGapAbsolute}\\
+Hankel matrices and common centre & \texttt{HankelWindow}, \texttt{CubicCenter}\\
+Signed poles and asymptotics & \texttt{SignedPoles}, \texttt{SignedLimit}\\
+Real variation and prescribed masses & \texttt{RealCut}, \texttt{Proportion}\\
+Ordinary slices and the trace & \texttt{OrdinaryBridge}, \texttt{TraceAtlas}\\
+Central slice and two tails & \texttt{CentralTrace}, \texttt{Slice}\\
+Final contradiction & \texttt{LevelReduction}, \texttt{SharpRigidity}\\
+Logarithmic levels & \texttt{Wolff}, \texttt{LocalEquilibrium}\\
+Grid and logarithmic minima & \texttt{Entropy}, \texttt{BandGapMinima}\\
+\hline
+\end{tabular}
+\end{center}
+
+In \texttt{PlexComplex} the projection is \(vx-y=-f_v(x,y)\).
+Accordingly \texttt{Trace27Law} labels a line by \((s,-b)\).
+The sign preserves absolute differences, and the field changes by
+\(P(z)\mapsto P(-z)\). For the lower bound in the signed family,
+\texttt{jamison\_signed\_realized} extracts a subsequence at the
+chosen comparison point. This suffices in \eqref{hankel:mean}
+since the upper bound holds along every subsequence.
+
+The formal proof uses projection ranks for the marking argument,
+the stronger finite estimate described in Section~\ref{finite:blocks},
+and Kneser's theorem for the finite lifting step. The moment
+estimate in the circle argument is related to the work of
+\href{https://arxiv.org/abs/2612.06900}{Y.~Wang}. The repository
+includes adapted Lean files from the
+\href{https://github.com/wispiANt/lean-proofs/tree/aa5d9c9edc738d66d935960a5584619fcf32fb82/cyclic-restricted-doubling/Bajnok}{Bajnok
+development}, with provenance and licence in
+\texttt{Directions/Vendor/Bajnok/}.
+
+This paper gives some \(\eta>0\). A separate proof in
+\texttt{JamisonExplicitMargin.lean} gives \(\eta=1/500\) in
+\texttt{jamison\_classification\_1502}. In both results the size
+threshold \(N\) is existential.
+
+The proof was checked in Lean 4.37.1. The reported axioms for the
+main statements are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The kernel checks concern the formal
+statements. Mathematical review of the exposition and its relation
+to previous work is separate.

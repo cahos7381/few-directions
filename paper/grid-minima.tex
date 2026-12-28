@@ -1,0 +1,365 @@
+\section{Logarithmic minima and sets of finite length}\label{minima:section}
+
+Let \(\mu\) be a finite positive Borel measure of compact support in
+\(\mathbb C\).  Write \(m_0=\mu(\mathbb C)\) and put
+\[
+  U_\mu(z)=\int_{\mathbb C}\log|z-w|\,d\mu(w),\qquad
+  S_\mu=\{p: U_\mu(p)=\inf_{\mathbb C} U_\mu\}.
+\]
+We allow the value \(-\infty\).  The positive part of the integrand is
+bounded on the support for each fixed \(z\).  We use the upper linear density
+\[
+  D^*\mu(p)=\limsup_{r\downarrow0}
+              \frac{\mu(\overline B(p,r))}{r}.
+\]
+Length means one-dimensional Hausdorff measure \(\mathcal H^1\), with
+diameters in the definition of Hausdorff content.
+
+\begin{theorem}\label{minima:main}
+For \(\mu\)-almost every \(p\in S_\mu\) one has \(D^*\mu(p)>0\).
+There are Borel sets \(H_1,H_2,\ldots\) of finite length such that
+\[
+  \mu\left(S_\mu\setminus\bigcup_{j\ge1}H_j\right)=0.
+\]
+\end{theorem}
+
+\begin{corollary}\label{minima:equilibrium}
+Suppose \(U_\mu\ge e\) on \(\mathbb C\) and \(U_\mu=e\) \(\mu\)-almost
+everywhere, for some \(e\in\mathbb R\).  Then \(\mu\) is carried by a
+countable union of sets of finite length.  In particular this holds for
+a logarithmic equilibrium probability satisfying these two potential
+conditions.
+\end{corollary}
+
+\begin{proof}
+The claim is immediate for the zero measure.  Otherwise \(e\) is the
+global minimum and \(S_\mu\) has full \(\mu\)-measure, so the theorem applies.
+\end{proof}
+
+The proof of the theorem uses Corollary~\ref{grid:mass}.  If a positive
+mass of minimizers had zero upper density, we could smooth the measure
+while keeping a fixed amount of Laplacian mass where the gradient is
+arbitrarily small.  The main issue is to keep the gradient bounded by
+one constant throughout the plane as the smoothing scale tends to zero.
+
+\subsection{The Cauchy transform at a minimum}
+
+For \(p\in\mathbb C\) and \(r>0\) define
+\[
+ T_r(p)=\int_{|p-w|\ge r}\frac{d\mu(w)}{p-w},
+ \qquad
+ J_r(p)=\int \frac{r^2}{\max\{r,|p-w|\}^2}\,d\mu(w).
+\]
+We will use a local mass bound with constants \(A>0\) and \(\rho>0\),
+\begin{equation}\label{minima:linear}
+  \mu(\overline B(p,t))\le At \qquad (0<t\le\rho).
+\end{equation}
+This bound implies \(U_\mu(p)>-\infty\).  Indeed, for \(0<b\le\rho\),
+Tonelli's theorem gives
+\begin{equation}\label{minima:near}
+  \int_{|p-w|<b}\log\frac{b}{|p-w|}\,d\mu(w)
+     =\int_0^b\frac{\mu(B(p,t))}{t}\,dt
+     \le Ab .
+\end{equation}
+If also \(p\in S_\mu\), the potential is therefore finite everywhere.
+
+\begin{lemma}\label{minima:cauchy}
+If \(p\in S_\mu\) satisfies \eqref{minima:linear}, then for \(0<2r\le\rho\),
+\begin{equation}\label{minima:hard}
+   J_r(p)\le 4Ar+\frac{4m_0r^2}{\rho^2},
+   \qquad
+   |T_r(p)|\le 6A+\frac{4m_0r}{\rho^2}.
+\end{equation}
+In particular \(T_r(p)\to0\) at every minimum with \(D^*\mu(p)=0\).
+\end{lemma}
+
+\begin{proof}
+Splitting at distance \(2r\) gives
+\[
+  J_r(p)\le\mu(\overline B(p,2r))+\tfrac14 J_{2r}(p).
+\]
+Choose \(j\) so that \(\rho/2<2^jr\le\rho\).  Iteration and \(J_{2^jr}(p)\le m_0\)
+give the first estimate, since
+\[
+  J_r(p)\le 2Ar\sum_{i=0}^{j-1}2^{-i}+4^{-j}m_0
+       \le 4Ar+4m_0r^2/\rho^2 .
+\]
+
+For \(|h|\le r\), compare \(U_\mu(p+h)\) with \(U_\mu(p)\).
+On \(|p-w|<r\) the increment of the logarithm is at most
+\(\log(2r/|p-w|)\), whose integral over this disk is at most \(2Ar\)
+by \eqref{minima:near}.  On \(|p-w|\ge r\) use
+\[
+ \log|1+a|\le \tfrac12\bigl(|1+a|^2-1\bigr)
+            \le \operatorname{Re} a+|a|^2,
+ \qquad a=\frac{h}{p-w}.
+\]
+The potential is finite at both points, so these comparisons can be
+integrated.  Minimality now gives
+\[
+  0\le U_\mu(p+h)-U_\mu(p)
+    \le \operatorname{Re}\bigl(hT_r(p)\bigr)+2Ar+J_r(p).
+\]
+When \(T_r(p)\ne0\) take \(h=-r\overline{T_r(p)}/|T_r(p)|\).
+This proves the second estimate, which is automatic when \(T_r(p)=0\).
+At a point of zero upper density, \eqref{minima:linear} holds for each
+\(A>0\) with some \(\rho=\rho(A)\).  First let \(r\downarrow0\) with \(A\)
+fixed and then let \(A\downarrow0\).
+\end{proof}
+
+\subsection{A compact set of uniform density decay}
+
+Suppose, towards a contradiction, that
+\[
+  Z=\{p\in S_\mu:D^*\mu(p)=0\}
+  \quad\text{satisfies}\quad \mu(Z)>0 .
+\]
+The set \(S_\mu\) is Borel, since replacing \(\log|z-w|\) by
+\(\log\max\{|z-w|,1/n\}\) gives continuous potentials decreasing to
+\(U_\mu\).  The functions
+\[
+   f_j(p)=2^j\mu(\overline B(p,2^{-j})),\qquad j=1,2,\ldots,
+\]
+are Borel by integration of a Borel indicator.
+For \(2^{-j-1}<t\le2^{-j}\) one has
+\(\mu(\overline B(p,t))/t\le2f_j(p)\).  Thus on \(S_\mu\) the condition
+\(p\in Z\) is equivalent to \(f_j(p)\to0\), and \(Z\) is Borel.
+
+By Egorov's theorem and inner regularity there is a compact set
+\(E\subseteq Z\) of positive \(\mu\)-measure on which \(f_j\to0\) uniformly.
+The same comparison with dyadic radii gives
+\begin{equation}\label{minima:uniform}
+  \forall A>0\ \exists \rho>0\quad
+  \mu(\overline B(p,t))\le At
+  \qquad(p\in E,\ 0<t\le\rho).
+\end{equation}
+
+\subsection{Smoothing at a radius chosen at the source}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.90\linewidth]{smoothing.pdf}
+\caption{For \(d=\operatorname{dist}(w,E)\), distribute the Laplacian
+of the source at \(w\) inside the indicated disk. Its radius is
+\(\max\{\varepsilon,d/2\}\). For a distant source the disk misses \(E\)
+and the kernel on \(E\) is unchanged.}
+\label{fig:smoothing}
+\end{figure}
+
+For \(s>0\) define the radial function
+\[
+ \ell_s(h)=
+ \begin{cases}
+  \displaystyle \log s-\frac34+\frac{|h|^2}{s^2}
+                         -\frac{|h|^4}{4s^4}, & |h|\le s,\\[4pt]
+  \log|h|, & |h|>s .
+ \end{cases}
+\]
+At radial distance \(s\) the two formulas have the same value \(\log s\),
+first radial derivative \(1/s\) and second radial derivative \(-1/s^2\).
+The inner formula is polynomial in the two real coordinates.
+Thus \(\ell_s\) is \(C^2\) on the plane.  Using \(D=\partial_x-i\partial_y\)
+in the coordinate \(h=x+iy\), so that \(|Du|=|\nabla u|\) for
+real-valued \(u\), we obtain
+\begin{align}
+ K_s(h)=D \ell_s(h)&=
+ \begin{cases}
+  \displaystyle\overline h\left(\frac{2}{s^2}-\frac{|h|^2}{s^4}\right),
+          & |h|\le s,\\[4pt]
+  1/h, & |h|>s ,
+ \end{cases} \label{minima:kernel}\\
+ \Delta \ell_s(h)&=\frac{4}{s^2}
+             \left(1-\frac{|h|^2}{s^2}\right)_+ .
+             \label{minima:laplace}
+\end{align}
+Here \(v_+=\max\{v,0\}\).  In particular \(K_s(h)=1/h\) also for \(|h|=s\).
+The total Laplacian mass of a single source is
+\begin{equation}\label{minima:single}
+  \int_{\mathbb C}\Delta \ell_s(h)\,dA(h)
+  =\frac{8\pi}{s^2}\int_0^s\left(1-\frac{t^2}{s^2}\right)t\,dt
+  =2\pi .
+\end{equation}
+
+Following Figure~\ref{fig:smoothing}, for \(\varepsilon>0\) set
+\[
+ s_\varepsilon(w)=
+   \max\{\varepsilon,\tfrac12\operatorname{dist}(w,E)\},
+ \qquad
+ u_\varepsilon(z)=\int \ell_{s_\varepsilon(w)}(z-w)\,d\mu(w).
+\]
+The radius depends only on \(w\) when we differentiate in \(z\).
+For fixed \(\varepsilon\) it ranges over a compact subinterval of
+\((0,\infty)\) on the support of \(\mu\).  The spatial derivatives through
+order two of \(\ell_s(h)\) are jointly continuous in \((s,h)\) for \(s>0\), by
+the matching at \(|h|=s\).  They are uniformly bounded when \(z\) ranges
+over a compact set and \(w\) ranges over the support.  Hence
+\(u_\varepsilon\in C^2(\mathbb C)\) and
+\begin{align}
+  D u_\varepsilon(z)&=\int K_{s_\varepsilon(w)}(z-w)\,d\mu(w),
+       \label{minima:gradient}\\
+  \Delta u_\varepsilon(z)&=
+    \int (\Delta \ell_{s_\varepsilon(w)})(z-w)\,d\mu(w)\ge0 .
+       \label{minima:laplacian}
+\end{align}
+By Tonelli's theorem and \eqref{minima:single},
+\(\int_{\mathbb C}\Delta u_\varepsilon\,dA=2\pi m_0\).
+More importantly, write
+\(E_\varepsilon=\{z:\operatorname{dist}(z,E)\le\varepsilon\}\).
+Each source \(w\in E\) has \(s_\varepsilon(w)=\varepsilon\), so all of
+its Laplacian mass lies in \(E_\varepsilon\).  Nonnegativity gives
+\begin{equation}\label{minima:mass}
+   \int_{E_\varepsilon}\Delta u_\varepsilon\,dA\ge 2\pi\mu(E)>0 .
+\end{equation}
+
+\subsection{Comparison with a truncation at the nearest minimum}
+
+\begin{lemma}\label{minima:bounds}
+Suppose \(A,\rho>0\) satisfy the uniform bound in
+\eqref{minima:uniform}.  For \(z\in\mathbb C\) put
+\(d=\max\{\varepsilon,\operatorname{dist}(z,E)\}\).  Then
+\begin{align}
+  |D u_\varepsilon(z)|&\le \frac{6m_0}{d},
+       \label{minima:global}\\
+  |D u_\varepsilon(z)|&\le 54A+\frac{104m_0d}{\rho^2}
+       \qquad (4d\le\rho).
+       \label{minima:local}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The formula \eqref{minima:kernel} gives
+\(|K_s(h)|\le2/\max\{s,|h|\}\).
+With \(s=s_\varepsilon(w)\) the triangle inequality yields
+\[
+ d\le |z-w|+2s\le 3\max\{|z-w|,s\}.
+\]
+Thus \(d|K_s(z-w)|\le6\), which proves \eqref{minima:global}.
+
+Choose a nearest point \(p\in E\) to \(z\), so \(|z-p|\le d\).
+When \(|p-w|\ge2d\) we have
+\[
+  s_\varepsilon(w)\le |p-w|/2\le |z-w|.
+\]
+On these sources the kernel is unchanged and
+\[
+ \left|K_{s_\varepsilon(w)}(z-w)-\frac1{p-w}\right|
+    =\frac{|p-z|}{|z-w|\,|p-w|}
+    \le\frac{2d}{|p-w|^2}.
+\]
+On \(|p-w|<2d\) the truncated kernel at \(p\) vanishes, and we use
+\(d|K_s(z-w)|\le6\).  Combining the two regions gives
+\begin{equation}\label{minima:compare}
+ d\,|D u_\varepsilon(z)-T_{2d}(p)|
+ \le 6\int\frac{(2d)^2}{\max\{2d,|p-w|\}^2}\,d\mu(w)
+ = 6J_{2d}(p).
+\end{equation}
+If \(4d\le\rho\), Lemma~\ref{minima:cauchy} at \(r=2d\) gives
+\begin{align*}
+ |D u_\varepsilon(z)|
+ &\le 6A+\frac{8m_0d}{\rho^2}
+       +\frac6d\left(8Ad+\frac{16m_0d^2}{\rho^2}\right)\\
+ &=54A+\frac{104m_0d}{\rho^2}.
+\end{align*}
+\end{proof}
+
+First choose \(A=1\) in \eqref{minima:uniform} and fix the corresponding
+\(\rho_1>0\).  Use \eqref{minima:local} for \(d\le\rho_1/4\) and
+\eqref{minima:global} for \(d>\rho_1/4\).  This gives
+\begin{equation}\label{minima:fixed}
+  |D u_\varepsilon(z)|\le M:=54+26m_0/\rho_1
+  \qquad (z\in\mathbb C,\ \varepsilon>0).
+\end{equation}
+On \(E_\varepsilon\) we have \(d=\varepsilon\).  Applying
+\eqref{minima:local} with any fixed \(A>0\) and its corresponding
+\(\rho\) gives
+\[
+ \limsup_{\varepsilon\downarrow0}
+    \sup_{z\in E_\varepsilon}|D u_\varepsilon(z)|\le54A .
+\]
+Letting \(A\downarrow0\) shows that this supremum tends to zero.
+
+Choose \(R>0\) with \(E_1\subset Q_R=[-R,R]^2\).
+Apply Corollary~\ref{grid:mass} to \(R\), the fixed \(M\) in
+\eqref{minima:fixed}, and \(\delta=2\pi\mu(E)\).  Each \(u_\varepsilon\)
+is \(C^2\) and subharmonic on the entire plane, with both real partial
+derivatives bounded in absolute value by \(M\), in particular on a
+neighbourhood of \(Q_{R+2}\).  The corollary supplies \(t>0\) independent
+of \(\varepsilon\).  For all sufficiently small \(\varepsilon>0\),
+the set \(E_\varepsilon\) lies in
+\[
+  Q_R\cap\{|(u_\varepsilon)_x|<t,\ |(u_\varepsilon)_y|<t\}.
+\]
+Its Laplacian mass is therefore strictly less than \(2\pi\mu(E)\),
+contradicting \eqref{minima:mass}.  This proves the density assertion
+of Theorem~\ref{minima:main}.
+
+\subsection{Covering the points of positive upper density}
+
+We give the covering argument to keep track of the length bound.
+For \(j=1,2,\ldots\) let
+\[
+ H_j=\bigcap_{a=1}^\infty
+      \bigcup_{\substack{r\in\mathbb Q\\0<r<1/a}}
+       \{p:\mu(\overline B(p,r))>r/j\}.
+\]
+These are Borel sets contained in the compact support of \(\mu\).
+Every point of positive upper density belongs to some \(H_j\).
+Indeed, take \(1/j\) strictly below the upper density and enlarge
+each of the resulting arbitrarily small radii slightly to a rational
+radius while preserving the strict inequality.
+
+\begin{lemma}\label{minima:cover}
+For each \(j\ge1\) one has \(\mathcal H^1(H_j)\le 2j\mu(H_j)\).
+\end{lemma}
+
+\begin{proof}
+Call a radius \(r>0\) at \(p\) admissible if
+\(\mu(\overline B(p,r))>r/j\).  At each \(p\in H_j\) there are arbitrarily
+small admissible radii for which
+\begin{equation}\label{minima:doubling}
+   \mu(\overline B(p,3r))\le 6\mu(\overline B(p,r)).
+\end{equation}
+Otherwise, below some scale \(b>0\) every admissible radius triples
+to another admissible radius, with the mass divided by the radius
+more than doubling.  Starting at an arbitrarily small admissible \(r\),
+stop at the first \(k\) with \(3^kr\ge b\).  We would have
+\(m_0\ge\mu(\overline B(p,3^kr))>2^kb/j\) for unbounded \(k\).
+
+We use the following selection observation.  Given a family of
+closed disks with positive radii at most \(\eta\) and centres in a bounded set,
+one can select disjoint disks whose concentric triples cover all the
+original centres.  Treat the radius classes
+\((2^{-i-1}\eta,2^{-i}\eta]\), \(i=0,1,\ldots\), in order.  In each
+class select a maximal disjoint family avoiding the disks already
+chosen.  This takes only finitely many choices per class, by boundedness
+and the positive lower bound on the radii in that class.  Every omitted
+disk meets a selected one of at least half its radius, which proves
+the observation.
+
+Fix \(\eta>0\) and an open set \(O\supseteq H_j\).  For a remaining set
+\(S\subseteq H_j\), initially \(H_j\) itself, take the admissible closed disks
+centred in \(S\) of radii at most \(\eta\) satisfying \eqref{minima:doubling},
+contained in \(O\) and disjoint from the finitely many disks kept at
+earlier steps.  The remaining centres lie outside these closed disks,
+so each still has arbitrarily small such choices.  The selection
+observation and \eqref{minima:doubling} give disjoint disks with
+total mass at least \(\mu(S)/6\).  If \(\mu(S)>0\), keep a finite
+subfamily of total mass at least \(\mu(S)/12\), remove its disks from
+\(S\), and repeat.  The kept disks are disjoint in \(O\), so the sum
+of their masses is finite.  Consequently the remaining sets have
+masses tending to zero, or a null remainder is reached in finitely
+many steps.  The sum of diameters of all kept disks is at most
+\(2j\mu(O)\) by admissibility.
+
+To cover the null remainder, put it in an open set \(V\) of arbitrarily
+small \(\mu\)-measure.  Apply the selection observation once more to
+admissible disks in \(V\) of radii at most \(\eta/3\) centred at the
+remaining points.  The triples now form a cover of the remainder
+with total diameter at most \(6j\mu(V)\).  All covering sets in the
+two parts have diameter at most \(2\eta\).  By outer regularity let
+\(\mu(V)\) tend to zero and \(\mu(O)\) tend to \(\mu(H_j)\), then let
+\(\eta\downarrow0\).  This proves the bound.
+\end{proof}
+
+The density assertion and Lemma~\ref{minima:cover} together prove
+Theorem~\ref{minima:main}.

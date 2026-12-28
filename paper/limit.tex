@@ -1,0 +1,235 @@
+\section{The limit seen from one point}\label{limit:section}
+
+We prove Theorem~\ref{intro:chief} by contradiction. Its negation
+provides sets \(P_n\) in general position, of strictly increasing
+cardinalities \(n\), with no principal conic and with
+\[
+           m_n=|\mathcal D_n|,\qquad m_n/n\longrightarrow c\le3/2 .
+\]
+Here \(\mathcal D_n\) is the set of directions, and we have passed to
+a subsequence. Discarding an initial segment gives \(m_n\le8n/5\).
+We write \(d(p,q)\) for the unoriented direction of \(p-q\) in the
+real projective line \(\mathbb P^1\). In a slope chart we also use
+\(d(p,q)\) for its real coordinate. We always specify the measure
+used to normalize a limit. In particular the direction measure will
+have total mass \(c\), which need not be one.
+
+\subsection{A bounded normalization}
+
+\begin{lemma}\label{limit:bridge}
+If two nonempty finite sets \(A,B\) are strictly separated by a
+line and \(A\cup B\) is in general position, then pairs across the
+two sets determine at least \(|A|+|B|-1\) directions.
+\end{lemma}
+
+\begin{proof}
+Place \(A\) strictly to the left of \(B\). For \(a\in A\) let
+\(t_a\) be the greatest slope from \(a\) to \(B\). Choose \(a\)
+minimizing \(t_a\), and choose \(b\in B\) attaining that slope.
+All of \(B\) lies on or below \(ab\). A point of \(A\) above the
+line would have all slopes to \(B\) strictly less than \(t_a\).
+Thus \(A\) is on or below the line as well. The slopes from \(a\)
+to \(B\) are at most \(t_a\), those from \(b\) to \(A\) at least
+\(t_a\). Each list has no repetitions and they agree only at \(t_a\).
+\end{proof}
+
+Apply an affine map giving each sample mean zero and covariance the
+identity. This is possible because the points affinely span the
+plane. Rotate once more to give distinct horizontal coordinates.
+
+\begin{lemma}\label{limit:radius}
+Every point in each normalized set has norm at most \(512\).
+\end{lemma}
+
+\begin{proof}
+Write \(P=P_n\), \(m=m_n\). Taking the trace of the covariance
+gives \(\sum_{p\in P}|p|^2=2n\), so
+\(B=P\cap\overline B(0,5)\) has size at least \(23n/25\).
+Suppose \(|x|>512\) for some \(x\in P\), which implies \(n>100\).
+Write \(e=x/|x|\) and \(b(z)=\det(e,z)\). The directions making
+an angle with \(e\) whose absolute sine is at most \(1/100\)
+include all \(|B|\) distinct directions from \(x\) to \(B\), since
+\(5/(512-5)<1/100\).
+
+If \(b(B)\) has width greater than \(1/2\), place four disjoint open
+intervals of length \(11/100\) strictly between its extreme values.
+Remove the points mapping into a least populated interval. The two
+remaining groups are nonempty, strictly separated, and together have
+at least \(3|B|/4\) points. Across them the absolute sine is at least
+\((11/100)/10>1/100\), so Lemma~\ref{limit:bridge} gives at least
+\(3|B|/4-1\) more directions.
+
+Otherwise fix \(q\in B\). Some \(z\in P\) satisfies
+\(8|b(z)-b(q)|>|z|+5\), since the sum of squares on the left is at
+least \(64n\), and on the right at most \(2\cdot2n+50n=54n\).
+Then \(8|b(z)-b(p)|>|z|+1\) for all \(p\in B\), giving
+\(100|b(z)-b(p)|>|z-p|\). This supplies another \(|B|\)
+directions. In both cases
+\(m\ge7|B|/4-1\ge1.61n-1>8n/5\), a contradiction.
+\end{proof}
+
+Extract weak limits on compact spaces
+\begin{equation}\label{limit:weak}
+  \mu_n=\frac1n\sum_{p\in P_n}\delta_p\longrightarrow\mu,\qquad
+  \lambda_n=\frac1n\sum_{d\in\mathcal D_n}\delta_d\longrightarrow\lambda .
+\end{equation}
+The probability \(\mu\) has mean zero, covariance the identity, and
+support \(K\subseteq\overline B(0,512)\) spanning the plane.
+Write \(p,q\) for independent points with law \(\mu\). All conditional
+laws below may be taken as Borel kernels, since the spaces are
+standard Borel. Give \(d(p,p)\) a fixed arbitrary value until we have
+excluded atoms.
+
+\subsection{Unpredictability in the limit}
+
+\begin{lemma}\label{limit:graph}
+Suppose \(E\) is a Borel set of pairs \((p,q)\in K^2\) with \(p\ne q\)
+and \(\mu\{q\}=0\). If \(q\) on \(E\) is determined by \((p,d(p,q))\),
+then \((\mu\otimes\mu)(E)=0\).
+\end{lemma}
+
+\begin{proof}
+If the claim fails, take a compact subset \(E_0\) of positive product
+measure \(\delta\). The continuous map
+\((p,q)\mapsto(p,d(p,q))\) is injective on \(E_0\), hence has a
+continuous inverse on its image. Choose an integer \(Q>4/\delta\)
+and the block length \(L\) from the last assertion of
+Corollary~\ref{finite:forecast} with \(q=Q\).
+
+The compact second projection of \(E_0\) contains no atoms of \(\mu\).
+Hence there is a finite grid partition of the ambient disk, with
+\(\mu\)-null boundaries, such that each cell closure meeting this
+projection has mass less than \(1/(4QL)\). Indeed the masses of
+small balls with centres in that projection tend to zero uniformly,
+by compactness. Use a separate colour for each such cell. All other
+sample points receive individual colours. For large \(n\) weak
+convergence bounds every colour class by \(n/(2QL)\).
+
+Remove from \(E_0\) the pairs whose second endpoint lies on a grid
+boundary. By inner regularity retain a compact \(E_1\) of measure
+greater than \(3\delta/4\). The observation images of its different
+colours are disjoint compact sets. Take a finite partition of
+\(K\)'s ambient disk into small Borel cells, and of the direction
+circle into small arcs, so that a product cell meets a small
+neighbourhood of at most one of these images. One can use any
+sufficiently fine meshes because the minimum separation of distinct
+images is positive. Include the vertical cut in the direction
+partition. On each product cell guess the corresponding colour,
+arbitrarily if there is none. The guess is correct on an open
+neighbourhood of \(E_1\) disjoint from the diagonal, since the target
+colour is locally constant there and the observation map is continuous.
+
+By product weak convergence this neighbourhood contains more than
+\(2\delta n^2/3\) ordered sample pairs for large \(n\). In the finite
+slope list discard blocks meeting cuts of the direction partition,
+including any block containing a cut as an actual slope. Only
+\(O(Ln)\) pairs are lost, with the partition fixed. In the other
+blocks the guess is a function of the block and the first endpoint.
+More than \(\delta n^2/4\) unordered pairs succeed, contradicting the
+choice of \(Q,L\).
+\end{proof}
+
+\begin{lemma}\label{limit:no-atoms}
+The measure \(\mu\) has no atoms and gives zero mass to every line.
+\end{lemma}
+
+\begin{proof}
+On any fixed line the non-atomic points have zero total mass.
+Indeed, observe them from outside the line, an event of positive
+probability for \(p\) by the covariance normalization. The direction
+and the observer determine the intersection with the line. Apply
+Lemma~\ref{limit:graph}.
+
+If \(x,y\in K\) are distinct, then
+\(\lambda\{d(x,y)\}\ge\mu\{x\}\). To see this, choose disjoint open
+balls about \(x,y\) whose cross directions lie in a prescribed
+closed neighbourhood of \(d(x,y)\). One sample point in the second
+ball sees distinct directions to the first. Apply weak convergence
+using the open first ball and the closed direction neighbourhood,
+and shrink the latter. It follows that the existence of an atom at
+\(x\) confines \(K\) to a finite union of lines through \(x\). By
+the preceding paragraph \(\mu\) would then be purely atomic.
+
+Choose a finite noncollinear set \(V\) of atoms of total mass
+\(b>9/10\), with weights \(w_x=\mu\{x\}/b\). For each direction
+\(d\) of \(V\) let \(M_d\) be the largest total weight on a line
+parallel to \(d\) containing at least two points of \(V\).
+Then \(\lambda\{d\}\ge b M_d\). Indeed place disjoint open balls
+about the points on a maximizing line, small enough that every
+cross direction between different balls is in a prescribed closed
+neighbourhood of \(d\). Strictly separate the first ball along
+the line from the others. Lemma~\ref{limit:bridge} counts at least
+the total number of their sample points minus one directions there.
+Take limits as before.
+
+Finally \(\sum_d M_d\ge2\). To prove this, affinely normalize the
+weighted set \(V\) itself to mean zero and covariance the identity.
+The change merely relabels directions. We have
+\[
+       \sum_{\{x,y\}\subset V}w_xw_y|x-y|^2=2.
+\]
+For a fixed direction with unit representative \(u\) and
+\(s_x=u\cdot x\), the contribution of pairs on one parallel line
+equals its total weight times the weighted sum
+\(\sum w_x(s_x-\bar s)^2\) on that line, with \(\bar s\) the line
+mean. Summing over lines gives at most
+\(M_d\sum_{x\in V}w_xs_x^2=M_d\). This proves the bound, so that
+\(c\ge2b>3/2\), a contradiction.
+\end{proof}
+
+\begin{proposition}\label{limit:kernel}
+Let \(\nu_p\) be the law of \(d(p,q)\) for \(q\) of law \(\mu\),
+and \(\Lambda=\int \nu_p\,d\mu(p)\). Write \(\gamma\) for the
+absolutely continuous part of \(\lambda\) relative to \(\Lambda\).
+Then
+\[
+             \nu_p\le\gamma\quad(p\in K),\qquad
+             \Lambda\le\gamma\ll\Lambda .
+\]
+These three measures are atomless. Almost surely the conditional
+law of \(q\) given \((p,d(p,q))\) is atomless as well.
+\end{proposition}
+
+\begin{proof}
+For \(p\in K\) choose \(p_n\in P_n\) tending to \(p\). The \(n-1\)
+directions seen from \(p_n\) are distinct. After division by \(n\)
+their counting measure is dominated by \(\lambda_n\) and converges
+to \(\nu_p\), by cutting out a small ball about \(p\) and using
+\(\mu\{p\}=0\). Thus \(\nu_p\le\lambda\).
+No \(\nu_p\) has an atom since \(\mu\) gives no mass to lines.
+Hence \(\Lambda\) and \(\gamma\) have no atoms. A \(\Lambda\)-null
+Borel set carrying \(\lambda-\gamma\) is null for almost every
+\(\nu_p\), proving \(\nu_p\le\gamma\) for almost every \(p\).
+Weak continuity in \(p\) by dominated convergence extends this to
+\(K\). Integrate to obtain \(\Lambda\le\gamma\).
+
+For the conditional assertion, let \(\kappa_{p,d}\) be a conditional
+law of \(q\). The map \((p,d,q)\mapsto\kappa_{p,d}\{q\}\) is Borel
+by approximation by balls. Every atom belongs, for some \(j\ge1\),
+to the finite set of atoms of mass at least \(1/j\). For each
+open ball from a countable basis consider the event that \(q\)
+is the unique such atom in that ball. It is Borel since the number
+of such atoms in a ball is the integral there of
+\(\mathbf1_{\{\kappa_{p,d}\{z\}\ge1/j\}}/\kappa_{p,d}\{z\}\)
+against \(\kappa_{p,d}(dz)\), setting the quotient to zero off
+the indicated set. Lemma~\ref{limit:graph} gives probability zero
+for each event with \(d=d(p,q)\) and \(p\ne q\). They cover the
+event of landing at an atom, which therefore has probability zero.
+\end{proof}
+
+\begin{corollary}\label{limit:differential}
+If a \(C^1\) function vanishes on \(K\), its derivative vanishes
+at \(\mu\)-almost every point.
+\end{corollary}
+
+\begin{proof}
+Condition on \(q\) and the direction of \(pq\). The conditional law
+of \(p\) is atomless and is supported on \(K\) intersected with
+this line. Almost surely \(p\) is an accumulation point of this
+intersection. The event is measurable, since for each integer
+\(j\ge1\) we can test for a point of \(K\) on the line at distance
+in \([1/k,1/j]\) for some \(k>j\), using compactness. Conditioning
+now on \(p\), this holds in \(\nu_p\)-almost every direction for
+almost every \(p\). At least two such directions are independent,
+and both directional derivatives vanish.
+\end{proof}

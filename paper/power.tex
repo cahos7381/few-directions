@@ -1,0 +1,197 @@
+\section{A power bound for small disks}\label{power:section}
+
+The weak limit alone does not control logarithms of small distances
+between sample points. We will obtain the required control uniformly
+at every centre and every scale. The proof uses the fact that the
+energy of the sample cannot simultaneously be close to its upper
+bounds in many narrow groups of directions.
+
+\subsection{First variation of the energy}
+
+\begin{lemma}\label{power:energy}
+Along no subsequence can one choose pairwise disjoint sets \(E_j\)
+of unordered pairs of sample points, directions \(d_j\) and numbers
+\(M_j\ge0\), all allowed to depend on \(n\), as follows.
+\begin{enumerate}
+\item The sum of \(|p-q|^2\) over omitted pairs is \(o(n^2)\).
+The angle between \(d_j\) and \(d(p,q)\) is \(o(1)\) uniformly
+over \(j\) and \(\{p,q\}\in E_j\).
+\item For each \(j\) and every \(z:P_n\to\mathbb R\),
+\begin{equation}\label{power:quadratic}
+    \sum_{\{p,q\}\in E_j}(z(p)-z(q))^2
+              \le M_j\sum_{p\in P_n}z(p)^2.
+\end{equation}
+\item \(\sum_jM_j\le(2+o(1))n\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose these choices exist. Pass to a subsequence so that
+\(\xi_n=\sum_j(M_j/n)\delta_{d_j}\) tends weakly to \(\xi\).
+Write \(\pi_d\) for orthogonal projection in direction \(d\), and
+\(u_j\) for a unit representative of \(d_j\). For a real \(C^1\)
+function \(f\) on \(\mathbb P^1\) and a continuous vector field \(H\)
+on the ambient disk, insert
+\[
+             z_j(p)=u_j\cdot\big(p+t f(d_j)H(p)\big)
+\]
+in \eqref{power:quadratic}. The sum of the right sides minus the left
+sides, divided by \(n^2\), is a quadratic in \(t\) nonnegative on all
+of \(\mathbb R\). At \(t=0\) the right sides give \(\sum_j M_j/n\)
+by the normalization. The left sides give \(2+o(1)\), since
+\(\sum_{\{p,q\}}|p-q|^2=2n^2\). Thus the constant coefficient tends
+to zero. The quadratic coefficient is bounded by boundedness of the
+data and the budget in part 3. Consequently the linear coefficient
+tends to zero.
+
+Dividing that coefficient by two and passing to the limit gives
+\begin{equation}\label{power:identity}
+ \int H(p)\cdot\left[
+ \int f(d(p,q))(p-q)\,d\mu(q)-
+ \int f(d)\pi_d p\,d\xi(d)\right]d\mu(p)=0 .
+\end{equation}
+Indeed, on the left sides of \eqref{power:quadratic} we may replace
+\(\pi_{d_j}(p-q)\) by \(p-q\), and \(f(d_j)\) by \(f(d(p,q))\),
+with total error \(o(n^2)\) before normalization. The omitted
+cross terms are \(o(n^2)\) by Cauchy--Schwarz. Expanding the
+difference of \(H\) at the two endpoints gives the sum over
+ordered pairs. The kernel \(k(x)=xf(d(x,0))\), with \(k(0)=0\),
+is continuous. Product weak convergence therefore applies to both
+terms.
+
+Since \(H\) was arbitrary, the continuous field in brackets vanishes
+on \(K\). The kernel \(k\) is \(C^1\) away from zero with bounded
+derivative and is globally Lipschitz. Its convolution with \(\mu\)
+is \(C^1\), by dominated convergence and the absence of atoms.
+Corollary~\ref{limit:differential} applies componentwise. Taking
+divergence and using
+\(\operatorname{div}k(x)=2f(d(x,0))\) for \(x\ne0\) and
+\(\operatorname{tr}\pi_d=1\), we get
+\(2\nu_p(f)=\xi(f)\) for \(\mu\)-almost every \(p\).
+Weak continuity and density of \(C^1\) tests give
+\(2\nu_p=\xi\) for every \(p\in K\).
+
+Substitution into the bracket in \eqref{power:identity} and testing
+against \(f\) now show that
+\[
+       \mathbb E[q\mid p,d(p,q)]=p-2\pi_{d(p,q)}p .
+\]
+The right side is a reflection of \(p\), so its second moment equals
+that of \(q\). The conditional variance is therefore zero. This
+contradicts Proposition~\ref{limit:kernel}.
+\end{proof}
+
+\subsection{From concentration to a forbidden grouping}
+
+\begin{proposition}\label{power:bound}
+There are \(C,\alpha>0\) such that for the entire sequence
+\[
+  |P_n\cap\overline B(z,r)|\le\max(1,Cnr^\alpha)
+                          \qquad(z\in\mathbb R^2,\ r>0).
+\]
+\end{proposition}
+
+\begin{proof}
+If the bound fails, choose a subsequence and disks of radius
+\(r\to0\) containing \(k\ge2\) sample points with
+\begin{equation}\label{power:failure}
+             1+\log(n/k)=o(\log(1/r)).
+\end{equation}
+Indeed, take a violation with \(C=j\) and \(\alpha=1/j\) for
+\(j\to\infty\). Each fixed sample has positive minimum separation.
+Let \(A_0\) be these \(k\) points and fix \(x\in A_0\).
+Choose integers \(a\to\infty\) so slowly that
+\(a\log a\,(1+\log(n/k))=o(\log(1/r))\), and put \(R=a^4\).
+Call a sample point \(y\) distant if \(|y-x|\ge1/a\).
+There are \(n-o(n)\) distant points. Indeed every disk with radius
+tending to zero contains \(o(n)\) points, by weak convergence,
+compactness and Lemma~\ref{limit:no-atoms}.
+
+Let \(N_s(d)\) count the sample directions at angular distance at
+most \(s\) from \(d\). For \(\theta=R^{-i}\ge\sqrt r\), \(i\ge1\),
+call a sample direction \(d\) bad at scale \(\theta\) if
+\[
+      N_\theta(d)\ge k,\qquad
+      N_{R\theta}(d)>(1+1/a)N_\theta(d).
+\]
+Each \(d\) is bad at most \(O(a\log(m_n/k))\) times by multiplying
+the successive ratios. The number of scales is of order
+\(\log(1/r)/\log a\). Thus we can fix one such scale with only
+\(o(n)\) bad directions. For distant \(y\) the \(k\) directions to
+\(A_0\) lie within \(O(ar)=o(\theta)\) of \(d(x,y)\). Discard
+distant points with \(d(x,y)\) bad, losing \(o(n)\) points by
+general position.
+
+Take a maximal subset of the surviving \(d(x,y)\)'s with pairwise
+distances greater than \(2\theta\), and denote its elements by
+\(d_j\). Assign every sample direction within \(2\theta\) of this
+set to a nearest \(d_j\), breaking ties arbitrarily. Write \(b_j\)
+for the number assigned, \(D_j=N_{R\theta}(d_j)\), and \(Y_j\)
+for the surviving distant points whose direction from \(x\) was
+assigned to \(d_j\). Since the whole closed \(\theta\)-ball goes to
+its centre,
+\begin{equation}\label{power:groups}
+ k\le N_\theta(d_j)\le b_j\le D_j\le(1+1/a)b_j,\qquad
+                       \sum_j|Y_j|=n-o(n).
+\end{equation}
+In particular \(\sum_j(D_j-b_j)=o(n)\), even though the larger
+balls may overlap.
+
+Temporarily use \(d_j\) as the horizontal axis. Any sample subset
+\(A\) in a horizontal strip of width \(a\theta\) and of horizontal
+diameter at least \(1/(2a)\) satisfies
+\begin{equation}\label{power:strip}
+                    (1-1/a)|A|\le D_j+1.
+\end{equation}
+Divide the middle half of its horizontal range into \(a\) equal
+intervals and remove the points in the interior of a least
+populated one. The two surviving groups are separated by a
+horizontal gap at least \(1/(4a^2)\), so their cross directions
+deviate by at most \(4a^3\theta<R\theta\) from \(d_j\).
+Lemma~\ref{limit:bridge} proves \eqref{power:strip}.
+
+In particular \(A_0\cup Y_j\) qualifies, since its transverse
+width is \(O(\theta+r)<a\theta\) by Lemma~\ref{limit:radius},
+and the horizontal distance to a point of \(Y_j\) from \(x\)
+is at least \(\cos(2\theta)/a\). Using \(k\ge2\) gives
+\begin{equation}\label{power:saving}
+     \sum_j(D_j-1)
+       \ge\sum_j\big((1-1/a)|Y_j|-2/a\big)=n-o(n).
+\end{equation}
+
+To form the groups in Lemma~\ref{power:energy}, for each \(d_j\)
+partition the plane into parallel strips of width \(a\theta\).
+Edges assigned to \(d_j\) have transverse displacement at most
+\(4\cdot512\theta\). A uniformly translated strip partition loses
+at most a fraction \(4\cdot512/a\) of their squared-length sum
+in expectation on edges crossing strip boundaries. Fix a translate
+achieving this bound. Omit these edges, and also the edges in
+strips where the sample has horizontal diameter less than \(1/(2a)\).
+The latter edges have length \(O(1/a)\) because \(\theta\le a^{-4}\).
+In total the omitted squared lengths sum to \(o(n^2)\).
+
+The remaining edges for \(d_j\) form a subgraph of disjoint complete
+graphs on at most \((D_j+1)/(1-1/a)\) vertices each, by
+\eqref{power:strip}. This number works as \(M_j\) in
+\eqref{power:quadratic}, since the sum of squared differences on
+a complete graph equals its order times the centred sum of squares.
+For each unassigned direction take its full matching as a separate
+group with \(M=2\). The total budget is
+\[
+  2\big(m_n-\sum_j b_j\big)+\sum_j\frac{D_j+1}{1-1/a}
+       = 2m_n-\sum_j(D_j-1)+o(n)\le 2n+o(n),
+\]
+by \eqref{power:groups} and \eqref{power:saving}. The angular errors
+are at most \(2\theta=o(1)\), contradicting Lemma~\ref{power:energy}.
+\end{proof}
+
+By weak convergence \(\mu(B(z,r))\le Cr^\alpha\). For every sample
+point \(p\) we also have
+\begin{equation}\label{power:log}
+ \frac1n\sum_{q\in P_n\setminus\{p\}}\log^+\frac r{|p-q|}
+          \le \frac C\alpha r^\alpha .
+\end{equation}
+Integrate the bound for the count in the disk, with the centre
+removed, against \(dt/(nt)\) for \(0<t<r\). This estimate remains
+uniform, with modified constants, under any compact family of
+invertible linear changes of coordinates.

@@ -1,0 +1,202 @@
+\section{The circle and its chord directions}
+\label{end:circle-section}
+
+We finish the argument with finite geometry.  In these sections a
+set of \(n\) points with \(m\) directions \emph{fits} if it lies
+among the vertices of an affinely regular \(m\)-gon.  All affine
+changes of coordinates are invertible over \(\mathbb R\).
+They induce bijections of directions, and preserve both general
+position and the fitting condition.
+
+Write \(\mathbb T=\{z\in\mathbb C:|z|=1\}\) and
+\(H_h=\{z:z^h=1\}\) for \(h\ge1\).  Encode the direction of a
+nonzero vector \(v\) by
+\(\rho(v)=v/\overline v\).  Two vectors have the same code exactly
+when their quotient is real.  For \(x,y\in\mathbb T\) we have
+\begin{equation}\label{end:codes}
+         \rho(x-y)=-xy \quad(x\ne y),\qquad \rho(x)=x^2.
+\end{equation}
+For \(A\subseteq\mathbb T\) finite, let
+\[
+  AA=\{xy:x,y\in A\},\qquad
+  R(A)=\{xy:x,y\in A,\ x\ne y\}.
+\]
+Thus the direction codes of chords of \(A\) form \(-R(A)\).
+Allowing equal factors will be useful in finding a finite
+subgroup.
+
+\subsection{Completing the products}
+
+The next argument is a special case of the moment method of
+\href{https://arxiv.org/pdf/2612.06900}{Wang, Section~2}.
+Since the kernel of squaring on \(\mathbb T\) has size two,
+Wang's Corollary~1.2 yields the stronger lower bound \(2|A|-4\)
+when a product is missing.  The extra unit of slack here lets
+us give a short proof.
+
+\begin{lemma}\label{end:complete}
+If \(a=|A|\) and \(|R(A)|+5<2a\), then \(R(A)=AA\).
+\end{lemma}
+
+\begin{proof}
+Any product in \(AA\setminus R(A)\) has the form \(x_0^2\)
+for some \(x_0\in A\). Suppose such a product exists. With
+\(B=A\setminus\{-x_0\}\) and \(b=|B|\ge a-1\), the only
+representation of \(x_0^2\) in \(A\times B\) is \((x_0,x_0)\).
+Put \(P_S(t)=\prod_{z\in S}(t-z)\), and for \(i\ge0\) define
+\[
+ U_i=\sum_{x\in A}u_x x^i,\quad u_x=\frac1{P_A'(x)},\qquad
+ V_i=\sum_{y\in B}v_y y^i,\quad v_y=\frac{y^{2-a}}{P_B'(y)}.
+\]
+Comparing leading coefficients in Lagrange interpolation gives
+\(\sum_{z\in S}z^k/P_S'(z)=0\) for \(0\le k\le |S|-2\).
+Hence
+\[
+ U_i=0\quad(0\le i\le a-2),\qquad
+ V_i=0\quad(a-2\le i\le a+b-4).
+\]
+
+For each \(j=0,1\) consider the sequence
+\begin{equation}\label{end:recurrences}
+ U_i V_{i+j+1}-U_{i+1}V_{i+j}
+   =\sum_{x\in A,\ y\in B} u_x v_y(y-x)y^j(xy)^i.
+\end{equation}
+The left side vanishes for \(0\le i<|R(A)|\).  For \(i\le a-3\)
+both \(U\) terms vanish, and otherwise both \(V\) terms vanish
+since \(|R(A)|\le a+b-5\).  The right side is a linear combination
+of at most \(|R(A)|\) geometric sequences, since the diagonal
+terms disappear.  The Vandermonde determinant gives vanishing for
+every \(i\ge0\).
+
+Now \(U_iV_i=0\) for all \(i\), by induction from \(U_0=0\).
+If \(U_i=0\) use \eqref{end:recurrences} with \(j=1\).  Otherwise
+\(V_i=0\) and the equation with \(j=0\) gives \(V_{i+1}=0\).
+Expanding \(U_iV_i\) as a sum of powers of the distinct products
+and applying Vandermonde again, every coefficient must vanish.
+The coefficient at \(x_0^2\) is \(u_{x_0}v_{x_0}\ne0\), a
+contradiction.
+\end{proof}
+
+\subsection{A finite subgroup and the occupied cosets}
+
+For the next estimates we rotate \(A\) to contain \(1\).  Write
+\(G=\langle A\rangle\).  A finite subgroup of \(\mathbb T\) of
+order \(h\) is \(H_h\), since all its members solve \(z^h=1\).
+
+\begin{lemma}\label{end:width}
+Let \(1\in A\subseteq\mathbb T\), \(a=|A|\), \(d=|AA|<2a\).
+There is a subgroup \(H=H_h\) of \(G\) such that, if \(A\) meets
+\(u\) cosets of \(H\) and \(AA\) meets \(v\), then
+\begin{equation}\label{end:width-bound}
+       (u-1)h\le d-a,\qquad h\ge 2a-d,\qquad
+       uvh(2a-d)\le ad .
+\end{equation}
+One may take \(H=G\) when \(AA=G\).  Otherwise \(AH\ne G\)
+and \(u\ge2\).
+\end{lemma}
+
+\begin{proof}
+For \(AA=G\), take \(h=d\) and \(u=v=1\).  Since \(a\le d\)
+all claims follow.  Suppose now \(AA\ne G\).  We use the
+\(1\)-atom argument of
+\href{https://arxiv.org/pdf/0805.3522}{Hamidoune, Theorem~1
+and Proposition~2}, including its proof for this setting.
+Among nonempty finite \(X\subseteq G\) with \(AX\ne G\) minimize
+\(\kappa=|AX|-|X|\), then minimize \(|X|=s\) among the
+minimizers.  Such sets exist since \(A\) is a candidate.
+Call a set with both minima an atom.
+
+Distinct atoms are disjoint.  Indeed if two of them \(X,Y\) meet
+in \(t\) points, \(0<t<s\), then
+\[
+        |A(X\cap Y)|\ge t+\kappa,\qquad
+        |A(X\cup Y)|\le 2s-t+\kappa .
+\]
+The second bound follows by inclusion-exclusion.  If
+\(A(X\cup Y)\ne G\) both inequalities must be equalities,
+contradicting minimal size for the intersection.  In the remaining
+case \(G\) is finite and \(D=G\setminus AX\) has size between
+\(1\) and \(s-t\).  Since \(AD^{-1}\) misses \(X^{-1}\),
+\[
+           |AD^{-1}|\le |G|-s=|D|+\kappa.
+\]
+This contradicts minimal size using \(D^{-1}\).
+
+Translate an atom to contain \(1\) and call it \(H\).  For each
+\(x\in H\), the translate \(xH\) is an atom meeting \(H\),
+hence \(xH=H\).  Thus \(H\) is a subgroup.
+Now \(AH\ne G\), and \(A\) generates \(G\), so \(u\ge2\).
+By minimality, \((u-1)h=\kappa\le d-a\).
+Let \(e=uh-a\) be the number of points missing from the occupied
+cosets.  It follows that
+\begin{equation}\label{end:deficit}
+        0<2a-d\le h-e,\qquad
+        u(2a-d)\le a-(u-1)e .
+\end{equation}
+
+In two distinct occupied cosets the parts of \(A\) have total
+size at least \(2h-e>h\).  Their product fills the product coset.
+Indeed, for sets \(X,Y\) in these cosets and a target \(t\)
+in their product coset, \(X\) meets \(tY^{-1}\) by cardinality.
+The same reasoning works within any occupied coset containing
+more than \(h/2\) points of \(A\).  At most one coset can fail
+this test.  Its self-product still contains at least as many points
+as the part of \(A\) in it, by fixing one factor.
+Consequently \(vh\le d+e\).  Using \(u\ge2\) and \(d\ge a\),
+\[
+ uvh(2a-d)\le (a-(u-1)e)(d+e)\le ad .
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{remark}
+The quantitative estimate in \eqref{end:width-bound} also follows
+from \href{https://doi.org/10.1007/BF01174162}{Kneser's addition
+theorem}, in the form of
+\href{https://arxiv.org/pdf/1303.3539}{DeVos, Theorem~1}.
+With \(H\) the stabilizer of \(AA\), that theorem gives
+\(2uh\le d+h\) and we have \(vh=d\).  In particular
+\((u-1)h\le d-a\), so \(u(2a-d)\le a\) by the calculation in
+\eqref{end:deficit}.  This is the route used for the conic
+criterion in the formal proof.  The argument above will also
+supply the one- and two-coset description.
+\end{remark}
+
+\begin{proposition}\label{end:circle}
+Let \(A\subseteq\mathbb T\), \(a=|A|\ge1000\) and
+\(d=|R(A)|\le 81a/50\).  Rotate so that \(1\in A\).
+For some \(h\ge1\), writing \(H=H_h\), one of the following holds.
+\begin{enumerate}
+\item \(A\subseteq H\), \(2a>h+2\), \(R(A)=H\) and \(d=h\).
+\item For some \(g\in A\), the cosets \(H,gH,g^2H\) are distinct,
+\(A\subseteq H\cup gH\), and \(2a>3h+2\).  Moreover
+\[
+                R(A)=H\cup gH\cup g^2H,\qquad d=3h .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We have \(d+5<2a\).  By Lemma~\ref{end:complete}, \(R(A)=AA\).
+Apply Lemma~\ref{end:width}.  The case \(AA=G\) gives the first
+alternative.  Otherwise \(u\ge2\).  If \(u\ge3\), then
+\[
+         2a/3\le (u-1)h\le d-a\le31a/50 ,
+\]
+which is impossible.  Thus \(u=2\).  Choose \(g\in A\setminus H\).
+Since \(AH=H\cup gH\ne G\) and \(A\) generates \(G\), the coset
+\(g^2H\) is distinct from both \(H\) and \(gH\).  Finally
+\(h\le d-a\le31a/50\), giving \(2a-3h\ge7a/50>2\).
+Both parts of \(A\) have size at least \(a-h>(h+2)/2\), so
+all three product cosets are full.
+\end{proof}
+
+We record the converse counting rule for later use.
+If \(X\subseteq uH\), \(Y\subseteq vH\) and
+\(|X|+|Y|>h+2\), then every \(t\in uvH\) has a representation
+\(xy\) with \(x\in X,y\in Y,x\ne y\).
+Indeed \(X\cap tY^{-1}\) has more than two points and at most
+two solve \(x^2=t\).  In particular an arbitrary subset of
+\(H\cup gH\) of size \(a\) with \(2a>3h+2\) has the three full
+product cosets of the second alternative whenever these are
+distinct.

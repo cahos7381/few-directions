@@ -1,0 +1,257 @@
+\section{Classification and the first failure of rigidity}
+\label{end:failure-section}
+
+Call a set in general position a \emph{failure} if it does not fit
+in the sense of Section~\ref{end:circle-section}.  Recall that
+a principal conic contains all but at most two points, and contains
+every conic subset of more than six points.  At the sizes used
+here the latter condition is automatic by the five-point property.
+We first give a finite result under this extra hypothesis.
+
+\begin{theorem}\label{end:families}
+Let \(n,m\) be integers with \(n\ge2000\) and \(m\le 8n/5\).  An \(n\)-point set \(P\)
+is a failure with a principal conic and exactly \(m\) directions
+if and only if \(m=3h\) for a positive integer \(h\) and an
+affine image of \(P\) has one of the following forms.
+\begin{enumerate}
+\item \emph{Two polygons on a circle.}  Take any \(n\) points of
+\(H_h\cup gH_h\), where \(|g|=1\) and
+\[
+                 1,\quad g^h,\quad g^{2h},\quad g^{3h}
+                    \quad\text{are pairwise distinct}.
+\]
+This requires \(n\le2h\).
+\item \emph{Two polygons and their centre.}  For odd \(h\), take
+the centre \(0\) and any \(n-1\) points of \(H_h\cup iH_h\).
+This requires \(n\le2h+1\).
+\end{enumerate}
+The two families are disjoint.  The second has exactly one
+interior point and is contained in no conic.  In both constructions
+the only size restriction besides the stated capacity and the
+lower bound on \(n\) is \(15h\le8n\).
+\end{theorem}
+
+\begin{proof}
+Suppose first that \(P\) is a failure as in the theorem.
+Apply Corollary~\ref{end:lift-chief}, writing \(A\) for the
+normalized points on the circle, \(a=|A|\), and \(H=H_h\) for
+the subgroup of Proposition~\ref{end:circle}.
+
+\emph{All points on the circle.}
+If \(A\subseteq H\) in the first alternative of the proposition,
+then \(m=h\) and \(P\) fits.  In the second alternative \(m=3h\)
+and \(A\subseteq H\cup gH\), with \(g^h\ne1\) and \(g^{2h}\ne1\).
+If \(g^{3h}=1\) then \(H\cup gH\subseteq H_{3h}\), and again
+\(P\) fits.  The remaining possibilities are precisely the
+phases allowed in the first family.
+
+\emph{The centre is present.}
+Now \(a=n-1\) and there are no antipodal points of \(A\), by
+general position.  Each occupied coset contains more than
+\(h/2\) points, so \(h\) is odd.  Indeed an even-order coset
+splits into antipodal pairs.  In the one-coset case the \(a\)
+radial codes \(x^2\) are distinct in \(H\), disjoint from
+the chord codes \(-H\).  This would give
+\(m=a+h\ge2a>8n/5\).
+
+In the two-coset case the chord codes are
+\[
+                     E=-H\cup(-gH)\cup(-g^2H).
+\]
+If \(H\) were disjoint from \(E\), the points of \(A\cap H\)
+would give at least \(a-h\) additional radial codes, hence
+\(m\ge3h+a-h\ge2a\), again impossible.  Thus \(H\) must be one
+of the three cosets.  It cannot be \(-H\) since \(h\) is odd,
+and \(H=-gH\) would imply \(g^2H=H\).  Therefore \(g^2H=-H\).
+Squaring is bijective on \(H\), so \(gH=iH\) or \(gH=-iH\).
+In the latter case rotate by \(i\) to obtain the former.
+The radial codes belong to \(H\cup(-H)\subseteq E\) in the
+resulting coordinates.  There are exactly \(3h\) directions,
+as required.
+
+\emph{Converses.}
+Take one of the two constructions and again write \(A\) for its
+points on the circle.  We have \(h\ge(n-1)/2\) and
+\[
+                2a\ge 2n-2\ge 15h/4-2>3h+2.
+\]
+Thus both cosets are occupied, and the counting rule following
+Proposition~\ref{end:circle} gives precisely \(3h\) chord directions.
+This applies to the second family since \(1,i^h,i^{2h}\) are
+distinct for odd \(h\).  In this family all radial codes already
+occur among the chord codes.
+
+The first family is in general position and has the circle as a
+principal conic.  If it fitted, its containing affine \(3h\)-gon
+would lie on an ellipse through at least five points of the circle,
+so on this same circle.  An affine map \(z\mapsto Lz+b\) taking
+the unit circle to itself is orthogonal and fixes \(0\).
+Indeed subtracting \(|Lz+b|^2=1\) and \(|-Lz+b|^2=1\)
+gives \(\langle Lz,b\rangle=0\) for all unit \(z\), so \(b=0\),
+and \(L\) preserves lengths.  The polygon would therefore be a
+rotate of \(H_{3h}\), even if the map reversed orientation.
+Taking the ratio of one point from each occupied coset would
+force \(g^{3h}=1\), contrary to the phase condition.
+
+For the second family neither coset contains antipodes, and an
+antipodal pair across the cosets would give \(-i\in H\), which is
+impossible for odd \(h\).  Hence adding \(0\) preserves general
+position.  The circle contains \(n-1\) points, so it is principal.
+No conic contains the whole set, since five points of the circle
+force that circle and it misses the centre.  In particular the
+set cannot fit.  Each polygon retains at least \(a-h>(h+2)/2\)
+vertices.  A closed semicircle contains at most \((h+1)/2\)
+vertices of a regular odd \(h\)-gon.  Thus the retained vertices
+are in no closed semicircle and \(0\) is interior to their convex
+hull.  Every retained vertex is exposed by its tangent to the
+circle.  This also proves the assertion about interior points and
+separates the two families.
+\end{proof}
+
+\begin{remark}
+There is a simple equivalence test even after deletions.
+In a fixed family with the same \(h\), two normalized examples
+are affinely equivalent exactly when a rotation or reflection
+of the circle takes the two full cosets onto the target cosets
+as an unordered pair and carries the deleted vertices onto the
+target deletions.  Indeed in the second family the interior point
+must go to the interior point.  In either family five surviving
+vertices then force the circle to map onto itself, so the map is
+orthogonal.  Such a map permutes all \(H_h\)-cosets, and both
+occupied cosets have surviving representatives.  In particular,
+in the first family the phase \(g^h\) is determined up to inversion.
+\end{remark}
+
+\subsection{The strict bound and equality}
+
+\begin{theorem}\label{end:uniform}
+There are absolute constants \(\eta>0\) and \(N\) such that
+for \(n\ge N\) and \(m\le(3/2+\eta)n\), the classification of
+Theorem~\ref{end:families} holds for all \(n\)-point sets with
+no three collinear and \(m\) directions, without assuming a
+principal conic.
+\end{theorem}
+
+\begin{proof}
+Take \(\eta\) to be the smaller of \(1/10\) and half the positive
+constant in Theorem~\ref{intro:chief}.  Take \(N\) at least
+\(2000\) and at least the threshold there.  Every set under
+consideration has a principal conic by that theorem and satisfies
+\(m\le8n/5\).  Apply Theorem~\ref{end:families}.
+\end{proof}
+
+\begin{corollary}\label{end:equality}
+For all sufficiently large \(n\), every set in general position
+with \(m<3(n-1)/2\) fits.  At \(m=3(n-1)/2\) a failure exists
+exactly when \(n\equiv3\pmod4\).  For each such \(n\) the failures
+form a single affine equivalence class, represented by
+\[
+              \{0\}\cup H_h\cup iH_h,\qquad h=(n-1)/2.
+\]
+\end{corollary}
+
+\begin{proof}
+A failure at or below this bound has \(m=3h\) and
+\(n\le2h+1\) by Theorem~\ref{end:uniform}.
+Thus equality is necessary, with \(n=2h+1\).
+The first family has insufficient capacity, and the second requires
+\(h\) odd and permits no deletions.  The converse follows from
+the second construction in Theorem~\ref{end:families}.
+\end{proof}
+
+Conversely, in the whole interval of Theorem~\ref{end:uniform},
+any \(n\) vertices of an affinely regular \(m\)-gon determine
+exactly \(m\) directions.  Normalize to \(H_m\) and use
+\(2n>m+2\) in the counting rule following
+Proposition~\ref{end:circle}.  Thus for every sufficiently large
+\(n\) the strict range has the stated description in both
+directions.
+
+\subsection{The first failure at each cardinality}
+
+\begin{theorem}\label{end:first}
+With \(\eta\) as in Theorem~\ref{end:uniform} and \(N\)
+increased if necessary, define
+\[
+             T(n)=6\lfloor n/4\rfloor
+                  +3\,\mathbf 1_{\{4\nmid n\}} .
+\]
+For \(n\ge N\) and \(m\le(3/2+\eta)n\), there is a failure of
+size \(n\) with exactly \(m\) directions if and only if
+\[
+                       3\mid m,\qquad m\ge T(n).
+\]
+In particular \(T(n)\) is the minimum over \emph{all} failures of
+size \(n\), with no upper restriction on the number of directions.
+\end{theorem}
+
+\begin{proof}
+Write \(m=3h\), as is necessary by Theorem~\ref{end:uniform}.
+For \(n\le2h\) the first family always gives an example.
+For instance take \(g=\exp(2\pi i/(5h))\), so that \(g^h\)
+has order five, and retain any \(n\) vertices.  For \(n=2h+1\)
+there is an example precisely for odd \(h\), by the second
+family.  Larger \(n\) are impossible for that \(h\).
+Consequently the possible orders start at
+\[
+         h_{\min}=2\lfloor n/4\rfloor+\mathbf 1_{\{4\nmid n\}}
+\]
+and include every larger integer allowed by the direction bound.
+The counts at the minimum, including all choices of family, are
+shown below.  Entries in the last two columns give the number of
+deleted polygon vertices, and a dash means the family is unavailable.
+\[
+\begin{array}{c|c|c|c}
+ n & T(n) & \text{without centre} & \text{with centre}\\ \hline
+ 4j   & 6j   & 0 & -\\
+ 4j+1 & 6j+3 & 1 & 2\\
+ 4j+2 & 6j+3 & 0 & 1\\
+ 4j+3 & 6j+3 & - & 0
+\end{array}
+\]
+Finally \(T(n)\le3n/2+3/2\).  Taking \(N\) also large enough
+that \(\eta N\ge3/2\), the classification covers \(T(n)\)
+and every smaller direction count.  This proves the global
+minimality.
+\end{proof}
+
+\begin{remark}
+Under the principal conic hypothesis the same arithmetic gives
+the spectrum through \(8n/5\) and the minimum \(T(n)\) already
+for \(n\ge2000\), since \(T(n)\le8n/5\) in this range.
+The examples at \(T(n)\) require no hypothesis on other sets.
+The passage from these examples to an unconditional lower bound
+uses Theorem~\ref{intro:chief}.  It supplies no explicit threshold
+for that passage.
+\end{remark}
+
+\subsection{Relation to the earlier constructions}
+
+The equality \(m=n\) and the case \(m=n+1\) were treated by
+\href{https://www.sciencedirect.com/science/article/pii/0012365X86900129}{Jamison}
+and \href{https://doi.org/10.37236/8308}{Pilatte}, respectively.
+With a conic hypothesis and with the direction points on the line
+at infinity, \href{https://arxiv.org/pdf/2110.06179}{Makhul and
+Pinchasi, Theorem~1.5} already give containment in an affinely
+regular polygon of order at most \(m\) when \(n\le m<3n/2\)
+and \(n\) is large.  Their example following Observation~1.7
+takes two complete
+regular polygons on one circle in generic relative rotation,
+giving \(3h\) directions on \(2h\) points.  That construction
+is an instance of the undeleted first family.  In applying it to a
+specified polygon order \(3h\), the exclusion of
+\(g^{3h}=1\) is essential.  A failure concerns this exact order.
+For example the fifth-root phase used to prove
+Theorem~\ref{end:first} still embeds in \(H_{5h}\).
+
+The second family has a different consequence.  The open problem
+on page~3 of
+\href{https://arxiv.org/pdf/1811.01055v5}{Pilatte's addendum}
+asks for containment in an ellipse up to a bound of the form
+\(2n-O(1)\).  Taking the full second family for odd \(h\)
+gives no containing conic, while \(2n-m=h+2\) tends to infinity.
+This answers that question negatively.  It also explains the
+difference between the threshold \(3n/2\) in the conic setting
+and \(3(n-1)/2\) in general position.  The classification specifies
+which rotations and deletions can occur and accounts for every
+failure in a fixed interval beyond the latter threshold.

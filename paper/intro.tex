@@ -1,0 +1,181 @@
+\newcommand{\shorttitle}{Sharp rigidity for planar point sets with few directions}
+\hypersetup{pdftitle={The Sharp Rigidity Theorem for Planar Point Sets with Few Directions},pdfsubject={Directions, affine regularity and logarithmic potentials}}
+\begin{document}
+\openingtitle{COMBINATORIAL GEOMETRY}{The Sharp Rigidity Theorem for\\Planar Point Sets with Few Directions}{Let \(n\) points of the real plane, no three collinear, determine \(m\) directions. For all sufficiently large \(n\), if \(m<3(n-1)/2\) then the points are vertices of a single affinely regular \(m\)-gon. Equality admits counterexamples for exactly one residue class of large \(n\). We classify every failure up to \(m\le(3/2+\eta)n\) for some absolute \(\eta>0\) and determine the least \(m\) admitting a failure at each large \(n\). The main step forces all but at most two points onto a conic. Its proof joins a finite estimate for consecutive blocks of slopes to two families of moment determinants. Their limits impose incompatible constraints on the mass along a line.}
+
+\section{The threshold and its exceptions}\label{intro:section}
+
+A direction is the parallel class of a line determined by two
+distinct points. It is unoriented, and vertical lines count. A finite
+set \(P\subset\mathbb R^2\) is in \emph{general position} if it has
+no three collinear points. Throughout the paper \(n=|P|\) and \(m\)
+denotes the number of directions determined by \(P\). An affinely
+regular polygon is the image of a regular polygon under an invertible
+real affine map. We say \(P\) \emph{fits} if it lies among the vertices
+of an affinely regular polygon of order exactly \(m\).
+
+\begin{theorem}[Sharp rigidity]\label{intro:sharp}
+For all sufficiently large \(n\), a set in general position fits if
+\[
+                     \boxed{\quad m<\frac{3(n-1)}{2}.\quad}
+\]
+For infinitely many \(n\) the conclusion fails at equality.
+\end{theorem}
+
+To see the sharpness, identify the plane with \(\mathbb C\) and let
+\(H_h=\{z:z^h=1\}\). For every odd \(h\ge3\) take
+\begin{equation}\label{intro:example}
+                  P=\{0\}\cup H_h\cup iH_h.
+\end{equation}
+The two polygons on the circle are disjoint and there are no
+antipodal pairs on their union. Thus \(P\) is in general position.
+The centre is interior to the convex hull of \(H_h\), so \(P\)
+cannot be a subset of the vertices of any strictly convex polygon.
+
+Encode a direction by \(v/\bar v\) for a representative \(v\ne0\).
+For two distinct unit complex numbers \(x,y\) the code is \(-xy\).
+All products of two different members of \(H_h\) fill \(H_h\),
+since each product has \(h\) ordered representations and only one
+of them is diagonal. Consequently the three types of pairs on the
+circle give the disjoint cosets \(-H_h,H_h,-iH_h\). The directions
+from the centre have codes \(H_h\cup(-H_h)\), already present.
+Hence \(n=2h+1\) and \(m=3h\).
+
+\clearpage
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{families.pdf}
+\caption{Two ways to obtain \(3h\) directions, shown for \(h=7\)
+in circular coordinates. The two colours indicate regular polygons.
+At right the quarter turn puts the directions from the centre among
+the existing chord directions. The solid radius
+and dashed chord show one such coincidence. The rotation at
+left is \(2\pi/35\).}
+\label{intro:families}
+\end{figure}
+
+\subsection{A classification beyond the threshold}
+
+There are absolute constants \(\eta>0\) and \(N\) such that when
+\(n\ge N\) and \(m\le(3/2+\eta)n\), every failure to fit has
+\(m=3h\). In this range the following list is exact, up to invertible
+affine maps.
+\begin{enumerate}
+\item Choose \(n\) vertices from \(H_h\cup gH_h\), where
+\(|g|=1\) and \(1,g^h,g^{2h},g^{3h}\) are pairwise distinct.
+\item For odd \(h\), retain the centre and any \(n-1\) other points
+of \eqref{intro:example}.
+\end{enumerate}
+The converse includes every indicated choice of retained vertices.
+At the threshold only the second family occurs, with no deletions.
+This is possible precisely for \(n\equiv3\pmod4\), and gives just
+one affine equivalence class for each such \(n\).
+The least number of directions of a failure of size \(n\) is
+\begin{equation}\label{intro:T}
+             T(n)=6\lfloor n/4\rfloor+3\,\mathbf1_{\{4\nmid n\}} .
+\end{equation}
+Every multiple of three from \(T(n)\) to \((3/2+\eta)n\) occurs.
+These statements, including Theorem~\ref{intro:sharp}, follow from
+Theorem~\ref{end:uniform}, Corollary~\ref{end:equality} and
+Theorem~\ref{end:first}.
+
+\subsection{Background}
+
+The problem goes back to
+\href{https://doi.org/10.1016/0012-365X(86)90012-9}{Jamison's work
+on few slopes without collinearity}. Jamison classified the case
+\(m=n\).
+\href{https://doi.org/10.37236/8308}{Pilatte} settled \(m=n+1\)
+for \(n\ge7\). His
+\href{https://arxiv.org/pdf/1811.01055v5\#page=1}{addendum}
+also deduces a range \(m\le n+c n^{1/6}\) from the structure
+theorem of Green and Tao on ordinary lines, and reports an
+announcement by Pinchasi and Polyanskii concerning \(m-n=O(\sqrt n)\).
+We distinguish the announced statement from the argument supplied
+in that addendum.
+
+\href{https://arxiv.org/pdf/2110.06179\#page=3}{Makhul and Pinchasi}
+exhibited two complete polygons in relative rotation giving \(3h\)
+directions on \(2h\) points. They also gave an inverse result with
+a conic hypothesis. The centre in \eqref{intro:example} explains
+why even the assertion of containment in an ellipse, asked about in
+\href{https://arxiv.org/pdf/1811.01055v5\#page=3}{Pilatte's
+addendum, p.~3}, fails when \(2n-m\) tends to infinity.
+We return to the precise distinction between polygon orders after
+Theorem~\ref{end:first}.
+
+\subsection{The geometric reduction}
+
+A \emph{conic} is the zero set of a nonzero real polynomial of degree
+at most two. A \emph{principal conic} for \(P\) contains all but at
+most two points and contains every subset of \(P\) of more than
+six points lying on any conic. For large \(n\) the second property
+follows from the first, since five points in general position
+determine a unique conic.
+
+\begin{theorem}[Principal conic]\label{intro:chief}
+There are constants \(\eta_0>0\) and \(N_0\) such that every
+\(n\)-point set in general position with \(n\ge N_0\) and
+\(m\le(3/2+\eta_0)n\) has a principal conic.
+\end{theorem}
+
+The proof gives existence of these constants. The finite argument
+after this theorem has explicit parameters. For example, when
+\(n\ge2000\) and \(m\le8n/5\), it suffices that \(7n/8\) points
+lie on a conic. Indeed \(2(7n/8)-8n/5=3n/20\) exceeds \(5\) and
+its square exceeds \(18m\). Proposition~\ref{end:lift} puts all
+points on an ellipse or at its centre, and
+Theorem~\ref{end:families} then applies.
+
+\paragraph{Proof strategy.}
+The obstruction to Theorem~\ref{intro:chief} would be a sequence
+without a principal conic and with \(m/n\to c\le3/2\).
+We derive two kinds of information about the same limit.
+\begin{enumerate}
+\item Sections~\ref{finite:observation-section}--\ref{finite:blocks}
+bound the number of pairs covered by rectangles in short consecutive
+blocks of slopes. This yields a prediction estimate and a separate
+local rectangle estimate. The latter must work with a block length
+independent of the fraction of points being examined.
+\item Sections~\ref{limit:section}--\ref{angles:gaps} normalize the
+samples and study the limit of two independent points. Given the
+first point and their direction, the second has an atomless
+conditional law. A first variation of the squared-distance sum
+gives a power bound on the number of points in small disks. Comparing
+two observers on one line makes the distribution of directions
+absolutely continuous.
+\item Sections~\ref{hankel:core}--\ref{hankel:slices} use pole
+cancellation in two families of Hankel matrices. The first forces
+a common centre for a family of logarithmic potentials. The second
+tests how the limiting measure can be distributed along ordinary
+lines. Both require the following potential-theoretic fact.
+\end{enumerate}
+
+\begin{theorem}[Equilibrium measures]\label{potential:length}
+Let \(\omega\) be a compactly supported probability in the plane.
+Suppose \(\int\log|z-w|\,d\omega(w)\) is everywhere at least
+\(e\in\mathbb R\) and equals \(e\) for \(\omega\)-almost every \(z\).
+Then \(\omega\) is carried by a countable union of Borel sets
+of finite one-dimensional Hausdorff measure.
+\end{theorem}
+
+This is the equilibrium case of the classical length theorem for
+harmonic measure of
+\href{https://doi.org/10.1007/BF02559503}{Wolff}. We include a
+direct proof from a grid estimate for smooth subharmonic functions
+in Appendices~\ref{grid:section} and~\ref{minima:section}, ending
+in Corollary~\ref{minima:equilibrium}. It is independent of the
+geometry in the main text.
+
+The exceptional ordinary lines in the matrix argument could include
+all lines through the common centre. Sections~\ref{trace:centre}
+and~\ref{trace:tails} address precisely this issue. The rectangle
+estimate prevents concentration as the intercept approaches the
+centre, and a comparison of two tails of a one-dimensional probability
+then gives a contradiction. This proves Theorem~\ref{intro:chief}.
+
+The last three sections return to finite point sets. Their arguments
+are independent of the limiting analysis, apart from the use of
+Theorem~\ref{intro:chief} for the unconditional classification.
+In particular, the finite lifting proposition can already be used
+in Corollary~\ref{finite:principal}.

@@ -1,0 +1,303 @@
+\section{Sparse covers in blocks of slopes}
+\label{finite:blocks}
+
+Keep the notation \(W,w,M\) of Section~\ref{finite:marks-section}.
+A block \(I\) is a consecutive interval in the increasing list
+of distinct slopes of \(W\).  Its size \(|I|\) counts slopes.
+Orient each pair \(uv\) by \(x_u<x_v\), and write \(u\to_I v\)
+when the slope of \(uv\) belongs to \(I\).  Each point is incident
+to at most \(|I|\) such edges by general position.  A set is
+independent in \(I\) if no pair in it has slope in \(I\).
+
+Choose regular parameters \(t_0<t_1\) enclosing exactly the slopes
+of \(I\).  For \(u,v\in W\),
+\begin{equation}\label{finite:orders}
+ u\to_I v
+ \quad\Longleftrightarrow\quad
+ \ell_{t_0}(u)<\ell_{t_0}(v)
+ \quad\hbox{and}\quad
+ \ell_{t_1}(u)>\ell_{t_1}(v).
+\end{equation}
+Indeed the difference \(\ell_t(v)-\ell_t(u)\) is affine in \(t\)
+with coefficient \(x_u-x_v\).  On an independent set the order
+stays fixed throughout this sweep.
+
+\subsection{A complete rectangle forces marked pairs}
+
+In a rectangle \(X\times Y\) with \(X,Y\subseteq W\) count only
+edges \(u\to_I v\) with \(u\in X\), \(v\in Y\).  Call the
+rectangle complete if all its pairs are such edges.  In particular
+the two sides of a nonempty complete rectangle are horizontally
+separated.
+
+\begin{lemma}\label{finite:complete}
+Suppose one side of \(X\times Y\) is independent in \(I\).
+If the number of counted edges exceeds
+\((R-1)(|X|+|Y|)\) for a positive integer \(R\), then there is
+a complete \(R\)-by-\(R\) subrectangle.
+\end{lemma}
+
+\begin{proof}
+Put the independent side in its fixed projection order.
+By \eqref{finite:orders} the neighbours of any point on the
+opposite side form an interval, the intersection of a prefix
+and a suffix.  This works even if the sides overlap.
+An interval of length \(a\) contains at least \(a-(R-1)\)
+consecutive strings of length \(R\).  If each string is used
+by at most \(R-1\) opposite points, summing gives the claimed
+upper bound.  A string used by \(R\) points gives the subrectangle.
+\end{proof}
+
+\begin{lemma}\label{finite:central}
+Fix a positive integer \(p\) and put
+\[
+    d=16p^2,\qquad k=128d,\qquad L=dr,\qquad R=16pr.
+\]
+Use the marks of Lemma~\ref{finite:marks} for this \(k\).
+For all sufficiently large integers \(r\), depending only on \(p\),
+the following holds in every block of size at most \(L\).
+If \(X\times Y\) is a complete \(R\)-by-\(R\) rectangle with
+one side independent, some \(C\in\mathcal C\) satisfies
+\[
+       |M_C\cap X|\ge r,\qquad |M_C\cap Y|\ge r.
+\]
+\end{lemma}
+
+\begin{proof}
+At least \(R^2/L=16r\) of its edges have the same slope \(s\).
+These edges have disjoint endpoints.  At \(t=s\) each such pair
+has equal projected values, with no third point at the same
+value.  Hence for a regular \(t\) just below \(s\) in the sweep,
+each pair is consecutive in the projection order, its point in
+\(X\) immediately before its point in \(Y\).
+
+Choose three successive groups of \(3r\) such pairs in that
+order.  Take the \(X\)-endpoints of the first group as \(U\)
+and the \(Y\)-endpoints of the third as \(V\).
+Let \(J\) consist of all points of \(W\) after every member
+of \(U\) and before every member of \(V\) at \(t\).
+It is a projection interval and contains both endpoints of
+every middle pair.
+
+At \(t_1\) all of \(V\) precedes all of \(U\).  Thus every
+\(z\in J\) either precedes all of \(U\) at \(t_1\), or follows
+all of \(V\) there.  Apply \eqref{finite:orders} over the shorter
+sweep from \(t\) to \(t_1\).  In the first case \(u\to_I z\)
+for every \(u\in U\), and in the second \(z\to_I v\) for every
+\(v\in V\).  Fixing one member of each of \(U,V\) gives
+\begin{equation}\label{finite:span}
+    |J|\le 2L .
+\end{equation}
+
+The rectangle \(U\times V\) is complete and one of its sides
+has fixed projection order.  Each opposite observer sees that
+side in monotone slope order.  Indeed its projection crosses
+all members of the side, once each and always in the same sense,
+so the crossings follow their order or its reverse.
+By Lemma~\ref{finite:cross-conic} there is a conic \(C\)
+containing at least \(cr\) members of each of \(U,V\), where
+\(c>0\) depends only on \(d\).  This conic belongs to \(\mathcal C\)
+for large \(r\).  If at least \(r/2000\) points of the first kind
+in \(J\) were off \(C\), take just those points as observers of
+\(U\cap C\). They lie to the right of \(U\), and all cross slopes
+belong to \(I\). Lemma~\ref{finite:cross-conic} with
+\(\beta=\min(c,1/2000)\) would put some of them on \(C\)
+for large \(r\), a contradiction. For the second kind
+use \(V\cap C\), with the same bound.  In particular
+\(b=|J\setminus C|\le r/1000\).
+
+By \eqref{finite:interval-marks} and \eqref{finite:span},
+\[
+       |J\setminus M_C|\le 193r/1000+32dr/k+192< r
+\]
+for large \(r\).  The \(3r\) middle pairs supply the required
+marked points on each side.
+\end{proof}
+
+\subsection{Counting over disjoint blocks}
+
+\begin{proposition}\label{finite:sparse}
+Fix positive integers \(D,q,a\).  There are positive integers
+\(L,K\), depending only on \(D,q,a\), with the following property.
+Suppose \(w\ge L\), \(M\le w/K\), and take any family of pairwise
+disjoint blocks, each of size at most \(L\), numbering at most
+\(Dw/L+1\).  In each block cover some oriented edges by rectangles
+\(X_i\times Y_i\) such that
+\[
+      \sum_i (|X_i|+|Y_i|)\le aw
+\]
+and each rectangle has at least one side independent in that
+block.  If \(E\) is the set of all covered edges over these blocks,
+then \(q|E|<w^2\).  No restriction is imposed on the number
+of slopes outside the blocks.
+\end{proposition}
+
+\begin{proof}
+Choose \(p>4qa(D+1)\) and take \(d,k,L,R\) as in
+Lemma~\ref{finite:central}.  After fixing \(p\), choose \(r\)
+large enough for that lemma and so that \(r>4qdB_k\), with
+\(B_k\) as in \eqref{finite:sum-marks}.  Take \(K>4qdB_k\).
+
+Call a pair labelled if both endpoints are in \(M_C\) for
+some conic with \(|M_C|\ge r\).  In each block call a point
+heavy if at least \(r\) of its outgoing edges in the whole block
+are labelled.  Each pair belongs to at most one block, so the
+sum of the numbers of heavy points over all blocks is at most
+\[
+      \frac1r \sum_{C:\,|M_C|\ge r}|M_C|^2 .
+\]
+A heavy point in a block costs at most \(L\) outgoing edges.
+Thus the total number of covered edges issuing from heavy points
+is at most
+\[
+     \frac Lr B_k(wM+w^2/r)
+        \le dB_k(1/K+1/r)w^2<\frac{w^2}{2q}.
+\]
+
+In each rectangle delete the heavy points from the first side.
+By Lemma~\ref{finite:central} the remainder has no complete
+\(R\)-by-\(R\) subrectangle.  Indeed any of its \(r\) marked
+first endpoints would have at least \(r\) labelled outgoing edges
+in the block.  Lemma~\ref{finite:complete} and the cost condition
+give at most \(Raw\) remaining edges per block.  Even with
+overlapping rectangles their total is bounded by
+\[
+       (Dw/L+1)Raw\le \frac{(D+1)a}{p}\,w^2
+                   <\frac{w^2}{4q},
+\]
+where we used \(w\ge L\) and \(R/L=1/p\).  Adding the two
+estimates proves the proposition.
+\end{proof}
+
+\subsection{Global sparsity and colour prediction}
+
+We apply Proposition~\ref{finite:sparse} in two ways.
+In both applications \(P\) is an \(n\)-point set in general
+position with distinct horizontal coordinates and at most \(8n/5\)
+directions.  Assume it has no principal conic.  In the notation
+of the finite reduction this excludes \(\operatorname{Chief}(P,2)\),
+the existence of a conic containing all but at most two points
+of \(P\) and containing every conic subset of more than six points.
+For large \(n\) the second condition follows from the first by
+the five-point property.
+
+The principal conic result~\ref{finite:principal} implies that
+for each fixed \(\delta>0\) and all sufficiently large \(n\),
+every conic contains at most \(\delta n\) points of \(P\).
+This is the only use of the global principal conic theorem in
+either application.
+
+\begin{corollary}\label{finite:global}
+For fixed positive integers \(q,a\), there is a block length \(L\)
+such that the following holds for all sufficiently large \(n\).
+Split the slope list of \(P\) from its beginning into successive
+blocks of length \(L\), allowing a shorter last block.
+Every collection \(E\) of oriented edges covered as in
+Proposition~\ref{finite:sparse}, at cost at most \(an\) per
+block, satisfies \(q|E|<n^2\).
+\end{corollary}
+
+\begin{proof}
+Take \(W=P\), \(D=2\) in Proposition~\ref{finite:sparse} and use
+the preceding observation with \(\delta=1/K\).  The block count
+is at most \(2n/L+1\).
+\end{proof}
+
+\begin{corollary}\label{finite:forecast}
+For each positive integer \(q\) there is a length \(L\) such
+that for all sufficiently large \(n\) the following holds with
+the global blocks of Corollary~\ref{finite:global}.
+In each block \(I\) let \(c_I,g_I\) be arbitrary maps on \(P\)
+into a common set of colours of any cardinality.  Count a pair
+\(uv\) in its own block \(I\) once as a success if
+\[
+      g_I(u)=c_I(v)\qquad\text{or}\qquad g_I(v)=c_I(u).
+\]
+Let \(S\) be the total number of successes, and \(T\) the number
+of pairs with \(c_I(u)=c_I(v)\) in their own block.  Then
+\[
+              q S < n^2 + q L T .
+\]
+With a possibly different length \(L\), if the colouring is
+independent of \(I\) and each colour class has size at most
+\(n/(2qL)\), then \(qS<n^2\) for every choice of guesses.
+\end{corollary}
+
+\begin{proof}
+Use Corollary~\ref{finite:global} with \(a=4\).
+In each block delete the left endpoint of every monochromatic
+edge, losing at most \(LT\) successes in total because the degree
+in a block is at most \(L\).  Each remaining colour class is
+independent in that block.  Pair it with the set of points guessing
+that colour, in both orders.  These rectangles cover the surviving
+successes and have total cost at most \(4n\) per block, since
+each point has one colour and makes one guess.  The first bound
+follows.  Apply it with \(2q\) in place of \(q\) for the final
+statement, using \(T\le n\max_\alpha|c^{-1}(\alpha)|\) for a
+single colouring \(c\).
+\end{proof}
+
+\subsection{A local interval with its own direction budget}
+
+\begin{theorem}\label{finite:rectangle}
+Given positive integers \(D,q\), there is a positive integer
+\(L=L(D,q)\) with the following property.  For every positive
+integer \(h\) and all \(n\ge n_0(D,q,h)\), let \(P\) be a set
+of \(n\) points in general position with distinct horizontal
+coordinates, at most \(8n/5\) directions and no principal conic.  Let
+\[
+        A,B\subseteq W\subseteq P,\qquad w=|W|\ge n/h,
+\]
+with every point of \(A\) strictly to the left of every point
+of \(B\).  Suppose a consecutive interval \(I\) of at most
+\(Dw\) slopes in the list of \(W\) contains all slopes between
+\(A\) and \(B\).  Let \(e\) count unordered pairs in \(A\)
+with slope in \(I\).  Then
+\begin{equation}\label{finite:rectangle-bound}
+                q|A||B|<w^2+qL(e+w).
+\end{equation}
+There is no bound required on the total number of directions
+of \(W\).
+\end{theorem}
+
+\begin{proof}
+Choose \(L,K\) from Proposition~\ref{finite:sparse} with \(D,q\)
+as given and \(a=1\).  Only now fix \(h\).  Apply the principal
+conic result~\ref{finite:principal} to \(P\) with
+\(\delta=1/(hK)\).  For sufficiently large \(n\) we have
+\(w\ge L\), and every conic has at most
+\(n/(hK)\le w/K\) points in \(W\).
+
+Start at the left end of \(I\) and form blocks of length \(L\).
+A shorter final piece contains at most \(Lw\) cross edges.
+In each full block remove from \(A\) the left endpoint of each
+internal edge of \(A\) belonging to this block.  This costs
+at most \(Le\) cross edges over all full blocks.  The remaining
+set \(A'\), chosen afresh in each block, is independent there.
+Its rectangle with \(B\) has cost at most \(w\) by horizontal
+separation.  There are at most \(Dw/L\) full blocks, disjoint
+in the slope list of \(W\), so Proposition~\ref{finite:sparse}
+bounds the remaining count by strictly less than \(w^2/q\).
+This proves \eqref{finite:rectangle-bound}.
+
+The global prediction estimate and the local rectangle estimate
+are thus separate applications of the same sparse cover bound.
+Using the full slope list of \(W\) would give only the budget
+\(2n\le2hw\).  Choosing the length with that budget
+would lose the independence from \(h\) needed in the limit.
+\end{proof}
+
+\begin{remark}
+For the global input, \textnormal{SpreadPrincipal} in the formal
+proof assumes that a fixed positive fraction of the points lie on
+a conic. For sufficiently large \(n\), this yields a principal conic
+even for \(m\le 2n\), allowing two points off it. Here we use
+Corollary~\ref{finite:principal} only for \(m\le8n/5\).
+Its two applications above correspond to
+\textnormal{LoomOne} and \textnormal{LoomForecast} for global covers and
+prediction, and to \textnormal{LoomLocalRectangle} and
+\textnormal{LoomLocalGlobal} for the local estimate.  The proof of
+\eqref{finite:sum-marks} here uses a graph drawn on conics.
+The formal proof instead counts changes of projection ranks
+along conic branches.
+\end{remark}

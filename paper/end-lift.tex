@@ -1,0 +1,168 @@
+\section{From a large conic to an ellipse and its centre}
+\label{end:lift-section}
+
+We need to control the directions seen by one point outside a
+large conic.  For a circle the relevant map sends one endpoint
+of a chord to the other.  The bound for roots of unity below
+is a special case of
+\href{https://arxiv.org/pdf/2410.17412}{Hubbard, Theorem~2.1}.
+The stronger bound \(14\) follows from
+\href{https://arxiv.org/pdf/1905.01510}{Fu, Theorem~3}.
+We include a proof using cyclotomic conjugation in the spirit of
+Hubbard, since the argument also handles arbitrary rotations of
+the two polygons.
+
+\begin{lemma}\label{end:rotation}
+Let \(F\) be a complex M\"obius transformation for which
+\(F(-z)=-F(z)\) is not an identity.  For any
+\(\lambda,\nu\in\mathbb T\) and \(h\ge1\),
+\[
+       \#\{x\in\lambda H_h:F(x)\in\nu H_h\}\le18 .
+\]
+\end{lemma}
+
+\begin{proof}
+Replacing \(F(z)\) by \(F(\lambda z)/\nu\), take
+\(\lambda=\nu=1\).  Write \(y=F(x)\).  At most two input
+points can satisfy \(F(-x)=-F(x)\), since two distinct M\"obius
+transformations agree in at most two points.  We show by induction
+on \(h\) that at most sixteen solutions satisfy
+\begin{equation}\label{end:nonsymmetric}
+                       F(-x)\ne -F(x).
+\end{equation}
+
+If at least three pairs \(x,y\in H_h\) occur, the transformation
+\(F\) is defined over the cyclotomic field
+\(\mathbb Q(\zeta_h)\), where \(\zeta_h=\exp(2\pi i/h)\).
+Indeed a map between two ordered triples of distinct field points
+can be constructed over the field by carrying each triple to
+\(0,1,\infty\), and the map is unique.  When \((j,h)=1\), the
+field automorphism \(\zeta_h\mapsto\zeta_h^j\) therefore gives a
+conjugate \(F^\tau\) satisfying
+\[
+                       F^\tau(x^j)=y^j
+\]
+at all the pairs.  To recall the cyclotomic fact being used,
+it suffices by composition to take \(j\) prime to \(h\) and
+itself prime.  The monic minimal polynomials \(f,g\) of
+\(\zeta_h,\zeta_h^j\) over \(\mathbb Q\) are integral factors
+of \(X^h-1\).  If distinct, their product also divides \(X^h-1\).
+But \(f\) divides \(g(X^j)\), which reduces to \(g(X)^j\)
+modulo \(j\).  Thus the reductions of \(f,g\) have a common factor,
+contrary to squarefreeness of \(X^h-1\) in that characteristic.
+So \(f=g\), and the two primitive roots generate the same field,
+giving the required automorphism.
+
+If \(h\) is odd take \(j=2\).  Then each input solves
+\[
+                  F^\tau(x^2)=F(x)^2 .
+\]
+The rational functions have degree two, and they are distinct.
+Indeed an identity would imply \(F(-z)^2=F(z)^2\), so either
+\(F(-z)=F(z)\) identically, contrary to injectivity, or
+\(F(-z)=-F(z)\) identically.  Clearing denominators now gives
+at most four solutions, even without \eqref{end:nonsymmetric}.
+For \(h=2r\) with \(r\) odd, partition the inputs and outputs
+according to the two cosets of \(H_r\) in \(H_h\).  Applying
+this odd-order bound after rescaling each of the four pairs
+of cosets gives at most sixteen solutions.
+
+Finally let \(h=2r\) with \(r\) even.  If there are more than
+eight solutions satisfying \eqref{end:nonsymmetric}, at least
+three share the same pair of signs
+\((\sigma,\epsilon)=(x^r,y^r)\).  For \(j=r+1\), coprime to
+\(2r\), we obtain the identity
+\[
+                       F^\tau(\sigma z)=\epsilon F(z)
+\]
+by agreement at three points.  Every other retained solution
+has the same signs.  Changing only the output sign is impossible
+since \(y\ne0\), changing only the input sign contradicts
+injectivity, and changing both forces \(F(-x)=-F(x)\)
+by the identity.  Fix one retained pair \((x_0,y_0)\).
+For all the retained pairs the quotients \(x/x_0,y/y_0\) are
+in \(H_r\) and satisfy \eqref{end:nonsymmetric} for the rescaled
+map \(z\mapsto F(x_0z)/y_0\).  Induction bounds their number by
+sixteen.  Adding the at most two excluded inputs just once
+proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{end:lift}
+Suppose \(P\) is in general position, has \(m\) directions, and
+contains \(a\ge5\) points \(A\) on a conic.  If
+\begin{equation}\label{end:large}
+                 2a-m>5,\qquad (2a-m)^2>18m ,
+\end{equation}
+then that conic is an ellipse and every point of \(P\) lies
+on the ellipse or at its centre.
+\end{proposition}
+
+\begin{proof}
+The five-point property rules out a degenerate conic.  In the
+affine normal form \((t,t^2)\) of a parabola the chord slopes
+are sums of distinct parameters.  For \(a\) ordered parameters,
+add the least to each of the others in increasing order and then
+the greatest to the \(a-2\) intermediate ones in increasing order.
+This gives \(2a-3\) distinct slopes.  For a hyperbola \((t,1/t)\)
+the slopes are \(-1/(ts)\).  For \(b\) parameters of the same sign,
+ordering the absolute values and using the same argument with
+products gives \(2b-3\) positive products if \(b\ge2\).
+If both signs occur, the larger class has size \(b\ge a/2\),
+and products across the two classes give at least \(a-1\)
+negative products.  To see this, increase the first absolute
+value with the second fixed at its minimum, then increase the
+second with the first fixed at its maximum.  Together these give
+at least \(2a-4\) directions.  The case of just one sign already
+gives \(2a-3\).  Thus \eqref{end:large} leaves only an ellipse.
+
+Map it to \(\mathbb T\), rotating so that \(1\in A\).  Put
+\(d=|R(A)|\).  Since \(d\le m\), Lemma~\ref{end:complete}
+gives \(d=|AA|\), whence \(a\le d\).  Let \(h,u,v\) be as in
+Lemma~\ref{end:width}.  By \eqref{end:codes}, the chord codes
+of \(A\) meet \(v\) cosets of \(H_h\).
+
+Suppose that \(p\in P\) satisfies \(|p|\ne1\) and \(p\ne0\).
+The \(a\) directions from \(p\) to \(A\) are distinct by general
+position.  At least \(a+d-m\) of them are chord directions of \(A\).
+For \(x\in\mathbb T\) we have
+\[
+      \rho(x-p)=-x F_p(x),\qquad
+      F_p(x)=\frac{p-x}{1-\overline p x}.
+\]
+The map \(F_p\) is M\"obius because \(|p|\ne1\), and
+\(F_p(-z)=-F_p(z)\) fails at \(z=0\).
+Fixing the cosets of \(x\) and \(\rho(x-p)\) fixes the coset
+of \(F_p(x)\), so Lemma~\ref{end:rotation} yields
+\[
+                       a+d-m\le18uv .
+\]
+Write \(q=2a-m\).  Then
+\[
+ \begin{aligned}
+  qa&\le(a+d-m)(2a-d)\\
+    &\le18uv(2a-d)\le 18ad/h .
+ \end{aligned}
+\]
+The first inequality has slack \((d-a)(m-d)\), and the last is
+\eqref{end:width-bound}.  Since \(h\ge2a-d\ge q>0\), this gives
+\(q^2\le18d\le18m\), contrary to \eqref{end:large}.
+\end{proof}
+
+\begin{corollary}\label{end:lift-chief}
+Let \(n=|P|\ge2000\), \(m\le 8n/5\), and suppose \(P\) is in
+general position and has a principal conic.  Then an affine
+image of \(P\) is either \(A\) or \(A\cup\{0\}\), where
+\(1\in A\subseteq\mathbb T\) and \(A\) satisfies the hypotheses
+of Proposition~\ref{end:circle}.
+\end{corollary}
+
+\begin{proof}
+A principal conic contains \(a_0\ge n-2\) points.  We have
+\[
+     2a_0-m\ge 2n/5-4\ge n/3>5,\qquad
+     n^2/9>18\cdot8n/5 .
+\]
+Apply Proposition~\ref{end:lift}, then normalize the ellipse
+and take all points of \(P\) on it as \(A\) in the new coordinates.
+Now \(a=|A|\ge n-1\) and \(|R(A)|\le8n/5\le81a/50\).
+\end{proof}

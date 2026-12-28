@@ -1,0 +1,455 @@
+\section{Prescribing the mass on ordinary slices}
+\label{hankel:slices}
+
+Inequality \eqref{hankel:angular} is an integrated constraint on
+a maximizer. To localize it, we need to prescribe the fraction
+selected on every intercept fibre. We first identify which fibres
+contribute, then construct a countable family of holomorphic fields
+that allows the required prescription up to arbitrarily small error
+in total variation.
+
+\subsection{The ordinary slices and the angular pair measure}
+
+\begin{proposition}\label{hankel:ordinary}
+For almost every \(s\), using coordinates \((x,b)=(x,y-sx)\),
+we have the identity
+\begin{equation}\label{hankel:jacobian}
+ d\Gamma_s(p,q)=db\,|x-x'|\,dR_{s,b}(x)dR_{s,b}(x'),
+ \qquad p=(x,b+sx),\quad q=(x',b+sx').
+\end{equation}
+In particular, for every Lebesgue-null Borel set \(N\),
+\(\Gamma_s(f_s^{-1}(N)\times K)=0\). For each such \(s\), on
+a common set of intercepts of full Lebesgue measure the following
+statements hold. If \(R=R_{s,b}\ne0\), then
+\begin{equation}\label{hankel:endpoints}
+ \int |x-x'|\,dR(x')\le L(s)\quad(x\in\operatorname{supp}R),
+ \qquad
+ \|R\|\operatorname{diam}(\operatorname{supp}R)\le 2L(s).
+\end{equation}
+If \(R\) has more than one support point it is atomless.
+Including zero slices, we have the locally weak convergence
+\begin{equation}\label{hankel:ordinary-zoom}
+ \frac1r\left(p\mapsto\left(x,\frac{f_s(p)-b}{r}\right)\right)_*\mu
+       \longrightarrow R_{s,b}(dx)\,dt
+                      \qquad(r\downarrow0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix \(s\) with the pair measure and convergence properties of the
+previous section, and \(L(s)<\infty\). Abbreviate
+\(\sigma_s,\eta_{s,b},R_{s,b}\) by \(\sigma,\eta_b,R_b\).
+
+We first check the singular part of the projection.
+For \(\sigma^\perp\)-almost every \(b\) the conditional probability
+\(\eta_b\) is a single point mass. Indeed, if it gives positive
+mass to each of two bounded rational intervals \(I,J\) at distance
+at least \(\delta>0\) from one another, consider
+\(\sigma_J(db)=\eta_b(J)\,\sigma(db)\).
+At \(\sigma^\perp\)-almost every such \(b\),
+\[
+        \lim_{h\downarrow0}\frac{\sigma_J([b-h,b+h])}{2h}=\infty .
+\]
+This follows by differentiating \(\sigma_J\) and Lebesgue measure
+with respect to \(\sigma\). At the same \(b\) we can choose
+\(p\in K\) on that fibre with horizontal coordinate in \(I\),
+since almost every conditional measure gives the fibre in \(K\)
+full mass. Every point counted in this window is seen from \(p\)
+at a slope within \(h/\delta\) of \(s\). The bound
+\(\nu_p\le\lambda\) contradicts the displayed limit at a slope
+of finite symmetric derivative. Taking countably many \(I,J\)
+proves the claim.
+
+The two marginals of \(\Gamma_s\) are dominated by \(L(s)\mu\)
+and the intercepts of the two points agree. Over a null set
+carrying \(\sigma^\perp\), the preceding claim confines the pair
+to the diagonal, which has \(\Gamma_s\)-mass zero. This proves
+the asserted vanishing for all null intercept sets.
+
+For Lebesgue-almost every \(b\),
+\eqref{hankel:ordinary-zoom} follows directly by differentiating
+the projected measures \((f_s)_*(\phi(x)\mu)\) for a countable
+uniformly dense family of continuous functions \(\phi\) on the
+bounded horizontal range, including \(1\). More explicitly, on a
+rescaled interval with rational endpoints the integrals tend to
+its length times \(R_b(\phi)\), by one-sided differentiation at
+\(b\). The test \(1\) bounds the masses on compact windows, so
+these tests determine locally weak convergence.
+
+Fix such a \(b\) and let \(p=(x,b+sx)\). The interval kernel
+in \eqref{hankel:strong}, applied to a continuous test \(\phi\)
+of the second horizontal coordinate, has the expression
+\[
+ \frac1{2h}\int \mathbf 1_{\{|f_s(q)-b|\le h|x'-x|\}}
+                    \phi(x')\,d\mu(q).
+\]
+The vertical line \(x'=x\) is null. Using
+\eqref{hankel:ordinary-zoom} shows that this tends to
+\(\int |x-x'|\phi(x')\,dR_b(x')\). The boundary in the rescaled
+variables is contained in two graphs, null for \(R_b(dx')\,dt\).
+This argument applies at the same \(b\) to every \(x\) in the
+bounded range. Comparing with \eqref{hankel:strong} on countably
+many tests gives, on the absolutely continuous part of the
+projection and for \(\mu\)-almost every point \(p\) there,
+\[
+                    M_s(p,dq)=|x-x'|\,dR_b(x')
+\]
+in the fibre coordinates. Here we use that \(M_s(p,\cdot)\) is
+concentrated on the fibre through \(p\). Integration gives
+\eqref{hankel:jacobian}.
+
+The bound on the first marginal proves the first part of
+\eqref{hankel:endpoints} for \(R_b\)-almost every \(x\), hence
+throughout its support by continuity. Adding the estimates at
+the two endpoints gives the second part. If \(R_b\) had an atom
+and were supported on more than one point, choosing a typical
+observer distinct from the atom would give \(M_s(p,\cdot)\)
+an atom as well. This contradicts the angular hypothesis.
+\end{proof}
+
+For later sampling we fix a single Borel family of slices. On each
+slope interval \([j,j+1)\), \(j\in\mathbb Z\), disintegrate
+\(ds\,d\mu(p)\) under \((s,p)\mapsto(s,f_s(p))\), whose image
+is \(ds\,\sigma_s(db)\). Take the horizontal marginal of the
+resulting kernel as \(\eta_{s,b}\). Testing against indicators
+of rational rectangles in \((x,b)\) and arbitrary Borel sets of
+slopes shows that for almost every \(s\) this is a disintegration
+of \(\mu\) at that slope. Take \(H_s(b)\) to be the limit of
+\(\sigma_s([b-r,b+r])/(2r)\) through dyadic \(r\downarrow0\)
+where this limit is finite, and zero elsewhere. These are Borel
+functions of \((s,b)\). For each good slope, a change on a
+\(\sigma_s\)-null set of conditional probabilities has no effect
+on \(H_s(b)\eta_{s,b}\) for Lebesgue-almost every \(b\).
+In particular \eqref{hankel:gamma} and
+\eqref{hankel:jacobian} together express the pair measure in
+line coordinates. For bounded planar densities \(u,w\) let
+\((u\mu)_b\) denote \(u(x,b+sx)R_b(dx)\). We then have
+\begin{equation}\label{hankel:slice-integral}
+ B_s(u\mu,w\mu)=\int B((u\mu)_b,(w\mu)_b)\,db,\qquad
+                          \int J(R_b)\,db\le L(s).
+\end{equation}
+Only this last integrability will be needed.
+
+\subsection{A total variation estimate for the real optimum}
+
+For a finite signed measure \(\gamma\) on the real line use
+\(\|\gamma\|_{\rm TV}=|\gamma|(\mathbb R)\).
+We use \(\mathcal U\) also for real logarithmic potentials.
+
+\begin{lemma}\label{hankel:tv}
+Let \(\nu\) be a nonzero positive measure of compact support on
+the line whose logarithmic potential and those of its submeasures
+are continuous and finite. Let \(0<r<1\), and suppose
+\(0\le\alpha\le\nu\) maximizes
+\[
+   \int\mathcal U_\alpha\,d\alpha+\int V\,d\alpha
+              \quad \text{subject to }\|\alpha\|=r\|\nu\|
+\]
+for a continuous field \(V\) on \(\operatorname{supp}\nu\).
+Suppose \(\delta\) is a compactly supported signed measure of
+total mass zero with continuous finite potential and
+\[
+                   2\mathcal U_{r\nu}+V=\mathcal U_\delta
+                          \quad\text{on }\operatorname{supp}\nu .
+\]
+Then, denoting by \(\nu^\perp\) the singular part of \(\nu\),
+\[
+         \|\alpha-r\nu\|_{\rm TV}
+             \le 2\|\nu^\perp\|+\tfrac12\|\delta\|_{\rm TV}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set \(g=\alpha-r\nu\) and \(u=\mathcal U_{2g+\delta}\).
+On the support of \(\nu\), \(u\) is the first variation
+\(2\mathcal U_\alpha+V\). There is a number \(l\) such that
+\(u\ge l\) almost everywhere for \(\alpha\), and \(u\le l\)
+almost everywhere for \(\nu-\alpha\). Indeed the essential
+infimum under \(\alpha\) must be at least the essential supremum
+under \(\nu-\alpha\). Otherwise transferring a small equal mass
+from a lower set of positive \(\alpha\)-mass to a higher set of
+positive \((\nu-\alpha)\)-mass would give a positive first
+variation. Write \(g=g_0\,dx+g^\perp\). Choose a Borel function
+\(\psi\) equal to the sign of \(u-l\) away from its zero set, and
+to the sign of \(g_0\) on that set. Then \(\psi g_0=|g_0|\)
+Lebesgue-almost everywhere, since \(g^+\le\alpha\) and
+\(g^-\le\nu-\alpha\).
+
+For \(h>0\) set
+\[
+ D_h u(x)=\int_{|t|\ge h}\frac{u(x)-u(x+t)}{t^2}\,dt
+         =\frac1h\int_{-1}^1\big[u(x)-u(x+h/s)\big]\,ds .
+\]
+The monotonicity of the sign relation gives
+\begin{equation}\label{hankel:sign}
+ \int\psi D_hu\,dx
+ =\frac12\iint_{|x-y|\ge h}
+  \frac{(\psi(x)-\psi(y))(u(x)-u(y))}{(x-y)^2}\,dx\,dy\ge0 .
+\end{equation}
+
+To justify the symmetrization, \(2g+\delta\) has compact support
+and mass zero. Thus \(u\) is bounded,
+\(u(x)=O(|x|^{-1})\) and \(u'(x)=O(|x|^{-2})\) at infinity.
+Integrating \(|u(x+t)-u(x)|\) first on
+\(|x|\le 2|t|+C\) and then on its complement gives a bound
+\(O(1+\log(2+|t|))\). This is integrable against
+\(\mathbf1_{\{|t|\ge h\}}\,dt/t^2\).
+
+We compute the action of \(D_h\) on the logarithm. Set
+\[
+ F_1(z)=z\log|z|,\quad F_1(0)=0,\qquad
+ J_1(z)=F_1(1+z)+F_1(1-z),\qquad W(x)=J_1(1/x)
+\]
+for real arguments, with the value of \(W\) at zero immaterial.
+For \(x\ne0\), the primitive \(F_1(z)-z\) of \(\log|z|\) gives
+\[
+ -hD_h\log|\cdot|(x)
+ =\int_{-1}^1\big(\log|s+h/x|-\log|s|\big)\,ds
+ =J_1(h/x).
+\]
+The even function \(W\) is nonnegative, integrable, and has
+positive integral \(a_0\). For \(0\le z\le1\), convexity of
+\(z\log z\) and \(\log z\le z-1\) give \(0\le J_1(z)\le2z^2\).
+For \(z>1\), \(F_1(1+z)-F_1(z-1)>0\), by the sign of \(F_1\)
+below one and its monotonicity above one. For \(z\ge2\) this
+difference is at most \(2(1+\log(1+z))\) by the mean value theorem.
+
+Put \(W_h(x)=h^{-1}W(x/h)\). Integration against the signed
+measure now gives
+\[
+                   D_hu=-W_h*(2g+\delta)
+                       \quad\text{almost everywhere}.
+\]
+One can make the interchange first on bounded intervals of \(x\).
+The translated negative logarithm there has uniformly bounded
+integral, and the positive part costs at most a constant depending
+on the interval and \(h\), plus \(\log^+(1/|s|)\) in the reciprocal
+variable \(s\). This suffices by Fubini.
+
+The kernels \(W_h/a_0\) form a positive approximate identity, so
+\(W_h*g_0\to a_0g_0\) in \(L^1\). For a finite signed measure
+\(\omega\) we have \(\|W_h*\omega\|_1\le a_0\|\omega\|_{\rm TV}\).
+Using the sign of \(g_0\) in \eqref{hankel:sign} and taking the
+limit gives
+\[
+       2a_0\|g_0\|_1\le a_0\big(2\|g^\perp\|_{\rm TV}
+                                      +\|\delta\|_{\rm TV}\big).
+\]
+Since \(|g^\perp|\le\nu^\perp\), this is the asserted estimate.
+\end{proof}
+
+\subsection{A countable family of fields}
+
+Fix a bounded parameter disk \(|v|<k\) of positive integer radius.
+Choose an integer \(R_0\) so large that the images under \(f_v\)
+of the fixed disk containing the samples lie in \(|z|<R_0/2\)
+for \(|v|\le k\). For a real polynomial \(w\) consider the field
+on the real interval \((-R_0,R_0)\)
+\begin{equation}\label{hankel:field}
+ P_w(x)=\int_{-R_0}^{R_0}\log|x-y|\,w(y)\,dy .
+\end{equation}
+This is the restriction of a holomorphic function on
+\(|z|<R_0\) with \(P_w(\bar z)=\overline{P_w(z)}\).
+Indeed, after substituting \(u=y-x\), expand \(w(x+u)\) in powers
+of \(u\). For the term of degree \(j\) the primitive is
+\[
+ \frac{u^{j+1}}{j+1}\left(\log|u|-\frac1{j+1}\right)
+\]
+with continuous value zero at zero. At the endpoints only the
+two logarithms \(\log(R_0\pm x)\) occur. Their principal branches
+are holomorphic throughout the disk.
+
+Choose a countable algebra of Borel subsets of the plane generated
+by rational rectangles. Its members have \(\mu\)-null boundary
+and approximate any Borel set in \(\mu\)-measure. Use all triples
+\(A_+,A_-,D_0\) from this algebra with \(A_+\cap A_-=\varnothing\),
+\(A=A_+\cup A_-\subseteq D_0\) and \(\mu(A)>0\).
+For each rational \(0<r<1\) take \(\beta=r\mu(A)\). Use the
+fields \eqref{hankel:field} with rational coefficients in all
+positive degrees, choosing the constant coefficient so that
+\begin{equation}\label{hankel:mass}
+      \int_{-R_0}^{R_0} w(y)\,dy=\mu(D_0)+(1-2r)\mu(A).
+\end{equation}
+This list is countable and fixed before the real slope is selected.
+Apply Proposition~\ref{hankel:real} to the list and discard the
+union of the null exceptional sets, also allowing every integer
+\(k\). Fix a remaining \(s\) where the ordinary slice conclusions
+hold and the projected potentials have the continuity proved above.
+Choose \(k>|s|\), and for any Borel set \(X\) put
+\(\nu_X=(f_s)_*\mu_X\) within this section.
+
+Suppose one of these triples satisfies
+\(\|\nu_{D_0}^\perp\|\le\epsilon\), where \(\epsilon>0\).
+Define the positive measure
+\[
+       \rho=\nu_{D_0}+(1-2r)\nu_A,\qquad 0\le\rho\le2\nu_{D_0}.
+\]
+Its singular part has mass at most \(2\epsilon\).
+Approximate the density of its absolutely continuous part on
+\([-R_0,R_0]\) in \(L^1\) within \(\epsilon\) by a polynomial
+with rational coefficients, using density of continuous functions
+and then polynomial approximation. Change only its constant
+coefficient to obtain \eqref{hankel:mass}. This last correction
+has \(L^1\)-norm at most \(3\epsilon\). The resulting polynomial
+need not be nonnegative. It gives a signed measure
+\[
+ \delta=w\mathbf1_{[-R_0,R_0]}\,dy-\rho,\qquad
+ \delta(\mathbb R)=0,\qquad \|\delta\|_{\rm TV}\le6\epsilon .
+\]
+With \(P=P_w\) the real optimization in \eqref{hankel:optimum}
+projects to that of Lemma~\ref{hankel:tv} with
+\[
+             \nu=\nu_A,\qquad
+             V=P_w-\mathcal U_{\nu_{D_0}+\nu_A}.
+\]
+Every competitor under this projection lifts by its density, and
+\(2\mathcal U_{r\nu_A}+V=\mathcal U_\delta\) on the support.
+The potential of the polynomial density is continuous everywhere,
+as follows by direct truncation, and the projected measures have
+the same property. In particular the optimizer \(\zeta_0\) supplied
+by Proposition~\ref{hankel:real} satisfies
+\[
+           \|(f_s)_*\zeta_0-r\nu_A\|_{\rm TV}\le5\epsilon.
+\]
+
+We can correct it to a submeasure \(\zeta\le\mu_A\) with projection
+exactly \(r\nu_A\). Put
+\(u=d((f_s)_*\zeta_0)/d\nu_A\). Where \(u>r\) multiply \(\zeta_0\)
+by \(r/u\). Where \(u<r\) add to \(\zeta_0\) the fraction
+\((r-u)/(1-u)\) of \(\mu_A-\zeta_0\), evaluating all fractions at
+\(f_s(p)\). These changes have total variation
+\(\int|u-r|\,d\nu_A\le5\epsilon\).
+For a signed change of density in one argument of \(B_s\), with
+the other density bounded by one, the absolute change is at most
+\(L(s)\) times its total variation, by the marginal bounds. Thus
+in \eqref{hankel:angular} replacing \(\zeta_0\) by \(\zeta\)
+increases the left side by at most \(20L(s)\epsilon\), by expanding
+the three bilinear terms and changing one argument at a time.
+
+\subsection{Removing the singular intercepts}
+
+We claim that for the fixed \(s\), every pair of disjoint Borel
+sets \(S,T\), \(A'=S\cup T\), every rational \(0<r<1\) and
+every \(\delta_0>0\), there exists \(0\le\xi\le\mu_{A'}\) with
+\((f_s)_*\xi=r\nu_{A'}\) and
+\begin{equation}\label{hankel:proportion}
+ \begin{split}
+ B_s(\xi,\mu)+B_s(\xi,\mu_{A'}-\xi)
+ &\le L(s)r\mu(A')\\
+ &\quad+\tfrac12\big[B_s(\mu_S,\mu_S)+B_s(\mu_T,\mu_T)\big]
+           +\delta_0.
+ \end{split}
+\end{equation}
+
+Let \(N\) be a Borel null set carrying the singular part of
+\(\sigma_s\), and let \(E_0=f_s^{-1}(N)\).
+By Proposition~\ref{hankel:ordinary},
+\(B_s(\mu_{E_0},\mu)=0\).
+Choose \(X,Y,C\) in our countable algebra within \(\epsilon\)
+in \(\mu\)-measure of \(S,T,E_0\), respectively. Take
+\[
+ A_+=X\setminus C,\qquad A_-=(Y\setminus X)\setminus C,\qquad
+ D_0=C^c,\qquad A=A_+\cup A_- .
+\]
+Then \(\|\nu_{D_0}^\perp\|\le\mu(E_0\setminus C)\le\epsilon\).
+Also \(B_s(\mu_C,\mu)\le L(s)\epsilon\).
+Apply the preceding construction to this triple, taking
+\(\zeta=0\) if \(\mu(A)=0\), when the required inequality for the
+triple is immediate.
+
+Set \(\zeta'=\zeta+r\mu_{(X\cup Y)\cap C}\).
+Its projection is \(r\nu_{X\cup Y}\).
+Restoring \(C\) to \(D_0\), restoring the removed parts of
+\(X,Y\setminus X\), and replacing \(\zeta\) by \(\zeta'\) costs
+\(O(L(s)\epsilon)\) on the left of \eqref{hankel:angular}.
+Indeed each changed argument is a measure of density bounded by
+one supported on \(C\), so its pairing with any unaltered argument
+is bounded by \(B_s(\mu_C,\mu)\). The right side can only increase
+when the two groups are restored and the mass is replaced by
+\(r\mu(X\cup Y)\).
+
+Finally \(X,Y\setminus X\) differ from \(S,T\) in measure by at
+most \(\epsilon,2\epsilon\), respectively. Restrict \(\zeta'\) to
+\(A'\) and add \(r\mu_{A'\setminus(X\cup Y)}\). This changes the
+measure by \(O(\epsilon)\) in total variation and puts it below
+\(\mu_{A'}\). Its projection is within \(O(\epsilon)\) of \(r\nu_{A'}\)
+in total variation by contraction under pushforward and the set
+estimates. Apply the same fibrewise correction once more, now with
+capacity \(\mu_{A'}\), to obtain the exact projection. All final
+changes to the two sides cost \(O(L(s)\epsilon)\) by the marginal
+bounds. Choosing \(\epsilon\) sufficiently small proves
+\eqref{hankel:proportion}. The sets \(S,T\) here may depend on
+the chosen slope.
+
+\subsection{Localization in the intercept}
+
+Fix a compact interval containing all the horizontal coordinates.
+For measures \(0\le\alpha\le R\) on this interval and \(r\in[0,1]\)
+define
+\[
+ \mathcal C_r(R,\alpha)=
+ \min_{\substack{0\le\xi\le\alpha\\\|\xi\|=r\|\alpha\|}}
+       \big[B(\xi,R)+B(\xi,\alpha-\xi)\big].
+\]
+The minimum exists and is jointly continuous in \(R,\alpha,r\)
+for weak convergence of the measures. Indeed the feasible set is
+weakly compact and the cost is continuous, since the kernel is
+continuous and bounded. For a converging sequence of data, a
+subsequence of minimizers realizing the lower limit has a further
+subsequence converging to a feasible measure. For the reverse
+inequality, fix a minimizer \(\xi\) for the limiting data.
+Partition the interval into small cells \(D\) of
+\(\alpha\)-null relative boundary. On each cell take the fraction
+\(\xi(D)/\alpha(D)\) of the approximating capacity
+\(\alpha_j|_D\), using zero if the denominator vanishes.
+For a fixed partition the cell masses converge to those of \(\xi\).
+Let the mesh tend to zero sufficiently slowly to obtain submeasures
+converging weakly to \(\xi\). Their masses differ from
+\(r_j\|\alpha_j\|\) by \(o(1)\). Remove the excess proportionally
+or add the missing mass from the unused capacity to reach that
+target. This gives the desired upper limit.
+
+Fix \(I_+,I_-\) as in Theorem~\ref{hankel:main} and put
+\(R_\pm(b)=R_b|_{I_\pm}\),
+\(R_A(b)=R_+(b)+R_-(b)\). For a bounded interval \(J_0\) with
+rational endpoints, choose
+\[
+ \begin{split}
+ S&=\{(x,y): x\in I_+,\ f_s(x,y)\in J_0\setminus N\},\\
+ T&=\{(x,y): x\in I_-,\ f_s(x,y)\in J_0\setminus N\},
+ \end{split}
+\]
+where \(N\) is the null set carrying \(\sigma_s^\perp\).
+Then \(\mu(A')=\int_{J_0}\|R_A(b)\|\,db\).
+For the measure \(\xi\) in \eqref{hankel:proportion}, the
+projection identity gives
+\(\|\xi_b\|=r\|R_A(b)\|\) almost everywhere in \(J_0\).
+Use \eqref{hankel:slice-integral} on both sides of
+\eqref{hankel:proportion} and bound the cost of each
+\(\xi_b\) from below by the corresponding minimum.
+Letting \(\delta_0\downarrow0\) gives
+\[
+ \begin{split}
+ \int_{J_0}\mathcal C_r(R_b,R_A(b))\,db
+ \le\int_{J_0}\Big\{L(s)r\|R_A(b)\|
+     +\tfrac12\big[J(R_+(b))+J(R_-(b))\big]\Big\}\,db .
+ \end{split}
+\]
+The integrands are measurable by the continuity just proved and
+the measurability of the slices. They are integrable by
+\(\mathcal C_r(R_b,R_A(b))\le2J(R_b)\),
+\eqref{hankel:slice-integral} and \(\int\|R_b\|\,db\le1\).
+No measurable choice of minimizers is needed.
+
+Differentiation gives the same inequality pointwise almost
+everywhere, simultaneously for all the countably many interval
+pairs and rational \(r\in(0,1)\). Continuity in \(r\) now gives
+every \(r\in[0,1]\). When \(\|R_A(b)\|>0\), take
+\(r=t/\|R_A(b)\|\) and a minimizer. When \(\|R_A(b)\|=0\),
+take the zero measure. This proves \eqref{hankel:cuts} and
+completes the proof of Theorem~\ref{hankel:main}.
+
+If slices supported on a single point are set to zero, both
+\eqref{hankel:jacobian} and \eqref{hankel:cuts} still hold.
+In \eqref{hankel:ordinary-zoom} one must keep the original
+slices.

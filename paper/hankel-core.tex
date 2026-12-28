@@ -1,0 +1,641 @@
+\section{Two Hankel matrices and a common centre}
+\label{hankel:core}
+
+We now use the angular estimates of Theorem~\ref{angles:main}.
+Two families of determinants give complementary information.
+A degree bound for the first family forces all the transformed
+potentials to share a minimum point.
+The other tests the distribution of points along almost every line.
+Both arguments need a lower bound on the modulus of a complex
+determinant. We obtain that bound by a perturbation of rank \(o(n)\).
+
+\subsection{Statement and normalizations}
+
+Write \(P_n=\{p_1,\ldots,p_n\}\), with \(p_j=(x_j,y_j)\), for the
+normalized sets along the sequence under consideration. The index
+\(n\) ranges over their cardinalities. The points lie in a fixed
+closed disk and no three are collinear. Write \(\mathcal D_n\) for
+their set of unoriented directions and \(m=m_n=|\mathcal D_n|\).
+Recall that
+\[
+ \mu_n=\frac1n\sum_j\delta_{p_j}\longrightarrow\mu,\qquad
+ \lambda_n=\frac1n\sum_{D\in\mathcal D_n}\delta_D
+            \longrightarrow\lambda,\qquad
+ c=\lim_n m_n/n\le\frac32 .
+\]
+These are weak limits, with the second limit on the real projective
+line. Write \(K=\operatorname{supp}\mu\). We use the uniform estimate
+\begin{equation}\label{hankel:power}
+ \#(P_n\cap\overline B(p,r))\le \max(1,Cnr^\alpha)
+ \qquad(p\in\mathbb R^2,\ r>0)
+\end{equation}
+for fixed \(C,\alpha>0\). In particular \(\mu(B(p,r))\le Cr^\alpha\).
+The measure \(\mu\) gives zero mass to Borel sets of
+\(\sigma\)-finite one-dimensional Hausdorff measure, including
+all lines. This follows already from zero upper linear density
+at \(\mu\)-almost every point. Indeed for a set \(E\) of finite
+length and fixed \(\epsilon>0\), restrict to the points of \(E\)
+where \(\mu(B(p,r))\le\epsilon r\) for all \(0<r<1/j\).
+Cover these points by such balls with the sum of radii at most
+\(2\mathcal H^1(E)+1\), using fine covers in the definition of
+Hausdorff measure and choosing centres in the restricted set.
+Let \(j\to\infty\) and then \(\epsilon\downarrow0\).
+
+For \(p\in K\) write
+\(\nu_p\) for the law of the direction of \(p-q\), with \(q\) of
+law \(\mu\). We have \(\nu_p\le\lambda\) for every \(p\in K\).
+For two independent points of law \(\mu\), the direction law
+\(\Lambda=\int\nu_p\,d\mu(p)\) is absolutely continuous with
+respect to \(d\theta\), and the conditional law of the second
+point given the first and their direction is almost surely atomless.
+
+In particular \(\nu_p\ll d\theta\) even for a specified \(p\in K\).
+Indeed, write \(\lambda=\lambda_{\rm ac}+\lambda_{\rm sing}\)
+relative to \(d\theta\). A fixed null set carrying
+\(\lambda_{\rm sing}\) has \(\Lambda\)-mass zero, so
+\(\nu_p\le\lambda_{\rm ac}\) for \(\mu\)-almost every \(p\).
+The map \(p\mapsto\nu_p\) is weakly continuous by dominated
+convergence, since \(\mu\) has no atoms. The domination extends
+to every \(p\in K\).
+
+For \(v\in\mathbb C\) put
+\[
+ f_v(x,y)=y-vx,\qquad h_D(v)=f_v(u_D),\qquad
+ V_\omega(v)=\int\log|h_D(v)|\,d\omega(D),
+\]
+where \(u_D\) is either unit vector along \(D\) and \(\omega\) is a
+finite direction measure. For \(v\notin\mathbb R\), \(f_v\) is a
+real linear isomorphism onto \(\mathbb C\). Write
+\[
+ U_v(p)=\int\log|f_v(p-q)|\,d\mu(q).
+\]
+On the real slope chart write \(L(s)=d\lambda_{\rm ac}/ds\), using
+the pushforward of the nonvertical part of \(\lambda\) by the slope
+coordinate. Let
+\[
+ (f_s)_*\mu=\sigma_s=H_s(b)\,db+\sigma_s^\perp .
+\]
+Under the change of coordinates \(p\mapsto(x,b)=(x,y-sx)\),
+disintegrate \(\mu\) as \(\eta_{s,b}(dx)\,\sigma_s(db)\), with
+conditional probabilities \(\eta_{s,b}\). Our slices are the finite
+measures \(R_{s,b}=H_s(b)\eta_{s,b}\) on the \(x\)-axis. A slice of
+mass zero is taken to be zero even if the conditional probability
+is unspecified. For finite measures on a bounded interval write
+\[
+ B(R,Q)=\iint|x-y|\,dR(x)dQ(y),\qquad J(R)=B(R,R).
+\]
+For a positive measure \(R\), \(\|R\|\) denotes its total mass.
+
+\begin{theorem}\label{hankel:main}
+Under these hypotheses \(c=3/2\), and there are \(p_0\in K\) and
+\(C_0\in\mathbb R\) such that
+\begin{equation}\label{hankel:center}
+ \lambda=\tfrac32\nu_{p_0},\qquad
+ 3U_v(p_0)=3\min_{p\in\mathbb R^2}U_v(p)=2V_\lambda(v)-C_0
+ \quad (v\notin\mathbb R).
+\end{equation}
+For almost every real slope \(s\) and Lebesgue-almost every
+intercept \(b\), the following conclusion holds simultaneously for
+all pairs of disjoint bounded intervals \(I_+,I_-\) with rational
+endpoints. Set \(R=R_{s,b}\), \(R_\pm=R|_{I_\pm}\) and
+\(R_A=R_++R_-\). For every \(0\le t\le\|R_A\|\) there exists a measure
+\(0\le\xi\le R_A\) of mass \(t\) with
+\begin{equation}\label{hankel:cuts}
+ B(\xi,R)+B(\xi,R_A-\xi)
+ \le L(s)t+\tfrac12\big[J(R_+)+J(R_-)\big].
+\end{equation}
+One interval may be empty.
+\end{theorem}
+
+For \eqref{hankel:center} we use the hypotheses up to the
+vanishing of mass on sets of \(\sigma\)-finite length. The
+conditional measures of pairs enter only in the proof of
+\eqref{hankel:cuts}, which uses the angular hypotheses but
+requires only \(c<\infty\) in place of \(c\le3/2\).
+It applies independently of \eqref{hankel:center}. In particular, the exceptional set in
+\eqref{hankel:cuts} may contain all the lines through \(p_0\).
+The later passage to such lines in Theorem~\ref{trace:main}
+will use both conclusions.
+
+\subsection{Cancellation at a finite slope}
+
+For a subset \(A\) of the plane write \(\mu_A=\mu|_A\) and
+\(\mathcal A_n=\{j:p_j\in A\}\). All subsets used to form finite
+matrices will be Borel sets with \(\mu\)-null boundary. Thus the
+restricted empirical measures converge to the corresponding
+restrictions of \(\mu\). Suppress \(v\) in the notation
+\[
+ z_j=f_v(p_j),\qquad G=\prod_{D\in\mathcal D_n}h_D(v),\qquad
+ L_j^A=\prod_{\substack{k\in\mathcal A_n\\k\ne j}}(z_j-z_k),
+ \qquad L_j=L_j^{\mathbb R^2}.
+\]
+Fix \(0<\beta<\mu(A)\) and positive integers \(\ell=\ell_n\)
+with \(\ell/n\to\beta\). For all sufficiently large \(n\) there are
+at least \(\ell\) available columns. We consider
+\begin{equation}\label{hankel:matrix}
+ \mathcal H_n(v)_{ab}=\sum_{j\in\mathcal A_n} a_j(v)z_j^{a+b},
+                  \qquad 0\le a,b<\ell.
+\end{equation}
+
+\paragraph{Cubic denominator.}
+Take \(A=\mathbb R^2\) and \(a_j=G^2/L_j^3\). At a finite slope
+\(d\) of the configuration, each point has at most one partner,
+since no three points are collinear. For a paired \(i,j\), the only
+vanishing factor of \(L_i\) is \(z_i-z_j\), which has a simple zero.
+The remaining product agrees with the corresponding product for
+\(j\) at \(d\). Thus \(L_i'(d)=-L_j'(d)\ne0\), and since
+\(z_i(d)=z_j(d)\) the two possible simple residues in
+\(\sum_j a_jz_j^k\) cancel. There are no other finite poles.
+
+Set \(r_n=3(n-1)-2m\). The resulting moment is a polynomial of
+degree at most \(k-r_n\), with a negative bound meaning that the
+moment vanishes identically. Indeed, in the other chart use
+\(\widetilde f_w(x,y)=wy-x\) and the moment \(\widetilde M_k(w)\)
+defined by this projection. The same cancellation applies at
+\(w=0\), including any vertical pairs. For \(v\ne0\),
+\[
+                 \sum_j a_j z_j^k=v^{\,k-r_n}\widetilde M_k(1/v),
+\]
+which gives the bound at infinity.
+
+\paragraph{Signed denominator.}
+Let \(A_+,A_-\) be disjoint, let \(A=A_+\cup A_-\), and choose
+a further set \(D_0\supseteq A\). The freedom to omit points from
+\(D_0\) will be used at singular intercepts. Fix a bounded open
+disk of parameters \(v\) centred at zero. Let \(P\) be holomorphic
+on a disk about zero containing all the projected sample points
+for parameters in the closed parameter disk, with a positive margin,
+and assume \(P(\bar z)=\overline{P(z)}\). Put
+\begin{equation}\label{hankel:signed}
+ a_j=\sigma_j\frac{G}{L_j^{D_0}L_j^A}\exp(nP(z_j)),\qquad
+ \sigma_j=\begin{cases}1&p_j\in A_+,\\-1&p_j\in A_-.\end{cases}
+\end{equation}
+The factor \(G\) cancels the only possible denominator zero from a
+pair with just one endpoint in \(A\). For a pair inside \(A\), the
+derivatives of both denominator products change sign on exchanging
+the endpoints. The residue of the pair in \eqref{hankel:matrix}
+is therefore a scalar multiple of
+\[
+  (\sigma_i+\sigma_j)\,(1,z_i(d),\ldots,z_i(d)^{\ell-1})^{\top}
+                    (1,z_i(d),\ldots,z_i(d)^{\ell-1}).
+\]
+The two signs cancel for opposite groups. Denote by \(k_D\) the
+number of unordered pairs of direction \(D\) with both endpoints in
+one of the two groups. The residue matrix at the slope of \(D\)
+has rank at most \(k_D\). In the expansion by columns of a
+determinant, every term with more than \(k_D\) residue columns
+vanishes. Thus, for every constant matrix \(Z\) of size \(\ell\),
+\begin{equation}\label{hankel:poles}
+ T_n(v)\det(\mathcal H_n(v)+Z),\qquad
+             T_n(v)=\prod_{D\in\mathcal D_n}h_D(v)^{k_D},
+\end{equation}
+extends holomorphically over the parameter disk. Moreover
+\begin{equation}\label{hankel:kappa}
+ \frac1{n^2}\sum_D k_D\delta_D \longrightarrow
+ \kappa=\frac12\operatorname{dir}_*
+   \big(\mu_{A_+}\otimes\mu_{A_+}+\mu_{A_-}\otimes\mu_{A_-}\big),
+\end{equation}
+where \(\operatorname{dir}(p,q)\) denotes the direction of \(p-q\).
+The factor \(1/2\) counts unordered pairs. The direction map is
+continuous off the diagonal, which is null for the limiting
+product measures.
+
+\subsection{Level sets of the logarithmic potential}
+
+We use the sign convention
+\[
+ \mathcal U_\rho(z)=\int\log|z-w|\,d\rho(w).
+\]
+Here and below \(\log 0=-\infty\) for a positive measure. All
+potentials involving signed measures will be absolutely convergent
+at the points where they are used, or defined almost everywhere
+under the integral in question.
+
+\begin{lemma}\label{hankel:levels}
+Let \(\rho\) be a compactly supported finite positive measure on
+\(\mathbb C\) with continuous finite potential, giving zero mass
+to every Borel set of \(\sigma\)-finite one-dimensional Hausdorff
+measure. If \(P\) is holomorphic near \(\operatorname{supp}\rho\),
+then for every real \(l\),
+\[
+      \rho\{z\in\operatorname{supp}\rho:\mathcal U_\rho(z)-\Re P(z)=l\}=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. There exist \(a\in\mathbb C\), \(r>0\) and a
+compact subset \(E\) of this level set inside \(\overline B(a,r)\)
+such that \(\rho(E)>0\) and \(P\) is holomorphic on a neighbourhood
+of \(\overline B(a,4r)\). Indeed one may first take a countable
+cover by such smaller disks and then use inner regularity.
+
+Choose a probability \(\omega\) on \(E\) maximizing
+\(\int\mathcal U_\omega\,d\omega\), and call the maximum \(e\).
+Existence follows from weak compactness. The energy is upper
+semicontinuous as the decreasing limit of the continuous energies
+with kernel \(\log\max(h,|z-w|)\), \(h\downarrow0\). The normalized
+restriction of \(\rho\) to \(E\) has finite energy, so \(e\) is
+finite and \(\omega\) has no atoms.
+
+For any probability \(\alpha\) of finite energy on \(E\) we have
+\(\int\mathcal U_\omega\,d\alpha\le e\). If this integral exceeded
+\(e\), it would be finite, and the energy of
+\((1-t)\omega+t\alpha\) would have positive derivative at \(t=0\).
+Taking as competitors normalized restrictions to subsets where
+\(\mathcal U_\omega>e\) shows that \(\mathcal U_\omega\le e\)
+almost everywhere for both \(\omega\) and \(\rho|_E\).
+The restriction argument is valid since the positive part of the
+kernel is bounded on compact sets. The average under \(\omega\)
+is \(e\), so there is equality \(\omega\)-almost everywhere.
+By upper semicontinuity, \(\mathcal U_\omega\ge e\) everywhere on
+\(\operatorname{supp}\omega\).
+
+This lower bound holds on the entire plane. To check the boundary
+values from outside the support, let \(z\) approach a support point
+\(z_0\) and take a nearest support point \(z'\) to \(z\). For every
+\(w\in\operatorname{supp}\omega\),
+\(|z'-w|\le2|z-w|\). The positive part of
+\(\log|z'-w|-\log|z-w|\) is bounded by \(\log 2\) and tends to zero
+for \(w\ne z_0\). Dominated convergence gives
+\(\liminf_{z\to z_0}\mathcal U_\omega(z)\ge e\). The minimum principle off the support and growth
+at infinity now give the assertion. In particular
+\(\mathcal U_\omega\) is finite everywhere, and equals \(e\)
+also \(\rho|_E\)-almost everywhere.
+
+Put \(g=\mathcal U_\omega-e\) and
+\(w=\mathcal U_\rho-\Re P-l\). On \(\partial B(a,4r)\) we have
+\(g\ge\log(3r)-\log(2r)>0\), since \(e\le\log(2r)\). Hence
+\(w\le Cg\) there for some \(C>0\). In the disk off \(E\),
+\(w-Cg\) is subharmonic. Its upper boundary limits at \(E\) are
+nonpositive by continuity of \(w\) and nonnegativity of \(g\).
+The maximum principle gives \(w\le Cg\) on the disk.
+
+For \(\rho|_E\)-almost every \(z\) both functions vanish at \(z\).
+Averaging on sufficiently small circles about \(z\), we get
+\[
+       \int_0^t \rho(B(z,h))\,\frac{dh}{h}
+       \le C\int_0^t \omega(B(z,h))\,\frac{dh}{h}.
+\]
+Indeed the circular average of \(\log|\cdot-u|\) is
+\(\log\max(t,|z-u|)\). This follows by factoring out the larger
+radius and using the mean value property, with the equality case
+obtained by a limit using the integrable logarithmic singularity.
+Subtract the central value and use Tonelli's theorem.
+If a Borel \(N\subseteq E\) satisfies \(\omega(N)=0\) and
+\(\rho(N)>0\), differentiation of \(\omega\) relative to
+\(\rho\) gives \(\omega(B(z,h))/\rho(B(z,h))\to0\)
+at \(\rho\)-almost every \(z\in N\). Choose such a support point
+where the displayed comparison holds. For every sufficiently small
+\(t>0\) its right side is at most half its left side, by taking
+the ratio below \(1/(2C)\) for all \(0<h<t\). The left side is
+strictly positive and finite by the circular mean formula.
+Thus \(\rho|_E\ll\omega\). The length conclusion of
+Theorem~\ref{potential:length} applies to \(\omega\) by the lower
+bound and equality just proved. It contradicts \(\rho(E)>0\).
+\end{proof}
+
+\subsection{Logarithmic energy and selection of columns}
+
+For planar measures write
+\[
+ I_v(\xi,\chi)=\iint\log|f_v(p-q)|\,d\xi(p)d\chi(q).
+\]
+We record the sign of this form on differences of equal mass.
+For a compactly supported real signed measure \(\Delta\) in the
+complex plane, of total mass zero, suppose \(\log|z-w|\) is
+absolutely integrable for \(|\Delta|\otimes|\Delta|\). Then
+\begin{equation}\label{hankel:negative}
+ \iint\log|z-w|\,d\Delta(z)d\Delta(w)\le0
+   \quad\text{with equality only for }\Delta=0 .
+\end{equation}
+To see this, put
+\[
+ a(z)=\frac{(1,|z|^2,\Re z,\Re z,\Im z,\Im z)}{1+|z|^2},
+ \qquad C(z,w)=a(z)\cdot a(w)
+        =1-\frac{|z-w|^2}{(1+|z|^2)(1+|w|^2)} .
+\]
+Since the numerator of \(C\) over the same denominator is
+\(|1+z\bar w|^2\), we have \(0\le C\le1\). Expand
+\(-\log(1-C)=\sum_{k\ge1} C^k/k\) off the diagonal. The sum is
+integrable in absolute value against the product of total
+variations. Upon integrating against \(\Delta\otimes\Delta\),
+the terms depending on just one variable vanish. We obtain
+\[
+ -2\iint\log|z-w|\,d\Delta(z)d\Delta(w)
+ =\sum_{k\ge1}\frac1k\left\|\int a(z)^{\otimes k}\,d\Delta(z)\right\|^2.
+\]
+If all these moments vanish, the same holds for every polynomial
+in the six coordinates, including constants. These coordinates
+separate points, so Stone--Weierstrass proves \eqref{hankel:negative}.
+
+Use the parameters
+\[
+ (d_0,\tau,P)=
+ \begin{cases}
+  (2,3\mu,0)&\text{for the cubic denominator},\\
+  (1,\mu_{D_0}+\mu_A,P)&\text{for the signed denominator}.
+ \end{cases}
+\]
+In both cases \(2\mu_A\le\tau\le3\mu\). For nonreal \(v\) in the
+domain of the chosen family, set
+\begin{align}
+ \Phi_v(\zeta)&=I_v(\zeta,\zeta)-I_v(\zeta,\tau)
+                         +\int\Re P(f_v(p))\,d\zeta(p),\notag\\
+ H(v)&=\max_{\substack{0\le\zeta\le\mu_A\\\|\zeta\|=\beta}}
+                    \Phi_v(\zeta),\qquad
+ E(v)=d_0\beta V_\lambda(v)+H(v).
+ \label{hankel:optimum}
+\end{align}
+The feasible set is weakly compact and nonempty. The power bound
+gives continuity of the functional by truncating the logarithm.
+The projection is injective here, so \eqref{hankel:negative} gives
+strict concavity and a unique maximizing measure.
+
+We need a uniform version of the truncation assertion. For any
+sequence \(v_n\to v\notin\mathbb R\), both \(f_{v_n}\) and its
+inverse have bounded operator norms for large \(n\). Estimate
+\eqref{hankel:power} implies
+\begin{equation}\label{hankel:tail}
+ \frac1n\sum_{k\ne j}\log^+\frac{r}{|p_j-p_k|}
+ \le\frac{C r^\alpha}{\alpha}.
+\end{equation}
+Integrate the number of other points within distance \(u\)
+against \(du/(nu)\) from zero to \(r\). The same estimate holds
+for \(\mu\) at any point. It holds also for all submeasures and,
+up to a constant, after the projections \(f_{v_n}\).
+Consequently, if \(S_n\) is any sequence of index sets with
+\(n^{-1}\sum_{k\in S_n}\delta_{p_k}\to\xi\), then
+\begin{equation}\label{hankel:uniform}
+ \frac1n\sum_{\substack{k\in S_n\\k\ne j}}
+ \log|f_{v_n}(p_j-p_k)|
+    =\mathcal U_{(f_v)_*\xi}(f_v(p_j))+o(1)
+\end{equation}
+uniformly in the sample index \(j\).
+For a fixed truncation radius the kernels are jointly continuous on
+a compact set, so weak convergence is uniform in the observation
+point by a finite net. Restoring a diagonal term at that radius
+costs \(O_r(1/n)\), and \eqref{hankel:tail} then permits removal of
+the truncation. Even omitting one additional nondiagonal term
+changes the normalized sum by \(o(1)\), since distinct points are
+separated by at least \((2/(Cn))^{1/\alpha}\).
+The same argument applies to double sums with their diagonal omitted.
+This also proves joint continuity in \eqref{hankel:optimum} locally
+off the real axis, and continuity of the maxima there.
+
+With \(z_j=f_{v_n}(p_j)\), let \(Y\) have columns
+\[
+             |a_j(v_n)|^{1/2}(1,z_j,\ldots,z_j^{\ell-1})^{\top},
+               \qquad j\in\mathcal A_n .
+\]
+Select a set \(I\) of \(\ell\) columns maximizing
+\begin{equation}\label{hankel:vandermonde}
+ D(I)=|\det Y_I|^2
+   =\prod_{i\in I}|a_i(v_n)|\prod_{\substack{i<j\\i,j\in I}}|z_i-z_j|^2.
+\end{equation}
+Each such square matrix is invertible. Let \(J_0=\mathcal A_n\setminus I\)
+and \(X=Y_I^{-1}Y_{J_0}\). Replacing one column, we get
+\begin{equation}\label{hankel:exchange}
+ |X_{ij}|=
+ \left|\frac{a_j(v_n)}{a_i(v_n)}\right|^{1/2}
+ \prod_{k\in I\setminus\{i\}}
+       \left|\frac{z_j-z_k}{z_i-z_k}\right|\le1
+       \qquad(i\in I,\ j\in J_0).
+\end{equation}
+
+Along a subsequence let \(n^{-1}\sum_{i\in I}\delta_{p_i}\to\zeta\).
+Then \(0\le\zeta\le\mu_A\), \(\|\zeta\|=\beta\), and the
+complementary limit is \(\mu_A-\zeta\). Define
+\[
+ \rho=(f_v)_*(\tau-2\zeta),\qquad
+ W(p)=\mathcal U_\rho(f_v(p))-\Re P(f_v(p)).
+\]
+For the weights we have, uniformly over \(j\in\mathcal A_n\),
+\[
+ \frac1n\log|a_j(v_n)|=
+ d_0 V_\lambda(v)-\mathcal U_{(f_v)_*\tau}(f_v(p_j))
+                 +\Re P(f_v(p_j))+o(1).
+\]
+Indeed the direction factor converges by weak convergence, and the
+remaining logarithms are covered by \eqref{hankel:uniform}. Substitution
+in \eqref{hankel:vandermonde} and \eqref{hankel:exchange} gives
+\begin{align}
+ n^{-2}\log D(I)&\longrightarrow
+                     d_0\beta V_\lambda(v)+\Phi_v(\zeta),\notag\\
+ n^{-1}\log |X_{ij}|&=\tfrac12\big(W(p_i)-W(p_j)\big)+o(1)
+                  \quad\text{uniformly in }i,j.
+ \label{hankel:exchange-limit}
+\end{align}
+A point of either limiting support can be approximated by points
+of the corresponding index set on this subsequence. Since
+\(|X_{ij}|\le1\), continuity of \(W\) therefore gives
+\begin{equation}\label{hankel:separation}
+       \max_{\operatorname{supp}\zeta} W
+       =l\le \min_{\operatorname{supp}(\mu_A-\zeta)} W .
+\end{equation}
+Both supports are nonempty because \(0<\beta<\mu(A)\).
+For any feasible \(\xi\), the positive part of \(\xi-\zeta\)
+is bounded by \(\mu_A-\zeta\), and the negative part by \(\zeta\).
+Consequently
+\[
+ \Phi_v(\xi)-\Phi_v(\zeta)
+ =\int(l-W)\,d(\xi-\zeta)+I_v(\xi-\zeta,\xi-\zeta)\le0
+\]
+by \eqref{hankel:separation} and \eqref{hankel:negative}.
+Thus every subsequential limit of the selected empirical measures
+is the same unique maximizer \(\zeta\). By compactness they converge
+to \(\zeta\) along the full sequence, independently of the choices
+of maximizing subsets. Both limits in \eqref{hankel:exchange-limit}
+therefore hold on that sequence, the first with value \(E(v)\).
+
+There is no residual mass at the threshold. Indeed \(\rho\) has
+continuous finite potential by the power bound. Since \(f_v\)
+is bi-Lipschitz and \(\rho\le3(f_v)_*\mu\), the measure \(\rho\)
+gives zero mass to sets of \(\sigma\)-finite length.
+Lemma~\ref{hankel:levels}, together with
+\(2(f_v)_*(\mu_A-\zeta)\le\rho\), gives
+\begin{equation}\label{hankel:strict}
+                  (\mu_A-\zeta)\{W\le l\}=0 .
+\end{equation}
+In particular \(\zeta\) is the restriction of \(\mu_A\) to
+\(\{W\le l\}\).
+
+\subsection{Small rank perturbations}
+
+\begin{proposition}\label{hankel:perturb}
+For any fixed nonreal \(v_*\) in the domain of the chosen family,
+there exist constant complex matrices \(Z_n\) of rank \(o(n)\) with
+entries bounded by \(\exp(C_* n)\), for a fixed \(C_*\), such that
+\begin{equation}\label{hankel:witness}
+ n^{-2}\log|\det(\mathcal H_n(v_*)+Z_n)|\longrightarrow E(v_*).
+\end{equation}
+For every sequence of matrices with these rank and size bounds,
+and every \(v_n\to v\notin\mathbb R\) in the domain,
+\begin{equation}\label{hankel:ceiling}
+ \limsup_n n^{-2}\log|\det(\mathcal H_n(v_n)+Z_n)|\le E(v).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the matrices from \eqref{hankel:vandermonde} at the parameter
+in question. With \(\Theta_I,\Theta_{J_0}\) the diagonal matrices
+of phases \(a_j/|a_j|\), we have
+\[
+  \mathcal H_n=Y_I(\Theta_I+X\Theta_{J_0}X^{\top})Y_I^{\top}.
+\]
+The ordinary transpose here preserves the powers \(z_j^{a+b}\).
+Both \(Y_I\) and \(Y_I^{-1}\) have entries of modulus at most
+\(\exp(C_1 n)\) locally uniformly off the real axis. For \(Y_I\)
+use boundedness of \(z_j\) and the estimate for the logarithms of
+the weights. For the inverse use the coefficients of the Lagrange
+polynomials
+\[
+ \prod_{k\in I\setminus\{i\}}\frac{z-z_k}{z_i-z_k}
+\]
+and the inverse column weights. The sum of the absolute values of
+the numerator coefficients is at most \(\prod_k(1+|z_k|)\),
+while the denominator has modulus at least \(\exp(-C_2 n)\) by
+\eqref{hankel:tail}.
+
+For the upper bound let \(r=\operatorname{rank}Z_n\).
+In the displayed factorization the inner matrix changes by
+\(Y_I^{-1}Z_nY_I^{-\top}\), of rank \(r\) and with entries
+bounded by \(\exp(C_3n)\). The unperturbed inner matrix has
+entries bounded by \(n+1\), by \eqref{hankel:exchange}. Expanding
+in columns, every term using more than \(r\) perturbed columns
+vanishes. Hence the determinant in modulus is at most
+\[
+         D(I)\,2^\ell\ell!\,(n+1)^\ell \exp(C_3nr)
+               =D(I)\exp(o(n^2)).
+\]
+This proves \eqref{hankel:ceiling}.
+
+For the lower bound work at \(v_*\). For \(\delta>0\) mark the
+rows with \(W(p_i)\ge l+\delta\) and the columns with
+\(W(p_j)\le l+2\delta\). By weak convergence and
+\eqref{hankel:separation} the number of marked rows is \(o(n)\).
+The upper limit of the number of marked columns divided by \(n\)
+is at most \((\mu_A-\zeta)\{W\le l+2\delta\}\), which tends to
+zero as \(\delta\downarrow0\) by \eqref{hankel:strict}.
+The unmarked entries have modulus at most \(\exp(-\delta n/4)\)
+for all large \(n\) by \eqref{hankel:exchange-limit}. Thus a
+diagonal choice of \(\delta\downarrow0\) gives a matrix \(X_0\)
+by zeroing \(o(n)\) rows and columns in total, with every remaining
+entry of modulus at most \(n^{-2}\).
+
+Replace \(X\) by \(X_0\) in the factorization of \(\mathcal H_n\).
+The resulting change \(Z_n\) has rank at most twice the rank of
+\(X-X_0\), by expanding the difference of the two products in
+two terms. Its entry bound follows from that for \(Y_I\) and
+\(|X_{ij}|\le1\). Each entry of \(X_0\Theta_{J_0}X_0^{\top}\)
+has modulus at most \(n^{-3}\). After factoring out \(\Theta_I\),
+the determinant of the inner matrix differs from \(1\) by at most
+\(\sum_{k=1}^{\ell}\binom{\ell}{k}k!\,n^{-3k}=o(1)\).
+This gives a lower bound \(D(I)/2\) for all large \(n\), proving
+\eqref{hankel:witness}.
+\end{proof}
+
+The lower bound is required only at a chosen comparison point.
+In applying complex function theory we keep the matrix chosen
+there fixed as the parameter varies.
+
+\subsection{The cubic denominator and the common centre}
+
+Take the cubic family and write \(E_\beta\) for the function in
+\eqref{hankel:optimum}. By \eqref{hankel:witness}, at any fixed
+nonreal parameter the perturbed matrix is eventually invertible.
+If \(r_n>2\ell-2\), every entry of the unperturbed matrix vanishes
+by the moment degree bound. The perturbation alone has rank
+less than \(\ell\) for large \(n\). Hence
+\(\limsup_n r_n/n\le2\beta\) for each \(\beta>0\) less than one.
+Letting \(\beta\downarrow0\) gives \(c\ge3/2\), so \(c=3/2\)
+and \(r_n=o(n)\).
+
+For any constant perturbation the determinant is a polynomial of
+degree at most
+\[
+       d_n=\ell(\ell-1)+\ell\max(-r_n,0)
+                      =(\beta^2+o(1))n^2 .
+\]
+Indeed in each term the entries coming from the original matrix
+have distinct row indices and distinct column indices. Their
+combined index sum is at most \(\ell(\ell-1)\).
+
+For a nonreal \(v\) use \eqref{hankel:witness} at \(v\). On the
+disk \(\mathcal B=\{|w-\mathrm i|\le r\}\), \(0<r<1\),
+\eqref{hankel:ceiling} bounds the upper limit of the maximal
+normalized log modulus by \(\max_{\mathcal B}E_\beta\), by taking
+a convergent subsequence of maximizing parameters.
+Every polynomial \(Q\) of degree at most \(d_n\) satisfies
+\[
+ |Q(v)|\le \max_{\mathcal B}|Q|
+                   \max(1,|v-\mathrm i|/r)^{d_n},
+\]
+by the maximum principle applied to
+\(w^{d_n}Q(\mathrm i+r/w)\) in the unit disk. Thus
+\begin{equation}\label{hankel:small-beta}
+ E_\beta(v)\le\max_{\mathcal B}E_\beta+
+                       \beta^2\log^+(|v-\mathrm i|/r).
+\end{equation}
+
+Locally uniformly off the real axis,
+\[
+ \frac{E_\beta(v)}{\beta}\longrightarrow
+        F(v)=2V_\lambda(v)-3\min_{p\in K}U_v(p)
+                        \qquad(\beta\downarrow0).
+\]
+Indeed, for \(\zeta\le\mu\) of mass \(\beta\), truncating at radius
+\(t\) as in \eqref{hankel:tail} gives
+\(|I_v(\zeta,\zeta)|\le C_t\beta^2+C'\beta t^\alpha\).
+This is \(o(\beta)\) uniformly on compact parameter sets. For the
+linear term, the average of \(U_v\) is bounded below by its
+minimum. To approximate that minimum, take a submeasure of mass
+\(\beta\) in a small ball centred at a minimizing point. For each
+fixed radius the masses of these balls are bounded away from zero
+uniformly over the centres in \(K\), by compactness and the
+definition of support. Joint continuity gives the uniform claim.
+Divide \eqref{hankel:small-beta} by \(\beta\), let \(\beta\downarrow0\),
+then \(r\downarrow0\). We obtain \(F(v)\le F(\mathrm i)\).
+
+Choose \(p_0\in K\) minimizing \(U_{\mathrm i}\). For every
+\(p\in K\) we have
+\[
+                   U_v(p)=U_{\mathrm i}(p)+V_{\nu_p}(v)
+\]
+by factoring out the Euclidean length of \(p-q\). In particular
+\(2V_\lambda(v)-3U_v(p_0)\) is harmonic in the upper half-plane.
+It is bounded above by \(F(v)\le F(\mathrm i)\) and attains that
+value at \(\mathrm i\). It is therefore constant, and conjugation
+gives the same identity in the lower half-plane. This proves both
+minimality on \(K\) and \(2V_\lambda=3V_{\nu_{p_0}}\).
+
+For completeness, these potentials determine the direction
+measures including the vertical direction. Write
+\(u_D=(\cos\theta,\sin\theta)\), \(d=e^{2\mathrm i\theta}\), and
+\(v=\mathrm i(1+w)/(1-w)\) for \(|w|<1\). Then
+\[
+            |h_D(v)|=\frac{|1+w\bar d|}{|1-w|}.
+\]
+The signed measure \(2\lambda-3\nu_{p_0}\) has total mass zero.
+Thus the integral of the holomorphic function
+\(\log(1+w\bar d)\) against that measure has zero real part and
+vanishes at \(w=0\). Its power series gives all nonconstant
+moments in \(\bar d\) equal to zero. Conjugation and uniform
+approximation by trigonometric polynomials now give
+\(2\lambda=3\nu_{p_0}\).
+
+Finally, in the \(f_v\) coordinate the continuous potential is
+harmonic off \(f_v(K)\) and tends to infinity at infinity.
+The minimum principle gives the same global minimum as on \(K\).
+This proves \eqref{hankel:center}, with \(C_0=F(\mathrm i)\).
+Invoking now the angular hypotheses gives
+\(\lambda\ll d\theta\). In fact \(\lambda\) and \(\Lambda\)
+have the same null sets. One domination follows from
+\(\nu_p\le\lambda\), and for the other apply the preceding weak
+continuity argument to the absolutely continuous part of \(\lambda\)
+relative to \(\Lambda\) to see that it dominates \(\nu_{p_0}\).
+
+The minimum statement applies to every invertible real linear
+change of coordinates,
+since any such map into \(\mathbb C\) is a nonzero complex multiple
+of some \(f_v\) with \(v\) nonreal. The multiple merely adds a
+constant to the logarithmic potential.

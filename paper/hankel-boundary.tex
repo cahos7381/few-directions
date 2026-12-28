@@ -1,0 +1,345 @@
+\section{The signed determinants at a real slope}
+\label{hankel:boundary}
+
+We turn to the second conclusion of Theorem~\ref{hankel:main}.
+Keep the signed data \(A_+,A_-,A,D_0,\beta,P\) fixed for now.
+Write \(\tau=\mu_{D_0}+\mu_A\), \(\chi=\beta\lambda+\kappa\),
+with \(\kappa\) from \eqref{hankel:kappa}, and put
+\begin{equation}\label{hankel:augmented}
+            \mathcal E(v)=H(v)+V_\chi(v).
+\end{equation}
+By \eqref{hankel:optimum}, \(\mathcal E=E+V_\kappa\). This is the
+exponent of the holomorphic functions \eqref{hankel:poles} at
+nonreal parameters. We shall use a circular mean inequality to
+control the loss in the maximum \(H\) when the parameter leaves
+the real axis.
+
+\subsection{Real projections and vertical increments}
+
+For a finite positive direction measure \(\omega\) the function
+\(V_\omega(s)\) is locally integrable on the real line and finite
+almost everywhere. In fact a finite slope \(d\) contributes the
+kernel
+\[
+         \log |s-d|-\tfrac12\log(1+d^2).
+\]
+On any bounded interval of \(s\) the integrals of its absolute
+value are bounded uniformly in \(d\), by translation for bounded
+\(d\) and cancellation of the logarithms for large \(|d|\).
+The vertical direction contributes zero. In convolution formulas
+\(\omega\) denotes its finite-slope part in this coordinate.
+For \(h>0\) let
+\[
+ k_h(u)=\frac{1}{2\pi h}\log\left(1+\frac{h^2}{u^2}\right),
+       \qquad j_h(u)=\frac{1}{2h}\mathbf 1_{[-h,h]}(u).
+\]
+We may set \(k_h(0)=+\infty\). Direct integration gives
+\[
+ k_h(u)=\int_0^\infty \frac{2}{\pi(1+t^2)}\,j_{ht}(u)\,dt.
+\]
+Thus \(k_h\) has integral one. For almost every \(s\),
+\begin{equation}\label{hankel:ray}
+ \frac{V_\omega(s+\mathrm ih)-V_\omega(s)}{\pi h}
+      =(k_h*\omega)(s)\longrightarrow
+                   \frac{d\omega_{\rm ac}}{ds}(s).
+\end{equation}
+Indeed at a point of finite symmetric derivative the interval
+averages are bounded over all positive radii, and dominated
+convergence applies to the mixture. We may impose the resulting
+full measure conditions simultaneously for countably many
+measures.
+
+At every \(s\) with \(V_\lambda(s)\) finite, the logarithmic
+kernel on the projected measure \(\sigma_s\) has a uniformly
+integrable negative tail. For \(p\in K\),
+\begin{align*}
+ \int \log^+\frac{r}{|f_s(p-q)|}\,d\mu(q)
+ &\le \int \log^+\frac{\sqrt r}{|p-q|}\,d\mu(q)
+       +\int \log^+\frac{\sqrt r}{|h_D(s)|}\,d\lambda(D).
+\end{align*}
+This uses the length factorization and \(\nu_p\le\lambda\).
+The first term tends uniformly to zero by the power bound and
+the second tends to zero by integrability. For a real observation
+point outside \(f_s(K)\), take a nearest point of this compact set.
+Distances from that point to the support are at most twice the
+original distances. Thus doubling the cutoff suffices. The same
+argument applies to all submeasures of a fixed multiple of
+\(\sigma_s\).
+
+It follows that the projected potentials are continuous and
+\eqref{hankel:optimum} defines \(H(s)\) also at these real
+parameters. The functional is weakly continuous on the feasible
+set by truncation. Strict negativity in \eqref{hankel:negative}
+gives uniqueness of the projected optimizer. Every submeasure of
+\((f_s)_*\mu_A\) of mass \(\beta\) lifts to a feasible planar
+submeasure by composing its density with \(f_s\).
+
+Work on compact subintervals of the real parameter disk and choose
+\(h\) sufficiently small. Since \(P\) is holomorphic and real on the
+real interval of projection values, the change in
+\(\Re P(f_{s+\mathrm ih}(p))\) from its value at \(h=0\) is
+\(O(h^2)\) uniformly in \(p\) and \(s\). The logarithmic distances
+can only increase. Writing the energy term of \(\Phi\) as
+\(-I_v(\zeta,\tau-\zeta)\), and using \(0\le\tau-\zeta\le2\mu\),
+we obtain
+\begin{equation}\label{hankel:vertical-bound}
+ \begin{split}
+ H(s+\mathrm ih)&\le H(s)+C h^2,\\
+ H(s)&\le H(s+\mathrm ih)
+       +2\beta\big[V_\lambda(s+\mathrm ih)-V_\lambda(s)\big]+C h^2 .
+ \end{split}
+\end{equation}
+For the second estimate test a real maximizer at height \(h\).
+The distance increment for a pair depends only on its direction,
+so the integral against \(\tau-\zeta\) at a fixed first point is
+bounded by twice the increment for \(\lambda\).
+
+In particular \(H(s+\mathrm ih)\to H(s)\) almost everywhere
+by \eqref{hankel:ray}, and \(H(s)\) is locally integrable by
+\eqref{hankel:vertical-bound} with a fixed small \(h>0\).
+The same statements hold for \(\mathcal E\). We use the measurable
+versions obtained by taking these vertical limits and assigning
+zero on exceptional null sets. Conjugation symmetry gives
+\(H(s-\mathrm ih)=H(s+\mathrm ih)\), and likewise for \(\mathcal E\).
+
+\subsection{A one-sided estimate for the loss}
+
+\begin{lemma}\label{hankel:height}
+For almost every real \(s\) in the parameter disk,
+\[
+ \liminf_{h\downarrow0}\frac{H(s)-H(s+\mathrm ih)}{\pi h}
+           \le \frac{d\chi_{\rm ac}}{ds}(s).
+\]
+\end{lemma}
+
+\begin{proof}
+We first establish a real-centred mean inequality without evaluating
+the finite determinant on the real axis. Fix a point \(s\) of
+vertical convergence and a radius \(r\) with the closed disk
+\(\overline B(s,r)\) inside the parameter domain. For \(0<\delta<r/2\)
+choose the perturbations of Proposition~\ref{hankel:perturb}
+at \(v_*=s+\mathrm i\delta\), and set
+\[
+             g_n(v)=T_n(v)\det(\mathcal H_n(v)+Z_n).
+\]
+The functions are holomorphic by \eqref{hankel:poles}. The
+normalized log moduli at \(v_*\) tend to \(\mathcal E(v_*)\)
+by \eqref{hankel:witness} and \eqref{hankel:kappa}. In particular
+\(g_n(v_*)\ne0\) eventually. At each nonreal boundary point \(v\)
+their upper limit is at most \(\mathcal E(v)\) by
+\eqref{hankel:ceiling}.
+
+On this circle away from the two real points,
+\begin{equation}\label{hankel:growth}
+  n^{-2}\log|g_n(v)|\le C_\delta(1+\log^-|\Im v|),\qquad
+  |\mathcal E(v)|\le C(1+\log^-|\Im v|).
+\end{equation}
+Indeed, on a bounded parameter domain
+\[
+ c_1|\Im v|\,|p-q|
+        \le |f_v(p-q)|\le c_2|p-q|
+\]
+by taking the inverse of the real matrix of \(f_v\).
+For the first bound, \eqref{hankel:tail} controls the sum of the
+negative logarithms of distances from any one sample point by
+\(O(n)\). Each denominator in \eqref{hankel:signed} has at most
+\(n\) factors. The numerator, external field and powers of the
+projected points cost at most \(\exp(O(n))\) per entry. The bound
+on \(Z_n\), expansion of the determinant and
+\(\sum_D k_D\le n^2/2\) give the claim. For the second bound apply
+the same distance estimates to the integrals for every feasible
+measure and use the power bound for \(\mu\). In particular the
+right sides of \eqref{hankel:growth} are integrable on the circle.
+
+Write \(\mathbb A\) for the normalized integral in the angular
+variable \(\varphi\in[0,2\pi]\). The Poisson inequality for the
+log modulus gives
+\[
+ \frac{\log|g_n(v_*)|}{n^2}\le
+ \mathbb A\left[
+ \frac{r^2-\delta^2}{|r e^{\mathrm i\varphi}-\mathrm i\delta|^2}
+ \frac{\log|g_n(s+r e^{\mathrm i\varphi})|}{n^2}\right].
+\]
+The Poisson factor is at most three. First use reverse Fatou as
+\(n\to\infty\) for this fixed \(\delta\). Then let
+\(\delta\downarrow0\), using the second bound of
+\eqref{hankel:growth}. We obtain
+\begin{equation}\label{hankel:mean}
+              \mathcal E(s)\le
+                      \mathbb A\big[\mathcal E(s+r e^{\mathrm i\varphi})\big].
+\end{equation}
+
+To extract a pointwise estimate, take a nonnegative smooth test
+function \(\psi\) supported in a compact subinterval of the
+parameter disk. On a slightly larger subinterval, put
+\[
+ D_h(u)=\frac{H(u)-H(u+\mathrm ih)}{\pi h}+C' h,\qquad
+ D(u)=\liminf_{h\downarrow0}D_h(u).
+\]
+The first bound of \eqref{hankel:vertical-bound} allows a choice
+of \(C'\) for which \(D_h\ge0\) at all good \(u\) for every
+sufficiently small \(h>0\). Set \(D_h=0\) elsewhere.
+Continuity in positive height gives measurability of \(D\) by
+taking the lower limit through rational heights.
+
+Multiply \eqref{hankel:mean} by \(\psi(s)\) and integrate in \(s\).
+On the right change variables to \(u=s+a\), where
+\(a=r\cos\varphi\), \(b=r|\sin\varphi|\). By Fubini the translated
+variables avoid the exceptional real set almost everywhere, for
+each fixed \(r\). Using \eqref{hankel:ray} for the exact difference
+of the direction potentials and dividing by \(\pi r\) gives
+\begin{align*}
+ \int\mathbb A\big[\psi(u-a)|\sin\varphi| D_b(u)\big]\,du
+ &\le \mathbb A\int \psi(u-a)|\sin\varphi|\,
+                                     (k_b*\chi)(u)\,du\\
+ &\quad+\frac{1}{\pi r}\int\mathcal E(u)
+                 \mathbb A[\psi(u-a)-\psi(u)]\,du+O_\psi(r).
+\end{align*}
+The second term on the right is \(O_\psi(r)\) by \(\mathbb A[a]=0\)
+and local integrability. The first tends to
+\(\mathbb A[|\sin\varphi|]\int\psi\,d\chi\). Indeed convolution
+against \(k_b\) converges uniformly on the test function as
+\(b\downarrow0\), and translations by \(a\) converge uniformly to
+the identity on that function. Fatou's lemma bounds the lower limit
+of the left side below by
+\(\mathbb A[|\sin\varphi|]\int\psi D\,du\). Thus \(D(u)\,du\le\chi\)
+on the interval, proving the assertion by exhaustion.
+\end{proof}
+
+\subsection{Pair measures at fixed slope}
+
+For almost every pair write \(d(p,q)\) for the finite slope of the
+line joining \(p,q\). In formulas with real slope kernels we give
+vertical pairs and diagonal pairs weight zero. There is a measurable
+family of finite positive symmetric measures \(\Gamma_s\) on \(K^2\)
+such that
+\begin{equation}\label{hankel:gamma}
+ \int \Psi(d(p,q),p,q)\,d\mu(p)d\mu(q)
+   =\int_{\mathbb R}\int_{K^2}\Psi(s,p,q)\,d\Gamma_s(p,q)\,ds
+\end{equation}
+for every nonnegative Borel \(\Psi\). Indeed the slope law of the
+pair is absolutely continuous by the angular hypotheses. Disintegrate
+over that law and multiply by its density. Hence, for almost every
+\(s\), \(\Gamma_s\) is supported on \(f_s(p)=f_s(q)\) and gives
+the diagonal mass zero. Both marginals are at most \(L(s)\mu\).
+For example the first marginal estimate follows by integrating
+\(\nu_p\le\lambda\) over observation sets and differentiating in
+\(s\), initially on a countable generating algebra. Write
+\[
+                  d\Gamma_s(p,q)=d\mu(p)\,M_s(p,dq).
+\]
+The measures \(M_s(p,\cdot)\) are atomless for almost every \(s\)
+and \(\mu\)-almost every \(p\). In fact each is the conditional
+probability of the second point given the first and the slope,
+multiplied by the corresponding density, with the zero measure
+used at density zero.
+
+For \(T_h=k_h\) or \(j_h\), on a single set of slopes of full
+Lebesgue measure we have, for every \(u\in L^1(\mu)\),
+\begin{equation}\label{hankel:strong}
+ \int T_h(s-d(p,q))u(q)\,d\mu(q)
+     \longrightarrow\int u(q)\,M_s(p,dq)
+                 \quad\text{in }L^1(d\mu(p)).
+\end{equation}
+To prove this, use a countable uniformly dense subset of \(C(K)\).
+For each such \(u\) and almost every \(p\), the weighted slope
+measure obtained from \(u(q)\,d\mu(q)\) has density
+\(s\mapsto\int u(q)\,M_s(p,dq)\) by \eqref{hankel:gamma} and
+uniqueness of disintegration. Apply interval differentiation and the
+mixture formula for \(k_h\), then Fubini. For fixed good \(s\)
+the integrals on the left for bounded \(u\) are bounded by
+\(\|u\|_\infty(T_h*\lambda)(s)\), and the latter convolution tends
+to \(L(s)\). This gives \(L^1\) convergence on the countable family.
+By symmetry, the \(L^1\)-operator norms on the left are bounded
+by \((T_h*\lambda)(s)\), while that on the right is at most \(L(s)\).
+Density proves \eqref{hankel:strong} with the stated order of
+quantifiers. In particular the fixed input may be selected after
+\(s\) is known.
+
+For signed measures \(\xi=u\mu,\zeta=w\mu\) with bounded densities
+write
+\[
+ B_s(\xi,\zeta)=\int u(p)w(q)\,d\Gamma_s(p,q).
+\]
+On the same full measure set, \eqref{hankel:strong} yields
+\begin{align}
+ \frac{I_{s+\mathrm ih}(\xi,\zeta)-I_s(\xi,\zeta)}{\pi h}
+       &\longrightarrow B_s(\xi,\zeta),\label{hankel:bilinear}\\
+ \frac{d\kappa_{\rm ac}}{ds}(s)
+       &=\tfrac12\big[B_s(\mu_{A_+},\mu_{A_+})
+                          +B_s(\mu_{A_-},\mu_{A_-})\big]
+                                      \label{hankel:same}
+\end{align}
+for the fixed sets in \eqref{hankel:kappa}, after removing their
+exceptional set. In the first line the kernel is exactly
+\(k_h(s-d(p,q))\) by factoring out the horizontal coordinate
+difference. In \eqref{hankel:bilinear} one density may vary with
+\(h\) and converge weak-star in \(L^\infty(\mu)\), with the other
+fixed. Let \(S_h\) and \(S_0\) denote the two operators in
+\eqref{hankel:strong} for \(T_h=k_h\). For \(u_h\) uniformly
+bounded and converging weak-star to \(u\), and for fixed \(w\),
+\[
+ \left|\int (u_h S_h w-u S_0 w)\,d\mu\right|
+ \le \|u_h\|_\infty\|S_h w-S_0 w\|_1
+       +\left|\int (u_h-u)S_0 w\,d\mu\right|\longrightarrow0 .
+\]
+The fixed input can depend on \(s\), by the order of quantifiers in
+\eqref{hankel:strong}.
+
+\subsection{Variation at the real optimum}
+
+\begin{proposition}\label{hankel:real}
+For the fixed signed data above, for almost every \(s\) in the
+parameter interval there is a maximizer \(\zeta_0\) of \(\Phi_s\)
+in \eqref{hankel:optimum} such that
+\begin{equation}\label{hankel:angular}
+ \begin{split}
+ B_s(\zeta_0,\mu_{D_0})+B_s(\zeta_0,\mu_A-\zeta_0)
+ \le {}&\beta L(s)\\
+ &+\tfrac12\big[B_s(\mu_{A_+},\mu_{A_+})
+                   +B_s(\mu_{A_-},\mu_{A_-})\big].
+ \end{split}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix \(s\) satisfying the conclusions above. Choose \(h\downarrow0\)
+along a sequence realizing the lower limit in
+Lemma~\ref{hankel:height}. Choose maximizers \(\zeta_h\) at
+\(s+\mathrm ih\). After passing to a subsequence their bounded
+densities converge weak-star in \(L^\infty(\mu)\), since
+\(L^1(\mu)\) is separable. The limit is the density of some feasible
+\(\zeta_0\). The same estimates as in \eqref{hankel:vertical-bound}
+bound \(|\Phi_{s+\mathrm ih}-\Phi_s|\) by \(O_s(h)\) uniformly on
+the feasible set. Thus \(\zeta_0\) maximizes \(\Phi_s\), by
+continuity at the real parameter.
+
+Let \(\Phi'_v(\zeta)[\delta]\) denote the first variation at
+\(\zeta\) in the direction \(\delta\). It equals
+\[
+ I_v(\delta,2\zeta-\tau)+\int\Re P(f_v(p))\,d\delta(p).
+\]
+Set \(\delta_h=\zeta_h-\zeta_0\). By \eqref{hankel:negative}
+the quadratic term \(I_{s+\mathrm ih}(\delta_h,\delta_h)\) is
+nonpositive. Also \(\Phi'_s(\zeta_0)[\delta_h]\le0\) by
+maximality along the segment of feasible measures. Consequently
+\begin{align*}
+ H(s+\mathrm ih)-H(s)
+ &\le\Phi_{s+\mathrm ih}(\zeta_0)-\Phi_s(\zeta_0)\\
+ &\quad+\big(\Phi'_{s+\mathrm ih}(\zeta_0)
+                     -\Phi'_s(\zeta_0)\big)[\delta_h].
+\end{align*}
+The second line is \(o(h)\) by \eqref{hankel:strong} with fixed
+input \(2\zeta_0-\tau\), weak-star convergence of the density of
+\(\delta_h\) to zero, and the \(O(h^2)\) change in the field.
+Divide by \(\pi h\) and apply \eqref{hankel:bilinear} to the first
+line. This bounds \(B_s(\zeta_0,\tau-\zeta_0)\) above by the
+lower limit in Lemma~\ref{hankel:height}. Substitution of
+\(\chi=\beta\lambda+\kappa\) and \eqref{hankel:same} proves
+\eqref{hankel:angular}.
+\end{proof}
+
+Only one varying factor occurred in the differentiated bilinear
+form. This is why the weak-star convergence of the optimizers
+suffices. We next choose the sets and the holomorphic field so
+that the real optimum can be used on individual projection fibres.

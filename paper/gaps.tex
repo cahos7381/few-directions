@@ -1,0 +1,150 @@
+\section{The gaps of a null set of slopes}\label{angles:gaps}
+
+A flat limit at almost every centre does not by itself give the
+absolute continuity required below. We use the geometry of actual
+pairs once more, now at slopes in the complement of a compact null
+set.
+
+\begin{theorem}\label{angles:main}
+For the normalized sequence of Section~\ref{limit:section},
+\(\Lambda\) is absolutely continuous with respect to angular
+Lebesgue measure. Every \(p\in K\) satisfies
+\(\nu_p\le\gamma\le\lambda\), where \(\gamma\) and \(\Lambda\) are
+equivalent. The conditional law of the second point given the first
+point and their direction is almost surely atomless. Moreover,
+\[
+                 \lim_{r\downarrow0}
+          \frac{\mu(\overline B(p,r))}{r}=0
+                    \qquad\text{for }\mu\text{-almost every }p .
+\]
+The finite samples satisfy the estimate of
+Proposition~\ref{power:bound}.
+\end{theorem}
+
+\subsection{A window near a gap}
+
+We retain the slope chart and prove \(\gamma\ll dv\). Suppose there
+is a Borel null set \(S\) for ordinary length with \(\gamma(S)>0\),
+so \(\Lambda(S)>0\). Choose \(B>0\) with \(|x_p|\le B\) on \(K\).
+For \(0<a\le2B\) let \(\Lambda_a\) denote the direction image of
+the restriction of the product measure to \(|x_q-x_p|\ge a\).
+There are no vertical pairs of positive probability, so we can fix
+\(a>0\) with \(T=\Lambda_a(S)>0\). Write \(\chi=a/(2B)\le1\)
+and choose \(\epsilon>0\) with
+\(2\epsilon\gamma(\mathbb R)<\chi T\).
+
+For \(u\ge0\) put
+\[
+ U(e,u)=\{p\in K:\text{some }q\in K\text{ has }|x_q-x_p|\ge a,\
+                                  |d(p,q)-e|\le u\}.
+\]
+These sets are compact and decrease to \(U(e,0)\) as \(u\downarrow0\).
+For fixed \(u\) the defining relation in \((e,p)\) is closed by
+compactness of \(K\), hence \(e\mapsto\mu(U(e,u))\) is measurable.
+By Proposition~\ref{angle:flat}, at \(\gamma\)-almost every \(e\)
+and for all sufficiently small \(d>0\),
+\begin{equation}\label{angles:window}
+   \gamma(I(e,2d))\le16\,\gamma(I(v,d/2))
+                           \quad\text{for }v=e\pm d .
+\end{equation}
+Indeed, after normalization by \(\gamma(I(e,d))\), the left side
+tends to two, and the smaller interval contains the portion on
+the selected side with distances between \(d/2\) and \(d\),
+whose normalized mass tends to \(1/4\).
+
+Take a compact set \(G\subseteq S\) with \(\Lambda_a(G)>T/2\) and
+\(D_0>0\) such that \eqref{angles:window} and
+\begin{equation}\label{angles:close}
+         \mu(U(e,2D)\setminus U(e,0))\le\epsilon
+\end{equation}
+hold for every \(e\in G\) and \(0<d,D<D_0\). For this uniform
+choice we use \(\Lambda_a\le\gamma\), thresholds \(1/j\), and
+inner regularity. Rational radii suffice in \eqref{angles:window}
+by absence of atoms, and \eqref{angles:close} is monotone in \(D\).
+
+Fix \(0<D<D_0\) and \(v\notin G\) with \(d=\operatorname{dist}(v,G)
+\le D\). Choose \(e\in G\) attaining that distance. Write
+\(b_v(p)=y_p-vx_p\). For each \(p\in U(e,0)\),
+\begin{equation}\label{angles:small}
+ \mu\{z:|b_v(z)-b_v(p)|\le ad/4\}
+                 \le17\,\gamma(I(v,d/2)).
+\end{equation}
+Indeed take a witness \(q\in K\) of slope \(e\). Among the indicated
+points \(z\), those with \(|x_z-x_p|\ge a/2\) have slope from \(p\)
+within \(d/2\) of \(v\). For the others, \(|x_z-x_q|\ge a/2\) and
+\[
+  |b_e(z)-b_e(q)|=|b_e(z)-b_e(p)|
+                      \le ad/4+d|x_z-x_p|\le3ad/4 .
+\]
+Thus their slopes from \(q\) are within \(3d/2\) of \(e\).
+Use \(\nu_p,\nu_q\le\gamma\) and \eqref{angles:window}.
+
+For every pair \((p,z)\) counted by
+\((\Lambda_a|_G)(I(v,\chi D))\) we have
+\(p\in U(e,2D)\) and \(|b_v(p)-b_v(z)|\le 2B\chi D=aD\).
+The part with \(p\notin U(e,0)\) contributes at most
+\(\epsilon\gamma(I(v,D))\) by \eqref{angles:close} and
+\(\nu_p\le\gamma\). For the remainder, fix \(z\) and subdivide
+\([b_v(z)-aD,b_v(z)+aD]\) into at most
+\(\lceil8D/d\rceil\le9D/d\) intervals of diameter at most \(ad/4\).
+In each interval hit by \(b_v(U(e,0))\), use one such point as the
+centre in \eqref{angles:small}. On integrating over \(z\) we obtain
+\begin{equation}\label{angles:large}
+ (\Lambda_a|_G)(I(v,\chi D))
+       \le153\frac Dd\gamma(I(v,d/2))+\epsilon\gamma(I(v,D)).
+\end{equation}
+The estimate holds pointwise without a measurable choice of nearest
+point or interval representatives. When \(d>D\) the left side is
+zero. Since \(G\) has length zero, \eqref{angles:large} holds almost
+everywhere in \(v\) with the first term restricted to \(0<d\le D\).
+
+\subsection{Integrating over the gaps}
+
+Put \(d(w)=\operatorname{dist}(w,G)\). If \(0<d(v)\le D\) and
+\(|v-w|\le d(v)/2\), then
+\[
+      0<d(v)/2\le d(w)\le3d(v)/2\le2D,\qquad |v-w|\le d(w).
+\]
+Consequently, for every \(w\),
+\[
+ \int_{\{0<d(v)\le D,\ |v-w|\le d(v)/2\}}\frac{dv}{d(v)}
+            \le 3\,\mathbf1_{\{0<d(w)\le2D\}}.
+\]
+Integrate \eqref{angles:large} in \(v\) and interchange the integrals.
+This gives
+\[
+       2\chi D\Lambda_a(G)
+         \le459D\gamma\{0<d(w)\le2D\}+2\epsilon D\gamma(\mathbb R).
+\]
+Divide by \(D\) and send \(D\) to zero. The first term after division
+vanishes, contradicting \(2\chi\Lambda_a(G)>\chi T>
+2\epsilon\gamma(\mathbb R)\). Thus
+\(\Lambda\ll\gamma\ll dv\), equivalently absolute continuity in
+angular coordinates.
+
+\subsection{Vanishing linear density}
+
+Use again the regular observers of Section~\ref{angle:section}.
+By absolute continuity, for \(\Lambda\)-almost every finite slope
+\(e\) we have \(\Lambda(I(e,r))=O_e(r)\). By symmetry and the
+description of both marginals, for almost every pair \((p,q)\)
+with slope \(e=d(p,q)\), this estimate holds at \(e\) and \(q\)
+is a regular observer at \(e\). Fix such a pair and put
+\(\delta=|x_p-x_q|>0\). For \(r<\delta/2\), every point \(z\)
+of \(\overline B(p,r)\) has
+\[
+              |d(q,z)-e|\le 2(1+|e|)r/\delta=:A r .
+\]
+For any continuous \(0\le\phi\le1\) equal to one on a neighbourhood
+of \(p\), the differentiation formula at \(q\) gives
+\[
+ \limsup_{r\downarrow0}\frac{\mu(\overline B(p,r))}{r}
+       \le \limsup_{r\downarrow0}
+              \frac{\Lambda(I(e,Ar))}{r}\,R_{q,e}(\phi).
+\]
+The formula extends from the dense family to each continuous
+\(\phi\) by the constant test. Shrink the support of \(\phi\)
+to \(p\). Since \(R_{q,e}\) is atomless the right side tends to
+zero. Fubini proves the desired assertion for almost every \(p\).
+The remaining assertions of Theorem~\ref{angles:main} were proved
+in Propositions~\ref{limit:kernel} and~\ref{power:bound}.

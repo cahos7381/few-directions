@@ -1,0 +1,318 @@
+\section{Common observations of ordered triangles}
+\label{finite:observation-section}
+
+We prove the finite estimates needed for the limiting argument.
+The aim is to control pairs whose slopes lie in a short interval
+of the ordered list of directions.  The interval may be short even
+when the complete list is very long.  We first show how to find a
+conic from observations involving only the slopes in the interval.
+The use of triples of directions is related to the proof for convex sets in
+\href{https://arxiv.org/pdf/2206.00889}{Solymosi,
+Theorem~15 and Lemma~19}.  Here we will need concentration of both the observed
+points and the observers on the same conic.
+
+Throughout these finite arguments, general position means that no
+three points are collinear.  Two sets are horizontally separated
+if every point of one is strictly to the left of every point of
+the other.  A conic is the zero set of a nonzero
+real polynomial of degree at most two.  A conic containing five
+points in general position is nonsingular and irreducible after
+projective closure.  Indeed, a singular projective quadratic splits
+over \(\mathbb C\) into lines, each containing at most two of the
+given points.  Two distinct nonsingular conics have at most four
+real points in common.  Indeed, if they meet, the first is a real
+indefinite quadratic form of rank three in projective coordinates,
+so one can write its equation as \(XZ=Y^2\).  Substituting
+\([s^2:st:t^2]\) into the second equation gives a binary quartic
+which is nonzero, since only multiples of \(XZ-Y^2\) vanish
+identically under the substitution.  In particular five points
+in general position determine a unique conic, existence following
+from the six coefficients.
+
+\subsection{A bound for normalized displacements}
+
+We need to allow triangles that are translates or homothetic copies
+of each other.  The following two estimates are uniform in the
+configuration and the choice of scales.
+
+\begin{lemma}\label{finite:additive}
+If \(S\subset\mathbb R^2\) consists of \(N\) points in general
+position, then
+\[
+  E(S)=\#\{(a,b,c,d)\in S^4:a+b=c+d\}=o(N^3).
+\]
+\end{lemma}
+
+\begin{proof}
+We give the small difference set argument.  Suppose
+\(E(S)\ge 2\gamma N^3\) with fixed \(\gamma>0\).  Let \(H\) consist
+of the sums having at least \(\gamma N\) ordered representations
+and put \(V(x)=\{y\in S:x+y\in H\}\).  Then \(|H|\le N/\gamma\)
+and \(\sum_x|V(x)|\ge\gamma N^2\), since the discarded sums
+contribute at most \(\gamma N^3\) to the energy and each sum has
+at most \(N\) representations.
+
+Let \(D\) consist of the differences in \(H-H\) with at least
+\(\gamma^2 N/16\) representations.  Then \(|D|=O_\gamma(N)\).
+Call an ordered pair \((x,y)\) bad if \(x-y\notin D\).  A bad
+pair has fewer than \(\gamma^2 N/16\) common neighbours, since
+each common neighbour \(z\) gives the representation
+\((x+z)-(y+z)\).  Writing \(b(X)\) for the number of bad pairs
+in \(X^2\), we have
+\[
+ \sum_{z\in S}\left(|V(z)|^2-8b(V(z))\right)
+      \ \ge\ \tfrac12\gamma^2 N^3 .
+\]
+Thus some \(X=V(z)\) has size at least \(\gamma N/\sqrt2\)
+and \(b(X)\le |X|^2/8\).  Remove all points with more than
+\(|X|/4\) bad partners in \(X\), leaving \(Y\) of size
+\(a\ge |X|/2\).  Each difference \(u-v\) in \(Y-Y\) has
+at least \(|X|/2\) representations in \(D-D\), obtained as
+\((u-z)-(v-z)\) with \(z\in X\).  Hence
+\(|Y-Y|\le 2|D|^2/|X|=O_\gamma(a)\).
+
+The minimal growth argument of
+\href{https://arxiv.org/pdf/1101.3507}{Petridis, Proposition~2.1}
+gives \(|Y+Y|=O_\gamma(a)\).
+Choose a nonempty \(Z\subseteq -Y\) minimizing
+\(K=|Z+Y|/|Z|\le |Y-Y|/a\).
+For a finite \(C\), adjoin the translates \(c+Z\), \(c\in C\),
+one at a time.  If the part of \(c+Z\) already present is
+\(c+Z'\), the corresponding increase after adding \(Y\) is at
+most \(|Z+Y|-|Z'+Y|\le K(|Z|-|Z'|)\).
+Summing gives \(|C+Z+Y|\le K|C+Z|\).  With \(C=Y\) this yields
+\(|Y+Y|\le K^2|Z|\).
+
+Use disjoint copies of \(Y-Y,Y,Y+Y\) as the three vertex classes
+of a graph and insert the triangles \((x-y,x,x+y)\) for
+\(x,y\in Y\).  Each edge determines the original triangle.
+In any triangle the successive differences are \(y_1,y_2\in Y\)
+and the total difference is \(2y_3\) for \(y_3\in Y\).
+General position forces \(y_1=y_2=y_3\).
+There are therefore exactly \(a^2\) triangles, all edge-disjoint,
+on \(O_\gamma(a)\) vertices.  The Ruzsa--Szemer\'edi triangle
+removal lemma, for instance
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v174-n1-p17-p.pdf}{Fox (2011), Theorem~1}
+with \(H=K_3\), makes this impossible for large \(a\).
+Indeed the number of triangles is \(o(a^3)\), so \(o(a^2)\)
+edge deletions should suffice.
+\end{proof}
+
+\begin{lemma}\label{finite:displacement}
+Let \(S\) be as in Lemma~\ref{finite:additive}, \(X\subseteq S\)
+and \(s:X\to\mathbb R\setminus\{0\}\) arbitrary.  The number \(W\)
+of ordered collisions
+\[
+       (p-x)/s(x)=(p'-y)/s(y),
+       \qquad x,y\in X,\quad p,p'\in S,
+\]
+is \(o(N^3)\).
+\end{lemma}
+
+\begin{proof}
+Fix \(0<\eta<1\).  Call a scale heavy if it occurs more than
+\(\eta N\) times.  Within each such scale the collision count is
+bounded by \(E(S)\).  The total involving only heavy scales is at
+most \(\eta^{-2}E(S)\), by Cauchy--Schwarz applied to their
+multiplicity functions on the set of normalized displacements.
+For the remaining scales write \(W_0\) for the collision count,
+so \(W\le 2\eta^{-2}E(S)+2W_0\).  Restrict \(X\) to these remaining
+scales for the rest of the proof.
+
+Consider the distinct maps
+\[
+    G_{xy}(u)=x+\frac{s(x)}{s(y)}(u-y),\qquad x,y\in X.
+\]
+Let \(m_G\) count their representations and
+\(k_G=|\{u\in S:G(u)\in S\}|\).  Given two distinct source points
+and the first image, the second image lies on a fixed line through
+the first and is distinct from it.  It is unique if it exists, by
+general position, and the two images determine the map.  Hence
+\(\sum_G k_G(k_G-1)\le N^3\).  Putting \(B=\sum_G m_G^2\), we get
+\begin{equation}\label{finite:collisions}
+  W_0=\sum_G m_G k_G\le N^2+N^{3/2}\sqrt B .
+\end{equation}
+Here the terms beyond one per representation are bounded by
+Cauchy--Schwarz, using \((k-1)_+^2\le k(k-1)\) for integers \(k\ge0\).
+
+Regard each equality \(G_{xy}=G_{zw}\) as an edge from \((x,w)\)
+to \((z,y)\) between two copies of \(X^2\).  Its equations are
+\[
+     s(x)s(w)=s(z)s(y),\qquad s(y)(x-z)=s(x)(y-w).
+\]
+Any \(x,z,y\) determine \(w\), so \(B\le N^3\).
+Count ordered pairs of neighbours of a left vertex, summed over
+all left vertices.  At fixed \((x,w)\) and fixed \(s(y)\) there
+are at most \(\eta N\) neighbours, since \(y\) determines \(z\).
+Thus pairs with \(s(y)=s(y')\) contribute at most \(\eta N B\).
+If two right vertices share a neighbour, then
+\(s(z)s(y)=s(z')s(y')\).  For each first right vertex this permits
+at most \(\eta N^2\) choices of the second, by choosing \(z'\)
+first.  If \(s(y)\ne s(y')\), each common neighbour satisfies
+\[
+    (s(y)-s(y'))x=s(y)z-s(y')z'+s(x)(y-y').
+\]
+This puts \(x\) on a fixed line, giving at most two possibilities,
+and \(w\) is determined.  Cauchy--Schwarz now gives
+\[
+      B^2\le N^2(\eta N B+2\eta N^4)\le3\eta N^6 .
+\]
+Use \eqref{finite:collisions} and Lemma~\ref{finite:additive},
+first sending \(N\) to infinity and then \(\eta\) to zero.
+\end{proof}
+
+\subsection{Concentration of observations}
+
+We identify a triangle with its vertex set in set operations.
+For an ordered triangle \(\tau=(a_1,a_2,a_3)\) in \(S\) and
+\(p\in S\setminus\tau\), its record at \(p\) is the ordered list
+of the three unoriented line directions \(\mathbb R(a_j-p)\).
+For fixed \(\tau\) these records are distinct, since the first
+two lines have a unique intersection.
+
+\begin{lemma}\label{finite:observations}
+Fix \(\gamma>0\) and \(C>0\).  Take pairwise vertex-disjoint
+ordered triangles \(\tau_i\) in a set \(S\) of \(N\) points in
+general position.  For each \(i\), choose any set of observers
+\(V_i\subseteq S\setminus\tau_i\).  Suppose
+\(\sum_i|V_i|\ge\gamma N^2\) and there are at most \(CN\)
+distinct records.  For sufficiently large \(N\) some nonsingular
+conic contains all three vertices and the observer for at least
+\(cN^2\) observations, with \(c>0\) depending only on \(\gamma,C\).
+\end{lemma}
+
+\begin{proof}
+There are at least \(\gamma^2 N^3/C\) ordered pairs of equal records.
+Group the triangles by the three ordered directions of their sides.
+In a group all triangles are homothetic, allowing signed dilations
+and translations.  Indeed the two multipliers for the sides
+issuing from the first vertex agree since the opposite sides
+are parallel.  Write the first two vertices as \(x,x+s(x)e\),
+with \(e\) a fixed nonzero vector for the group.  The first
+vertices are distinct.  Equal records within a group determine
+the same vector \((p-x)/s(x)\), since after normalization the
+first two vertices are \(0,e\) and the first two sight lines
+intersect uniquely.  Thus Lemma~\ref{finite:displacement} bounds
+the number of such pairs in any one group by \(o(N^3)\).
+Groups of size below \(\eta N\) contribute in total at most
+\(\eta N^3\), as each pair of triangles has at most \(N\)
+matches.  There are at most \(1/\eta\) other groups.  Taking
+\(\eta\) small and then \(N\) large, the number of matches
+between distinct groups is at least \(\gamma^2 N^3/(2C)\).
+
+For triangles \((a_1,a_2,a_3)\) and \((b_1,b_2,b_3)\) in distinct
+groups, relabel both so that \(a_1a_2\) and \(b_1b_2\) are not
+parallel.  Whenever \(p\) gives a record matched at some point
+\(p'\), the three lines through \(b_j\) parallel to \(a_j-p\)
+are concurrent at \(p'\).  Their homogeneous line coordinates
+are the rows
+\[
+    \big(J(a_j-p),-J(a_j-p)\cdot b_j\big),\qquad
+    J(u,v)=(-v,u).
+\]
+The determinant of these rows is a polynomial of degree at most
+two in \(p\), since subtracting the first row from the last two
+makes the first two entries in those rows constant.  It vanishes
+at the three \(a_j\) and at every matched \(p\).  At the midpoint
+of \(a_1a_2\) the first two lines are distinct parallel lines and
+the third has a different direction.  Their homogeneous coordinates
+are therefore independent, so the polynomial is nonzero.
+
+For each \(i\) choose a conic \(C_i\) through \(\tau_i\) maximizing
+\(|W_i|\), where \(W_i=V_i\cap C_i\).  Each triangle pair in
+distinct groups contributes at most \(|W_i|\) matches when the
+first triangle is \(\tau_i\).  Hence
+\(\sum_i|W_i|\ge\gamma^2 N^2/(2C)\).
+Discard indices with \(|W_i|<2\), at a cost at most \(N\) in
+this sum, so that all remaining conics are nonsingular.  Write
+\(J_*\) for the largest number of complete observations on any
+one conic, counting the observer as well as the triangle.
+For each remaining \(i\), the sum of \(|W_j|\) over \(j\)
+with \(C_j=C_i\) is at most \(J_*\).  Consequently
+\[
+  \left(\sum_i|W_i|\right)^2
+     \le N\sum_{i,j}|W_i\cap W_j|
+     \le N(4N^2+NJ_*).
+\]
+This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{finite:cross-conic}
+Fix \(d,\beta>0\) and let \(r\) tend to infinity.
+Let \(U,V\) be horizontally separated sets in general position
+together, of sizes at least \(\beta r\), determining at most \(dr\)
+slopes between them.  Each of the following two hypotheses suffices
+to put at least \(c r\) points of each set on a common nonsingular
+conic, with \(c>0\) depending only on \(d,\beta\).
+\begin{enumerate}
+\item There is an ordering of \(U\) in which each point of \(V\)
+sees the slopes to \(U\) in monotone order.
+\item \(U\) is contained in a nonsingular conic.
+\end{enumerate}
+In the second case, for every \(\xi>0\), fewer than \(\xi r\)
+points of \(V\) lie outside the given conic for all sufficiently
+large \(r\), uniformly in the conic.
+\end{lemma}
+
+\begin{proof}
+Both sizes are at most \(dr\), by fixing a point of the opposite
+set.  Rank the cross slopes from \(1\) to \(m\le dr\).
+We order \(U\) so that, for each observer in \(V\), the total
+variation of the successive ranks is at most \(3m\).
+In the first case take the given ordering.  In the second, order
+the points along the real affine components of the conic, cutting
+a closed component at an unused point and concatenating the lists.
+There are at most two components, by the usual affine normal forms.
+For a slope strictly between consecutive ranks, the line of that
+slope through the observer meets the conic at most twice.
+Because \(U,V\) are horizontally separated, passing from below
+to above this slope or conversely changes the side of that line.
+There are at most two such changes within the components together
+and at most one between them.  Sum over the rank gaps.
+
+Split this order into disjoint successive triples, omitting at most
+two points.  At each observer, the sum of the rank spreads of these
+triples is at most \(3dr\).  For large \(r\) there are at least
+\(\beta r/4\) triples, so at least \(\beta r/8\) have spread at
+most \(K=\lceil24d/\beta\rceil\).
+Keep these observations.  The total number of distinct records
+is at most \(m(K+1)^3\), by choosing the smallest rank and the
+three offsets.  Lemma~\ref{finite:observations} with \(S=U\cup V\)
+now gives \(\gg_{d,\beta}r^2\) complete observations on a single
+conic.  Each observer and each triangle accounts for at most
+\(dr\) observations, yielding the required size on both sides.
+
+In the second case, if at least \(\xi r\) observers were off the
+given conic, apply the same result to just those observers and
+\(U\), replacing \(\beta\) by \(\min(\beta,\xi)\).  For large \(r\)
+the resulting conic has at least five points of \(U\), so it is
+the given conic.  This contradicts the choice of observers.
+\end{proof}
+
+\begin{corollary}\label{finite:principal}
+Fix \(\delta>0\) and \(c_*<2\). For all sufficiently large \(n\), if
+\(P\) is an \(n\)-point set in general position with \(m\le c_*n\)
+directions and a conic contains at least \(\delta n\) of its points,
+then that conic contains all but at most one point of \(P\).
+In particular it is a principal conic.
+\end{corollary}
+
+\begin{proof}
+Write \(A\) for the points on the conic and \(B=P\setminus A\).
+We first show \(|B|=o(n)\), uniformly in \(P\). Otherwise for some
+\(\epsilon>0\) and arbitrarily large \(n\) we have \(|B|\ge\epsilon n\).
+Choose the horizontal axis so that all horizontal coordinates are
+distinct. Cut at the middle point of \(A\) for odd \(|A|\), or
+in the middle gap avoiding \(B\) for even \(|A|\). One open side of the cut
+has at least half of \(B\) and the other has at least
+\((|A|-1)/2\) points of \(A\). Apply the second part of
+Lemma~\ref{finite:cross-conic} to these two sets with \(r=n\) and
+\(d=2\), reflecting the axis if needed. All the selected observers
+lie off the given conic, a contradiction.
+
+Consequently \(2|A|-m\ge(2-c_*-o(1))n\). This exceeds both \(5\)
+and \(\sqrt{18m}\) for large \(n\). The independent finite lifting
+argument of Proposition~\ref{end:lift} puts all points on the
+ellipse or at its centre. The five-point property now gives the last
+assertion.
+\end{proof}

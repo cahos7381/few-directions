@@ -1,0 +1,208 @@
+\section{Looking at a direction from two points}\label{angle:section}
+
+We first identify limits of rescaled direction measures. Working in
+a real slope chart avoids any error in comparing angles and
+transverse displacement. The vertical direction has zero
+\(\Lambda\)-mass by Proposition~\ref{limit:kernel}. We regard
+\(\Lambda,\gamma,\nu_p\) as measures on this chart throughout the
+section. For any measure \(\sigma\) on the line set
+\[
+ I(e,r)=[e-r,e+r],\qquad
+ T_{e,r}\sigma=(v\mapsto(v-e)/r)_*\sigma,\qquad S_a(t)=at.
+\]
+A limit on bounded windows is tested against continuous functions
+of compact support. Our objective here is the following statement.
+\begin{proposition}\label{angle:flat}
+For \(\Lambda\)-almost every \(e\), both \(\sigma=\Lambda\) and
+\(\sigma=\gamma\) satisfy
+\begin{equation}\label{angle:flat-eq}
+       \frac{T_{e,r}\sigma}{\sigma(I(e,r))}
+         \longrightarrow \tfrac12\,dt
+                             \qquad (r\downarrow0).
+\end{equation}
+\end{proposition}
+
+\subsection{Comparing two observations on the same line}
+
+Write \(g(p,e)\) for the density of the law of \((p,d(p,q))\)
+relative to \(\mu\otimes\Lambda\). This density exists by
+Proposition~\ref{limit:kernel}. With the conditional laws used
+there, put \(R_{p,e}=g(p,e)\kappa_{p,e}\), taken to be zero where
+\(g=0\). The symmetry of the independent pair gives, for
+\(\Lambda\)-almost every \(e\), a symmetric probability
+\[
+                     \mu(dp)R_{p,e}(dq)
+\]
+on distinct pairs of slope \(e\), with atomless conditional laws.
+Both marginals are \(g(\cdot,e)\mu\).
+
+For \(\phi\in C(K)\) and almost every \(p\), the direction image
+of \(\phi\mu\) as seen from \(p\) is
+\(R_{p,e}(\phi)\,\Lambda(de)\). Choose a countable dense family
+of these tests including the constant one. By differentiation of
+measures and Fubini, for almost every \(e\) and almost every \(p\),
+\[
+ \frac{\int_{I(e,r)}
+    |R_{p,v}(\phi)-R_{p,e}(\phi)|\,d\Lambda(v)}
+        {\Lambda(I(e,r))}\longrightarrow0
+\]
+simultaneously for these tests. Fix such an \(e\) in the support of
+\(\Lambda\). Call an observer \(p\) regular if the image and
+differentiation formulas above hold, and \(R_{p,e}\) is finite,
+nonzero, atomless and supported on the line of slope \(e\) through
+\(p\). Almost every observer for \(g(\cdot,e)\mu\) is regular.
+
+We may therefore fix a regular \(p\) such that \(R_{p,e}\)-almost
+every \(p'\) is regular. Choose such a \(p'\) with
+\(R_{p,e}((p,p'))>0\), where \((p,p')\) is the open segment.
+Indeed at least one side of \(p\) has positive mass, and its
+atomless distribution admits a cut with positive mass on both
+sides within that half-line. The two observers are fixed before
+choosing the radii.
+
+Suppose \(r_j\downarrow0\) and
+\[
+    m_j=\Lambda(I(e,r_j)),\qquad
+    \tau_j=T_{e,r_j}\Lambda/m_j\longrightarrow\tau
+\]
+with uniformly bounded mass on each bounded window. Then
+\(\tau([-1,1])\ge1\). At every regular observer \(p\),
+\begin{equation}\label{angle:product}
+   (q\mapsto(q,(d(p,q)-e)/r_j))_*\mu/m_j
+                           \longrightarrow R_{p,e}\otimes\tau .
+\end{equation}
+For a product test \(\phi(q)\psi(t)\) with \(\psi\) supported on
+\([-A,A]\), the cost of replacing \(R_{p,v}(\phi)\) by its value
+at \(e\) is bounded by \(\|\psi\|_\infty\) times the corresponding
+mean error on \(I(e,Ar_j)\) times \(\tau_j([-A,A])\). This tends
+to zero. The constant test in the first variable bounds masses
+on windows, and uniform approximation by sums of product tests
+gives \eqref{angle:product}.
+
+Write \(x_p=u,x_{p'}=u'\) for the two horizontal coordinates and
+\(b=y_p-eu=y_{p'}-eu'\) for the common intercept. Put
+\(x_q=v\). On the open set \(v\ne u\), \eqref{angle:product} gives
+\begin{equation}\label{angle:transverse}
+ (q\mapsto(q,(y_q-ev-b)/r_j))_*\mu/m_j
+            \longrightarrow R_{p,e}(dq)(S_{v-u})_*\tau(dt).
+\end{equation}
+Indeed the new vertical variable equals \((v-u)\) times the old
+one, and compact tests away from \(v=u\) only use bounded windows
+before this change. The left side is identical for the two
+observers. Compare the two right sides off \(v=u,u'\). Neither
+kernel charges these coordinates. Since the fibre measures are
+nonzero, the kernels \(R_{p,e},R_{p',e}\) are equivalent. To see
+this even for infinite \(\tau\), restrict the second variable to
+\([-N,N]\) and take the union over \(N\). Using a countable
+determining family of tests in that variable now yields, for
+\(R_{p,e}\)-almost every \(q\),
+\begin{equation}\label{angle:dilation}
+   h(q)(S_{v-u})_*\tau=(S_{v-u'})_*\tau,\qquad
+                 h=\frac{dR_{p,e}}{dR_{p',e}}.
+\end{equation}
+
+The dilations carrying \(\tau\) to positive multiples of itself
+form a closed subgroup of \(\mathbb R^\times\). For closedness
+test convergence of a sequence of dilations with nonzero limit
+against a nonnegative compactly supported continuous function
+having positive integral for both the limit image and \(\tau\).
+The multipliers then converge to a positive number. This also gives
+continuity of the multiplier. Equation~\eqref{angle:dilation}
+furnishes uncountably many ratios \((v-u)/(v-u')\), because
+the kernel is atomless and the ratio is injective on the line.
+Taking absolute values and logarithms, a closed uncountable
+subgroup of \(\mathbb R\) is all of \(\mathbb R\). Squaring the
+ratios in the group thus gives all positive dilations. The segment
+between the observers also supplies a negative ratio, yielding
+reflection symmetry since reflection has order two.
+
+The multiplier on positive dilations is a continuous character,
+so for some \(\beta\ge0\),
+\[
+    \tau([-a,a])=\tau([-1,1])\,a^\beta\qquad(a>0).
+\]
+The exponent is nonnegative by local finiteness. For \(\beta=0\)
+the entire mass is at zero. For \(\beta>0\) symmetry gives density
+proportional to \(|t|^{\beta-1}\). In either case there are no
+atoms at \(\pm1\), so \(\tau([-1,1])=1\). Moreover
+\[
+               h(q)=\left|\frac{v-u}{v-u'}\right|^\beta
+\]
+by \eqref{angle:dilation}. The base equals one at only one
+coordinate. Thus all subsequential limits of this kind at \(e\)
+have the same exponent and are equal.
+
+\subsection{Convergence at every small scale}
+
+For \(\Lambda\)-almost every \(e\) the ratios
+\(\Lambda(I(e,r))/r^2\) tend to infinity along dyadic \(r\downarrow0\).
+In a fixed bounded interval, subdivide into \(O(1/r)\) cells of
+length at most \(r\). The cells containing a point with ratio at most
+\(A\) have total measure \(O(Ar)\). Sum over the dyadic scales and
+take a countable exhaustion in both \(A\) and the interval.
+We may impose this condition in choosing \(e\).
+
+Take dyadic radii \(r\le1\) setting successive records for this
+ratio among the dyadic scales from \(1\) down to \(r\). At such
+radii the normalized mass on \([-2^j,2^j]\) is at most \(4^j\)
+whenever \(2^jr\le1\). Local weak compactness yields a limit
+of the required kind. The preceding calculation shows that its
+exponent satisfies \(\beta\le2\).
+
+If arbitrarily small dyadic \(r\) satisfy
+\(\Lambda(I(e,2r))\ge8\Lambda(I(e,r))\), start from each new
+record and take the first such finer radius. The sequence at
+scale \(2r\) admits locally convergent subsequences. Indeed its
+normalized mass on each fixed window \([-2^j,2^j]\) is eventually
+at most \(8^j\), using the successive ratios up to the record
+and the record bound beyond it. A limit gives mass at most
+\(1/8\) to \((-1/2,1/2)\), whereas the identified limits give
+\(2^{-\beta}\ge1/4\). This is impossible. All sufficiently small
+dyadic scales therefore have doubling ratio less than eight.
+Bracketing arbitrary radii between consecutive dyadic ones gives
+local compactness for every sequence of scales. By uniqueness,
+the normalized measures converge as \(r\downarrow0\).
+
+\subsection{Determining the exponent}
+
+The exponent can be read off from the limiting doubling ratio, so
+is measurable. Suppose it vanishes on a set of positive mass.
+There is a positive-mass subset on which, for all sufficiently
+small \(r\) with a common cutoff,
+\[
+       \Lambda(I(e,8r))\le \tfrac32\Lambda(I(e,r)).
+\]
+The uniform cutoff follows by using rational radii and continuity,
+since \(\Lambda\) is atomless. Take distinct points \(e,e'\) of
+this subset in the support, arbitrarily close, and put
+\(r=|e-e'|/3\). The two intervals of radius \(r\) are disjoint
+and both lie in each of the intervals of radius \(8r\). Thus each
+of their positive masses is at most half the other, a contradiction.
+
+On the set of positive exponents apply Lusin's theorem to \(\beta\)
+and Egoroff's theorem to a countable determining family of
+compactly supported continuous tests along dyadic scales. Include
+tests dominating the indicators of all bounded integer windows.
+Outside a set of arbitrarily small mass, on a compact set \(G\),
+the exponent is continuous and convergence for each test is
+uniform. Choose a relative density point \(e\in G\). Since
+the limit has positive mass in every neighbourhood of \(1\), at
+dyadic \(r\downarrow0\) we can choose \(e_r\in G\) with
+\(e_r=e+r+o(r)\). Indeed the normalized contribution of
+\(G^c\) on every bounded window tends to zero by differentiation
+at \(e\) and the local doubling bound.
+
+The normalized measures at \(e_r\) on scale \(r\) converge by
+uniformity to the same law of exponent \(\beta(e)\), of density
+proportional to \(|t|^{\beta(e)-1}\). On the other hand they are
+obtained by translating those at \(e\) by \(-1+o(1)\) and
+renormalizing. The ratio of the new denominator to the old one
+tends to the limiting mass of \([0,2]\), finite and positive.
+Thus the same limit has density proportional to
+\(|t+1|^{\beta(e)-1}\). These two formulas agree only if
+\(\beta(e)=1\). This holds almost everywhere by the arbitrary
+choice of the discarded mass. Finally \(d\gamma/d\Lambda\) is
+finite and at least one almost everywhere. Differentiation at
+\(e\), using the bounded mass of each normalized window as in
+\eqref{angle:product}, transfers the same limit to \(\gamma\).
+This proves Proposition~\ref{angle:flat}.

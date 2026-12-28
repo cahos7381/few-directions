@@ -1,0 +1,256 @@
+\section{A one-dimensional obstruction from the two tails}
+\label{trace:tails}
+
+We show that the probability obtained in \eqref{trace:normal}
+cannot exist. A test using both complete half-lines forces a lower
+bound for a weighted integral of the quantile functions. Tests
+restricted to two short tails give an incompatible upper bound.
+
+\subsection{A statement for monotone functions}
+
+Let \(f,g:[0,1]\to\mathbb R\) be nondecreasing functions such that
+\begin{equation}\label{trace:quantile-conditions}
+ f(0)+g(0)\ge0,\qquad f(1),g(1)\le\tfrac32,\qquad
+           \int_0^1f(u)\,du=\int_0^1g(u)\,du=1.
+\end{equation}
+Either function may take negative values. For \(0\le r<1\) put
+\begin{equation}\label{trace:portions}
+ P_r^+=f_*\big(\tfrac12\mathbf1_{(r,1]}\,du\big),\qquad
+ P_r^-=(-g)_*\big(\tfrac12\mathbf1_{(r,1]}\,du\big),\qquad
+ A_r=P_r^++P_r^- .
+\end{equation}
+In particular \(A_0\) is a probability of mean zero and
+\(\|A_r\|=1-r\). Every point of the support of \(P_r^-\) is
+at or to the left of every point of the support of \(P_r^+\), since
+\(f(u)+g(v)\ge0\) for all \(u,v\).
+
+\begin{theorem}\label{trace:failure}
+For every pair \(f,g\) satisfying \eqref{trace:quantile-conditions}
+there exist \(r\in\{0\}\cup[1/2,1)\) and \(0<t<1-r\) such that
+every \(0\le\zeta\le A_r\) of mass \(t\) satisfies
+\begin{equation}\label{trace:strict}
+ B(\zeta,A_0)+B(\zeta,A_r-\zeta)>
+            \tfrac32t+\tfrac12[J(P_r^+)+J(P_r^-)] .
+\end{equation}
+\end{theorem}
+
+Say that \(r\) passes the test if for every \(0<t<1-r\)
+there exists a submeasure of the indicated mass with
+\(\le\) in place of \(>\) in \eqref{trace:strict}.
+Suppose for a contradiction that \(0\) and every
+\(r\in[1/2,1)\) pass the test. Put \(q=(f+g)/2\), so \(q\) is
+nonnegative, nondecreasing and has integral one.
+
+\subsection{A lower bound from the complete distribution}
+
+For a compactly supported measure \(\xi\) of mass \(M\), let
+\(H_\xi(s)=\xi((-\infty,s])\). Counting the ordered pairs across
+each cut and integrating in the cut position gives
+\begin{equation}\label{trace:cut-formula}
+ J(\xi)=2\int_{\mathbb R} H_\xi(s)(M-H_\xi(s))\,ds .
+\end{equation}
+Indeed a pair at distance \(d\) lies across a set of cuts of
+Lebesgue measure \(d\), so this is Tonelli's theorem.
+
+Fix \(0<t<1\). Among submeasures \(\xi\le A_0\) of mass \(M=1-t\),
+\(A_t\) maximizes \(J(\xi)\). To see this, write \(H=H_{A_0}(s)\)
+at a given cut. Then
+\[
+       \max(0,H-t)\le H_\xi(s)\le\min(M,H).
+\]
+The distribution \(A_0\) in increasing order is given on the unit
+interval by
+\[
+       v\longmapsto
+       \begin{cases}
+           -g(1-2v),&0<v\le 1/2,\\
+           f(2v-1),&1/2<v<1.
+       \end{cases}
+\]
+The pushforward of Lebesgue measure on the two outer intervals of
+length \(M/2\) is \(A_t\), with endpoint conventions immaterial.
+The preimage of \((-\infty,s]\) is an initial interval of length
+\(H\). Consequently
+\[
+       H_{A_t}(s)=\min(H,M/2)+\max(0,H-1+M/2).
+\]
+This is the closest point of the allowable interval for
+\(H_\xi(s)\) to \(M/2\). It maximizes the integrand in
+\eqref{trace:cut-formula} for every \(s\), including when the
+functions have flat portions.
+
+We also have the identities
+\begin{equation}\label{trace:quantile-integrals}
+ \begin{split}
+ J(P_t^+)&=\tfrac12\int_t^1(2u-1-t)f(u)\,du,\\
+ J(P_t^-)&=\tfrac12\int_t^1(2u-1-t)g(u)\,du,\\
+ 2B(P_t^+,P_t^-)&=(1-t)\int_t^1 q(u)\,du,\\
+ J(A_t)&=2\int_t^1(u-t)q(u)\,du .
+ \end{split}
+\end{equation}
+For the first identity split the double integral into the two
+orders of the ranks \(u,v\). It becomes
+\(\frac12\int_t^1\int_t^u(f(u)-f(v))\,dv\,du\).
+The second follows in the same way. For the third the integrand
+before the rank integration is \(f(u)+g(v)\). Adding the three
+identities gives the last. These formulas hold for \(t=0\) too,
+so \(J(P_0^+)+J(P_0^-)=J(A_0)-1\).
+
+Take \(\zeta\) supplied by the test at \(r=0\) for the mass \(t\)
+and put \(\xi=A_0-\zeta\). Bilinearity gives
+\[
+ \begin{split}
+ J(A_0)-J(A_t)
+   &\le J(A_0)-J(\xi)
+      = B(\zeta,A_0)+B(\zeta,\xi)\\
+   &\le \tfrac32t+\tfrac12(J(A_0)-1).
+ \end{split}
+\]
+By \eqref{trace:quantile-integrals} and \(\int_0^1q=1\),
+\[
+        J(A_t)-\tfrac12J(A_0)=
+                       \int_0^1 |u-t|q(u)\,du-t .
+\]
+We conclude that
+\begin{equation}\label{trace:lower}
+          \int_0^1|u-t|q(u)\,du\ge\frac{1-t}{2}
+                         \qquad(0<t<1).
+\end{equation}
+
+\subsection{An upper bound from the ends}
+
+Fix \(1/2\le r<1\), and abbreviate
+\[
+      m=1-r,\qquad a=f(r),\qquad b=g(r),\qquad
+      Q=\frac{a+b}{2},\qquad d=3-a-b .
+\]
+We have \(0\le Q\le3/2\) and \(d\ge0\).
+For any \(0<t<m\) choose \(\zeta\) supplied by the test.
+Split \(\zeta=\zeta_++\zeta_-\) with
+\(\zeta_\pm\le P_r^\pm\) by multiplying the two measures
+\(P_r^\pm\) by \(d\zeta/dA_r\). This works even when their
+supports overlap. Write
+\[
+        \|\zeta_+\|=t/2+x,\qquad \|\zeta_-\|=t/2-x .
+\]
+Since \(A_0\) is a probability of mean zero, the mean distance
+from \(y\) to \(A_0\) is at least \(|y|\). On the support of
+\(P_r^+\) use \(|y|\ge y\ge a\), and on that of \(P_r^-\) use
+\(|y|\ge-y\ge b\). Hence
+\[
+                 B(\zeta,A_0)\ge Qt+(a-b)x .
+\]
+Each pair from opposite portions has distance at least \(2Q\).
+Keeping these contributions alone gives
+\[
+ \begin{split}
+ B(\zeta,A_r-\zeta)
+ &\ge 2Q\left[
+  \left(\tfrac t2+x\right)\left(\tfrac{m-t}2+x\right)
+ +\left(\tfrac t2-x\right)\left(\tfrac{m-t}2-x\right)\right]\\
+ &= Q\{t(m-t)+4x^2\}.
+ \end{split}
+\]
+
+If \(\xi\) of mass \(w\) is supported on an interval of length
+\(D\), \eqref{trace:cut-formula} gives \(J(\xi)\le Dw^2/2\).
+The two portions have mass \(m/2\) each and are supported on
+intervals of lengths \(3/2-a\) and \(3/2-b\), respectively.
+Therefore
+\[
+          \tfrac12[J(P_r^+)+J(P_r^-)]\le d m^2/16 .
+\]
+Combining the estimates, for every \(0<t<m\) some \(x\) must
+satisfy
+\[
+     F:=Qt+(a-b)x+Q\{t(m-t)+4x^2\}
+                          -\tfrac32t-dm^2/16\le0 .
+\]
+
+If \(4Qm>(4+m)d\), then \(Q>0\) and
+\(t=m/2-d/(4Q)\) lies strictly between zero and \(m\).
+At this value of \(t\), completing the square gives
+\[
+ \begin{split}
+ 16QF={}&Qm(4Qm-4d-md)\\
+        &+(3-2a)(3-2b)+(8Qx+a-b)^2 .
+ \end{split}
+\]
+Indeed \(d^2-(a-b)^2=(3-2a)(3-2b)\).
+The first term is positive and the other two are nonnegative,
+a contradiction. Thus \(4Qm\le(4+m)(3-2Q)\). Solving for \(Q\)
+gives
+\begin{equation}\label{trace:cap}
+ q(1-m)\le\tfrac12+\frac1{1+3m/4}
+          \le\tfrac32-\tfrac34 m+\tfrac9{16}m^2
+                         \qquad(0<m\le1/2),
+\end{equation}
+where the last inequality follows by multiplying by \(1+3m/4\).
+
+\subsection{The numerical gap}
+
+Set \(t=7/20\) and \(w(u)=|u-t|-3/20\).
+On \([0,1/2]\) this weight is nonnegative up to \(1/5\)
+and nonpositive thereafter. Monotonicity of \(q\) gives
+\[
+        \int_0^{1/2}w(u)q(u)\,du
+         \le q(1/5)\int_0^{1/2}w(u)\,du=-q(1/5)/400\le0.
+\]
+On the other half, \(w(u)=u-1/2\). With \(m=1-u\),
+\eqref{trace:cap} yields
+\[
+ \int_{1/2}^1w(u)q(u)\,du
+ \le\int_0^{1/2}(\tfrac12-m)
+                (\tfrac32-\tfrac34m+\tfrac9{16}m^2)\,dm
+ =\frac3{16}-\frac1{64}+\frac3{1024}=\frac{179}{1024}.
+\]
+Since \(\int_0^1 q=1\), we have contradicted \eqref{trace:lower}
+by the strict gap
+\begin{equation}\label{trace:gap}
+ \frac{13}{40}
+ \le\int_0^1|u-7/20|q(u)\,du
+ \le\frac3{20}+\frac{179}{1024}
+ =\frac{13}{40}-\frac1{5120}.
+\end{equation}
+This proves Theorem~\ref{trace:failure}.
+
+\subsection{Completion of the proof of Theorem~\ref{trace:main}}
+
+Let \(F\) be the nondecreasing quantile function of \(u\) conditional
+on \(u>0\) under \(\eta\), and \(G\) the nondecreasing quantile
+function of \(-u\) conditional on \(u<0\). For a conditional law
+\(\chi\) we use at rank \(v\in(0,1)\) the least point \(y\) with
+\(\chi((-\infty,y])\ge v\). At ranks \(0,1\) take the minimum and
+maximum of its support. These quantiles push Lebesgue measure on
+\([0,1]\) to their respective laws, as follows by testing initial
+intervals. Both are nonnegative. By the normalization of \(\eta\),
+\[
+   \tfrac12\int_0^1(F+G)=1,\qquad
+   \tfrac12\int_0^1(F-G)=\bar u .
+\]
+Take \(f=F-\bar u\) and \(g=G+\bar u\). Both have integral one,
+and \(f(0)+g(0)=F(0)+G(0)\ge0\). Since \(F(1)\) and \(-G(1)\)
+belong to the support of \(\eta\), \eqref{trace:end} gives
+\(f(1),g(1)\le3/2\). This proves \eqref{trace:quantile-conditions}.
+
+Translation by \(-\bar u\) sends \(\eta\) to the measure \(A_0\)
+of \eqref{trace:portions}. For each \(0\le r<1\) the same
+translation sends the restrictions of \(\eta\) to
+\[
+                  (F(r),\infty),\qquad (-\infty,-G(r))
+\]
+to \(P_r^+,P_r^-\), respectively. Indeed each conditional law is
+atomless. Its distribution function is continuous and takes value
+\(r\) at its rank-\(r\) quantile, with the same assertion at
+rank zero using the chosen convention. The set of ranks mapping
+to the quantile itself has length zero. Thus each indicated
+restriction has exactly the required mass and corresponds to
+ranks in \((r,1]\) up to null sets. Gaps in either support cause
+no change to this argument.
+
+The two intervals are disjoint even if \(F(r)=G(r)=0\).
+Apply \eqref{trace:cut} to them with any \(0<t<1-r\) and translate
+the selected measure by \(-\bar u\). Distances and masses are
+unchanged. We have shown that every \(r\) passes the test,
+contradicting Theorem~\ref{trace:failure}. This completes the
+proof of Theorem~\ref{trace:main}.

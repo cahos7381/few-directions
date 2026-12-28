@@ -1,0 +1,569 @@
+\section{Passing the interval tests to a line through the centre}
+\label{trace:centre}
+
+The exceptional lines in Theorem~\ref{hankel:main} can include
+every line through the distinguished point \(p_0\). A direct
+substitution of the intercept of such a line would therefore be
+unjustified. We will recover a slice there from mixed second moments
+of nearby ordinary slices. For this argument it is essential to
+control concentration at a single horizontal coordinate under a
+change of scale.
+
+We keep the notation of Theorem~\ref{hankel:main}. For two points
+with distinct horizontal coordinates, \(d(p,q)\) denotes the slope
+of their line. Conditions on \(d(p,q)\) in real intervals always
+exclude pairs with equal horizontal coordinates. We can take the
+coordinate axes so that every finite configuration has distinct
+horizontal coordinates, since only countably many directions must
+be avoided.
+
+\subsection{The rectangle estimate in the limit}
+
+For \(D>0\) and a positive integer \(q\) consider the following
+estimate with a finite constant \(C_{D,q}\). Let \(A,B\) be Borel
+sets with \(\mu\)-null boundaries, strictly separated in their
+horizontal coordinates. Put \(a=\mu(A)\), \(b=\mu(B)\). Let \(I\)
+be a bounded closed interval containing every slope from \(A\) to
+\(B\), with \(\lambda(I)\le D(a+b)\) in the slope chart. The
+estimate is
+\begin{equation}\label{trace:rectangle}
+ ab\le\frac{(a+b)^2}{q}
+   +C_{D,q}\,(\mu\otimes\mu)
+             \{(p,p')\in A^2:d(p,p')\in I\}.
+\end{equation}
+It is important that \(C_{D,q}\) be independent of \(a+b\).
+
+Here is how the finite rectangle estimate in
+Theorem~\ref{finite:rectangle} gives \eqref{trace:rectangle}
+for the sequence without a principal conic. The direction bound
+\(m_n\le8n/5\) needed there holds for all sufficiently large \(n\).
+We can assume
+\(a,b>0\). Set
+\[
+ A_n=P_n\cap A,\qquad B_n=P_n\cap B,\qquad
+ W_n=A_n\cup B_n,\qquad w_n=|W_n|.
+\]
+Then \(w_n/n\to a+b\). Fix integers \(h>1/(a+b)\) and
+\(D'=\lfloor D\rfloor+1\). Eventually \(w_n\ge n/h\) and the
+number of slopes of \(W_n\) in \(I\) is at most \(D'w_n\).
+Indeed those slopes occur consecutively, and the upper limit
+of their number divided by \(n\) is at most \(\lambda(I)\)
+by weak convergence and closedness. If \(A_n\) lies to the right,
+apply the finite estimate after central reflection, which preserves
+all slopes. We obtain, for all large \(n\),
+\[
+ q|A_n||B_n|<w_n^2+qC_{D,q}(e_n+w_n),
+\]
+where \(e_n\) counts the unordered pairs of \(A_n\) with slope
+in \(I\). The size threshold for \(n\) may depend on \(h\),
+while the coefficient depends only on \(D',q\).
+The ordered pair count \(2e_n/n^2\) tends to the pair measure in
+\eqref{trace:rectangle}, by weak convergence of the restricted
+product measures. The diagonal and the two endpoint directions
+have zero limiting mass since \(\mu\) gives zero mass to lines.
+Divide by \(qn^2\) and discard the possible extra factor \(1/2\)
+to get \eqref{trace:rectangle}.
+
+\begin{theorem}\label{trace:main}
+The hypotheses of Theorem~\ref{hankel:main} are incompatible with
+\eqref{trace:rectangle} for all \(D>0\) and all positive integers
+\(q\).
+\end{theorem}
+
+We first use \eqref{trace:rectangle} to exclude atoms in limits
+of narrow strips. We then transfer \eqref{hankel:cuts} to one
+particular strip limit. The next section will prove the final
+one-dimensional contradiction.
+
+\subsection{Vertical lines in limits of strips}
+
+In the rest of the proof assume the hypotheses of
+Theorem~\ref{hankel:main} and the estimates
+\eqref{trace:rectangle}. The angular inputs are those supplied
+by Theorem~\ref{angles:main}. For \(s,b\in\mathbb R\), \(h>0\), write
+\[
+ \begin{split}
+ S_{s,b,h}(x,y)&=\left(x,\frac{y-sx-b}{h}\right),\qquad
+ \Omega_{s,b,h}=\frac1h(S_{s,b,h})_*\mu,\\
+ \lambda_{s,h}&=\frac1h\left(d\mapsto\frac{d-s}{h}\right)_*\lambda
+ \end{split}
+\]
+using the real slope chart for the second measure.
+We use local weak convergence, tested on continuous functions of
+compact support. In the rescaled coordinates \((x,t)\), the slope
+of a pair is exactly \((d-s)/h\), where \(d\) was its original slope.
+
+\begin{lemma}\label{trace:vertical}
+Let \(s_j\) remain bounded, \(b_j\in\mathbb R\) and
+\(h_j\downarrow0\). Suppose that locally weakly
+\[
+ \Omega_{s_j,b_j,h_j}\longrightarrow\Omega,\qquad
+ \lambda_{s_j,h_j}\longrightarrow L_*\,dt
+                     \qquad (0\le L_*<\infty).
+\]
+If the support of \(\Omega\) contains points with two distinct
+horizontal coordinates, then \(\Omega\) gives zero mass to every
+vertical line.
+\end{lemma}
+
+\begin{proof}
+Abbreviate the two measures by \(\Omega_j,\lambda_j\) and the
+rescaling map by \(S_j\). First, \(\Omega\) has no point atoms.
+For any \(z\in\operatorname{supp}\Omega\), take another support
+point \(w\) with different horizontal coordinate. There are points
+\(w_j\in S_j(K)\) converging to \(w\), by the lower bound for the
+masses of open balls in local weak convergence. For a fixed small
+\(\delta>0\) and all large \(j\), the slopes from \(w_j\) to
+\(B(z,\delta)\) are confined to a closed interval of length
+\(O(\delta)\) centred at the slope from \(w\) to \(z\).
+Indeed \(|w_j-w|\le\delta\) eventually and the horizontal
+separation is bounded below. Since \(\nu_{S_j^{-1}(w_j)}\le\lambda\),
+the \(\Omega_j\)-mass of the ball is at most the
+\(\lambda_j\)-mass of that interval. Take the lower limit for
+the open ball and the upper limit for the closed interval to
+obtain \(\Omega(B(z,\delta))=O(\delta)\).
+
+Suppose that the line \(x=x_0\) has positive mass. Choose a
+bounded closed rectangle \(B\) of positive mass, with
+\(\Omega\)-null boundary, at positive horizontal distance from
+that line. Choose \(t_1<t_2\) so that
+\[
+ A_0=\{x_0\}\times[t_1,t_2],\qquad
+ a_0=\Omega(A_0)>0,\qquad \Omega\{t=t_i\}=0\quad(i=1,2).
+\]
+These choices are possible by local finiteness. For a sequence
+\(\delta\downarrow0\), the rectangles
+\(A_\delta=[x_0-\delta,x_0+\delta]\times[t_1,t_2]\)
+have null boundaries and remain separated from \(B\) horizontally.
+
+In rescaled coordinates all slopes from \(A_\delta\) to \(B\)
+are bounded in modulus by a constant \(M\) independent of small
+\(\delta\). Apply \eqref{trace:rectangle} to their inverse images
+under \(S_j\) and \(I_j=[s_j-Mh_j,s_j+Mh_j]\). The boundaries of
+the inverse images are \(\mu\)-null since they are contained in
+a finite union of lines. Also
+\[
+ \frac{\lambda(I_j)}{h_j}\to 2ML_*,
+ \qquad \Omega_j(A_\delta)+\Omega_j(B)\to
+ \Omega(A_\delta)+\Omega(B)\ge a_0+\Omega(B)>0.
+\]
+Thus a single \(D\) works for every fixed small \(\delta\) and
+all sufficiently large \(j\), the threshold for \(j\) being
+allowed to depend on \(\delta\).
+
+Two points in \(A_\delta\) whose original slope belongs to \(I_j\)
+have \(|t-t'|\le 2M\delta\). Divide \eqref{trace:rectangle} by
+\(h_j^2\) and take the upper limit on the right using the compact
+set of such pairs, including the diagonal. This yields
+\begin{align*}
+ \Omega(A_\delta)\Omega(B)
+ &\le \frac{(\Omega(A_\delta)+\Omega(B))^2}{q}\\
+ &\quad+C_{D,q}(\Omega\otimes\Omega)
+     \{((x,t),(x',t'))\in A_\delta^2: |t-t'|\le2M\delta\}.
+\end{align*}
+Here local weak convergence passes to products by uniform
+approximation on compact rectangles and local mass bounds.
+As \(\delta\downarrow0\), the pair sets decrease to the diagonal
+of \(A_0^2\), of mass zero by the first part of the proof. Hence
+\(a_0\Omega(B)\le(a_0+\Omega(B))^2/q\) for every positive integer
+\(q\), a contradiction.
+\end{proof}
+
+\subsection{The slice at the centre}
+
+Translate \(p_0\) from \eqref{hankel:center} to the origin.
+The rectangle estimate is unchanged. The hypotheses of
+Theorem~\ref{hankel:main} are also unchanged, so in these coordinates
+we have \eqref{hankel:cuts} for ordinary slices, including the
+rational intervals in the new horizontal coordinate. We keep the
+letter \(K\) for the translated support. Fix \(M_0\) with
+\(|x|\le M_0\) on \(K\) and write \(X=[-M_0,M_0]\).
+
+Since the vertical line through the origin has zero mass, we can
+disintegrate into rays with signed horizontal coordinate \(x\)
+by writing
+\begin{equation}\label{trace:rays}
+        p=(x,sx),\qquad
+        d\mu(p)=d\rho_s(x)\,d\nu_0(s),\qquad
+        d\nu_0(s)=\tfrac23 L(s)\,ds .
+\end{equation}
+Here \(\rho_s\) is a probability on \(X\).
+We used \(\lambda=\tfrac32\nu_0\) and the absolute continuity
+proved after \eqref{hankel:center}.
+
+Choose \(s_0\) such that
+\[
+        0<L_0=L(s_0)<\infty,\qquad k=\tfrac23 L_0>0,
+        \qquad \rho=\rho_{s_0},\qquad \rho(\{0\})=0,
+\]
+and \((x,s_0x)\in K\) for \(\rho\)-almost every \(x\).
+Require \(s_0\) to be a Lebesgue point of \(L\) and of
+\(s\mapsto L(s)\rho_s(\phi)\) for a countable uniformly dense
+family of \(\phi\in C(X)\) containing \(1\). We use
+\(\rho_s(\phi)=\int\phi\,d\rho_s\). These requirements hold
+\(\nu_0\)-almost everywhere by differentiation and
+\eqref{trace:rays}. In particular
+\(\lambda_{s_0,h}\to L_0\,dt\) locally weakly.
+
+\begin{lemma}\label{trace:zoom}
+The measure \(R^*\) defined by
+\[
+         R^*(dx)=k\,\frac{d\rho(x)}{|x|}\quad(x\ne0),\qquad
+         R^*(\{0\})=0
+\]
+is finite and nonzero. Locally weakly,
+\begin{equation}\label{trace:central}
+            \Omega_h:=\Omega_{s_0,0,h}\longrightarrow R^*(dx)\,dt
+                         \qquad(h\downarrow0).
+\end{equation}
+Moreover \(\mu\{|f_{s_0}(p)|\le r\}\le C r\) for all \(r>0\).
+\end{lemma}
+
+\begin{proof}
+First restrict to \(x\ne0\). Write \(w=(s-s_0)/h\) in
+\eqref{trace:rays}. The measure \(h^{-1}d\rho_s(x)d\nu_0(s)\)
+in coordinates \((x,w)\) converges locally weakly to
+\(k\,d\rho(x)\,dw\). This follows by testing on \(\phi(x)\)
+and bounded intervals of \(w\), using the specified Lebesgue point
+properties and then uniform approximation on compact windows.
+On the support of a compactly supported test in \((x,t)\)
+away from \(x=0\), the relation \(t=xw\) restricts \(w\) to a
+bounded interval. Changing variables therefore gives
+\eqref{trace:central} off \(x=0\).
+
+For a bound near \(x=0\), take \(x_*\ne0\) with
+\(p_*=(x_*,s_0x_*)\in K\). Each point in the strip
+\(|f_{s_0}(p)|\le r\) is separated horizontally by at least
+\(|x_*|/2\) from one of \(0,p_*\). From that observer its slope
+differs from \(s_0\) by at most \(2r/|x_*|\). Thus
+\begin{equation}\label{trace:strip}
+ \mu\{|f_{s_0}(p)|\le r\}
+ \le 2\lambda([s_0-2r/|x_*|,s_0+2r/|x_*|])\le Cr .
+\end{equation}
+The last bound follows from differentiation at \(s_0\) for small
+\(r\), and from finiteness for the other radii.
+
+By \eqref{trace:strip}, \(\Omega_h(X\times[-T,T])\le CT\)
+for every \(T>0\). Thus the measures are locally weakly
+precompact. Testing their limit off \(x=0\) on
+\(\{|x|>\delta,\ |t|<1\}\) gives
+\(2R^*\{|x|>\delta\}\le C\) by the lower limit for open sets.
+Letting \(\delta\downarrow0\) proves finiteness of \(R^*\). It is nonzero since \(k>0\) and
+\(\rho\) is a probability with no mass at zero. Any subsequential
+limit with additional mass on \(x=0\) would have at least two
+distinct horizontal coordinates in its support, contradicting
+Lemma~\ref{trace:vertical}. All subsequential limits therefore
+agree, proving \eqref{trace:central}.
+\end{proof}
+
+\begin{lemma}\label{trace:balance}
+The measure \(R^*\) is atomless and gives equal mass to the two
+open half-lines at zero. In particular,
+\[
+           0<I_*:=\int\frac{d\rho(x)}{|x|}<\infty,
+           \qquad \int\frac{d\rho(x)}x=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Finiteness and positivity of \(I_*=\|R^*\|/k\) have been proved.
+For each \(a\in\mathbb R\) use the minimality in
+\eqref{hankel:center} at \(v=s_0-\mathrm ih\). Comparing
+\((a,s_0a)\) with \(0\) and dividing the difference of potentials
+by \(h\) gives
+\begin{equation}\label{trace:comparison}
+ 0\le\frac12\int\log\frac{t^2+(x-a)^2}{t^2+x^2}\,d\Omega_h(x,t).
+\end{equation}
+On \(X\), the integrand in absolute value is bounded by
+\(C_a(1+|\log|t||)\) for \(0<|t|\le1\) and by \(C_a/t^2\)
+for \(|t|\ge1\). The line \(t=0\) is null. From
+\eqref{trace:strip}, the contributions of \(0<|t|<\delta\) and
+\(|t|>T\) are bounded uniformly in \(h\) by
+\(O_a(\delta(1+|\log\delta|))\) and \(O_a(1/T)\), respectively,
+by summing dyadic bands. We may now use \eqref{trace:central}
+between these cutoffs and then remove them.
+
+For \(A,B\ge0\) we have
+\[
+ \frac12\int_{\mathbb R}\log\frac{t^2+A^2}{t^2+B^2}\,dt
+   =\int_B^A\left(\int_{\mathbb R}\frac{u\,dt}{t^2+u^2}\right)du
+   =\pi(A-B),
+\]
+by Tonelli's theorem in either order of the endpoints. Hence
+\eqref{trace:comparison} in the limit gives
+\[
+               \int|x-a|\,dR^*(x)\ge\int|x|\,dR^*(x)
+                     \qquad(a\in\mathbb R).
+\]
+At \(a=0\) the left side has derivative
+\(-\int\operatorname{sgn}(x)\,dR^*(x)\) by dominated convergence,
+since \(R^*(\{0\})=0\). Its vanishing proves both the balance of
+masses and the asserted signed integral. Each side now has positive
+mass, so applying Lemma~\ref{trace:vertical} to
+\eqref{trace:central} rules out atoms of \(R^*\).
+\end{proof}
+
+\subsection{Sampling ordinary slices}
+
+Return to the ordinary measures \(R_{s,b}\) on \(X\) from
+Theorem~\ref{hankel:main}. By that theorem and
+Proposition~\ref{hankel:ordinary}, we can choose a Borel set
+of full Lebesgue measure in the \((s,b)\)-plane on which all of
+\eqref{hankel:cuts}, \eqref{hankel:endpoints} for nonzero slices,
+and \eqref{hankel:ordinary-zoom} hold. For clarity about
+measurability, the tests use countably many interval pairs and
+can be checked on rational fractions by continuity of their
+minimum cost. The support bound can be checked by integrating
+the positive part of the excess over \(L(s)\) against the slice.
+Local weak convergence can be tested on a countable dense family
+with compact cutoffs, using rational radii by continuity at each
+positive radius. These are all Borel tests with the jointly
+measurable versions of the slices. We set the slices to zero
+off the resulting set. This preserves the integration formulas
+\eqref{hankel:gamma} and \eqref{hankel:jacobian}, which together
+read
+\begin{equation}\label{trace:jacobian}
+ \begin{split}
+ &\int F(p,p')\,d\mu(p)d\mu(p')\\
+ &\quad=\int ds\,db\iint
+    F\big((x,b+sx),(x',b+sx')\big)
+            |x-x'|\,dR_{s,b}(x)dR_{s,b}(x')
+ \end{split}
+\end{equation}
+for nonnegative Borel functions \(F\). On the right the points
+have slope \(s\) and intercept \(b\) whenever \(x\ne x'\).
+
+Let \(G\) be a Borel set of full Lebesgue measure of slopes at
+which the projection disintegration is valid, \(L\) is finite
+and has its Lebesgue value, and
+\(\lambda_{s,r}\to L(s)\,dt\) locally weakly as \(r\downarrow0\).
+Take \(\delta_h\downarrow0\) sufficiently slowly that
+\[
+ \begin{split}
+ G_h&=\{s\in G: |s-s_0|\le h,\ |L(s)-L_0|\le\delta_h\},\\
+ \lambda([s_0-h,s_0+h]\setminus G_h)&=o(h).
+ \end{split}
+\]
+Indeed
+\(e_h=h^{-1}\int_{s_0-h}^{s_0+h}|L(s)-L_0|\,ds\to0\).
+With \(\delta_h\ge\sqrt{e_h}+h\), the omitted Lebesgue length is
+at most \(he_h/\delta_h\) and the omitted \(\lambda\)-mass is at
+most \(he_h+L_0he_h/\delta_h\). We can take a monotone majorant
+tending to zero.
+
+Choose \((s,b)\) uniformly on
+\([s_0-h,s_0+h]\times[-h,h]\) and consider the random measure
+\[
+       Z_h=\begin{cases}
+              R_{s,b} & s\in G_h,\\
+              0       & s\notin G_h .
+            \end{cases}
+\]
+The space of finite positive measures on \(X\) with the weak
+topology is Polish and each subset of mass at most a fixed
+constant is relatively compact. We have
+\[
+ \mathbb E\|Z_h\|\le \frac{1}{2h}
+            \mu\{|f_{s_0}|\le (1+M_0)h\}=O(1)
+\]
+by \eqref{trace:strip}. In fact for each \(s\in G_h\) the integral of
+\(\|R_{s,b}\|\) over \(|b|\le h\) uses at most the mass of the
+corresponding strip, since the singular part of the projection is
+omitted. All those strips lie in the one on the right.
+
+The laws of \(Z_h\) are therefore tight by Markov's inequality.
+By Prokhorov's theorem there is a sequence \(h\downarrow0\)
+along which they converge weakly to the law of a random finite
+measure \(Z\). For all sufficiently small \(h\),
+\eqref{hankel:endpoints} gives
+\begin{equation}\label{trace:diameter}
+       \|Z_h\|\,\operatorname{diam}(\operatorname{supp}Z_h)
+                         \le 2(L_0+1).
+\end{equation}
+We take the diameter of the empty support to be zero. The
+condition is closed under weak convergence, since each pair of
+support points of a nonzero limit can be approximated by support
+points of the measures in the sequence. Thus \(Z\) satisfies
+\eqref{trace:diameter} almost surely.
+
+\begin{lemma}\label{trace:mixed}
+If \(\phi,\psi\in C(X)\) have supports at positive distance from
+each other, then
+\begin{equation}\label{trace:moments}
+       \mathbb E[Z(\phi)Z(\psi)]
+       =\lim_{h\downarrow0}\mathbb E[Z_h(\phi)Z_h(\psi)]
+       =R^*(\phi)R^*(\psi).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the closed set defined by \eqref{trace:diameter} the function
+\(Q\mapsto Q(\phi)Q(\psi)\) is bounded and continuous. Indeed,
+to give a nonzero value the support must have diameter at least
+the distance between the two test supports, so the total mass is
+bounded. Equivalently the product may be multiplied by a continuous
+cutoff in the total mass, equal to one up to this bound and zero
+above twice the bound, without changing its values on the closed
+set. This justifies passage to the limit along the chosen
+sequence. We compute the limit for all \(h\downarrow0\).
+
+Write \(s=d(p,p')\), \(b=f_s(p)=f_s(p')\) when \(x\ne x'\).
+Formula \eqref{trace:jacobian} expresses the expectation as
+\begin{equation}\label{trace:paired}
+ \frac1{4h^2}\iint_{\substack{s\in G_h\\|b|\le h}}
+           \frac{\phi(x)\psi(x')}{|x-x'|}\,d\mu(p)d\mu(p').
+\end{equation}
+We set the quotient to zero near the diagonal where its numerator
+vanishes. Replacing \(G_h\) by the entire interval
+\([s_0-h,s_0+h]\) changes this expression by \(o(1)\).
+In fact the first point belongs to the strip
+\(|f_{s_0}(p)|\le(1+M_0)h\) of mass \(O(h)\), and from every
+such \(p\in K\) the second point has probability at most
+\(\lambda([s_0-h,s_0+h]\setminus G_h)=o(h)\) of being seen in
+one of the omitted directions. The quotient is bounded.
+
+Now use \((x,t)=S_{s_0,0,h}(p)\) and
+\((x',t')=S_{s_0,0,h}(p')\). The window in \eqref{trace:paired}
+after replacement has the form
+\[
+ \begin{pmatrix}t\\t'\end{pmatrix}
+       =\begin{pmatrix}x&1\\x'&1\end{pmatrix}
+          \begin{pmatrix}u\\v\end{pmatrix},
+ \qquad |u|,|v|\le1,
+ \qquad u=\frac{s-s_0}{h},\quad v=\frac{b}{h}.
+\]
+The variables \(t,t'\) are bounded by \(1+M_0\).
+For each \(x\ne x'\) the window has boundary of planar Lebesgue
+measure zero in the \((t,t')\)-plane. Thus the integrand including
+the window indicator is continuous almost everywhere for the
+limiting product in \eqref{trace:central}. By that convergence
+applied to both variables, the factors \(h^{-2}\) turn
+\(d\mu(p)d\mu(p')\) into \(dR^*(x)dR^*(x')\,dt\,dt'\) in the
+limit. For fixed \(x,x'\) with nonzero numerator, the area of the
+window is \(4|x-x'|\). It cancels both the factor \(1/4\) and the
+denominator, proving \eqref{trace:moments}.
+\end{proof}
+
+\subsection{Removing one-point samples}
+
+We next show that every measure \(Q\) in the support of the law of
+\(Z\) with more than one support point is atomless. The distinction
+between such measures and one-point samples matters here, since
+the products in \eqref{trace:moments} vanish for one-point
+samples.
+
+Take such a \(Q\) and a decreasing base of open neighbourhoods of
+\(Q\) excluding the zero measure. Each neighbourhood has positive
+limiting probability. The lower bound for open sets under weak
+convergence gives a subsequence \(h_j\downarrow0\) and choices
+\[
+      s_j\in G_{h_j},\qquad |b_j|\le h_j,\qquad
+      R_{s_j,b_j}\longrightarrow Q .
+\]
+These slices can all be chosen where the ordinary slice conclusions
+hold. In particular \(L(s_j)\to L_0\). For each fixed \(j\),
+\eqref{hankel:ordinary-zoom} and the definition of \(G\) give
+\[
+ \Omega_{s_j,b_j,r}\longrightarrow R_{s_j,b_j}\otimes dt,
+ \qquad \lambda_{s_j,r}\longrightarrow L(s_j)\,dt
+                            \qquad(r\downarrow0).
+\]
+
+Choose \(r_j\downarrow0\) so the two limits along this diagonal
+are \(Q\otimes dt\) and \(L_0\,dt\). For instance take errors at
+most \(1/j\) on the first \(j\) functions of countable families
+dense on compact windows, including cutoffs equal to one on
+successive windows to give local mass bounds.
+Lemma~\ref{trace:vertical} applied at these finer scales proves
+that \(Q\) has no atoms.
+
+Each such \(Q\) satisfies the inequalities
+\eqref{hankel:cuts} and \eqref{hankel:endpoints} with \(L_0\) in
+place of \(L(s)\). For the endpoint bound approximate any
+\(x\in\operatorname{supp}Q\) by \(x_j\in\operatorname{supp}R_{s_j,b_j}\)
+and use uniform continuity of the distance kernel on \(X^2\).
+For \eqref{hankel:cuts}, fix the rational intervals and a selected
+fraction \(r\in[0,1]\) of the mass of their union. Restrictions
+of the measures converge weakly because \(Q\) has no atoms at
+the endpoints. Take a weakly convergent subsequence of the
+selected submeasures given by \eqref{hankel:cuts} for this \(r\).
+Domination, mass and the inequality pass to the limit by continuity
+of integration against the bounded continuous kernel. By one more
+such approximation the same conclusion holds for arbitrary pairs
+of disjoint intervals. Indeed approximate each of them from
+inside by rational intervals, ignoring possible endpoints of
+zero mass. Unbounded intervals may first be truncated outside \(X\).
+
+Replace \(Z\) by zero on samples whose support has at most one
+point, writing \(\widetilde Z\) for the resulting random measure.
+The replacement is measurable because the measures with support of
+size at most one form a closed set. Since the law of \(Z\) gives
+full mass to its support, almost surely \(\widetilde Z\) has no
+atoms. The replacement preserves \eqref{trace:moments}, which
+implies the full second moment identity
+\begin{equation}\label{trace:tensor}
+        \mathbb E[\widetilde Z\otimes\widetilde Z]=R^*\otimes R^*.
+\end{equation}
+To see this, the left side defines a positive measure by monotone
+convergence, initially without assuming finite total mass.
+Approximating indicators of separated open intervals from below
+by continuous functions gives equality on their products, using
+relative intervals in \(X\). Such products form a basis off the
+diagonal and are closed under nonempty intersections. A countable
+collection covers the complement of the diagonal with finite
+mass on each product. Uniqueness of measures there gives equality
+off the diagonal. Both measures give zero mass to the diagonal,
+by atomlessness and Lemma~\ref{trace:balance}, proving
+\eqref{trace:tensor} and finiteness.
+
+For every continuous real test function \(\phi\) with
+\(R^*(\phi)=0\), \eqref{trace:tensor} gives
+\(\mathbb E[\widetilde Z(\phi)^2]=0\). Take a countable uniformly
+dense family and subtract the \(R^*\)-mean from each function.
+It follows, simultaneously for all continuous functions by uniform
+approximation, that
+\[
+        \widetilde Z=a R^*\quad\text{almost surely},\qquad
+        a=\frac{\|\widetilde Z\|}{\|R^*\|}\ge0,\qquad
+        \mathbb E[a^2]=1 .
+\]
+The last equality follows by evaluating \eqref{trace:tensor} on
+\(X^2\). In particular \(a\ge1\) with positive probability.
+Choose one such realization where all the conclusions just proved
+hold. It is nonzero, so \(Q=aR^*\) is a sample with more than one
+support point. Applying \eqref{hankel:cuts} to \(Q\) with the
+desired fraction and dividing by \(a^2\) gives the same inequality
+for \(R^*\) with coefficient \(L_0/a\le L_0\). Each selected
+submeasure is divided by \(a\). The endpoint bound transfers with
+the same coefficient.
+
+\subsection{Normalization of the central slice}
+
+Define a probability \(\eta\) using \(u=I_*x\) by
+\begin{equation}\label{trace:normal}
+      \eta=(x\mapsto I_*x)_*\frac{R^*}{k I_*}
+          =(x\mapsto I_*x)_*\left(\frac{1}{I_*|x|}\,d\rho(x)\right).
+\end{equation}
+Lemma~\ref{trace:balance} shows that \(\eta\) is atomless, has
+mass \(1/2\) in each open half-line, and satisfies
+\(\int|u|\,d\eta(u)=1\). It has compact support. On applying
+\eqref{trace:normal} to all the measures in a test, the quadratic
+distance costs are multiplied by \(I_* /(k I_*)^2\), while masses
+are multiplied by \(1/(k I_*)\). Thus the linear coefficient is
+now \(L_0/k=3/2\). Explicitly, for every pair of disjoint intervals
+\(I_+,I_-\), put
+\(\eta_\pm=\eta|_{I_\pm}\) and \(\alpha=\eta_++\eta_-\).
+For every \(0\le t\le\|\alpha\|\) there is a measure
+\(0\le\xi\le\alpha\) of mass \(t\) with
+\begin{equation}\label{trace:cut}
+  B(\xi,\eta)+B(\xi,\alpha-\xi)
+       \le \tfrac32 t+\tfrac12[J(\eta_+)+J(\eta_-)] .
+\end{equation}
+Also, with \(\bar u=\int u\,d\eta(u)\),
+\begin{equation}\label{trace:end}
+  |u-\bar u|\le\int|u-w|\,d\eta(w)\le\tfrac32
+                         \qquad(u\in\operatorname{supp}\eta),
+\end{equation}
+by the triangle inequality and the transferred bound in
+\eqref{hankel:endpoints}. The remainder of the argument will use
+only the properties of \(\eta\) stated in this subsection.

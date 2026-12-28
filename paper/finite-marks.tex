@@ -1,0 +1,132 @@
+\section{Conics in projection intervals}
+\label{finite:marks-section}
+
+We now fix a nonempty set \(W\) of \(w\) points in general position with
+distinct horizontal coordinates.  Write
+\(\ell_t(x,y)=y-tx\).  A parameter \(t\in\mathbb R\) is regular
+if these values are distinct on \(W\).  A projection interval
+is a consecutive set in the order of increasing \(\ell_t\) for
+some regular \(t\).  We need to count many such intervals, with
+different parameters and potentially different conics.
+
+Let \(\mathcal C\) be the finite family of conics containing at
+least five points of \(W\), and put
+\[
+     M=\max\big(\{0\}\cup\{|C\cap W|:C\in\mathcal C\}\big).
+\]
+A point may be counted on many conics.  The next lemma selects
+incidences which can be counted simultaneously at all parameters.
+
+\begin{lemma}\label{finite:marks}
+For every positive integer \(k\) there are sets
+\(M_C\subseteq W\cap C\), \(C\in\mathcal C\), with the following
+properties.
+\begin{enumerate}
+\item If \(J\) is any projection interval and \(b=|J\setminus C|\),
+then
+\begin{equation}\label{finite:interval-marks}
+    |J\setminus M_C|\le b+16|J|/k+192(b+1).
+\end{equation}
+\item For every \(r\ge1\),
+\begin{equation}\label{finite:sum-marks}
+   \sum_{C:\, |M_C|\ge r}|M_C|^2
+        \le B_k\big(wM+w^2/r\big)
+\end{equation}
+for a constant \(B_k\) depending only on \(k\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On each real affine component of \(C\), take the points of \(W\)
+in order along the component, cutting a closed component at a
+point outside \(W\).  Partition each list into successive groups
+of \(k\) points, allowing a shorter final group.  Write \(x_u\)
+for the horizontal coordinate of a point \(u\).
+
+Use a pair \(u,v\) from the same group with \(x_u<x_v\) as a
+witness for \(C\) if for some regular \(t\) and
+\(\sigma\in\{1,-1\}\), with \(f=\sigma\ell_t\), we have
+\(f(u)<f(v)\) and both of the following conditions.
+\begin{itemize}
+\item Every point \(z\in W\) with \(f(u)<f(z)<f(v)\) lies on \(C\).
+\item At least three such points also satisfy \(x_u<x_z<x_v\).
+\end{itemize}
+Mark both endpoints of every witness, obtaining \(M_C\).
+
+A given pair witnesses at most two conics.  In fact for fixed
+\(\sigma\) the conic is unique.  If the same pair works at \(t\)
+and \(s\), assume \(\sigma t\ge\sigma s\).
+The three points between the endpoints in both coordinates for
+\(\sigma\ell_t\) remain strictly between in projection for
+\(\sigma\ell_{s}\), since this adds the nondecreasing function
+\(\sigma(t-s)x\) of the horizontal coordinate.  The two conics
+therefore share five points.
+
+Suppose first \(J\subseteq C\).  Within any one group there
+can be at most sixteen unmarked points of \(J\).  Otherwise order
+seventeen of them by horizontal coordinate.  Their projected
+values have a monotone subsequence of length five, since in the
+absence of such a subsequence the lengths of the longest increasing
+and decreasing subsequences ending at each term would give seventeen
+distinct pairs in \(\{1,2,3,4\}^2\).  The two endpoints of the
+subsequence witness \(C\), a contradiction.
+
+Choose the boundaries of a strip giving \(J\) to miss \(W\).
+They meet \(C\) in at most four points altogether.  Thus \(J\)
+occupies at most six runs of consecutive points on the component
+lists, since there are at most two lists.  A run of length \(a\)
+meets at most \(a/k+2\) groups.  This gives \(16|J|/k+192\)
+as an upper bound for the unmarked points.  For general \(J\)
+split at its \(b\) points off \(C\), leaving at most \(b+1\)
+pure intervals.  This proves \eqref{finite:interval-marks}.
+
+For \(t\ge1\) take the \(f_t\) conics with \(|M_C|\ge t\).
+On each take one witness per group containing a mark, and join
+its endpoints by the subarc of that component between them in
+the chosen order.  The arcs on one conic are disjoint.  Keep
+only one copy of each unordered endpoint pair.  We obtain a simple
+graph \(G\) on \(W\) with \(e\ge tf_t/(2k)\) edges by the
+multiplicity bound above.
+
+The graph has crossing number at most \(4\binom{f_t}{2}\).
+Here the subarcs might initially pass through other vertices or
+have multiple contacts at the same point.  Enclose all vertices
+and all intersections in small disjoint disks.  Around each
+centre, the incident arcs have one end on the boundary and the
+arcs passing through have two, with no other arcs in the disk.
+This follows by smoothness and finiteness after shrinking the
+disks.  Join the ends of each passing arc by a chord, and join the
+incident ends to a common vertex chosen close to the centre.
+A generic small adjustment of the boundary points in cyclic order,
+connected to the old ends within a thin annulus, and a generic
+choice of the vertex remove unintended vertex incidences and
+multiple crossings.  Each pair of strands crosses at most once
+inside the disk, chargeable to a common point of their distinct
+conics.  This proves the asserted upper bound.
+
+For clarity we give the crossing lemma argument, used here
+only up to an absolute constant.  A drawing minimizing the
+number \(b\) of crossings has no crossings of adjacent edges.
+Otherwise interchange their portions from their common vertex
+up to a crossing, smoothing there and erasing any loops created.
+This removes at least that crossing without creating new ones.
+Keep each vertex independently with probability \(\theta\), and
+retain the induced drawing.  Deleting at most one edge per remaining
+crossing leaves a simple planar graph.  By Euler's bound and
+expectation,
+\[
+        \theta^2 e \le 3\theta w+\theta^4 b.
+\]
+If \(e>6w\), take \(\theta=6w/e\) to get
+\(e^3\le72w^2 b\).  See also the stronger estimate of
+\href{https://www.renyi.hu/~pach/publications/fewcrossing.pdf}{Pach and T\'oth,
+Theorem~2}.  Since \(b\le 4\binom{f_t}{2}\), in all cases
+\(e=O(w+w^{2/3}f_t^{2/3})\).  Hence
+\[
+       f_t=O_k(w/t+w^2/t^3).
+\]
+For \(t_j=2^jr\) with \(j\ge0\) and \(t_j\le M\), the conics
+with \(t_j\le|M_C|<2t_j\) contribute at most
+\(4t_j^2 f_{t_j}=O_k(w t_j+w^2/t_j)\).
+Summing both geometric series proves \eqref{finite:sum-marks}.
+\end{proof}
