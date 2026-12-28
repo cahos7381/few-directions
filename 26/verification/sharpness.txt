@@ -1,0 +1,3 @@
+h = 7, centred = False: 14 points, 21 directions
+h = 7, centred = True: 15 points, 21 directions
+Checked all 50 odd orders from 3 through 101.

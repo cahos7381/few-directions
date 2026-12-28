@@ -1,0 +1,8 @@
+'CoordinateAudit.literal_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_lossless_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_uniform_chief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_plane_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_length_at_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_uniform_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.jamison_classification_1502' depends on axioms: [propext, Classical.choice, Quot.sound]
