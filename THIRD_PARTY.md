@@ -15,7 +15,7 @@ These references describe the background. No claim of priority depends on the ab
 
 The project depends on [Lean 4](https://github.com/leanprover/lean4) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). Versions are pinned by [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Lake retrieves the external packages.
 
-Two upstream contributions are included in the source tree. Their licences apply to the respective files regardless of the status of the rest of this repository.
+The two contributions below retain their original licences and attribution notices. See the [project NOTICE](NOTICE) for distribution credits and the [licence guide](README.md#open-research-and-attribution) for the other files.
 
 | Files | Source | Licence |
 | --- | --- | --- |

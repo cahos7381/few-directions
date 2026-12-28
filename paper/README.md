@@ -4,6 +4,12 @@
 
 This is a research draft. The [contribution statement](../README.md#contributions) describes the human and AI roles. Independent mathematical review is welcome.
 
+## Reuse and citation
+
+The manuscript, its LaTeX sources and the illustrations are licensed under [CC BY 4.0](../LICENSE-CC-BY). When sharing them, credit the [Few Directions Project](https://github.com/cahos7381/few-directions), link to the licence and identify any changes. The [Python code that draws the figures](figures.py) is licensed under [Apache 2.0](../LICENSE-APACHE).
+
+If you use a result or method in your own research, please [cite the repository](../README.md#academic-citation).
+
 ## From the paper to Lean
 
 The proof reduces the problem to a principal conic containing all but at most two points. For a first reading, start with the introduction and the finite classification on pages 52–59. Then return to the argument that forces the conic.

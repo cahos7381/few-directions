@@ -8,7 +8,7 @@
 
 **Review status.** This is a research draft. The verification covers the formal declarations. The exposition, its correspondence with the geometric problem and the question of priority remain open to independent review. The proof uses Mathlib and [credited third-party work](THIRD_PARTY.md).
 
-[Read the paper](paper/rigidity.pdf) · [Inspect the definitions](Directions/Mantle27LiteralStatement.lean) · [Read the theorem](Directions/JamisonLiteral.lean) · [Browse the proof](Directions/README.md) · [Verify the results](VERIFICATION.md)
+[Read the paper](paper/rigidity.pdf) · [Inspect the definitions](Directions/Mantle27LiteralStatement.lean) · [Read the theorem](Directions/JamisonLiteral.lean) · [Browse the proof](Directions/README.md) · [Verify the results](VERIFICATION.md) · [Licences and citation](#open-research-and-attribution)
 
 ## The theorem
 
@@ -64,14 +64,32 @@ lake env lean -DautoImplicit=false scripts/CheckStatement.lean
 
 The first command builds the library, checks the axiom dependencies of 7,323 declarations and replays the library in a fresh Lean kernel. The second checks the classification in coordinate language. See the [export checks](VERIFICATION.md#replay-an-export) for six further checker configurations.
 
-## Context, citation and reuse
+## Open research and attribution
+
+You are welcome to study, use, adapt and share this work, including commercially. The following licences cover different parts of the repository, to the extent that the project holds the relevant rights.
+
+| Material | Licence |
+| --- | --- |
+| Manuscript (PDF and LaTeX), figures, Markdown documentation, citation metadata and verification reports | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY) |
+| Lean formalization, Python scripts (including [the figure generator](paper/figures.py)), build and repository configuration | [Apache License 2.0](LICENSE-APACHE) |
+| Third-party code under `Directions/Vendor/` | [Original Apache 2.0 licences and credits](THIRD_PARTY.md#lean-sources) |
+
+**Sharing the paper, figures or documentation.** Credit **Few Directions Project**, link to [this repository](https://github.com/cahos7381/few-directions) where reasonably practicable, identify [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate any changes. Retain the applicable notices. An adapted figure could carry the following credit.
+
+> Adapted from *The Sharp Rigidity Theorem for Planar Point Sets with Few Directions*, [Few Directions Project](https://github.com/cahos7381/few-directions), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Colours and labels changed.
+
+**Redistributing software.** Include the Apache 2.0 licence, mark changed files and preserve the applicable notices. The [NOTICE](NOTICE) file identifies the project, repository and upstream sources. Section 4 of the licence describes how to carry those credits into distributed derivatives.
+
+### Academic citation
+
+If your research builds on our results, constructions, proof techniques or formalization, please cite this repository in your publication or project. Identify the version and, where possible, the commit you used. This scholarly request adds no conditions to either licence.
+
+> Few Directions Project (2026). *The Sharp Rigidity Theorem for Planar Point Sets with Few Directions*. Research manuscript and Lean 4 formalization, version 0.2.0. https://github.com/cahos7381/few-directions
+
+Use **Cite this repository** on GitHub to copy a citation generated from [CITATION.cff](CITATION.cff).
+
+## Related work and feedback
 
 The question grew out of [Jamison's work on few slopes](https://doi.org/10.1016/0012-365X%2886%2990012-9). Related results include [Pilatte's theorem and addendum](https://arxiv.org/pdf/1811.01055v5) and [the two-polygon construction of Makhul and Pinchasi](https://arxiv.org/pdf/2110.06179#page=3). See the [source notes](THIRD_PARTY.md) for more detail.
-
-If you use the proof, code or constructions, please cite the version you used and give its commit hash. GitHub can generate a citation from [CITATION.cff](CITATION.cff).
-
-> Few Directions Project. *The Sharp Rigidity Theorem for Planar Point Sets with Few Directions*. Research manuscript and Lean 4 formalization, version 0.2.0, 2026. https://github.com/cahos7381/few-directions
-
-The citation is a scholarly request. No project-wide licence has been selected for this draft. The [third-party files](THIRD_PARTY.md) retain their own licences.
 
 Corrections, earlier references and reproducibility reports are welcome in [Issues](https://github.com/cahos7381/few-directions/issues). Please include the relevant theorem name or manuscript page.

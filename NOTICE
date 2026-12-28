@@ -1,0 +1,26 @@
+Few Directions Project
+The Sharp Rigidity Theorem for Planar Point Sets with Few Directions
+https://github.com/cahos7381/few-directions
+
+This distribution includes the Lean formalization and supporting software
+of the Few Directions Project. The project was initiated by @cahos7381.
+OpenAI Codex developed the formalization and prepared the manuscript.
+The README describes the human and AI contributions.
+
+Third-party software
+
+Directions/Vendor/Bajnok/
+  Adapted from the cyclic-restricted-doubling/Bajnok development in
+  wispiANt/lean-proofs, distributed under the Apache License, Version 2.0.
+  https://github.com/wispiANt/lean-proofs/tree/aa5d9c9edc738d66d935960a5584619fcf32fb82/cyclic-restricted-doubling/Bajnok
+  The local README records the changes. The original licence is included
+  in Directions/Vendor/Bajnok/LICENSE.
+
+Directions/Vendor/PaperLib/Kneser.lean
+  Unmodified source from Google DeepMind's PaperLib, distributed under
+  the Apache License, Version 2.0.
+  https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/Kneser.lean
+  The original licence is included in Directions/Vendor/PaperLib/LICENSE.
+
+See THIRD_PARTY.md for provenance and further acknowledgements.
+This notice is informational and does not modify the licence terms.

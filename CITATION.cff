@@ -1,6 +1,12 @@
 cff-version: 1.2.0
-message: "If you build on this work, please cite this repository and identify the commit you used. The README describes the human and AI contributions."
+message: >-
+  Please cite this repository if you build on the results, constructions,
+  proof techniques or formalization. Include the version and, where possible,
+  the commit you used. The software is licensed under Apache-2.0. The paper,
+  figures and documentation are licensed under CC BY 4.0. See the README
+  for the contributions and licence scope.
 type: software
+license: Apache-2.0
 title: "The Sharp Rigidity Theorem for Planar Point Sets with Few Directions"
 authors:
   - name: "Few Directions Project"
