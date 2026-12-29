@@ -30,7 +30,7 @@ Here $M$ is an upper bound on the number of directions. The field varies in F1â€
 
 ## How to cite a result
 
-The [BibTeX file](citation.bib) separates the two papers from their respective formalizations. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e).
+The [BibTeX file](citation.bib) separates the two papers from their respective formalizations. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e). The second pair points to the [version 0.3.0 source snapshot](https://github.com/cahos7381/few-directions/tree/1827eb848effe62845a12e52180a7d4f057c8fdc).
 
 * For R1â€“R4, use `FewDirections2026Rigidity` with the theorem or corollary number. For example, use `\cite[Theorem~16.5]{FewDirections2026Rigidity}` for the minimum in R4.
 * For R5 or a proof checked in Lean, use `FewDirections2026Lean` and name the declaration. If you used a different revision, give its commit.
