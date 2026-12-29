@@ -1,12 +1,13 @@
 # A guide to the Lean proof
 
-[Paper by page](../paper/README.md) · [Alphabetical index](../MODULES.md) · [Verification](../VERIFICATION.md) · [Project overview](../README.md)
+[Paper I](../paper/README.md) · [Paper II](../paper/field-degree/README.md) · [Alphabetical index](../MODULES.md) · [Verification](../VERIFICATION.md) · [Project overview](../README.md)
 
-## Three places to start
+## Where to start
 
 1. **Read the statement.** The [coordinate definitions](Mantle27LiteralStatement.lean) use only Mathlib. The last theorem in [JamisonLiteral.lean](JamisonLiteral.lean) spells out the quantifiers and the infinite family of equality examples.
 2. **Trace the proof.** Start at [sharp rigidity](JamisonSharpRigidity.lean) and follow its imports backwards, or use the [paper guide](../paper/README.md) to find a particular argument.
 3. **Go beyond the bound.** Read the [two exceptional families](../CLASSIFICATION.md), then the [classification theorem](JamisonEscapeClassification.lean).
+4. **Study the field degree.** [FieldDegree.lean](FieldDegree.lean) defines the cost using Cartesian coordinates and states the cluster set using strictly increasing subsequences. [JamisonStaircase.lean](Staircase/JamisonStaircase.lean) includes the progression law.
 
 ## Proof stages
 
@@ -23,19 +24,24 @@ The second column opens the result. The first opens a list of its supporting fil
 | [The cost of a half-turn](Rotation/README.md) | [JamisonRotationBudget](JamisonRotationBudget.lean) | 59 |
 | [Classification up to 751n/500](Margin/README.md) | [JamisonExplicitMargin](JamisonExplicitMargin.lean) | 290 |
 | [The wider classification](Classification/README.md) | [JamisonEscapeClassification](JamisonEscapeClassification.lean) | 50 |
+| [Fields, lattices and the totient](Arithmetic/README.md) | [FieldArithmetic](FieldArithmetic.lean) | 49 |
+| [The least field degree under a direction budget](Staircase/README.md) | [FieldDegree](FieldDegree.lean) | 12 |
 
-The nine folders contain 2,406 supporting modules. The ten Lean files at this level are the nine entry points and the coordinate definitions. The remaining 22 modules are [third-party proofs](../THIRD_PARTY.md).
+The 11 folders contain 2,467 supporting modules. This directory also has 11 entry points and the coordinate definitions. The remaining 22 modules are [third-party proofs](../THIRD_PARTY.md).
 
 ## How much does each result use?
 
-[Directions.lean](../Directions.lean) imports both results. Together they use 2,438 local modules. Each count includes the result itself and its transitive local imports. Mathlib and the umbrella module are excluded.
+[Directions.lean](../Directions.lean) imports the three main results. Together they use 2,501 local modules. Each count includes the result itself and its transitive local imports. Mathlib and the umbrella module are excluded.
 
 | Scope | Modules |
 | --- | ---: |
 | Strict rigidity and sharpness | 2,036 |
 | Wider classification | 2,431 |
-| Shared by both | 2,029 |
+| Shared by the two rigidity results | 2,029 |
 | Additional modules for the wider classification | 402 |
+| Field degree and staircase | 2,496 |
+| Shared by the two papers | 2,433 |
+| Additional modules for Paper II | 63 |
 
 ## Updating imports from the original layout
 

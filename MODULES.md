@@ -2,7 +2,7 @@
 
 [Browse by proof stage](Directions/README.md) · [Read the statement](Directions/JamisonLiteral.lean) · [Check the proof](VERIFICATION.md)
 
-Find any of the 2,438 modules by filename. For example, [JamisonBlocks](Directions/Conic/JamisonBlocks.lean) is imported as `Directions.Conic.JamisonBlocks`. The [third-party proofs](THIRD_PARTY.md) are listed at the end.
+Find any of the 2,501 modules by filename. For example, [JamisonBlocks](Directions/Conic/JamisonBlocks.lean) is imported as `Directions.Conic.JamisonBlocks`. The [third-party proofs](THIRD_PARTY.md) are listed at the end.
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [Vendor](#vendor)
 
@@ -12,9 +12,21 @@ Find any of the 2,438 modules by filename. For example, [JamisonBlocks](Directio
 
 [Amplify](Directions/Occupancy/Amplify.lean) · [Apex](Directions/Occupancy/Apex.lean) · [ApexAxis](Directions/NearMinimum/ApexAxis.lean) · [ApexCount](Directions/Occupancy/ApexCount.lean) · [ApexRigid](Directions/NearMinimum/ApexRigid.lean)
 
-[Approximation](Directions/Occupancy/Approximation.lean) · [Arbitrary](Directions/Conic/Arbitrary.lean) · [ArcSwitch](Directions/NearMinimum/ArcSwitch.lean) · [Atom](Directions/Occupancy/Atom.lean) · [AxialHole](Directions/NearMinimum/AxialHole.lean)
+[Approximation](Directions/Occupancy/Approximation.lean) · [Arbitrary](Directions/Conic/Arbitrary.lean) · [ArcSwitch](Directions/NearMinimum/ArcSwitch.lean) · [Arithmetic28Abel](Directions/Arithmetic/Arithmetic28Abel.lean) · [Arithmetic28Applications](Directions/Arithmetic/Arithmetic28Applications.lean)
 
-[AxisNormal](Directions/NearMinimum/AxisNormal.lean)
+[Arithmetic28Attainment](Directions/Arithmetic/Arithmetic28Attainment.lean) · [Arithmetic28Axes](Directions/Arithmetic/Arithmetic28Axes.lean) · [Arithmetic28Budget](Directions/Arithmetic/Arithmetic28Budget.lean) · [Arithmetic28Chebyshev](Directions/Arithmetic/Arithmetic28Chebyshev.lean) · [Arithmetic28Conic](Directions/Arithmetic/Arithmetic28Conic.lean)
+
+[Arithmetic28Cost](Directions/Arithmetic/Arithmetic28Cost.lean) · [Arithmetic28Critical](Directions/Arithmetic/Arithmetic28Critical.lean) · [Arithmetic28Cross](Directions/Arithmetic/Arithmetic28Cross.lean) · [Arithmetic28Degree](Directions/Arithmetic/Arithmetic28Degree.lean) · [Arithmetic28EulerGamma](Directions/Arithmetic/Arithmetic28EulerGamma.lean)
+
+[Arithmetic28Examples](Directions/Arithmetic/Arithmetic28Examples.lean) · [Arithmetic28FieldLower](Directions/Arithmetic/Arithmetic28FieldLower.lean) · [Arithmetic28Fields](Directions/Arithmetic/Arithmetic28Fields.lean) · [Arithmetic28Formula](Directions/Arithmetic/Arithmetic28Formula.lean) · [Arithmetic28Growth](Directions/Arithmetic/Arithmetic28Growth.lean)
+
+[Arithmetic28Lattice](Directions/Arithmetic/Arithmetic28Lattice.lean) · [Arithmetic28Limits](Directions/Arithmetic/Arithmetic28Limits.lean) · [Arithmetic28LogLog](Directions/Arithmetic/Arithmetic28LogLog.lean) · [Arithmetic28Mellin](Directions/Arithmetic/Arithmetic28Mellin.lean) · [Arithmetic28Mertens](Directions/Arithmetic/Arithmetic28Mertens.lean)
+
+[Arithmetic28MertensProduct](Directions/Arithmetic/Arithmetic28MertensProduct.lean) · [Arithmetic28Minimum](Directions/Arithmetic/Arithmetic28Minimum.lean) · [Arithmetic28Models](Directions/Arithmetic/Arithmetic28Models.lean) · [Arithmetic28PrimeProduct](Directions/Arithmetic/Arithmetic28PrimeProduct.lean) · [Arithmetic28Progression](Directions/Arithmetic/Arithmetic28Progression.lean)
+
+[Arithmetic28Residues](Directions/Arithmetic/Arithmetic28Residues.lean) · [Arithmetic28Scale](Directions/Arithmetic/Arithmetic28Scale.lean) · [Arithmetic28Sharp](Directions/Arithmetic/Arithmetic28Sharp.lean) · [Arithmetic28Spectrum](Directions/Arithmetic/Arithmetic28Spectrum.lean) · [Arithmetic28Uniform](Directions/Arithmetic/Arithmetic28Uniform.lean)
+
+[Arithmetic28Wheel](Directions/Arithmetic/Arithmetic28Wheel.lean) · [Atom](Directions/Occupancy/Atom.lean) · [AxialHole](Directions/NearMinimum/AxialHole.lean) · [AxisNormal](Directions/NearMinimum/AxisNormal.lean)
 
 ### B
 
@@ -230,9 +242,15 @@ Find any of the 2,438 modules by filename. For example, [JamisonBlocks](Directio
 
 [ConicPull](Directions/Occupancy/ConicPull.lean) · [ConvexSpectrum](Directions/NearMinimum/ConvexSpectrum.lean) · [ConvexTriangle](Directions/Occupancy/ConvexTriangle.lean) · [Coordinates](Directions/Occupancy/Coordinates.lean) · [Core](Directions/Occupancy/Core.lean)
 
-[Cosets](Directions/Occupancy/Cosets.lean) · [Count](Directions/Occupancy/Count.lean) · [CountAll](Directions/NearMinimum/CountAll.lean) · [Counterexample](Directions/Occupancy/Counterexample.lean) · [Cycles](Directions/Occupancy/Cycles.lean)
+[Corona28Patterns](Directions/Arithmetic/Corona28Patterns.lean) · [Corona28Period](Directions/Arithmetic/Corona28Period.lean) · [Corona28Quotient](Directions/Arithmetic/Corona28Quotient.lean) · [Corona28Rigid](Directions/Arithmetic/Corona28Rigid.lean) · [CoronaAvoid](Directions/Arithmetic/CoronaAvoid.lean)
 
-[Cyclic](Directions/Occupancy/Cyclic.lean)
+[CoronaBase](Directions/Arithmetic/CoronaBase.lean) · [CoronaCross](Directions/Arithmetic/CoronaCross.lean) · [CoronaExtend](Directions/Arithmetic/CoronaExtend.lean) · [CoronaFan](Directions/Arithmetic/CoronaFan.lean) · [CoronaFolds](Directions/Arithmetic/CoronaFolds.lean)
+
+[CoronaHalf](Directions/Arithmetic/CoronaHalf.lean) · [CoronaNumbers](Directions/Arithmetic/CoronaNumbers.lean) · [CoronaOdd](Directions/Arithmetic/CoronaOdd.lean) · [CoronaReflect](Directions/Arithmetic/CoronaReflect.lean) · [CoronaShell](Directions/Arithmetic/CoronaShell.lean)
+
+[CoronaTwo](Directions/Arithmetic/CoronaTwo.lean) · [Cosets](Directions/Occupancy/Cosets.lean) · [Count](Directions/Occupancy/Count.lean) · [CountAll](Directions/NearMinimum/CountAll.lean) · [Counterexample](Directions/Occupancy/Counterexample.lean)
+
+[Cycles](Directions/Occupancy/Cycles.lean) · [Cyclic](Directions/Occupancy/Cyclic.lean)
 
 ### D
 
@@ -292,27 +310,29 @@ Find any of the 2,438 modules by filename. For example, [JamisonBlocks](Directio
 
 [FeketeRatio](Directions/Reduction/FeketeRatio.lean) · [FeketeScales](Directions/Reduction/FeketeScales.lean) · [FeketeScreen](Directions/Reduction/FeketeScreen.lean) · [FeketeSupport](Directions/Reduction/FeketeSupport.lean) · [FeketeWindow](Directions/Reduction/FeketeWindow.lean)
 
-[Fibres](Directions/Occupancy/Fibres.lean) · [Filling](Directions/Occupancy/Filling.lean) · [FiniteImage](Directions/Occupancy/FiniteImage.lean) · [FiniteOdd](Directions/Occupancy/FiniteOdd.lean) · [Five](Directions/Occupancy/Five.lean)
+[Fibres](Directions/Occupancy/Fibres.lean) · [FieldArithmetic](Directions/FieldArithmetic.lean) · [FieldDegree](Directions/FieldDegree.lean) · [Filling](Directions/Occupancy/Filling.lean) · [FiniteImage](Directions/Occupancy/FiniteImage.lean)
 
-[FiveTriangles](Directions/NearMinimum/FiveTriangles.lean) · [FixedClassCount](Directions/NearMinimum/FixedClassCount.lean) · [FixedSpectrum](Directions/NearMinimum/FixedSpectrum.lean) · [FormBands](Directions/Conic/FormBands.lean) · [FormBarrier](Directions/Conic/FormBarrier.lean)
+[FiniteOdd](Directions/Occupancy/FiniteOdd.lean) · [Five](Directions/Occupancy/Five.lean) · [FiveTriangles](Directions/NearMinimum/FiveTriangles.lean) · [FixedClassCount](Directions/NearMinimum/FixedClassCount.lean) · [FixedSpectrum](Directions/NearMinimum/FixedSpectrum.lean)
 
-[FormCases](Directions/Conic/FormCases.lean) · [FormColors](Directions/Conic/FormColors.lean) · [FormDisjoint](Directions/Conic/FormDisjoint.lean) · [FormDistinct](Directions/Conic/FormDistinct.lean) · [FormEnds](Directions/Conic/FormEnds.lean)
+[FormBands](Directions/Conic/FormBands.lean) · [FormBarrier](Directions/Conic/FormBarrier.lean) · [FormCases](Directions/Conic/FormCases.lean) · [FormColors](Directions/Conic/FormColors.lean) · [FormDisjoint](Directions/Conic/FormDisjoint.lean)
 
-[FormEven](Directions/Conic/FormEven.lean) · [FormFlip](Directions/Conic/FormFlip.lean) · [FormForce](Directions/Conic/FormForce.lean) · [FormGap](Directions/Conic/FormGap.lean) · [FormMerge](Directions/Conic/FormMerge.lean)
+[FormDistinct](Directions/Conic/FormDistinct.lean) · [FormEnds](Directions/Conic/FormEnds.lean) · [FormEven](Directions/Conic/FormEven.lean) · [FormFlip](Directions/Conic/FormFlip.lean) · [FormForce](Directions/Conic/FormForce.lean)
 
-[FormModel](Directions/Conic/FormModel.lean) · [FormNormal](Directions/Conic/FormNormal.lean) · [FormOffset](Directions/Conic/FormOffset.lean) · [FormOne](Directions/Conic/FormOne.lean) · [FormOverlap](Directions/Conic/FormOverlap.lean)
+[FormGap](Directions/Conic/FormGap.lean) · [FormMerge](Directions/Conic/FormMerge.lean) · [FormModel](Directions/Conic/FormModel.lean) · [FormNormal](Directions/Conic/FormNormal.lean) · [FormOffset](Directions/Conic/FormOffset.lean)
 
-[FormPair](Directions/Conic/FormPair.lean) · [FormRail](Directions/Conic/FormRail.lean) · [FormRound](Directions/Conic/FormRound.lean) · [FormSeparate](Directions/Conic/FormSeparate.lean) · [FormSign](Directions/Conic/FormSign.lean)
+[FormOne](Directions/Conic/FormOne.lean) · [FormOverlap](Directions/Conic/FormOverlap.lean) · [FormPair](Directions/Conic/FormPair.lean) · [FormRail](Directions/Conic/FormRail.lean) · [FormRound](Directions/Conic/FormRound.lean)
 
-[FormSlot](Directions/Conic/FormSlot.lean) · [FormSplit](Directions/Conic/FormSplit.lean) · [FormThree](Directions/Conic/FormThree.lean) · [FormWalk](Directions/Conic/FormWalk.lean) · [FourDensity](Directions/Occupancy/FourDensity.lean)
+[FormSeparate](Directions/Conic/FormSeparate.lean) · [FormSign](Directions/Conic/FormSign.lean) · [FormSlot](Directions/Conic/FormSlot.lean) · [FormSplit](Directions/Conic/FormSplit.lean) · [FormThree](Directions/Conic/FormThree.lean)
 
-[FourEquiv](Directions/Conic/FourEquiv.lean) · [FourGeometry](Directions/Occupancy/FourGeometry.lean) · [FourNecessary](Directions/Occupancy/FourNecessary.lean) · [FourPhases](Directions/Occupancy/FourPhases.lean) · [Fragment](Directions/Occupancy/Fragment.lean)
+[FormWalk](Directions/Conic/FormWalk.lean) · [FourDensity](Directions/Occupancy/FourDensity.lean) · [FourEquiv](Directions/Conic/FourEquiv.lean) · [FourGeometry](Directions/Occupancy/FourGeometry.lean) · [FourNecessary](Directions/Occupancy/FourNecessary.lean)
 
-[FreePoles](Directions/NearMinimum/FreePoles.lean) · [Fresh](Directions/Occupancy/Fresh.lean) · [FrostCloud](Directions/Reduction/FrostCloud.lean) · [FrostCounts](Directions/Reduction/FrostCounts.lean) · [FrostEnergy](Directions/Reduction/FrostEnergy.lean)
+[FourPhases](Directions/Occupancy/FourPhases.lean) · [Fragment](Directions/Occupancy/Fragment.lean) · [FreePoles](Directions/NearMinimum/FreePoles.lean) · [Fresh](Directions/Occupancy/Fresh.lean) · [FrostCloud](Directions/Reduction/FrostCloud.lean)
 
-[FrostFinite](Directions/Reduction/FrostFinite.lean) · [FrostJacobian](Directions/Reduction/FrostJacobian.lean) · [FrostLayer](Directions/Reduction/FrostLayer.lean) · [FrostPotential](Directions/Reduction/FrostPotential.lean) · [FrostProjection](Directions/Reduction/FrostProjection.lean)
+[FrostCounts](Directions/Reduction/FrostCounts.lean) · [FrostEnergy](Directions/Reduction/FrostEnergy.lean) · [FrostFinite](Directions/Reduction/FrostFinite.lean) · [FrostJacobian](Directions/Reduction/FrostJacobian.lean) · [FrostLayer](Directions/Reduction/FrostLayer.lean)
 
-[FrostSingle](Directions/Reduction/FrostSingle.lean) · [FrostUniform](Directions/Reduction/FrostUniform.lean) · [FullOverlap](Directions/Occupancy/FullOverlap.lean) · [FullSpectrum](Directions/NearMinimum/FullSpectrum.lean)
+[FrostPotential](Directions/Reduction/FrostPotential.lean) · [FrostProjection](Directions/Reduction/FrostProjection.lean) · [FrostSingle](Directions/Reduction/FrostSingle.lean) · [FrostUniform](Directions/Reduction/FrostUniform.lean) · [FullOverlap](Directions/Occupancy/FullOverlap.lean)
+
+[FullSpectrum](Directions/NearMinimum/FullSpectrum.lean)
 
 ### G
 
@@ -380,41 +400,41 @@ Find any of the 2,438 modules by filename. For example, [JamisonBlocks](Directio
 
 [JamisonCubicGrowth](Directions/Reduction/JamisonCubicGrowth.lean) · [JamisonDirectionFields](Directions/Reduction/JamisonDirectionFields.lean) · [JamisonDiscGreen](Directions/Rigidity/JamisonDiscGreen.lean) · [JamisonDistanceBound](Directions/Margin/JamisonDistanceBound.lean) · [JamisonDistanceDichotomy](Directions/Margin/JamisonDistanceDichotomy.lean)
 
-[JamisonDistanceFrequency](Directions/Margin/JamisonDistanceFrequency.lean) · [JamisonDistanceMinimum](Directions/Margin/JamisonDistanceMinimum.lean) · [JamisonEquilibrium](Directions/Rigidity/JamisonEquilibrium.lean) · [JamisonEscapeClassification](Directions/JamisonEscapeClassification.lean) · [JamisonExchangeLimit](Directions/Reduction/JamisonExchangeLimit.lean)
+[JamisonDistanceFrequency](Directions/Margin/JamisonDistanceFrequency.lean) · [JamisonDistanceMinimum](Directions/Margin/JamisonDistanceMinimum.lean) · [JamisonEquilibrium](Directions/Rigidity/JamisonEquilibrium.lean) · [JamisonEscapeClassification](Directions/JamisonEscapeClassification.lean) · [JamisonEscapeWindow](Directions/Staircase/JamisonEscapeWindow.lean)
 
-[JamisonExplicitMargin](Directions/JamisonExplicitMargin.lean) · [JamisonFirstFailure](Directions/JamisonFirstFailure.lean) · [JamisonFourFrequency](Directions/Margin/JamisonFourFrequency.lean) · [JamisonFourTorus](Directions/Margin/JamisonFourTorus.lean) · [JamisonGridEuler](Directions/Rigidity/JamisonGridEuler.lean)
+[JamisonExchangeLimit](Directions/Reduction/JamisonExchangeLimit.lean) · [JamisonExplicitMargin](Directions/JamisonExplicitMargin.lean) · [JamisonFirstFailure](Directions/JamisonFirstFailure.lean) · [JamisonFourFrequency](Directions/Margin/JamisonFourFrequency.lean) · [JamisonFourTorus](Directions/Margin/JamisonFourTorus.lean)
 
-[JamisonGridIntegral](Directions/Rigidity/JamisonGridIntegral.lean) · [JamisonHankel](Directions/Reduction/JamisonHankel.lean) · [JamisonHankelWindow](Directions/Reduction/JamisonHankelWindow.lean) · [JamisonHermite](Directions/Reduction/JamisonHermite.lean) · [JamisonLayers](Directions/Conic/JamisonLayers.lean)
+[JamisonGridEuler](Directions/Rigidity/JamisonGridEuler.lean) · [JamisonGridIntegral](Directions/Rigidity/JamisonGridIntegral.lean) · [JamisonHankel](Directions/Reduction/JamisonHankel.lean) · [JamisonHankelWindow](Directions/Reduction/JamisonHankelWindow.lean) · [JamisonHermite](Directions/Reduction/JamisonHermite.lean)
 
-[JamisonLayerWindow](Directions/Rigidity/JamisonLayerWindow.lean) · [JamisonLevelReduction](Directions/Rigidity/JamisonLevelReduction.lean) · [JamisonLiftTorus](Directions/Margin/JamisonLiftTorus.lean) · [JamisonLinear](Directions/Conic/JamisonLinear.lean) · [JamisonLiteral](Directions/JamisonLiteral.lean)
+[JamisonLayers](Directions/Conic/JamisonLayers.lean) · [JamisonLayerWindow](Directions/Rigidity/JamisonLayerWindow.lean) · [JamisonLevelReduction](Directions/Rigidity/JamisonLevelReduction.lean) · [JamisonLiftTorus](Directions/Margin/JamisonLiftTorus.lean) · [JamisonLinear](Directions/Conic/JamisonLinear.lean)
 
-[JamisonLocalEquilibrium](Directions/Rigidity/JamisonLocalEquilibrium.lean) · [JamisonLogLimit](Directions/Reduction/JamisonLogLimit.lean) · [JamisonMarkedResidual](Directions/Margin/JamisonMarkedResidual.lean) · [JamisonMarkedTests](Directions/Margin/JamisonMarkedTests.lean) · [JamisonMedian](Directions/Reduction/JamisonMedian.lean)
+[JamisonLiteral](Directions/JamisonLiteral.lean) · [JamisonLocalEquilibrium](Directions/Rigidity/JamisonLocalEquilibrium.lean) · [JamisonLogLimit](Directions/Reduction/JamisonLogLimit.lean) · [JamisonMarkedResidual](Directions/Margin/JamisonMarkedResidual.lean) · [JamisonMarkedTests](Directions/Margin/JamisonMarkedTests.lean)
 
-[JamisonMixedGrid](Directions/Rigidity/JamisonMixedGrid.lean) · [JamisonMovingBudget](Directions/Margin/JamisonMovingBudget.lean) · [JamisonNarrowTorus](Directions/Margin/JamisonNarrowTorus.lean) · [JamisonNeighbors](Directions/Conic/JamisonNeighbors.lean) · [JamisonOccupancy](Directions/JamisonOccupancy.lean)
+[JamisonMedian](Directions/Reduction/JamisonMedian.lean) · [JamisonMixedGrid](Directions/Rigidity/JamisonMixedGrid.lean) · [JamisonMovingBudget](Directions/Margin/JamisonMovingBudget.lean) · [JamisonNarrowTorus](Directions/Margin/JamisonNarrowTorus.lean) · [JamisonNeighbors](Directions/Conic/JamisonNeighbors.lean)
 
-[JamisonOddDistance](Directions/Margin/JamisonOddDistance.lean) · [JamisonOddTorus](Directions/Margin/JamisonOddTorus.lean) · [JamisonOpenAngle](Directions/Margin/JamisonOpenAngle.lean) · [JamisonOrdinaryBridge](Directions/Rigidity/JamisonOrdinaryBridge.lean) · [JamisonPaths](Directions/Conic/JamisonPaths.lean)
+[JamisonOccupancy](Directions/JamisonOccupancy.lean) · [JamisonOddDistance](Directions/Margin/JamisonOddDistance.lean) · [JamisonOddTorus](Directions/Margin/JamisonOddTorus.lean) · [JamisonOpenAngle](Directions/Margin/JamisonOpenAngle.lean) · [JamisonOrdinaryBridge](Directions/Rigidity/JamisonOrdinaryBridge.lean)
 
-[JamisonPerspective](Directions/Reduction/JamisonPerspective.lean) · [JamisonProportion](Directions/Rigidity/JamisonProportion.lean) · [JamisonRayDerivative](Directions/Reduction/JamisonRayDerivative.lean) · [JamisonRelations](Directions/Margin/JamisonRelations.lean) · [JamisonRotationBudget](Directions/JamisonRotationBudget.lean)
+[JamisonPaths](Directions/Conic/JamisonPaths.lean) · [JamisonPerspective](Directions/Reduction/JamisonPerspective.lean) · [JamisonProportion](Directions/Rigidity/JamisonProportion.lean) · [JamisonRayDerivative](Directions/Reduction/JamisonRayDerivative.lean) · [JamisonRelations](Directions/Margin/JamisonRelations.lean)
 
-[JamisonShapes](Directions/Conic/JamisonShapes.lean) · [JamisonSharpBridge](Directions/JamisonSharpBridge.lean) · [JamisonSharpRigidity](Directions/JamisonSharpRigidity.lean) · [JamisonSigned](Directions/Reduction/JamisonSigned.lean) · [JamisonSignedBounds](Directions/Rigidity/JamisonSignedBounds.lean)
+[JamisonRotationBudget](Directions/JamisonRotationBudget.lean) · [JamisonShapes](Directions/Conic/JamisonShapes.lean) · [JamisonSharpBridge](Directions/JamisonSharpBridge.lean) · [JamisonSharpRigidity](Directions/JamisonSharpRigidity.lean) · [JamisonSigned](Directions/Reduction/JamisonSigned.lean)
 
-[JamisonSignedLimit](Directions/Rigidity/JamisonSignedLimit.lean) · [JamisonSignedPoles](Directions/Reduction/JamisonSignedPoles.lean) · [JamisonSlice](Directions/Reduction/JamisonSlice.lean) · [JamisonSpectrum](Directions/Conic/JamisonSpectrum.lean) · [JamisonSquareFlux](Directions/Rigidity/JamisonSquareFlux.lean)
+[JamisonSignedBounds](Directions/Rigidity/JamisonSignedBounds.lean) · [JamisonSignedLimit](Directions/Rigidity/JamisonSignedLimit.lean) · [JamisonSignedPoles](Directions/Reduction/JamisonSignedPoles.lean) · [JamisonSlice](Directions/Reduction/JamisonSlice.lean) · [JamisonSpectrum](Directions/Conic/JamisonSpectrum.lean)
 
-[JamisonStrictConic](Directions/Reduction/JamisonStrictConic.lean) · [JamisonTests](Directions/Conic/JamisonTests.lean) · [JamisonTorsionPairs](Directions/Margin/JamisonTorsionPairs.lean) · [JamisonTurnDensity](Directions/Conic/JamisonTurnDensity.lean) · [JamisonTurnLimit](Directions/Margin/JamisonTurnLimit.lean)
+[JamisonSquareFlux](Directions/Rigidity/JamisonSquareFlux.lean) · [JamisonStaircase](Directions/Staircase/JamisonStaircase.lean) · [JamisonStrictConic](Directions/Reduction/JamisonStrictConic.lean) · [JamisonTests](Directions/Conic/JamisonTests.lean) · [JamisonTorsionPairs](Directions/Margin/JamisonTorsionPairs.lean)
 
-[JamisonUngar](Directions/Reduction/JamisonUngar.lean) · [JamisonUniversalFrequency](Directions/Margin/JamisonUniversalFrequency.lean) · [JamisonUniversalTorus](Directions/Margin/JamisonUniversalTorus.lean) · [JamisonWeighted](Directions/Reduction/JamisonWeighted.lean) · [JamisonWolff](Directions/Rigidity/JamisonWolff.lean)
+[JamisonTurnDensity](Directions/Conic/JamisonTurnDensity.lean) · [JamisonTurnLimit](Directions/Margin/JamisonTurnLimit.lean) · [JamisonUngar](Directions/Reduction/JamisonUngar.lean) · [JamisonUniversalFrequency](Directions/Margin/JamisonUniversalFrequency.lean) · [JamisonUniversalTorus](Directions/Margin/JamisonUniversalTorus.lean)
 
-[JetAdmission](Directions/Conic/JetAdmission.lean) · [JetBoundary](Directions/Conic/JetBoundary.lean) · [JetBridge](Directions/Conic/JetBridge.lean) · [JetColumns](Directions/Conic/JetColumns.lean) · [JetConsequences](Directions/Conic/JetConsequences.lean)
+[JamisonWeighted](Directions/Reduction/JamisonWeighted.lean) · [JamisonWolff](Directions/Rigidity/JamisonWolff.lean) · [JetAdmission](Directions/Conic/JetAdmission.lean) · [JetBoundary](Directions/Conic/JetBoundary.lean) · [JetBridge](Directions/Conic/JetBridge.lean)
 
-[JetCouple](Directions/Conic/JetCouple.lean) · [JetFill](Directions/Conic/JetFill.lean) · [JetInsert](Directions/Conic/JetInsert.lean) · [JetJoint](Directions/Conic/JetJoint.lean) · [JetMaximum](Directions/Conic/JetMaximum.lean)
+[JetColumns](Directions/Conic/JetColumns.lean) · [JetConsequences](Directions/Conic/JetConsequences.lean) · [JetCouple](Directions/Conic/JetCouple.lean) · [JetFill](Directions/Conic/JetFill.lean) · [JetInsert](Directions/Conic/JetInsert.lean)
 
-[JetNodes](Directions/Conic/JetNodes.lean) · [JetOdd](Directions/Conic/JetOdd.lean) · [JetOverlap](Directions/Conic/JetOverlap.lean) · [JetPair](Directions/Conic/JetPair.lean) · [JetProbe](Directions/Conic/JetProbe.lean)
+[JetJoint](Directions/Conic/JetJoint.lean) · [JetMaximum](Directions/Conic/JetMaximum.lean) · [JetNodes](Directions/Conic/JetNodes.lean) · [JetOdd](Directions/Conic/JetOdd.lean) · [JetOverlap](Directions/Conic/JetOverlap.lean)
 
-[JetProjection](Directions/Conic/JetProjection.lean) · [JetQuotient](Directions/Conic/JetQuotient.lean) · [JetRays](Directions/Conic/JetRays.lean) · [JetRigid](Directions/Conic/JetRigid.lean) · [JetStep](Directions/Conic/JetStep.lean)
+[JetPair](Directions/Conic/JetPair.lean) · [JetProbe](Directions/Conic/JetProbe.lean) · [JetProjection](Directions/Conic/JetProjection.lean) · [JetQuotient](Directions/Conic/JetQuotient.lean) · [JetRays](Directions/Conic/JetRays.lean)
 
-[JetWeights](Directions/Conic/JetWeights.lean) · [Joint](Directions/Conic/Joint.lean) · [JointChoice](Directions/NearMinimum/JointChoice.lean) · [JointDichotomy](Directions/NearMinimum/JointDichotomy.lean) · [JointLinear](Directions/NearMinimum/JointLinear.lean)
+[JetRigid](Directions/Conic/JetRigid.lean) · [JetStep](Directions/Conic/JetStep.lean) · [JetWeights](Directions/Conic/JetWeights.lean) · [Joint](Directions/Conic/Joint.lean) · [JointChoice](Directions/NearMinimum/JointChoice.lean)
 
-[JointMoment](Directions/NearMinimum/JointMoment.lean) · [JointOutside](Directions/NearMinimum/JointOutside.lean) · [JointSharp](Directions/NearMinimum/JointSharp.lean)
+[JointDichotomy](Directions/NearMinimum/JointDichotomy.lean) · [JointLinear](Directions/NearMinimum/JointLinear.lean) · [JointMoment](Directions/NearMinimum/JointMoment.lean) · [JointOutside](Directions/NearMinimum/JointOutside.lean) · [JointSharp](Directions/NearMinimum/JointSharp.lean)
 
 ### K
 
@@ -842,7 +862,11 @@ Find any of the 2,438 modules by filename. For example, [JamisonBlocks](Directio
 
 [SpreadSeparate](Directions/NearMinimum/SpreadSeparate.lean) · [SpreadSlope](Directions/NearMinimum/SpreadSlope.lean) · [SpreadSmall](Directions/NearMinimum/SpreadSmall.lean) · [SpreadSparse](Directions/NearMinimum/SpreadSparse.lean) · [SpreadTable](Directions/NearMinimum/SpreadTable.lean)
 
-[SpreadTrace](Directions/NearMinimum/SpreadTrace.lean) · [SpreadTransport](Directions/NearMinimum/SpreadTransport.lean) · [SpreadWindow](Directions/NearMinimum/SpreadWindow.lean) · [Stability](Directions/Occupancy/Stability.lean) · [Statement](Directions/Occupancy/Statement.lean)
+[SpreadTrace](Directions/NearMinimum/SpreadTrace.lean) · [SpreadTransport](Directions/NearMinimum/SpreadTransport.lean) · [SpreadWindow](Directions/NearMinimum/SpreadWindow.lean) · [Stability](Directions/Occupancy/Stability.lean) · [Stair28Cluster](Directions/Staircase/Stair28Cluster.lean)
+
+[Stair28Ends](Directions/Staircase/Stair28Ends.lean) · [Stair28Hits](Directions/Staircase/Stair28Hits.lean) · [Stair28Law](Directions/Staircase/Stair28Law.lean) · [Stair28Products](Directions/Staircase/Stair28Products.lean) · [Stair28Ratio](Directions/Staircase/Stair28Ratio.lean)
+
+[Stair28Reduction](Directions/Staircase/Stair28Reduction.lean) · [Stair28Step](Directions/Staircase/Stair28Step.lean) · [Stair28Windows](Directions/Staircase/Stair28Windows.lean) · [StaircaseGraph](Directions/Staircase/StaircaseGraph.lean) · [Statement](Directions/Occupancy/Statement.lean)
 
 [STCross](Directions/Occupancy/STCross.lean) · [STIncidence](Directions/Occupancy/STIncidence.lean) · [STRich](Directions/Occupancy/STRich.lean) · [STSample](Directions/Occupancy/STSample.lean) · [STSegment](Directions/Occupancy/STSegment.lean)
 

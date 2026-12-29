@@ -1,0 +1,1098 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=26mm,bottom=27mm,left=28mm,right=28mm,headheight=23pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,booktabs}
+\definecolor{ink}{RGB}{19,43,55}
+\definecolor{teal}{RGB}{0,90,94}
+\definecolor{ash}{RGB}{74,91,103}
+\definecolor{line}{RGB}{177,200,203}
+\definecolor{rust}{RGB}{161,61,39}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A Staircase Law for the Least Field Degree of Planar Point Sets with Few Directions},
+pdfauthor={Few Directions Project},pdfsubject={Paper II. Research draft. CC BY 4.0},
+pdfkeywords={planar point sets, slopes, number fields, Euler totient, convex position}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\itshape\color{ash}The least field degree of planar point sets with few directions}
+\fancyhead[R]{\small\sffamily\color{teal}II\quad\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\sffamily\color{ash}Few Directions Project\enspace\textperiodcentered\enspace
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfill
+  \href{https://github.com/cahos7381/few-directions}{github.com/cahos7381/few-directions}}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .6pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ka}{\kappa}
+\newcommand{\ph}{\varphi}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\res}{\mathbin{\widehat{\cdot}}}
+\newcommand{\lb}{\log\log}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\term}[1]{\textbf{\color{teal}#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\old}[2]{\href{https://github.com/cahos7381/few-directions/blob/b45eddefb6f08013c71b20d077cc06fc53794f9e/Directions/#1.lean}{\file{#2}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\refpaper}{\href{https://github.com/cahos7381/few-directions/blob/b45eddefb6f08013c71b20d077cc06fc53794f9e/paper/rigidity.pdf}{Paper~I}}
+\begin{document}
+
+\thispagestyle{opening}
+\noindent{\small\sffamily\color{teal}\bfseries FEW DIRECTIONS\enspace\textperiodcentered\enspace PAPER II}
+\hfill{\small\sffamily\color{ash}Research draft\enspace\textperiodcentered\enspace 29 December 2026}\par
+\vspace{3pt}\noindent{\color{line}\rule{\linewidth}{0.6pt}}\par
+\vspace{8pt}
+{\raggedright\fontsize{19}{22.8}\selectfont\bfseries\color{ink}
+A Staircase Law for the Least Field Degree\\
+of Planar Point Sets with Few Directions\par}
+\vspace{6pt}
+\noindent{\sffamily\color{ash}Few Directions Project\hfill Version 0.3.0}\par
+\vspace{8pt}
+\begingroup\small\setlength{\leftskip}{1em}\setlength{\rightskip}{1em}
+\noindent\term{Abstract.}
+How small a real number field can support $n$ points in convex position
+with at most $\lfloor\alpha n\rfloor$ directions?
+We determine the least degree by minimizing Euler's totient over a finite
+union of integer intervals. After multiplication by $(\lb n)/n$ the
+answer is constant in the limit between consecutive ratios $2-1/k$.
+At each transition the subsequential limits fill the entire interval
+between the two levels. We compute the interval on every arithmetic
+progression. The first transition holds without convexity.
+For a fixed field we also obtain a periodic formula on conics,
+including a law modulo six for lattice points.
+\par\endgroup
+
+\section{The staircase}\label{sec:main}
+A direction is an unoriented parallel class of lines, including the
+vertical class. Write $m(P)$ for the number determined by pairs of
+distinct points of $P$. All sets are in \emph{general position}, meaning
+that no three points are collinear. In convex position every point is a
+vertex of the convex hull.
+
+For $n\ge3$ and $M\ge n$, let $d(n,M)$ be the least $[K:\Q]$ over real number fields $K$ admitting
+$n$ points $P\subset K^2$ in convex position with $m(P)\le M$. The field
+may vary with $n$ and $M$. Write $\gamma$ for Euler's constant and set
+\[
+  A=\frac{e^{-\gamma}}2,\quad a_k=2-\frac1k,\quad c_k=\frac A k,\qquad
+  U_\alpha(n)=\frac{\lb n}{n}\,d(n,\lfloor\alpha n\rfloor).
+\]
+Let $\LL(\alpha)$ be the set of finite limits along strictly increasing
+subsequences of $n$.
+
+\begin{theorem}[Staircase law]\label{th:main}
+For each fixed $1<\alpha<2$, put $r=1/(2-\alpha)$. Then
+\begin{equation}\label{eq:graph}
+ \boxed{\displaystyle \LL(\alpha)=
+ \left[\frac{A}{\lfloor r\rfloor},\,\frac{A}{\lceil r\rceil-1}\right].}
+\end{equation}
+For each $k\ge1$ with $a_k<\alpha<a_{k+1}$ the sequence converges to $c_k$.
+At $\alpha=a_{k+1}$ every value in $[c_{k+1},c_k]$ occurs.
+\end{theorem}
+
+\begin{center}
+\includegraphics[width=.986\linewidth]{staircase.pdf}
+\end{center}
+\vspace{-6pt}
+{\small\noindent\term{Figure 1.} Heights are in units of $A$. Panel A shows $1<\alpha<2$ with both ends of each jump included. Panel B restricts the sample size at $\alpha=3/2$.\par}
+
+\clearpage
+\linespread{1.06}\selectfont
+\subsection{What changes at a transition?}\label{sec:what}
+For even $n\ge6$, two regular $(n/2)$-gons on one circle at a generic
+relative rotation give $3n/2$ directions. At $\alpha=3/2$ their common
+order $n/2$ can be much cheaper to realize than any order in $[n,3n/2]$.
+The saving depends on the prime factors of $n/2$. For odd $n$ this
+particular order is unavailable. Section~\ref{sec:general} proves that
+the same limits hold even if we allow interior points.
+
+More generally, at $a_q$ for an integer $q\ge2$ a single new order $t=n/q$
+becomes possible, and only when $q\mid n$. If we require $t\equiv b\bmod Q$,
+the primes dividing $Q$ but not $b$ cannot divide $t$. Set
+\[
+   E(Q,b)=\prod_{\substack{p\mid Q\\p\nmid b}}p,\qquad
+   \rho(h)=\frac{\ph(h)}h,\qquad C(q,Q,b)=\frac{A}{q\,\rho(E(Q,b))}.
+\]
+Here $\ph$ is Euler's totient, $p$ runs over primes and an empty
+product is $1$.
+
+\begin{theorem}[Progressions]\label{th:progression}
+Let $q\ge2$. Along $q\nmid n$, $U_{a_q}(n)\to c_{q-1}$. For all integers
+$Q\ge1$ and $b\ge0$,
+\begin{equation}\label{eq:progression}
+ \cl_{j\to\infty} U_{a_q}\big(q(b+Qj)\big)
+  =[\min\{c_{q-1},C(q,Q,b)\},\,c_{q-1}],
+\end{equation}
+where $\cl$ denotes the set of finite subsequential limits.
+\end{theorem}
+Any progression of $n$ meets $q\Z$ in at most one progression,
+by the linear congruence for its index. The other terms, if infinite,
+give just the upper endpoint. The table gives relative heights.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Budget ratio & Sample sizes & $E$ & Limits divided by $A$\\ \midrule
+$3/2$ & $n=2j$ & $1$ & $[1/2,1]$\\
+      & $n=6j+2$ & $3$ & $[3/4,1]$\\
+      & $n=4j+2$ & $2$ & $\{1\}$\\
+\addlinespace
+$5/3$ & $n=3j$ & $1$ & $[1/3,1/2]$\\
+      & $n=15j+3$ & $5$ & $[5/12,1/2]$\\
+      & $n=9j+3$ & $3$ & $\{1/2\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Background and proof strategy}
+Jamison classified the equality case $m=n$ \cite{Jamison}, and Pilatte
+settled $m=n+1$ for $n\ge7$ \cite{Pilatte}. Makhul and Pinchasi
+studied the conic case below $3n/2$ and exhibited two rotated polygons
+at equality \cite[Theorem 1.5 and pp.~3--4]{MP}. Paper~I \cite{I}
+addresses rigidity in general position. Here we vary the field and
+optimize its degree under an upper bound on $m$.
+
+The geometric argument first identifies admissible orders. The field
+cost of an order $h$ is $\ph(h)/2$. An interval of orders of length
+proportional to $n$ gives one limit by Mertens' product theorem. A single new order
+at an endpoint requires the separate progression argument in
+Section~\ref{sec:progressions}.
+
+\clearpage
+\section{Four directions and the field}\label{sec:trace}
+We work in $\C$ as a real affine plane. Put
+$\T=\{z:|z|=1\}$ and $H_h=\{z:z^h=1\}$ for $h\ge1$.
+A nonzero vector $v$ has \emph{direction code} $v/\bar v$.
+Two vectors have the same code exactly when their quotient is real.
+For distinct $x,y\in\T$, the chord code is
+\[
+                   \frac{x-y}{\bar x-\bar y}=-xy .
+\]
+
+Say the directions of $P$ are \emph{defined over} a real number field $K$ if in
+some real affine frame all finite slopes belong to $K$. Coordinates in
+$K$ suffice. Conversely, translate one point to zero and rescale to put
+a second point at a nonzero $K$-vector in its direction. Each remaining
+point is the intersection of two nonparallel lines through these points
+with directions in $\mathbb P^1(K)$. Thus we can realize the whole set
+over $K$ within the same affine class.
+
+\begin{lemma}[Trace test]\label{lem:trace}
+Suppose the directions are defined over $K$.
+If in any real affine frame their codes include $z,wz,w^2z,w^3z$
+for a primitive $h$-th root $w$, $h\ge4$, then $w+w^{-1}\in K$.
+The same holds for indices $0,1,2,4$ when $h>4$.
+For $K$ of degree $d$ either test implies $\ph(h)\mid2d$.
+\end{lemma}
+\begin{proof}
+Represent each direction in the first frame by $(x,y)\in K^2$,
+allowing $(0,1)$. If the columns of the frame change are $u,v\in\C$,
+its new code is $(ux+vy)/(\bar u x+\bar v y)$. In a difference of
+codes, the numerator after clearing denominators is
+$(u\bar v-v\bar u)$ times a determinant over $K$.
+For four distinct codes the common factors and all denominators
+cancel in the cross ratio. With $z_i=w^iz$ we get
+\[
+  K\ni\frac{(z_2-z_0)(z_j-z_1)}{(z_1-z_0)(z_j-z_2)}
+   =\begin{cases}2+w+w^{-1}&j=3,\\1+w+w^{-1}&j=4.\end{cases}
+\]
+The nonreal root $w$ satisfies $X^2-(w+w^{-1})X+1=0$.
+Thus $[\Q(w+w^{-1}):\Q]=\ph(h)/2$ by cyclotomic irreducibility.
+\end{proof}
+
+This argument builds on Huck's work on affine regularity and the
+cross ratio of successive directions \cite[Theorem 3.3]{Huck1},
+\cite[proof of Theorem 3.1]{Huck2}. We need it even when some
+positions are missing. If $D\subseteq U=H_hU$ is a finite set of
+actual codes and $4|D|>3|U|$, four successive positions occur.
+Indeed, each missing position excludes at most four starting points.
+
+\begin{lemma}[Realizing layers]\label{lem:realize}
+Suppose $w+w^{-1}\in K$ for a primitive root of order $h\ge3$.
+For any $j\ge1$ there are $2j-1$ disjoint cosets $g^iH_h$,
+$0\le i\le2j-2$, on $\T$ that one real linear map sends into $K^2$.
+\end{lemma}
+\begin{proof}
+Write $w=a+iu$, so $a,u^2\in K$ and $u\ne0$. The field $K+iuK$
+contains all the roots and the infinitely many distinct unit numbers
+$(1+itu)/(1-itu)$ for $t\in\Z$. Choose one as $g$, avoiding the
+finitely many roots of $g^{\ell h}=1$ for $1\le\ell\le2j-2$.
+The map $(x,y)\mapsto(x,y/u)$ works.
+\end{proof}
+
+\clearpage
+\section{Reducing the geometry to a circle}\label{sec:circle}
+For finite nonempty subsets $X,Y$ of an abelian group, written
+multiplicatively, let $XY=\{xy:x\in X,y\in Y\}$ and
+$X\res Y=\{xy:x\in X,y\in Y,x\ne y\}$. We use two addition theorems.
+Kneser's theorem \cite[Theorem 1]{Kneser}, with $H$ the stabilizer
+of $XX$ under multiplication, gives
+\begin{equation}\label{eq:kneser}
+                       |XX|\ge2|XH|-|H|.
+\end{equation}
+Wang's restricted sumset theorem \cite[Theorem 1.1]{Wang} gives
+\begin{equation}\label{eq:wang}
+     |X\res Y|\ge |X|+|Y|-2-\min_{t\in XY}|X\cap tY^{-1}|.
+\end{equation}
+Here the last cardinality counts ordered representations of $t$.
+The accompanying Lean proof establishes the estimates it needs
+within the project.
+
+\begin{lemma}[Complete product]\label{lem:complete}
+Let $X\subset\T$ have $n$ points and $m=|X\res X|\le2n-5$.
+Then $X\res X=XX$. For some positive integers $j,h$ we have
+\begin{equation}\label{eq:layer}
+    n\le jh,\qquad m=(2j-1)h,\qquad H_hXX=XX .
+\end{equation}
+In particular $h\ge 2n-m$.
+\end{lemma}
+\begin{proof}
+A missing product has only diagonal representations. There are at most
+two square roots on $\T$, so \eqref{eq:wang} would give $m\ge2n-4$.
+The stabilizer of the nonempty finite product set is finite, hence is
+$H_h$ for some $h$. If $X$ meets $j$ of its cosets, then $n\le jh$.
+By \eqref{eq:kneser}, $m$ is a multiple of $h$ in
+$[(2j-1)h,2jh)$. This proves \eqref{eq:layer}.
+\end{proof}
+
+\begin{proposition}[Convex reduction]\label{pr:convex}
+Fix $c<2$. For all sufficiently large $n$, any $n$ points in convex
+position with $m\le cn$ lie on an ellipse. This also holds for
+$n\ge6\cdot10^{13}$ and $m\le2n-7$.
+\end{proposition}
+\begin{proof}
+For the first assertion apply Solymosi \cite[Theorem 15]{Solymosi}
+to all pairs with direction bound $2n$ and pair density $1/3$.
+Some conic contains at least $\delta n$ points for an absolute
+$\delta>0$. By \refpaper{} \cite[Corollary 2.5]{I} it contains
+$a\ge n-1$ points for large $n$. Then $2a-m\ge(2-c)n-2$ exceeds
+both $5$ and $\sqrt{18m}$. Proposition~15.2 of \cite{I} puts $P$
+on an ellipse with its centre allowed.
+
+For the explicit range use \cite{LeanI},
+\old{Occupancy/ViewBridge}{seven\_of\_convex} with $V=P$ and $C=1$,
+and \old{Occupancy/ViewBridge}{seven\_explicit}. These give the same
+alternative. In either case normalize the ellipse to $\T$. If the
+centre were a vertex, a strict supporting line there would put the
+other $n-1$ points in an open semicircle. Their angles have span
+less than $\pi$. Sums of distinct angles, first pairing the least
+with all others and then the greatest with the interior angles,
+give $2n-5$ distinct values even modulo $2\pi$. These are distinct
+chord directions, a contradiction.
+\end{proof}
+
+\clearpage
+\section{The exact minimum at a finite budget}\label{sec:finite}
+For integers $n\le M<2n$ define
+\begin{equation}\label{eq:orders}
+ \HH(n,M)=\bigcup_{j\ge1}
+  \left(\left[\left\lceil\frac nj\right\rceil,
+              \left\lfloor\frac{M}{2j-1}\right\rfloor\right]\cap\Z\right).
+\end{equation}
+The $j$-th interval is empty if the left endpoint exceeds the right.
+A candidate order $h$ satisfies $n\le jh$ and $(2j-1)h\le M$.
+In particular $2n-M\le h\le M$, and only $j\le n/(2n-M)$ can
+contribute. Order $n$ always occurs for $j=1$.
+
+\begin{theorem}[Finite minimum]\label{th:min}
+Let $n\ge6\cdot10^{13}$ and $n\le M\le2n-7$. Then
+\begin{equation}\label{eq:min}
+            \boxed{\displaystyle d(n,M)=
+               \frac12\min_{h\in\HH(n,M)}\ph(h).}
+\end{equation}
+An ellipse realizes the minimum. The same formula holds for points
+required to lie on an ellipse for every $n\ge5$ and $n\le M\le2n-5$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{pr:convex} the convex lower bound reduces to the
+ellipse case. Normalize an ellipse sample to $X\subset\T$.
+Its actual count $m$ is at most $M$ and equals $|X\res X|$.
+Lemma~\ref{lem:complete} gives an admissible $h\in\HH(n,M)$.
+Since $h\ge5$, the full $H_h$-orbit in the chord codes $-XX$ gives
+four successive positions. Lemma~\ref{lem:trace} forces
+$[K:\Q]\ge\ph(h)/2$. It applies in the normalized frame even
+when the normalizing map has coefficients outside $K$.
+
+Conversely, fix any candidate $h$ and a witnessing index $j$.
+Take $K=\Q(w+w^{-1})$ for $w$ primitive of order $h$. Choose
+$n$ points from the first $j$ cosets of Lemma~\ref{lem:realize}.
+Their pairwise products lie in the union of the $2j-1$ cosets
+indexed by $0,\ldots,2j-2$. There are at most $(2j-1)h\le M$
+directions. The linear map of that lemma gives $K$-coordinates on
+an ellipse and preserves all parallelisms. These points are in
+convex position. Since $[K:\Q]=\ph(h)/2$, minimizing proves the result.
+\end{proof}
+
+For a fixed $1<\alpha<2$ we need only the first assertion of
+Proposition~\ref{pr:convex}. Indeed $M=\lfloor\alpha n\rfloor\le 2n-7$
+eventually, and the proof then gives \eqref{eq:min} without using the
+explicit geometric threshold.
+
+\subsection{Why minimizing the order itself fails}
+For $n=17$, $M=21$ the ellipse formula has the single interval
+$[17,21]$. Its totients are $16,6,18,8,12$. Order $18$ therefore
+gives degree $3$, whereas order $17$ costs degree $8$.
+This example uses only the ellipse statement.
+
+When $3n\le2M<10n/3$, a second interval
+$[\lceil n/2\rceil,\lfloor M/3\rfloor]$ is available if nonempty.
+Its left endpoint can be half as large as the first one.
+This change in scale explains the first drop.
+
+\clearpage
+\section{Why a whole interval gives one level}\label{sec:open}
+Write $L(n)=\lb n$ and $\ka=e^{-\gamma}=2A$. We need the product
+theorem of Mertens \cite{Mertens}, in the form
+\begin{equation}\label{eq:mertens}
+      \prod_{p\le T}(1-1/p)\sim\frac{\ka}{\log T}.
+\end{equation}
+Landau's minimal-order theorem gives $\liminf L(h)\rho(h)=\ka$.
+See \cite[Theorems 3.3.2 and 3.4.2]{Lagarias} for both results.
+The minimization here needs a good order in an interval for
+\emph{every} sufficiently large $n$. We give the details.
+
+\begin{lemma}\label{lem:totient}
+For any fixed $B>0$, uniformly over integers $1\le h\le Bn$,
+\[
+                  L(n)\rho(h)\ge\ka-o(1).
+\]
+For fixed $0<x<y$,
+\[
+             \min_{xn\le h\le yn}\frac{L(n)\ph(h)}{2n}
+                       \ \longrightarrow\ Ax .
+\]
+\end{lemma}
+\begin{proof}
+Take $T=\log n$. The factors in $\rho(h)$ from primes at most
+$T$ give at least the full product in \eqref{eq:mertens}.
+There are at most $\log(Bn)/\log T$ prime divisors above $T$.
+Their factors have product at least $1-\log(Bn)/(T\log T)=1-o(1)$.
+This proves the uniform bound. Multiplication by $h/(2n)$ gives
+the lower estimate on the interval.
+
+For the upper estimate take $T=\log n/(3\lb n)$ and
+$P_T=\prod_{p\le T}p$. Since $P_T\le T^T\le n^{1/3}$ for large
+$n$, the first multiple $h$ of $P_T$ at or above $xn$ has
+$h/n=x+o(1)$ and belongs to the interval. Now
+$\rho(h)\le\rho(P_T)$ and $\log T\sim L(n)$.
+Apply \eqref{eq:mertens} again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} on an open step]
+Fix $a_k<\alpha<a_{k+1}$ and let $M=\lfloor\alpha n\rfloor$.
+An order in the $j$-th interval of \eqref{eq:orders} requires
+\[
+                \alpha\ge(2j-1)h/n\ge 2-1/j=a_j .
+\]
+Consequently $j\le k$ and $h\ge n/k$. All admissible orders are
+at most $2n$. Conversely, choose any fixed
+$0<\varepsilon<\alpha/(2k-1)-1/k$. Every integer in
+$[n/k,(1/k+\varepsilon)n]$ is admissible at index $k$,
+since $(2k-1)h$ is integral. Apply Lemma~\ref{lem:totient}
+to \eqref{eq:min} to get the common limit $A/k$.
+\end{proof}
+
+\subsection{The one new order}
+At $\alpha=a_q$ with $q=k+1$, the same argument applied only to
+$j\le k$ gives a scaled minimum $B_n\to c_k$. No $j>q$ is feasible.
+The inequalities for $j=q$ force $qh=n$. If $q\nmid n$ then
+$U_{a_q}(n)=B_n$. Otherwise, for $n=qt$ sufficiently large,
+\begin{equation}\label{eq:jump}
+      U_{a_q}(qt)=\min\{B_{qt},V_q(t)\},\qquad
+      V_q(t)=\frac{L(qt)\rho(t)}{2q}.
+\end{equation}
+
+\clearpage
+\section{All limits at a transition}\label{sec:progressions}
+The factor $L(qt)$ matters in \eqref{eq:jump}. For comparison,
+Halupczok and Ohst \cite[Theorem 1]{HO} describe the density of
+unscaled fractions $\ph(aj+b)/(cj+d)$. Here we need control near
+zero on a scale that depends on $j$.
+
+\begin{lemma}\label{lem:ray}
+For integers $q,Q\ge1$ and $b\ge0$, the finite subsequential limits
+of $V_q(t)$ as $t\to\infty$ through $t\equiv b\bmod Q$ form exactly
+the ray $[C(q,Q,b),\infty)$.
+\end{lemma}
+\begin{proof}
+Write $E=E(Q,b)$. Since $(E,t)=1$, Lemma~\ref{lem:totient}
+applied to $h=Et$ with $n=qt$ gives
+\[
+                 L(qt)\rho(E)\rho(t)\ge\ka-o(1).
+\]
+For a matching upper bound on the lower limit, take
+$P=\prod_{p\le T,\,p\nmid Q}p$ and let $t$ be the least positive
+multiple of $P$ in the prescribed residue class. The Chinese
+remainder theorem gives $P\le t\le QP$, hence $t\to\infty$.
+Each prime at most $T$ divides $Et$. A prime dividing $Q$ either
+divides $b$ and therefore $t$, or it divides $E$. Thus
+\[
+     \rho(E)\rho(t)\le\prod_{p\le T}(1-1/p),\qquad
+     L(qt)\le\log\log(qQT^T)=(1+o(1))\log T.
+\]
+By \eqref{eq:mertens} the lower limit equals $C(q,Q,b)$, and the constructed terms tend to it.
+
+Fix a finite target $v>C(q,Q,b)$. Start at an arbitrarily large
+$t_0\equiv b\bmod Q$ with $V_q(t_0)<v$ and iterate
+\[
+                         t_{i+1}=(Q+1)t_i.
+\]
+Every term has the prescribed residue. The factor $\rho(t_i)$ is
+nonincreasing and is constant after the first multiplication.
+Hence $V_q(t_i)\to\infty$. At the first crossing of $v$ the
+overshoot is bounded above by
+\[
+  \frac{L(q(Q+1)t_i)-L(qt_i)}{2q}
+  =\frac{1}{2q}\log\left(1+\frac{\log(Q+1)}{\log(qt_i)}\right).
+\]
+This tends to zero uniformly as $t_0\to\infty$. Choosing the next
+start beyond the preceding crossing yields a strictly increasing
+subsequence tending to the required height.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{th:progression} and~\ref{th:main}]
+In \eqref{eq:jump}, the first term tends to $c_{q-1}$.
+The second has the ray of Lemma~\ref{lem:ray} as its finite limit set.
+Taking the minimum realizes each point of
+\eqref{eq:progression}, including the upper endpoint by using a target
+above it. The lower limit of the second term and convergence of the
+first exclude all other values. With $Q=1$ the ray starts at $c_q$.
+The indices off the multiples of $q$ give just $c_{q-1}$.
+
+Finally $a_k<\alpha<a_{k+1}$ is equivalent to $k<r<k+1$, so
+$\lfloor r\rfloor=\lceil r\rceil-1=k$. At $r=q$ the two denominators
+in \eqref{eq:graph} are $q$ and $q-1$. This proves the formula.
+\end{proof}
+
+\clearpage
+\subsection{Reading the graph in both directions}\label{sec:inverse}
+Write $z=y/A$ for relative height. The left corner of step $k$ is
+$(a_k,1/k)$, on the line $\alpha+z=2$. The width of the step
+equals the drop at its right end,
+\[
+           a_{k+1}-a_k=\frac{c_k-c_{k+1}}{A}=\frac1{k(k+1)} .
+\]
+A horizontal slice has an equally simple description.
+
+\begin{corollary}[Inverse law]\label{cor:inverse}
+Let $1<\alpha<2$, $y>0$, $r=1/(2-\alpha)$ and $s=A/y$.
+Then
+\begin{align*}
+ y\in\LL(\alpha)
+ &\iff \lceil r\rceil-1\le s\le\lfloor r\rfloor\\
+ &\iff \lceil s\rceil\le r\le\lfloor s\rfloor+1 .
+\end{align*}
+One step forward on the graph acts by
+\[
+     (\alpha,z)\longmapsto
+       \left(\frac{4-\alpha}{3-\alpha},\,\frac{z}{1+z}\right).
+\]
+\end{corollary}
+\begin{proof}
+Take reciprocals in \eqref{eq:graph}. The conditions
+$s\le\lfloor r\rfloor$ and $\lceil r\rceil\le s+1$ are equivalent
+to $\lceil s\rceil\le r$ and $r\le\lfloor s\rfloor+1$, respectively.
+Replacing $(r,s)$ by $(r+1,s+1)$ preserves the inequalities and gives
+the displayed map after changing back.
+\end{proof}
+
+For example, $z=1/2$ occurs for every $\alpha\in[3/2,5/3]$,
+whereas $z=2/5$ determines the single ratio $\alpha=5/3$.
+Since $r-1\le s\le r$, all relative heights satisfy
+\[
+       2-\alpha\le z\le\frac{2-\alpha}{\alpha-1}.
+\]
+In particular $z=(2-\alpha)+O((2-\alpha)^2)$ as $\alpha\uparrow2$.
+Here the limit set is formed first at each fixed $\alpha$.
+
+\subsection{The two outer endpoints}\label{sec:boundary}
+For $\alpha=1$ the only order in \eqref{eq:orders} is $n$.
+Consequently for all sufficiently large $n$,
+\[
+           U_1(n)=\frac{L(n)\rho(n)}2=V_1(n).
+\]
+Lemma~\ref{lem:ray} gives $[A,\infty)$ as the set of finite
+subsequential limits, and $[A/\rho(E(Q,b)),\infty)$ on $n\equiv b\bmod Q$.
+The values themselves are unbounded, for instance along primes.
+
+For $\alpha\ge2$, the $n$ integral points $(i,i^2)$, $1\le i\le n$,
+are in convex position by their supporting tangents. The distinct
+slopes are the integers from $3$ to $2n-1$. The minimum degree
+is therefore $1$ and $U_\alpha(n)\to0$.
+
+\clearpage
+\section{Allowing interior points}\label{sec:general}
+Write $d_{\rm g}(n,M)$ for the minimum when $P$ is only required
+to have no three collinear points. Define $U^{\rm g}_\alpha$ and
+$\LL_{\rm g}(\alpha)$ by the same change of class.
+
+\begin{theorem}[General position]\label{th:general}
+For every fixed $1<c<69880/45961$ there is an $N(c)$ such that
+\[
+   d_{\rm g}(n,M)=d(n,M)=\tfrac12\min_{h\in\HH(n,M)}\ph(h)
+   \quad(n\ge N(c),\ n\le M\le cn).
+\]
+Hence $\LL_{\rm g}(\alpha)=\LL(\alpha)$ for $1<\alpha<69880/45961$.
+At $3/2$ both the full interval $[A/2,A]$ and
+Theorem~\ref{th:progression} hold in general position.
+\end{theorem}
+
+\begin{lemma}[Replacing the centre]\label{lem:replace}
+For each positive integer $s$ there exists $t$ with
+$2s+1\le t\le 3s$ and $\ph(t)\le\ph(4s)$.
+\end{lemma}
+\begin{proof}
+If $s$ is even, take $t=3s$ since $\ph(3s)\le3\ph(s)<4\ph(s)=\ph(4s)$.
+If $s$ is odd with $3\nmid s$, the same choice gives equality.
+Otherwise write $s=3v$ with $v$ odd. Take $t=8v$.
+Then $6v+1\le8v\le9v$ and $\ph(8v)=4\ph(v)\le2\ph(3v)=\ph(4s)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:general}]
+The ellipse witnesses give the upper bound. For the reverse bound
+we may increase $c$ slightly so $3/2<c<69880/45961$.
+For large $n$ the classification in \cite{LeanI},
+\old{JamisonEscapeClassification}{jamison\_lossless\_forms},
+applies to the actual count $m\le M$.
+Theorem~16.3 of \cite{I} suffices for the first transition itself,
+since it gives a positive margin above $3/2$.
+
+If $P$ fits an affine regular $m$-gon or is in the exceptional family
+of two polygons without a centre, it lies on an ellipse. Theorem~\ref{th:min}
+applies because $m\le M\le 2n-7$ eventually. The only remaining
+family, after an affine change, has the centre and $n-1$ points
+from $H_h\cup iH_h$ for an odd $h$ with
+\[
+                 m=3h,\qquad n\le2h+1.
+\]
+All chord and radial codes belong to
+$D=H_h\cup(-H_h)\cup(-iH_h)$. Since $|D|=3h$, every code in $D$
+is present. Take $w$ primitive of order $4h$. Each of the $h$
+missing codes in $H_{4h}$ excludes at most three starts for the
+positions $0,1,2$. Some start $z$ works. Also $w^4z\in D$ since
+$w^4\in H_h$. Lemma~\ref{lem:trace} gives $2[K:\Q]\ge\ph(4h)$.
+
+Applying Lemma~\ref{lem:replace} with $s=h$ gives $n\le t\le3h\le M$.
+Thus the first interval already contains an order of cost at most
+$[K:\Q]$. This replacement may change the field and the exact
+direction count. It preserves the budget, as required.
+\end{proof}
+
+
+\paragraph{Why a replacement can help.}
+Take the full centred example at $h=9$.
+Here $n=19$ and $m=27$. The code argument forces degree
+at least $\ph(36)/2=6$ for a realization of this configuration.
+The replacement uses $t=24$ since $9=3\cdot3$. Any $19$ vertices
+of the regular $24$-gon can be placed on an ellipse over its trace
+field of degree $\ph(24)/2=4$ and have at most $24$ directions.
+This calculation illustrates the argument at a small size.
+It uses the explicit example and the construction of
+Lemma~\ref{lem:realize}, independently of $N(c)$.
+
+\clearpage
+\subsection{A large convex subset or a nearly full conic}
+One can also retain the entire staircase while relaxing convexity.
+The next statement specifies how much geometric information suffices.
+
+\begin{theorem}\label{th:broad}
+In the finite range of Theorem~\ref{th:min}, the same minimum holds
+if we require only directions defined over $K$ and allow any
+general-position set satisfying at least one of the following.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item All points are vertices of the convex hull.
+\item At least $n-2$ points are on a common conic.
+\item A subset of $v$ points is in convex position and $v^{10}\ge10^{94}n^7$.
+\end{enumerate}
+The last condition concerns the convex hull of the subset itself.
+In particular Theorems~\ref{th:main} and~\ref{th:progression} hold
+for this larger class.
+\end{theorem}
+
+\begin{proof}
+The witnesses satisfy all the required coordinate conditions and
+the first two geometric conditions. For the lower bound we record
+precisely the additional geometric inputs from \cite{LeanI}.
+
+In case (2), let $a\ge n-2$ be the number on the conic. We have
+$a\ge55\,000$ and $1000m\le2174a$. Apply
+\old{Occupancy/HullFull}{alternatives\_of\_large\_conic}
+and \old{Occupancy/Alternatives}{seven\_of\_alternatives}.
+In case (3), \old{Occupancy/TenthRatio}{convex\_tenth} supplies a
+positive integer $C$ with $n\le Cv$ and
+$n\ge\file{sevenThreshold}(C)$. Use
+\old{Occupancy/ViewBridge}{seven\_of\_convex} on the subset.
+In each case the conclusion is an ellipse, possibly with its centre
+added. Case (1) was handled in Proposition~\ref{pr:convex}.
+
+Without a centre, apply Theorem~\ref{th:min}. With a centre, the
+classification \old{Occupancy/AllModels}{centred\_cyclic} and
+\file{InPattern.parameters} of \cite{LeanI} gives an even $q\ge2$
+and odd $h\ge3$ with
+\[
+             n\le qh+1,\qquad m=(2q-1)h.
+\]
+Here is the needed code calculation from the model
+\old{Occupancy/Cyclic}{Phase.Fits}. In circular coordinates, start
+with $\{x:x^h\in S\}$ for $S\subset H_{2q}$ of size $q$,
+$|SS|=2q-1$, and delete $d$ points with $2d+3\le h$.
+For $z^h=uv$ with $u,v\in S$, the $h$ choices $x^h=u$ give pairs
+$(x,z/x)$. At most $2d$ are spoiled by deletions and at most two
+are diagonal. Hence $-z$ is a chord code. This accounts for all
+$(2q-1)h$ directions, so the actual codes are precisely $H_{2qh}$
+minus one $H_h$-coset.
+
+For the actual code set $D$ and $q>2$ we have $|D|>3|H_{2qh}|/4$ and the four-position
+criterion gives $2[K:\Q]\ge\ph(2qh)$. For $q=2$ use positions
+$0,1,2,4$ as on the preceding page. Put $2s=qh$. Then $n\le2s+1$
+and $M\ge4s-h\ge3s$. Lemma~\ref{lem:replace} gives a candidate
+in $[n,M]$ with $\ph(t)\le\ph(4s)=\ph(2qh)$.
+This proves the bound.
+\end{proof}
+
+The general-position restriction in Theorem~\ref{th:general}
+is on a fixed ratio. Its size threshold can depend on that ratio.
+The explicit $6\cdot10^{13}$ applies to Theorem~\ref{th:broad}
+and does not supply an unrestricted threshold.
+
+\clearpage
+\section{Fixing the field instead}\label{sec:fixed}
+A field of degree $d$ need not contain every real cyclotomic field of
+degree dividing $d$. Fix a real number field $K$ and write $\zeta_h=e^{2\pi i/h}$. Set
+\[
+   \HH_K=\{h\ge4:\zeta_h+\zeta_h^{-1}\in K\},
+   \qquad B(d)=\max\{h\ge1:\ph(h)\mid2d\}.
+\]
+For any primitive root $w$ of order $h$ the recursion $t_{i+1}=t_1t_i-t_{i-1}$
+for $t_i=w^i+w^{-i}$ makes the choice of generator immaterial. The orders $4,6$ belong to $\HH_K$, and every
+admissible order is at most $B(d)\le8d^2$. Indeed,
+$h/\ph(h)^2=\prod_{p^e\parallel h}p^{2-e}/(p-1)^2\le2$,
+since only the factor for $2^1$ can exceed $1$.
+
+For $n\ge3$ let $b_K(n)$ be the largest candidate saving $s=2n-m$
+given by the following rules.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(i)] Include $3$, and also $4$ when $n$ is even.
+\item[(ii)] For $h\in\HH_K$, include $s$ if
+$4\le s\le h$ and $2n+h\equiv s\pmod{2h}$.
+\item[(iii)] Include $4$ if $2n+h\equiv2\pmod{2h}$ for some even
+$h\in\HH_K$ with an odd divisor greater than one.
+\end{enumerate}
+
+\begin{theorem}[Fixed field]\label{th:fixed}
+For $n\ge3$ points on a conic with directions defined over $K$,
+the least direction count is $2n-b_K(n)$. Points of $K^2$ on an
+ellipse realize the minimum.
+The same minimum holds in convex position for
+$n\ge6\cdot10^{13}$ and $n>2B(d)+1$, where $d=[K:\Q]$.
+\end{theorem}
+
+The rules show that $\operatorname{lcm}(\HH_K)$ is a period of
+$b_K$. The maximum saving $h_*=\max\HH_K$ is attained exactly when
+$h_*\mid n$. In particular $\HH_\Q=\{4,6\}$ by the degree test.
+
+\begin{corollary}[Lattice points]\label{cor:lattice}
+For $n\ge3$ lattice points in general position on a conic,
+and for $n\ge6\cdot10^{13}$ lattice points in convex position,
+the least count is
+\[
+  \begin{cases}
+   2n-6 & n\equiv0\pmod6,\\
+   2n-4 & n\equiv2,4,5\pmod6,\\
+   2n-3 & n\equiv1,3\pmod6 .
+  \end{cases}
+\]
+\end{corollary}
+\vspace{-3pt}
+\begin{center}
+\includegraphics[width=.77\linewidth]{hexagons.pdf}
+\end{center}
+\vspace{-7pt}
+{\small\noindent\term{Figure 2.} Two affine hexagons on $X^2+3Y^2=196$.
+After circular normalization their chords give three orbits of six codes.\par}
+
+\clearpage
+\subsection{Two missing diagonal products}\label{sec:two}
+The cutoff $2n-5$ in Lemma~\ref{lem:complete} leaves one count
+to understand before we can prove Theorem~\ref{th:fixed}. It is
+responsible for rule (iii).
+
+\begin{lemma}\label{lem:missing}
+Let $X\subset\T$, $|X|=n$, $R=X\res X$, $|R|\le2n-4$.
+If $R\ne XX$, exactly two products are missing and $|R|=2n-4$.
+Write $H_h$ for the stabilizer of $XX$, and $j$ for the number of
+its cosets meeting $X$. Then
+\[
+                 |XX|=(2j-1)h=2n-2.
+\]
+In particular $h$ is even, and if $h>2$ then $h$ has a nontrivial
+odd divisor.
+\end{lemma}
+\begin{proof}
+If $t\in XX\setminus R$, the only possible representations are
+$(x,x)$ and $(-x,-x)$ for $x^2=t$. By \eqref{eq:wang} both must
+occur and $|R|=2n-4$. Consequently $-t\in R$.
+
+Put $U=\{x^2:x\in X\}$ and $V=\{x^2:x,-x\in X\}$.
+Then $|U|+|V|=n$. The product $t^2$ has just one representation
+in $U\times V$. Indeed, from $x^2y^2=t^2$ choose the sign of $y$
+so that $xy=t$, forcing $x=y$ and $x^2=y^2=t$.
+Apply \eqref{eq:wang} to get $|U\res V|\ge n-3$. Each such product
+lifts to two opposite elements of $R$, since the two square classes
+are distinct and the second has both signs available.
+Thus $|R\cap(-R)|\ge2n-6$. Negation sends missing products injectively
+into $R\setminus(-R)$, so at most two are missing.
+
+Now $|XX|<2n$, and \eqref{eq:kneser} gives $|XX|=(2j-1)h$.
+If just one product were missing then $(2j-1)h=2n-3$, so $h$ is
+odd. Each occupied coset has at least $h-(jh-n)=(h+3)/2$
+members of $X$. On the coset of a square root of $t$ the
+involution $x\mapsto t/x$ has just one fixed point. Avoiding a
+distinct pair with product $t$ allows at most $(h+1)/2$ points,
+a contradiction.
+
+We have proved $(2j-1)h=2n-2$ and $h$ is even. Suppose $h>2$.
+There are $jh-n=h/2-1$ vacant positions in the occupied cosets.
+The involution for each missing product now has two fixed points
+in its square-root coset, allowing at most $h/2+1$ points there.
+All vacancies lie in that coset, which therefore agrees for the
+two products.
+
+Rotate $X$ so that a square root of the first missing product is
+$1$. The missing products become $1,w$ with $1\ne w\in H_h$.
+For $F=X\cap H_h$ we have $|F|=h/2+1$ and
+$F\cap F^{-1}=\{1,-1\}$, whence $F\cup F^{-1}=H_h$.
+If $x\in F$ and $x^2\ne w$, then $w/x\notin F$, so $x/w\in F$.
+If $w$ had even order, no $w^{-i}$ could square to $w$.
+Starting at $1$ would give all powers of $w$ in $F$, contradicting
+the absence of $w$ from $R$. Thus $w$ has odd order greater than one.
+\end{proof}
+
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{missing.pdf}
+\end{center}
+\vspace{-4pt}
+{\small\noindent\term{Figure 3.} An example in $H_{12}$.
+The table counts unordered pairs, first allowing repeated vertices
+and then requiring distinct vertices. Only the products with exponents
+$0$ and $8$ disappear. The remaining ten products give ten chord
+directions. See Corollary~\ref{cor:compare} for the field comparison.\par}
+
+\clearpage
+\subsection{Proof of the fixed-field formula on a conic}
+\begin{proof}[Lower bound in Theorem~\ref{th:fixed}]
+It suffices to treat $m\le2n-4$. For $n=3,4$ use $m\ge n$
+\cite{Jamison}. For $n=5$, rule (ii) with $h=6$ gives $4$,
+so only $m=5$ could violate the lower bound.
+
+For $n\ge5$ a conic through $P$ is nondegenerate. On the parabola
+$(t,t^2)$, slopes are sums of distinct parameters, giving at least
+$2n-3$ by the ordered argument of Proposition~\ref{pr:convex}.
+On the hyperbola $(t,1/t)$, the slope is $-1/(tu)$. Parameters of one
+sign again give $2n-3$ values by ordering their absolute values.
+With $a>0$ positive and $b>0$ negative parameters, mixed products give at least
+$a+b-1$ values, by increasing first one factor and then the other in
+absolute value. The larger class adds at least $2\max(a,b)-3$.
+Thus $m\ge2n-4$, with equality possible only for even $n$.
+
+Normalize the ellipse to $X\subset\T$. If $R=X\res X=XX$,
+Kneser's argument gives $m=(2j-1)h$ and $2n-m\le h$.
+The full orbit in $-XX$ and Lemma~\ref{lem:trace} give $h\in\HH_K$.
+This is rule (ii). Otherwise Lemma~\ref{lem:missing} gives $m=2n-4$.
+Only odd $n\ge7$ need attention, by rule (i) and the case $n=5$.
+Since $2n=(2j-1)h+2$, we cannot have $h=2$ for odd $n$.
+The $2n-4$ actual codes occupy more than three quarters of the
+$2n-2$ positions of $-XX$. The four-position test makes $h$
+admissible and Lemma~\ref{lem:missing} supplies the odd divisor.
+This is rule (iii).
+\end{proof}
+
+\begin{proof}[Constructions for Theorem~\ref{th:fixed}]
+For (ii), write $2n=(2j-1)h+s$. Then $j\ge1$, $n\le jh$ and
+the construction in Theorem~\ref{th:min} uses at most $2n-s$ directions.
+
+For (iii), write $2n=(2j-1)h+2$ and $h=e\ell$, with $e>1$
+odd and $\ell$ even. Let $w$ generate $H_h$, put
+$J=\{(w^\ell)^i:0\le i\le(e-1)/2\}$ and take
+\[
+          F=J\cup(-J)\cup\bigcup_{i=1}^{\ell/2-1}w^iH_e .
+\]
+In the quotient by $H_e$ the two end classes have indices
+$0,\ell/2$, so $|F|=h/2+1$. Within $H_e$ the products of distinct
+points can only come from $J\res J$ or $(-J)\res(-J)$.
+Both omit exponents $0$ and $e-1$ of $w^\ell$.
+Use $F$ and the $j-1$ full cosets $g^iH_h$, $1\le i\le j-1$,
+of Lemma~\ref{lem:realize}. Other products cannot restore the two
+missing ones. This gives $n$ points and at most $(2j-1)h-2=2n-4$
+directions.
+
+For (i), take $j=n$ singletons or $j=n/2$ antipodal pairs in geometric
+progression, with ratio $g=(1+4i\sqrt3)/7$. It has infinite order
+since its trace $2/7$ is not an algebraic integer. For $h=1,2$,
+respectively, the two products $1,g^{2j-2}$ cannot occur with distinct
+endpoints. This leaves at most $(2j-1)h-2$ directions. Dividing
+the imaginary coordinate by $\sqrt3$ gives rational coordinates.
+\end{proof}
+
+\clearpage
+\subsection{Transfer to convex position and the lattice law}
+\begin{proof}[Convex lower bound in Theorem~\ref{th:fixed}]
+Only $m\le2n-4$ remains. We specify the finite structural results
+used here, all from \cite{LeanI}. With $V=P$ and $C=1$,
+\old{Occupancy/ViewBridge}{alternatives} and
+\old{Occupancy/ViewBridge}{seven\_explicit}
+give the following list after an affine change of coordinates
+(see \old{Occupancy/Alternatives}{Alternatives}).
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item A conic, possibly with the centre added for an ellipse
+or a hyperbola.
+\item At least $n-3$ points on a regular $h$-gon whose chords
+among the retained points give a full orbit of $h$ directions.
+\end{enumerate}
+In case (2), $h\ge n-3>B(d)$ contradicts Lemma~\ref{lem:trace}.
+In case (1) a set on the conic alone has already been treated.
+A hyperbola with its centre has at least $2n-3$ directions by
+\old{Occupancy/Five}{hyperbola\_with\_centre}, applied to the
+$n-1$ points off the centre.
+
+For an ellipse with its centre and $m\le2n-5$,
+\old{Occupancy/GapFive}{centred\_cyclic\_five} gives the model in
+Theorem~\ref{th:broad} since $n\ge147$.
+The centre is interior by
+\old{Occupancy/AllModels}{InPattern.valid}, contradicting convexity.
+At $m=2n-4$ only odd $n$ matters. Since $n\ge275$,
+\old{NearMinimum/OddFour}{centred\_four\_odd} and
+\old{NearMinimum/PentagonModel}{Paint.codes\_eq}
+give a frame whose direction codes contain $H_n$.
+Lemma~\ref{lem:trace} would force $n\le B(d)$.
+The conic constructions are convex, proving the reverse inequality.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:lattice}]
+For $K=\Q$ the orders $4,6$ are the only ones with $h\ge4$ and
+$\ph(h)\mid2$. Rule (ii) at $h=6$ gives saving $6$ for $6\mid n$
+and saving $4$ for $6\mid n+1$. Order $4$ adds nothing beyond
+rule (i), and rule (iii) at $h=6$ requires even $n$. This gives
+the stated residues. Clearing denominators in a rational sample
+by a single dilation gives an integral sample, with no change in
+the direction count.
+\end{proof}
+
+\subsection{Constructions and a comparison of quadratic fields}
+For $6\mid n$ take $n/6$ complete layers $g^j H_6$ starting at $j=0$,
+with $g=(1+4i\sqrt3)/7$. For $6\mid n+1$ delete one vertex from the
+corresponding construction on $n+1$ points. Two layers, after
+rescaling, give Figure~2.
+
+The seven points of Figure~3 show how rule (iii) can lower the
+minimum. In fact the relative advantage of two fields of equal
+degree can reverse infinitely often.
+
+\begin{corollary}[Quadratic fields]\label{cor:compare}
+For $K_2=\Q(\sqrt2)$ and $K_3=\Q(\sqrt3)$, the minimum numbers of
+directions on a conic are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Sample size & $\Q$ & $K_2$ & $K_3$ \\ \midrule
+$n\equiv7\pmod{24}$ & $2n-3$ & $2n-6$ & $2n-4$\\
+$n\equiv12\pmod{24}$ & $2n-6$ & $2n-6$ & $2n-12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same comparison holds in convex position for $n\ge6\cdot10^{13}$.
+\end{corollary}
+\begin{proof}
+The orders $h\ge4$ with $\ph(h)\mid4$ are $4,5,6,8,10,12$,
+as one checks up to $B(2)\le32$. The traces at $5,10$ generate
+$\Q(\sqrt5)$, and at $8,12$ they generate $K_2,K_3$, respectively.
+Thus $\HH_{K_2}=\{4,6,8\}$ and $\HH_{K_3}=\{4,6,12\}$.
+Both savings have $24$ as a period. At $n=7$ order $8$ gives saving
+$6$ by (ii) and order $12$ gives $4$ by (iii). At $n=12$ the
+maximal savings are $6$ and $12$. Apply Theorem~\ref{th:fixed}.
+\end{proof}
+
+\clearpage
+\section{Questions and proof record}\label{sec:record}
+
+\begin{conjecture}\label{conj:all}
+For every fixed $1<\alpha<2$, the least degree in general position
+has the same staircase as in convex position. More precisely,
+$\LL_{\rm g}(\alpha)$ satisfies \eqref{eq:graph}, with convergence
+to $c_k$ between transitions.
+\end{conjecture}
+
+The witnesses in Theorem~\ref{th:min} already work for arbitrary
+general position. A lower bound for all such configurations is the
+missing part. Even the second transition, at $5/3$, is unresolved here
+without the extra geometry of Theorem~\ref{th:broad}. The conjecture
+itself does not require a classification of every point set.
+
+\paragraph{Moving budgets.}
+What conclusions survive when $\alpha$ depends on $n$? Near
+$a_q$ the width of the $q$-th window can shrink to a bounded
+number of integers. Near $2$ the number of contributing windows
+can grow. Lemma~\ref{lem:totient} uses a fixed positive relative
+length and therefore does not settle either problem.
+
+\paragraph{Fixed-field geometry.}
+Does the lattice minimum of Corollary~\ref{cor:lattice} hold for
+all sufficiently large general-position lattice sets? This is a
+bounded-distance question near $2n$, outside any single fixed
+ratio below two.
+
+\subsection{Formal statements and hypotheses}
+The accompanying Lean development identifies the plane with
+$\C$ over $\R$. Vertical slopes count once. In
+\file{Directions.FieldDegree}, \file{Feasible} requires a finite
+extension of $\Q$ in $\R$, both coordinates in the field and
+nonzero signed area for every triple of distinct points.
+The flag \file{true} adds the extreme-point condition.
+\file{LimitOf} quantifies over strictly increasing subsequences.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration relative to \file{Directions}\\
+\midrule
+Theorem~\ref{th:main} & \file{FieldDegree.staircase}\\
+Theorem~\ref{th:progression} & \file{jamison\_staircase\_progression}\\
+Theorem~\ref{th:min}, convex range & \file{FieldDegree.finite\_minimum}\\
+Corollary~\ref{cor:inverse} & \file{Arithmetic.Stair.Graph.recover\_budget}\\
+Theorem~\ref{th:general} & \file{jamison\_lossless\_degree}, \file{FieldDegree.unrestricted}\\
+Theorem~\ref{th:broad} & \file{jamison\_staircase\_minimum}\\
+Theorem~\ref{th:fixed} & \file{jamison\_field\_conic\_minimum}\\
+ & \file{jamison\_field\_convex\_minimum}\\
+Corollary~\ref{cor:lattice} & \file{jamison\_lattice\_conic\_minimum}\\
+ & \file{jamison\_lattice\_convex\_minimum}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof uses the finite geometric theorems and a factorial
+form of Mertens' product theorem. The file
+\file{CheckFieldSupplement.lean} also checks the ellipse range,
+Lemma~\ref{lem:ray} and both outer endpoints. The file
+\file{CheckQuadraticFields.lean} verifies Corollary~\ref{cor:compare}.
+Kernel checking concerns
+the formal declarations. The interpretation, exposition and priority
+remain open to independent review.
+
+\clearpage
+\section*{Contributions and reuse}
+\addcontentsline{toc}{section}{Contributions and reuse}
+\noindent\term{Human direction.}
+\href{https://github.com/cahos7381}{\file{@cahos7381}} initiated the
+few-directions project, proposed the sharp rigidity threshold as a
+goal and asked how a direction budget determines the set of limiting
+field degrees. The maintainer requested the unified formula and this
+separate manuscript.
+
+\noindent\term{AI research.}
+OpenAI Codex carried out the mathematical investigation, developed
+and checked the proofs, searched the literature, formalized the results
+in Lean and prepared the text, diagrams and reproducibility materials.
+
+\noindent\term{Attribution.}
+The text and figures are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The project code is under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+Please cite the \href{https://github.com/cahos7381/few-directions}{Few Directions Project}
+and the version used. The repository records third-party credits.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{13}
+\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{5pt}
+\bibitem{Kneser}
+M. DeVos, \emph{A short proof of Kneser's addition theorem for abelian groups},
+2013. \arxiv{1303.3539}.
+
+\bibitem{I}
+Few Directions Project, \emph{The Sharp Rigidity Theorem for Planar
+Point Sets with Few Directions}, research manuscript, version 0.2.0,
+2026. \href{https://github.com/cahos7381/few-directions/blob/b45eddefb6f08013c71b20d077cc06fc53794f9e/paper/rigidity.pdf}{Paper I, archived source revision}.
+
+\bibitem{LeanI}
+Few Directions Project, \emph{The Sharp Rigidity Theorem for Planar
+Point Sets with Few Directions}, Lean 4 formalization, version 0.2.0,
+2026. \href{https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e}{Commit \file{b45eddefb6f0}}.
+The linked declarations in the text identify the geometric inputs.
+
+\bibitem{HO}
+K. Halupczok and M. Ohst, \emph{Density properties of fractions with
+Euler's totient function}, 2024. \arxiv{2411.11065}.
+
+\bibitem{Huck1}
+C. Huck, \href{https://doi.org/10.1016/j.ejc.2008.05.001}{A note on affinely regular polygons},
+\emph{European J. Combin.} \textbf{30} (2009), 387--395. \arxiv{0801.3218}.
+
+\bibitem{Huck2}
+C. Huck, \href{https://doi.org/10.1016/j.disc.2009.02.035}{On the existence of
+$U$-polygons of class $c\ge4$ in planar point sets},
+\emph{Discrete Math.} \textbf{309} (2009), 4977--4981. \arxiv{0811.3546}.
+
+\bibitem{Jamison}
+R. E. Jamison, \href{https://doi.org/10.1016/0012-365X(86)90012-9}{Few slopes without collinearity},
+\emph{Discrete Math.} \textbf{60} (1986), 199--206.
+
+\bibitem{Lagarias}
+J. C. Lagarias, Euler's constant: Euler's work and modern developments,
+\emph{Bull. Amer. Math. Soc.} \textbf{50} (2013), 527--628. \arxiv{1303.1856}.
+
+\bibitem{MP}
+M. Makhul and R. Pinchasi, \emph{On sets of points in general position
+that lie on a cubic curve in the plane and determine lines that can be
+pierced by few points}, 2021. \arxiv{2110.06179}.
+
+\bibitem{Mertens}
+F. Mertens, Ein Beitrag zur analytischen Zahlentheorie,
+\emph{J. Reine Angew. Math.} \textbf{78} (1874), 46--62.
+
+\bibitem{Pilatte}
+C. Pilatte, On the sets of $n$ points forming $n+1$ directions,
+\emph{Electron. J. Combin.} \textbf{27} (2020), P1.24.
+\arxiv{1811.01055v5} with addendum.
+
+\bibitem{Solymosi}
+J. Solymosi, \emph{On the structure of pointsets with many collinear
+triples}, 2023 revision. \arxiv{2206.00889v3}.
+
+\bibitem{Wang}
+Y. Wang, \emph{On three conjectures of Lev on restricted sumsets},
+preprint, 2026. \arxiv{2612.06900}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

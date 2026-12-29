@@ -2,12 +2,14 @@
 
 ## Mathematical context
 
-The manuscript discusses the links to earlier work on pages 2–3 and lists references on pages 71–72.
+[Paper I](paper/rigidity.pdf) discusses the links to earlier work on pages 2–3 and lists references on pages 71–72.
 
 - [R. E. Jamison, *Few slopes without collinearity* (1986)](https://doi.org/10.1016/0012-365X%2886%2990012-9) treats the minimum number of directions and the case $m=n$.
 - [C. Pilatte, *On the sets of n points forming n + 1 directions*](https://arxiv.org/pdf/1811.01055v5) treats $m=n+1$ for $n\ge7$. The addendum includes a further range and reports an announcement by Pinchasi and Polyanskii. The form of the question with an upper bound of $2n-O(1)$ admits counterexamples.
 - [M. Makhul and R. Pinchasi, pp. 3–4](https://arxiv.org/pdf/2110.06179#page=3) discuss two rotated regular polygons on a circle attaining $3n/2$ directions and results under a curve hypothesis. In the [centred example](README.md#why-the-strict-inequality-matters), odd order and a quarter turn allow the addition of an interior point with no new direction.
 - [Y. Wang, *On three conjectures of Lev on restricted sumsets*](https://arxiv.org/abs/2612.06900) supplies relevant restricted-sum estimates. See also the provenance of the cyclic-group formalization below.
+
+[Paper II](paper/field-degree/field-degree.pdf) lists its sources on page 16. Its [literature notes](paper/field-degree/LITERATURE.md) distinguish the geometric inputs, the cyclotomic criterion, the two addition theorems and the estimates for Euler's totient. The [proof guide](paper/field-degree/README.md#geometric-inputs) identifies the inputs from Paper I and the public Lean library.
 
 These references describe the background. No claim of priority depends on the absence of a search result. If you know of an earlier proof or overlapping work, please [open an issue](https://github.com/cahos7381/few-directions/issues) with a citation and the relevant statement.
 

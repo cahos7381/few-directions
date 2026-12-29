@@ -1,0 +1,6 @@
+'FieldComparison.orders_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldComparison.orders_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldComparison.savings_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldComparison.savings_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldComparison.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldComparison.geometric_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]

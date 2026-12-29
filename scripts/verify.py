@@ -30,8 +30,27 @@ REQUIRED = {
     "Directions.jamison_lossless_forms",
     "Directions.jamison_lossless_counts",
     "Directions.jamison_lossless_distances",
+    "Directions.FieldDegree.staircase",
+    "Directions.FieldDegree.finite_minimum",
+    "Directions.FieldDegree.unrestricted",
+    "Directions.jamison_staircase_minimum",
+    "Directions.jamison_staircase",
+    "Directions.jamison_staircase_cluster",
+    "Directions.jamison_staircase_progression",
+    "Directions.jamison_lossless_degree",
+    "Directions.jamison_degree_cluster",
+    "Directions.jamison_degree_cluster_progression",
+    "Directions.jamison_degree_plateau",
+    "Directions.jamison_field_conic_minimum",
+    "Directions.jamison_field_convex_minimum",
+    "Directions.jamison_lattice_conic_minimum",
+    "Directions.jamison_lattice_convex_minimum",
+    "Directions.Arithmetic.mertens_input",
+    "Directions.Arithmetic.Stair.Graph.broad",
+    "Directions.Arithmetic.Stair.Graph.recover_budget",
+    "Directions.Arithmetic.Stair.Graph.next",
 }
-TARGETS_SHA256 = "7486cabb943ffb572422be6ba480e812cd12033a9ad6cc7c80698390896c0035"
+TARGETS_SHA256 = "01ef1df97268194491150b19f542a89d337fc91ca50bd271d58cb7500f86cc0c"
 
 
 def run(*args, capture=False):
@@ -53,7 +72,7 @@ def audit(output):
     targets = set(re.findall(r"^#print axioms (\S+)", checks, flags=re.M))
     digest = hashlib.sha256(("\n".join(sorted(targets))+"\n").encode("utf-8")).hexdigest()
     if digest != TARGETS_SHA256:
-        raise SystemExit("The audit list differs from the published set of 7,323 targets.")
+        raise SystemExit("The audit list differs from the published set of 7,811 targets.")
     absent = REQUIRED - targets
     if absent:
         raise SystemExit(f"Missing checks for {sorted(absent)}")
@@ -93,7 +112,7 @@ def inspect_sources():
         imports.update(re.findall(r"^.*?\bimport\s+(Mathlib\.\S+)", text, flags=re.M))
         if re.search(r"\b(sorry|admit|native_decide|sorryAx|unsafe|axiom|implemented_by)\b", text):
             raise SystemExit(f"Review a flagged token in {rel}.")
-    print(f"{len(files)-3} Lean files, source and lockfile SHA-256 {digest.hexdigest()}")
+    print(f"{len(files)-3} Lean files, source and lockfile SHA-256 {digest.hexdigest()}", flush=True)
     return sorted(imports)
 
 

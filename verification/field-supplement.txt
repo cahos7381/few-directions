@@ -1,0 +1,6 @@
+'FieldDegreeSupplement.ellipse_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldDegreeSupplement.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldDegreeSupplement.unit_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldDegreeSupplement.unit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldDegreeSupplement.large_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldDegreeSupplement.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

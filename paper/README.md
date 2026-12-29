@@ -2,7 +2,9 @@
 
 [Read the 72-page paper](rigidity.pdf) · [Open the TeX source](rigidity.tex) · [Browse the Lean proof](../Directions/README.md) · [Check the statements](../VERIFICATION.md)
 
-This is a research draft. The [contribution statement](../README.md#contributions) describes the human and AI roles. Independent mathematical review is welcome.
+This is Paper I, a research draft. The [contribution statement](../README.md#contributions) describes the human and AI roles. Independent mathematical review is welcome.
+
+Paper II has its own [manuscript, figures and proof guide](field-degree/README.md). Its [geometric inputs](field-degree/README.md#geometric-inputs) identify the results it uses from Paper I.
 
 ## Reuse and citation
 

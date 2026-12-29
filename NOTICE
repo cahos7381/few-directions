@@ -1,10 +1,11 @@
 Few Directions Project
 The Sharp Rigidity Theorem for Planar Point Sets with Few Directions
+A Staircase Law for the Least Field Degree of Planar Point Sets with Few Directions
 https://github.com/cahos7381/few-directions
 
 This distribution includes the Lean formalization and supporting software
 of the Few Directions Project. The project was initiated by @cahos7381.
-OpenAI Codex developed the formalization and prepared the manuscript.
+OpenAI Codex developed the formalization and prepared both manuscripts.
 The README describes the human and AI contributions.
 
 Third-party software

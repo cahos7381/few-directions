@@ -17,6 +17,7 @@ PREFIX = "Directions."
 DEFINITIONS = "Mantle27LiteralStatement"
 STRICT = "JamisonLiteral"
 WIDER = "JamisonEscapeClassification"
+DEGREE = "FieldDegree"
 
 # Entry modules stay at the library root. Supporting files are grouped by the
 # first milestone that uses them, so all dependencies are in this or a prior stage.
@@ -39,6 +40,12 @@ STAGES = [
      "Study the two exceptional families and the gap in the number of distinct distances."),
     ("Classification", "The wider classification", WIDER,
      r"For each fixed $3/2 < c < 69880/45961$, classify all sufficiently large failures with $m\le cn$."),
+    ("Arithmetic", "Fields, lattices and the totient", "FieldArithmetic",
+     "Recover cyclotomic traces from directions, construct points over a specified field, "
+     "and prove the analytic estimates including the Mertens product."),
+    ("Staircase", "The least field degree under a direction budget", DEGREE,
+     "Minimize the totient over admissible orders. Compute the full cluster set on each step, "
+     "at each transition and along arithmetic progressions. See [Paper II](../../paper/field-degree/README.md)."),
 ]
 
 
@@ -67,8 +74,9 @@ def read_graph():
     if unused:
         raise ValueError(f"Unreachable modules: {sorted(unused)}")
     strict, wider = closure(PREFIX + STRICT), closure(PREFIX + WIDER)
-    if strict | wider != full:
-        raise ValueError("The two public results must cover the library.")
+    degree = closure(PREFIX + DEGREE)
+    if strict | wider | degree != full:
+        raise ValueError("The three public entry points must cover the library.")
     entries = {PREFIX + n for _, _, n, _ in STAGES} | {PREFIX + DEFINITIONS}
     vendor = {n for n in full if n.startswith(PREFIX + "Vendor.")}
     if {k for k in full if paths[k].parent == PROOFS} != entries:
@@ -87,18 +95,19 @@ def read_graph():
         seen |= required
     if seen != full:
         raise ValueError("Some local files are missing from the stage index.")
-    return paths, texts, groups, strict, wider, vendor
+    return paths, texts, groups, strict, wider, degree, vendor
 
 
-def overview(groups, strict, wider, vendor):
-    total = len(strict | wider)
+def overview(groups, strict, wider, degree, vendor):
+    total = len(strict | wider | degree)
     rows = [
         "# A guide to the Lean proof",
         "",
-        "[Paper by page](../paper/README.md) · [Alphabetical index](../MODULES.md) · "
+        "[Paper I](../paper/README.md) · [Paper II](../paper/field-degree/README.md) · "
+        "[Alphabetical index](../MODULES.md) · "
         "[Verification](../VERIFICATION.md) · [Project overview](../README.md)",
         "",
-        "## Three places to start",
+        "## Where to start",
         "",
         "1. **Read the statement.** The [coordinate definitions](Mantle27LiteralStatement.lean) "
         "use only Mathlib. The last theorem in [JamisonLiteral.lean](JamisonLiteral.lean) "
@@ -108,6 +117,9 @@ def overview(groups, strict, wider, vendor):
         "to find a particular argument.",
         "3. **Go beyond the bound.** Read the [two exceptional families](../CLASSIFICATION.md), "
         "then the [classification theorem](JamisonEscapeClassification.lean).",
+        "4. **Study the field degree.** [FieldDegree.lean](FieldDegree.lean) defines the cost "
+        "using Cartesian coordinates and states the cluster set using strictly increasing subsequences. "
+        "[JamisonStaircase.lean](Staircase/JamisonStaircase.lean) includes the progression law.",
         "",
         "## Proof stages",
         "",
@@ -121,13 +133,13 @@ def overview(groups, strict, wider, vendor):
         rows.append(f"| [{title}]({folder}/README.md) | [{entry}]({entry}.lean) | {len(groups[folder])} |")
     rows += [
         "",
-        f"The nine folders contain {sum(map(len, groups.values())):,} supporting modules. "
-        f"The ten Lean files at this level are the nine entry points and the coordinate definitions. "
+        f"The {len(groups)} folders contain {sum(map(len, groups.values())):,} supporting modules. "
+        f"This directory also has {len(groups)} entry points and the coordinate definitions. "
         f"The remaining {len(vendor)} modules are [third-party proofs](../THIRD_PARTY.md).",
         "",
         "## How much does each result use?",
         "",
-        f"[Directions.lean](../Directions.lean) imports both results. Together they use {total:,} local "
+        f"[Directions.lean](../Directions.lean) imports the three main results. Together they use {total:,} local "
         "modules. Each count includes the result itself and its transitive local imports. "
         "Mathlib and the umbrella module are excluded.",
         "",
@@ -135,8 +147,11 @@ def overview(groups, strict, wider, vendor):
         "| --- | ---: |",
         f"| Strict rigidity and sharpness | {len(strict):,} |",
         f"| Wider classification | {len(wider):,} |",
-        f"| Shared by both | {len(strict & wider):,} |",
+        f"| Shared by the two rigidity results | {len(strict & wider):,} |",
         f"| Additional modules for the wider classification | {len(wider - strict):,} |",
+        f"| Field degree and staircase | {len(degree):,} |",
+        f"| Shared by the two papers | {len((strict | wider) & degree):,} |",
+        f"| Additional modules for Paper II | {len(degree - (strict | wider)):,} |",
         "",
         "## Updating imports from the original layout",
         "",
@@ -163,13 +178,14 @@ def description(text):
 
 def chapter(stage, names, texts, paths):
     _, title, entry, summary = stage
+    guide = "field-degree/README.md" if entry in ("FieldArithmetic", DEGREE) else "README.md"
     groups = defaultdict(list)
     for k in names:
         groups[paths[k].stem[0]].append(k)
     rows = [
         f"# {title}",
         "",
-        "[Proof guide](../README.md) · [Paper guide](../../paper/README.md) · "
+        f"[Proof guide](../README.md) · [Paper guide](../../paper/{guide}) · "
         "[All modules](../../MODULES.md)",
         "",
         summary,
@@ -227,10 +243,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate the indexes and proof guides")
     args = parser.parse_args()
-    paths, texts, groups, strict, wider, vendor = read_graph()
+    paths, texts, groups, strict, wider, degree, vendor = read_graph()
+    full = strict | wider | degree
     pages = {
-        ROOT / "MODULES.md": alphabetical(paths, strict | wider),
-        PROOFS / "README.md": overview(groups, strict, wider, vendor),
+        ROOT / "MODULES.md": alphabetical(paths, full),
+        PROOFS / "README.md": overview(groups, strict, wider, degree, vendor),
     }
     for stage in STAGES:
         folder = stage[0]
@@ -244,8 +261,9 @@ def main():
             stale.append(path.relative_to(ROOT).as_posix())
     if stale:
         raise SystemExit(f"Review the following guides before using --write: {', '.join(stale)}")
-    print(f"{len(strict | wider):,} modules, {len(pages)} guides, {len(groups)} proof stages.")
+    print(f"{len(full):,} modules, {len(pages)} guides, {len(groups)} proof stages.")
     print(f"Strict proof {len(strict):,}, wider result {len(wider):,}, shared {len(strict & wider):,}.")
+    print(f"Field degree {len(degree):,}, shared with Paper I {len(degree & (strict | wider)):,}.")
 
 
 if __name__ == "__main__":

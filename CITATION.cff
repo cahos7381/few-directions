@@ -2,30 +2,32 @@ cff-version: 1.2.0
 message: >-
   Please cite this repository if you build on the results, constructions,
   proof techniques or formalization. Include the version and, where possible,
-  the commit you used. The software is licensed under Apache-2.0. The paper,
+  the commit you used. The software is licensed under Apache-2.0. The papers,
   figures and documentation are licensed under CC BY 4.0. See the README
   for the contributions and licence scope.
 type: software
 license: Apache-2.0
-title: "The Sharp Rigidity Theorem for Planar Point Sets with Few Directions"
+title: "Few Directions: Sharp Rigidity and the Least Field Degree of Planar Point Sets"
 authors:
   - name: "Few Directions Project"
     website: "https://github.com/cahos7381/few-directions"
 repository-code: "https://github.com/cahos7381/few-directions"
 url: "https://github.com/cahos7381/few-directions"
-version: "0.2.0"
-date-released: "2026-12-28"
+version: "0.3.0"
+date-released: "2026-12-29"
 abstract: >-
-  A Lean 4 formalization and accompanying manuscript on finite sets in
-  the real plane with no three collinear points. For all sufficiently
-  large n, if n points determine m distinct unoriented directions and
-  2m + 3 < 3n, then they lie among the vertices of an affine image of a
-  regular m-gon. The development also proves sharpness and classifies
-  the failures in a neighbourhood of the threshold.
+  Two research manuscripts and their Lean 4 proofs. The first establishes
+  sharp rigidity for sufficiently large planar sets in general position
+  with fewer than 3(n-1)/2 directions. The second minimizes the degree of a
+  real number field under a direction budget. It gives a staircase law
+  in convex position, progression-dependent intervals at the transitions,
+  the first jump in general position and periodic minima for a fixed field.
 keywords:
   - combinatorial geometry
   - planar point sets
   - directions
   - affine regularity
+  - number fields
+  - Euler totient function
   - Lean 4
   - formal verification
