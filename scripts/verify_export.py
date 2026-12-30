@@ -93,7 +93,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault("LEAN_NUM_THREADS", "6")
     inspect_sources()
-    run("lake", "build")
+    run("lake", "build", "Directions")
     audit(run("lake", "env", "lean", "Check.lean", capture=True))
     names = re.findall(r"^#print axioms (\S+)", (ROOT / "Check.lean").read_text("utf-8"), re.M)
     if args.only and not set(args.only) <= set(names):

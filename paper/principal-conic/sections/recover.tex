@@ -1,0 +1,292 @@
+\section{Recovering the physical scale}\label{sec:recover}
+For a fixed sample let $(X_i^{(n)},Y_i^{(n)})$ be its finite
+readings in the plane. We suppress the superscript when the
+index of the reading is unambiguous. For each fixed pair,
+eventually
+\[
+        Y_i-Y_k=(X_i-X_k)t_{h_{ik}},\qquad
+        \sigma_i>\sigma_k\ \Longrightarrow\ X_i<X_k .
+\]
+Indeed, at large negative times the larger-speed particle is
+below the other in rank, so it crosses from below. The earlier
+bounded abscissae may have a constant limit. We now recover their
+relative scale from the order and the ratios of slope gaps.
+
+\subsection*{Moving intervals of initial ranks}
+For every actual speed $s$, every $\eta>0$ and every fixed
+$\alpha<\beta$, the interval $[\alpha k,\beta k]$ contains,
+for every sufficiently large $k$, a particle $i$ with
+\[
+ |\sigma_i-s|<\eta,\qquad
+ |\rho_i(\pm k)-i\mp sk|<\eta k.
+\]
+This is a simultaneous assertion, also valid with additional
+open restrictions on stationary marks about the chosen particle.
+To prove it, first take a countable family of events requiring
+proximity to rational centres and accurate linear motion within
+a rational tolerance at \emph{all} times of absolute value
+at least an integer $N$. For any such event its spatial density
+is positive almost surely wherever it occurs at any site.
+Indeed its zero-density event is invariant and has null intersection
+with it, by the ergodic theorem. A positive two-sided density
+with equal limits on both sides gives the required visits in
+any moving interval by subtraction. Approximating the actual
+parameters from within the desired tolerances proves the claim.
+
+There are also infinitely many speeds strictly between any two
+actual speeds. For rational $r$, a least realized speed greater
+than $r$ would single out a unique particle. Spatial stationarity
+rules this out, and the countable set of rational cuts detects
+any adjacent pair in the speed order.
+
+\subsection*{A path through four particles}
+Let $\sigma_a<\sigma_b<\sigma_c<\sigma_d$. Write their
+abscissae as $A>B>C>D'$ in a finite reading. Put $x,y,z,w$
+equal to the physical times of $ac,bc,bd,ad$, respectively.
+Subtracting ordinates along $a,c,b,d$ gives
+\[
+                 (A-D')w=(A-C)x-(B-C)y+(B-D')z .
+\]
+\fresh
+
+If $x,y,z\in[l,r]$, the distance of $w$ to $[l,r]$ is at most
+$(B-C)(r-l)/(A-D')\le r-l$. This inequality prevents a gap at
+the far edge of an interval of columns from dominating all the
+preceding ones.
+
+Choose four target speeds $s_a<s_b<s_c<s_d$ separated by more
+than $30\eta$. For every large $k$ take particles as above, in
+windows of radius $\eta k$ about
+\[
+       (2+r_p\eta-s_p)k,\qquad
+            (r_a,r_b,r_c,r_d)=(15,5,20,10).
+\]
+Their order at column zero is $d,c,b,a$, and just before column
+$k$ it is $b,d,a,c$. Thus $ac,bc,bd$ have met in $[0,k)$
+while $ad$ has yet to meet. The preceding inequality bounds
+$t_k-t_{k-1}$ by $t_{k-1}-t_0$. For negative time use centres
+$(2+r_p\eta+s_p)k$ with coefficients $(10,20,5,15)$.
+The order at $-k$ is $c,a,d,b$ and at zero it is $a,b,c,d$.
+It follows that $t_{-k}-t_{-k-1}\le t_{-1}-t_{-k}$.
+
+These comparisons are in the finite readings for each fixed
+$k$ after choosing the particles. The resolved gaps
+$g_j=t_{j+1}-t_j+\delta_n$ have a total preorder of size in
+the limit. Namely $g_e\preceq g_h$ means $\lim g_e/g_h<\infty$,
+or $\theta_{eh}<1$. A finite sum has the size of its largest
+term. The endpoint inequalities show that, on enlarging a
+sufficiently long central interval one column at a time, each
+new gap is dominated by some gap already in the interval.
+There is therefore a greatest class.
+
+Call its members peak indices. This is a nonempty stationary
+random subset of $\Z$, so it is almost surely unbounded both ways.
+Choose one peak $h$ by a fixed enumeration. Its gap dominates
+an interval with a positive physical difference. Hence
+$\delta_n/g_h\to0$. For every fixed $j$ we can read
+\begin{equation}\label{eq:dial}
+            \lambda_j=\lim_n (t_j-t_0)/g_h
+\end{equation}
+from the limiting ratios by finite summation. This clock is
+nondecreasing and increases strictly at each peak. Its level
+sets are finite.
+
+\lean{\code{RecoverPath}, \code{RecoverPattern},
+\code{RecoverMaximum} and \code{RankLayerLimit} give the
+comparison and the removal of the auxiliary spacing.}
+\fresh
+
+\subsection*{Horizontal differences cannot collapse}
+Write $H_{ij}=\lambda_{h_{ij}}$. For fixed $j$ each value
+$H_{ij}$ occurs for only finitely many $i$, by finiteness of
+the corresponding set of columns and the matching property.
+For $i\ne k$ and $j\ne k$ the ratio
+\[
+                         (X_i-X_k)/(X_j-X_k)
+\]
+cannot tend to zero. Otherwise choose a particle $l$ with speed
+strictly between those of $i,k$ and with $l\ne j$,
+$H_{lj}\ne H_{jk}$. Replacing $X_i$ by $X_l$ in the numerator
+preserves convergence to zero. But the triangle identity
+\begin{equation}\label{eq:relative}
+ (X_l-X_k)(t_{h_{lk}}-t_{h_{lj}})
+  =(X_j-X_k)(t_{h_{jk}}-t_{h_{lj}})
+\end{equation}
+divided by $(X_j-X_k)g_h$ gives $0=H_{jk}-H_{lj}$, a
+contradiction.
+
+For fixed $i\ne0$ and all sufficiently large integers $m$ we
+have $H_{m0}\ne H_{i0}$. Equation~\eqref{eq:relative} then yields
+\[
+ \lim_n\frac{X_i-X_0}{X_m-X_0}
+     =\frac{H_{m0}-H_{im}}{H_{i0}-H_{im}}=:r(i,m).
+\]
+Neither the numerator nor the denominator on the right can
+vanish. If one did, the other would be nonzero and one of the
+two reciprocal horizontal ratios would tend to zero. Dividing
+by $r(1,m)$ and using the known sign gives a measurable recipe
+for
+\[
+             x_i=\lim_n\frac{X_i-X_0}{|X_1-X_0|}.
+\]
+In particular the quotient used in the recipe is independent
+of $m$ once $m$ is large enough. The $x_i$ are distinct, by the
+same noncollapse argument, and strictly reverse the speed order.
+
+Under any change of root these coordinates change by a common
+positive affine map. To fix its two parameters, let $b_s$ be
+the supremum of $x_i$ for $\sigma_i>s$. Use the first pair
+of rational thresholds $s<t$ in a fixed enumeration with at
+least one speed on either outer side and two strictly between.
+Then both suprema are finite and $b_s>b_t$. Replace $x_i$ by
+$(x_i-b_t)/(b_s-b_t)$. These marks now follow the particles.
+
+\lean{See \code{RecoverRatio}, \code{RecoverChart},
+\code{RecoverRead}, \code{RecoverMove}, \code{RecoverScale}
+and \code{RecoverMarks}.}
+\fresh
+
+\subsection*{A common unit for space and time}
+Use the same horizontal normalization on the readings, scale the
+ordinates accordingly, subtract $t_0 X_i$ and divide by $g_h$.
+Put the ordinate of particle zero at zero. The limits $y_i$
+exist by the meeting equations. In particular
+\begin{equation}\label{eq:physical}
+ y_i-y_k=H_{ik}(x_i-x_k),\qquad
+ \rho_i(j)<\rho_k(j)\ \Longrightarrow\
+ y_i-\lambda_j x_i\le y_k-\lambda_j x_k .
+\end{equation}
+The inequality follows by comparing the meeting column with
+$j$. It also holds inside a physical tie. Thus $y$ is
+nondecreasing in the initial order. It cannot be constant,
+since one particle would then meet infinitely many others at a
+single clock value.
+
+Choose the peak in a way depending only on the gap record,
+which is unchanged by spatial shifts. Consequently the increments
+$y_{i+1}-y_i$ are spatially stationary. As the sequence is
+nonconstant, the ergodic theorem for bounded truncations gives
+$y_i\to\pm\infty$ at the two ends. The clock also tends to
+$\pm\infty$. For instance, choose particles $p,q$ with
+$\sigma_p>\sigma_q$. Moving intervals far to the right contain
+particles with marks close to $(\sigma_q,x_q)$. Their meetings
+with $p$ take place in the future and have unbounded times by
+\eqref{eq:physical}. Reverse the roles for the past.
+
+Choose an integer $K$ and two positive differences of realized
+speeds on opposite sides of $1/K$. They exist by injectivity
+and recurrence. A pair $p,q$ with $(\sigma_p-\sigma_q)K>1$
+gives an upper bound on $y_n$ from a particle near $q$ starting
+slightly beyond $n$ that has met $p$ before $Kn$. A pair with
+$0<(\sigma_p-\sigma_q)K<1$ gives a lower bound from just before
+$n$ and a meeting still to come. Choose the intervals and the
+tolerances strictly inside these inequalities. By
+\eqref{eq:physical} there are $0<c<C$ such that eventually
+\begin{equation}\label{eq:record}
+         c\lambda_{Kn}\le y_n-y_0\le C\lambda_{Kn}.
+\end{equation}
+The comparison uses bounded neighbourhoods of the chosen marks.
+It requires no global bound on the new horizontal coordinates.
+
+\lean{\code{RankTrack}, \code{RankBracket}, \code{RankCompare}
+and \code{RankGrowth} give the comparisons using spatial visits.}
+\fresh
+
+\subsection*{An elementary record argument}
+The upper comparison at translated origins controls the mean
+without assuming integrability. Take $c,C$ rational in
+\eqref{eq:record}, with slack. For almost every sample for which
+the upper comparison holds eventually, and any $\eps>0$, there
+is $N\ge2$ such that rank zero and all but an eventual fraction
+$\eps$ of ranks $i$ in $[0,n)$ satisfy
+\[
+      y_{i+m}-y_i\le C\lambda_{Km}\qquad (m\ge N).
+\]
+Here we use that $\lambda$ is spatially invariant. One may
+condition on the invariant data supporting the eventual comparison.
+Equivalently use the countable events defined by the upper
+inequalities with a start $N$. All fixed shifts have the same
+eventual comparison with slack, by \eqref{eq:record}, monotonicity
+and the two witness pairs used to prove it. Conditional frequencies
+of the exceptional sets decrease to zero.
+
+If $\lambda_{Kn}/n$ is unbounded, take successive record values.
+Cut $[0,n)$ at every good start. Segments of length at least
+$N$ have total length at most $2\eps n$, since all but their
+first positions are bad. On a long segment of length $m$ the
+increment is at most $C m\lambda_{Kn}/n$. Short segments each
+cost at most $C\lambda_{KN}$ by monotonicity. We obtain
+\[
+               y_n-y_0\le O(n)+2\eps C\lambda_{Kn},
+\]
+contradicting the lower bound in \eqref{eq:record} for small
+$\eps$. Thus $y_n=O(n)$. Truncation and spatial averaging give
+$y_i/i\to a\in(0,\infty)$ at both ends. For this last step one
+can first restrict to invariant sets on which the conditional
+mean of the nonnegative increment is bounded.
+
+Fix $p,q$ with $d=\sigma_p-\sigma_q>0$.
+At time $n$, particles close to $q$ with initial ranks just
+below $dn$ have already met $p$, and those just above have not.
+For precision use $[(d-2\eps)n,(d-\eps)n]$ and
+$[(d+\eps)n,(d+2\eps)n]$ with motion errors less than
+$\eps n/3$. Apply \eqref{eq:physical}, let $n$ tend to infinity
+and then shrink the tolerances. This gives
+\[
+       \frac{\lambda_n}{n}\longrightarrow
+         b=a\,\frac{\sigma_p-\sigma_q}{x_q-x_p}>0.
+\]
+The negative end has the same limit. All pairs give the same
+constant. In particular the recovered horizontal coordinate
+is affine in the speed.
+\fresh
+
+\subsection*{The resulting infinite row}
+We summarize the input to the rest of the proof. Write
+\[
+             v_i=-\sigma_i,\qquad u_i=y_i/a,\qquad
+             \tau_j=\lambda_j/b .
+\]
+With the sign convention here, the moving level is $u_i-\tau v_i$.
+The row comes with the following data, almost surely.
+\begin{enumerate}
+\item $v_i\in[-1,1]$ are distinct. Their spatial empirical law
+$\nu$ is a diffuse probability. The sequences $u_i$ and $\tau_j$
+are nondecreasing and
+\[
+                 u_i/i\to1,\qquad \tau_j/j\to1
+\]
+at both ends. The root values of $u$ and $\tau$ are zero.
+\item Every pair meets at a single column $h_{ik}=h_{ki}$, and
+\[
+ u_i-u_k=\tau_{h_{ik}}(v_i-v_k).
+\]
+Each column is a matching of adjacent ranks. An active column is
+one at which some pair meets.
+\item The law is invariant under both changes of root.
+For a shift to column $j$ and rank $r$, let $p$ be the particle
+then at rank $r$. Relabel particle $i$ by $\rho_i(j)-r$ and
+replace the coordinates by
+\[
+    v_i,\qquad u_i-u_p-\tau_j(v_i-v_p),\qquad
+       \tau_{j+l}-\tau_j\quad(l\in\Z).
+\]
+The speeds travel with the particles. The normalization by
+asymptotic rates removes any change in the chosen peak unit.
+\item Every fixed finite pattern comes from finite plane drawings
+of line bound $B$. In a suitable changing frame their coordinates
+converge to $(v_i,u_i)$ and the slope at each active label converges
+to $\tau_j$. Equalities of slopes for meetings in the same column
+hold exactly in these drawings. Two sufficiently separated column
+labels always have different physical slopes in a large enough
+reading.
+\end{enumerate}
+Several slots of a physical column can have a common time.
+At this stage we have no uniform bound on how many active
+labels can coalesce. We retain the finite drawings for this reason.
+
+\lean{\code{RankRecords}, \code{RankPreliminary},
+\code{RankRotation}, \code{RankFlowRows} and \code{DrawingRows}
+give the calibrated process. The predicates \code{Preliminary}
+and \code{Readback} are in \code{RealRow}.}
+\fresh

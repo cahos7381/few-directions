@@ -1,8 +1,12 @@
-# Alphabetical index of Lean modules
+# Lean module indexes
+
+[Papers I and II](#directions) · [Paper III and companions](Lift30/MODULES.md) · [Additional results](Addenda/MODULES.md) · [Partial results](Frontier/MODULES.md) · [Independent studies](studies/README.md)
+
+## Directions
 
 [Browse by proof stage](Directions/README.md) · [Read the statement](Directions/JamisonLiteral.lean) · [Check the proof](VERIFICATION.md)
 
-Find any of the 2,501 modules by filename. For example, [JamisonBlocks](Directions/Conic/JamisonBlocks.lean) is imported as `Directions.Conic.JamisonBlocks`. The [third-party proofs](THIRD_PARTY.md) are listed at the end.
+Find any of the 2,501 modules under `Directions/` by filename. For example, [JamisonBlocks](Directions/Conic/JamisonBlocks.lean) is imported as `Directions.Conic.JamisonBlocks`. The [third-party proofs](THIRD_PARTY.md) are listed at the end.
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [Vendor](#vendor)
 

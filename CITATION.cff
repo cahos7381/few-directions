@@ -7,27 +7,30 @@ message: >-
   for the contributions and licence scope.
 type: software
 license: Apache-2.0
-title: "Few Directions: Sharp Rigidity and the Least Field Degree of Planar Point Sets"
+title: "Few Directions"
 authors:
   - name: "Few Directions Project"
     website: "https://github.com/cahos7381/few-directions"
 repository-code: "https://github.com/cahos7381/few-directions"
 url: "https://github.com/cahos7381/few-directions"
-version: "0.3.0"
-date-released: "2026-12-29"
+version: "0.4.0"
+date-released: "2026-12-30"
 abstract: >-
-  Two research manuscripts and their Lean 4 proofs. The first establishes
-  sharp rigidity for sufficiently large planar sets in general position
-  with fewer than 3(n-1)/2 directions. The second minimizes the degree of a
-  real number field under a direction budget. It gives a staircase law
-  in convex position, progression-dependent intervals at the transitions,
-  the first jump in general position and periodic minima for a fixed field.
+  Five research manuscripts and supporting Lean 4 proofs on planar directions,
+  affine rigidity, least field degrees, principal conics at linear direction
+  budgets, torsion domains of projectivities and sums of cotangents at rational
+  angles. Companion studies cover prescribed direction sets, gradient entropy,
+  exceptional configurations and local estimates. The repository includes
+  source files, reproducible verification instructions and recorded checks.
 keywords:
   - combinatorial geometry
   - planar point sets
   - directions
   - affine regularity
+  - conics
   - number fields
   - Euler totient function
+  - roots of unity
+  - cotangent sums
   - Lean 4
   - formal verification

@@ -1,0 +1,214 @@
+\section{The finite minimum and its limits}\label{sec:degree}
+We explain how Theorem~\ref{th:seven} removes a geometric
+hypothesis in our second paper. The arithmetic facts used to
+evaluate the minimum are from \cite{FDII}. We include proofs of
+the main steps to make clear where the location of a jump
+enters the deletion argument.
+
+\begin{theorem}[Finite minimum]\label{th:finite}
+For all sufficiently large $n$, simultaneously for
+$n\le M\le2n-7$, we have
+\begin{equation}\label{eq:min}
+   d(n,M)=\frac12\min\{\varphi(h):j,h\in\Z_{>0},\
+                          n\le jh,\ (2j-1)h\le M\}.
+\end{equation}
+The same minimum is attained by a set on an ellipse. It remains
+valid if instead of coordinates over $K$ one requires only
+directions over $K$ in some real affine frame.
+\end{theorem}
+
+Here a direction over $K$ has a representative in $K^2$.
+This weaker-looking condition in fact permits a representative
+of the affine class of the entire point set over $K$. Translate
+one point to zero, scale the next to a $K$-vector, and locate
+each other point by the two directions to them, using general
+position.
+
+\subsection*{Testing a cyclotomic trace}
+Let $w$ be a primitive $h$-th root of unity. Call $h$ admissible
+over $K$ if $w+w^{-1}\in K$. For $h\ge3$ this implies
+$\varphi(h)\mid 2[K:\Q]$, since $w$ is nonreal and solves
+$X^2-(w+w^{-1})X+1=0$. The test is independent of the choice
+of $w$, by the recurrence for $w^j+w^{-j}$.
+
+Any four distinct direction codes in any affine frame have
+cross-ratio in $K$ if the directions are defined over $K$.
+Indeed, the map taking a $K$-direction $[x:y]$ to its code
+in the other frame has the form
+\[
+                 [x:y]\longmapsto
+                       \frac{ux+vy}{\bar u x+\bar v y}
+\]
+for real-linearly independent complex columns $u,v$.
+This projectivity preserves the cross-ratio. For the relation
+with affine regularity see Huck \cite{Huck1,Huck2}.
+\fresh
+
+For $z_j=w^jz$ we have
+\[
+ \frac{(z_2-z_0)(z_j-z_1)}{(z_1-z_0)(z_j-z_2)}
+  =\begin{cases}
+       2+w+w^{-1}&j=3,\\
+       1+w+w^{-1}&j=4.
+   \end{cases}
+\]
+Thus four successive codes force admissibility, as do positions
+$0,1,2,4$ if distinct. Conversely, write $w=a+iu$ for real
+$a,u$, where $a,u^2\in K$ if $h$ is admissible. The quadratic
+extension $K+iuK$ contains $H_h$ and infinitely many unit points
+\[
+                          \frac{1+itu}{1-itu}\quad(t\in\Z).
+\]
+One linear map $(x,y)\mapsto(x,y/u)$ sends this entire field
+into $K^2$. For a candidate $(j,h)$ in \eqref{eq:min}, take
+$K=\Q(w+w^{-1})$ and choose a unit point $g$ in the extension
+with the first $2j-1$ powers distinct modulo $H_h$. This
+excludes finitely many choices. Any $n$ points from
+$\bigcup_{l=0}^{j-1} g^l H_h$ use at most $(2j-1)h$ directions
+by the chord formula. This proves the upper bound. Note that
+$h\ge 2n-M\ge7$ and there is always a candidate $(1,n)$.
+
+\subsection*{An ellipse without its centre}
+Let $P$ be any competitor over $K$ for the minimum. By
+Theorem~\ref{th:seven} put the points on the circle, with its
+centre allowed. If the centre is absent, \eqref{eq:orb} gives
+a candidate $(j,h)$. The code set contains an entire orbit of
+$H_h$, so the four-code test gives
+$2[K:\Q]\ge\varphi(h)$. This proves the lower bound in this
+case.
+
+When the centre is present it costs one position but can use
+only old directions. Simply discarding that point would replace
+$n$ by $n-1$ in the candidate test. This could change which
+orders are available exactly at a jump.
+
+\lean{For the trace and the upper bound see the arithmetic
+development in \code{Directions} and \cite[Sections~2--4]{FDII}.
+The counting step uses the full stabilizer of the product.}
+\fresh
+
+\subsection*{Replacing the centre in the minimum}
+We recall the centred classification used in
+\cite[Theorem~7.3]{FDII}. For a general-position centred set in
+the present range, after a rotation there are an even $j\ge2$
+and an odd $h\ge3$ with
+\begin{equation}\label{eq:centre}
+        n\le jh+1,\qquad m=(2j-1)h .
+\end{equation}
+The codes fill $H_{2jh}$ except for one $H_h$-coset. This is
+the finite centred theorem of \cite{FDI}, in the form
+\code{centred\_cyclic} in \code{Directions.Occupancy.AllModels}. To
+see the code count in that description, the rim consists of
+the $h$-th roots of a set $S\subset H_{2j}$ with $|S|=j$ and
+$|SS|=2j-1$, less $e$ points with $2e+3\le h$. Each prescribed
+product over $SS$ has $h$ ordered lifts from a chosen pair
+of layers. At most $2e$ are spoiled by deletion and at most
+two are diagonal. The surviving chord codes already give $m$.
+
+For $j>2$, more than three quarters of the ambient codes occur.
+Each missing position destroys at most four runs of length four,
+so the test above gives admissibility of $2jh$. For $j=2$
+the codes form three of the four classes modulo four. Start
+with three successive positions and include the one four steps
+from the first. Again $2jh$ is admissible.
+
+Set $2s=jh$. Then $n\le2s+1$, $M\ge3s$ and
+$2[K:\Q]\ge\varphi(4s)$. There is an integer $t$ in
+$[2s+1,3s]$ with $\varphi(t)\le\varphi(4s)$. Use $3s$ if
+$s$ is even or $3\nmid s$. In the remaining case $s=3v$
+with $v$ odd, use $8v$ since
+$\varphi(8v)=4\varphi(v)\le2\varphi(3v)=\varphi(4s)$.
+Thus $(1,t)$ serves as a candidate. This completes the proof
+of Theorem~\ref{th:finite}.
+
+\lean{For the uniform theorem, see \code{Drop.finite\_minimum}
+in \code{PaperFinite}. Its inputs are \code{Drop.seven} and
+\code{Seven.minimum}. The related \code{Drop.all\_minima}
+in \code{Spectrum} uses a larger list of orders for all budgets.}
+\fresh
+
+\subsection*{Totients in a moving interval}
+Put $\ell(n)=\log\log n$ and $\rho(h)=\varphi(h)/h$.
+Mertens's product theorem \cite{Mertens,Lagarias} gives
+\[
+                  \prod_{p\le T}(1-p^{-1})\sim 2A/\log T .
+\]
+Two useful consequences, with $B>0$ and $0<x<y$ fixed, are
+\begin{align}
+ \frac{\ell(n)\rho(h)}{2A}&\ge1-o(1)\qquad(1\le h\le Bn),
+                                                     \label{eq:rho}\\
+ \min_{xn\le h\le yn}\frac{\ell(n)\varphi(h)}{2An}
+                                   &\longrightarrow x .\label{eq:interval}
+\end{align}
+For \eqref{eq:rho} use all primes up to $T=\log n$ as a lower
+bound for the small prime factors of $\rho(h)$. At most
+$\log(Bn)/\log T$ larger primes divide $h$. The product of their
+factors is at least $1-\log(Bn)/(T\log T)=1-o(1)$.
+For \eqref{eq:interval} this gives the lower bound. Take
+$T=\log n/(3\ell(n))$ and $P=\prod_{p\le T}p$. We have
+$P\le T^T\le n^{1/3}$ eventually. The first multiple of $P$
+at or above $xn$ is $(x+o(1))n$ and has totient ratio at most
+$\rho(P)$. Since $\log T\sim\ell(n)$ this suffices.
+
+\begin{proof}[Proof of Theorem~\ref{th:stair}]
+Let $M=\lfloor\alpha n\rfloor$. A candidate $(j,h)$ must have
+$\alpha_j\le\alpha$ and $h\le2n$. If
+$\alpha_k<\alpha<\alpha_{k+1}$, then $j\le k$ and $h\ge n/k$.
+Conversely, the entire interval
+\[
+          \left[\frac nk,\ \frac{\alpha n}{2k-1}\right]
+\]
+is available at index $k$, with the understood restriction to
+integers. Its length is a positive fraction of $n$. The claimed
+limit $1/k$ follows immediately from \eqref{eq:rho} and
+\eqref{eq:interval}.
+
+At $\alpha=\alpha_q$ with $q=k+1$ the same proof gives a
+normalized minimum $B_n\to1/k$ over the indices $j\le k$.
+No index larger than $q$ is possible.
+\fresh
+
+\subsection*{The one order added at a jump}
+Index $q$ gives the two inequalities $n\le qh$ and
+$(2q-1)h\le (2-1/q)n$, forcing $n=qh$. Thus for $q\nmid n$
+the value is $B_n$, and otherwise
+\begin{equation}\label{eq:jump}
+     U(qh,d(qh,(2q-1)h))
+          =\min\left\{B_{qh},\
+                  \frac{\ell(qh)\rho(h)}{2Aq}\right\}.
+\end{equation}
+Every finite value in $[1/q,\infty)$ is a subsequential limit
+of the second term. For the lower endpoint use
+$h=\prod_{p\le T}p$. The lower bound follows from
+\eqref{eq:rho}, and the upper bound from $h\le T^T$ and
+Mertens's theorem. For a larger target start with a sufficiently
+large such $h$ and double repeatedly. Its totient ratio is
+unchanged, since $h$ is even. The term tends to infinity and
+the successive increments tend uniformly to zero as the starting
+point grows. Stop at the first crossing of the target, starting
+each trial beyond the preceding endpoint.
+
+Taking the minimum in \eqref{eq:jump} gives exactly
+$[1/q,1/(q-1)]$. Off the jumps $\lfloor r\rfloor=\lceil r\rceil-1$
+and at a jump $r=q$. This proves the cluster formula. The equality
+of minima for the three geometric classes follows from
+Theorem~\ref{th:finite}, since an ellipse gives convex position
+and $M\le cn$ eventually implies $M\le2n-7$.
+\end{proof}
+
+The same reduction transfers the arithmetic progression result
+of \cite{FDII}. If $n=qh$ with $h\equiv b\bmod Q$, $Q>0$,
+write $E=\prod_{p\mid Q,\ p\nmid b}p$. The normalized interval
+has the same upper endpoint and lower endpoint
+\[
+                 \min\left\{\frac1{q-1},
+                                      \frac1{q\,\rho(E)}\right\}.
+\]
+The excluded prime factors increase the lower endpoint. For
+example, imposing odd $h$ collapses the interval to its top.
+
+\lean{Apply \code{staircase}, \code{cluster}, \code{off\_jump}
+and \code{progression} in \code{StairLimits} with the argument
+\code{exclude}, proved in \code{BelowCorollary}. The library's
+levels include the factor $A$, which is divided out in $U$.}
+\fresh

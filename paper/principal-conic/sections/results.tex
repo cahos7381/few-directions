@@ -1,0 +1,223 @@
+\thispagestyle{opening}
+\noindent{\small\sffamily\color{teal}\bfseries FEW DIRECTIONS\enspace\textperiodcentered\enspace GEOMETRY}
+\hfill{\small\sffamily\color{ash}Research draft\enspace\textperiodcentered\enspace December 2026}\par
+\vspace{2pt}\noindent{\color{line}\rule{\linewidth}{0.6pt}}\par
+\vspace{9pt}
+{\raggedright\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Linear Bounds on Directions\\and the Principal Conic\par}
+\vspace{6pt}
+\noindent{\sffamily\color{ash}Few Directions Project\hfill Version 0.1}\par
+\vspace{8pt}
+\begingroup\small\setlength{\leftskip}{1em}\setlength{\rightskip}{1em}
+\noindent\term{Abstract.}
+Let $n$ points of the real plane determine at most $Dn$ unoriented
+directions, where $D\ge2$ is an integer. If no three are collinear
+and $n$ is sufficiently large, all but at most $2D-2$ lie on one
+nondegenerate conic. Under any fixed bound of at least three on the
+number of points on a line, the sharp exception count is $2D-1$.
+Without a line bound we obtain every fixed number of points on a
+possibly degenerate conic, answering a question of Elekes. The proof
+uses a stationary limit of two ranks of a rotating projection.
+A rigidity argument puts a limiting configuration over a number field.
+Bounds at the other places force too few distinct differences.
+We also obtain the field-degree staircase in general position up to
+every fixed direction ratio below two, and a simultaneous deletion
+theorem at its jumps. This paper gives a guide to the proofs in the
+accompanying Lean development.
+\par\endgroup
+
+\section{The principal conic}\label{sec:intro}
+For a finite $P\subset\R^2$, put $n=|P|$ and write
+\[
+ \mathcal D(P)=\{\R(x-y):x,y\in P,\ x\ne y\},\qquad m=|\mathcal D(P)|.
+\]
+Parallel lines have the same direction. Vertical lines count. Write
+$b(P)$ for the maximum number of points of $P$ on a line.
+General position means $b(P)\le2$. A \emph{conic subset} lies in the
+zero set of a nonzero polynomial of degree at most two.
+A \emph{trace} is the whole intersection with such a zero set.
+
+\begin{theorem}[Principal conic]\label{th:principal}
+Fix integers $D\ge2$ and $B\ge2$. Suppose that $n\ge N(D,B)$,
+$m\le Dn$ and $b(P)\le B$. Put
+\[
+ e=\begin{cases}2D-2& B=2,\\2D-1& B\ge3.\end{cases}
+\]
+There is a trace $X$ on a nondegenerate conic such that
+$|P\setminus X|\le e$. Every conic subset of more than $e+4$ points
+lies in $X$.
+\end{theorem}
+\noindent
+For large $n$, $X$ is the unique largest conic subset. The last
+assertion follows from five-point uniqueness on its conic. The
+threshold $N(D,B)$ is existential. The main difficulty is already to
+obtain $n/256$ points on a nondegenerate conic. This intermediate
+statement has the same density for every fixed $D$ and $B$.
+\fresh
+
+\begin{theorem}[Sharpness at every size]\label{th:sharp}
+For every integer $D\ge2$ and every $n\ge4D+3$, there are
+examples with exactly $Dn$ directions in each row of the table.
+Their unique largest conic subset $X$ lies on the unit circle.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Restriction & $|X|$ & Interior points\\
+\midrule
+No three collinear & $n-2D+2$ & $2D-2$\\
+No four collinear & $n-2D+1$ & $2D-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row, removing the origin leaves a set in general
+position with the same directions.
+\end{theorem}
+
+\begin{theorem}[Real budgets]\label{th:real}
+Fix $C\ge2$ and an integer $B\ge2$. Put $D=\lfloor C\rfloor$. The conclusion of
+Theorem~\ref{th:principal} holds under $m\le Cn$ for $n\ge N(C,B)$.
+Both rows of Theorem~\ref{th:sharp} occur with
+$m=\lfloor Cn\rfloor$ for every $n\ge8D+4$.
+\end{theorem}
+
+\begin{corollary}[Elekes's question]\label{th:elekes}
+Given $C>0$ and $k\in\N$, every sufficiently large $P$ with
+$m\le Cn$ contains $k$ points on a conic. They may be required to
+lie on a single line or to be in general position on a nondegenerate
+conic.
+\end{corollary}
+\begin{proof}
+Use the line if it contains $k$ points. Otherwise apply
+Theorem~\ref{th:principal} with $B=\max(2,k)$ and
+$D=\max(2,\lceil C\rceil)$. For sufficiently large $n$ the trace has at least $k$ points.
+One may include the line in a pair of distinct parallel lines to get
+a polynomial of degree exactly two.
+\end{proof}
+
+Elekes \cite[Conjecture~3.31]{Elekes} asks for six points and
+suggests the fixed-size extension in the next paragraph.
+Solymosi \cite[Conjecture~14]{Solymosi} restates the conjecture.
+The order of the quantifiers is important. Corollary~\ref{th:elekes} gives no exponent $\delta>0$
+for a conclusion with $k=\lfloor n^\delta\rfloor$. A square grid of
+side $s$ has $s^2$ points. Choosing positive horizontal displacement
+for nonvertical directions gives at most $1+(s-1)(2s-1)<2s^2$
+directions. Any conic contains at most $2s$ grid points. Without a
+vertical component it meets each column at most twice. A vertical
+component leaves at most one line.
+
+A related question \cite[Conjecture~3.32]{Elekes} places the points
+on a nonlinear irreducible algebraic curve of bounded degree. The
+conic conclusion was proved by Elekes and Szab\'o
+\cite[Theorem~2.5]{ES}. Theorem~\ref{th:principal} also gives
+the implication by B\'ezout's theorem, since a nonlinear irreducible
+curve of degree $r$ meets every line in at most $r$ points.
+
+\lean{The modules \code{Linear}, \code{CapLinear} and
+\code{CapSharpInterval} contain \code{principal\_conic},
+\code{bounded\_principal}, \code{elekes\_any}, \code{exact\_gp}
+and \code{exact\_cap}. For real budgets use \code{sharp\_real} in \code{FanFloor}
+and \code{floors} in \code{FanStrip}.}
+\fresh
+
+\section{Two consequences below twice the size}\label{sec:two}
+\begin{theorem}[An ellipse with an optional centre]\label{th:seven}
+For all sufficiently large $n$, if $P$ is in general position and
+$m\le2n-7$, some invertible real affine map sends $P$ into
+$\T\cup\{0\}$, where $\T=\{z\in\C:|z|=1\}$.
+\end{theorem}
+The allowance for the centre is necessary. For odd $h\ge3$, take
+two regular $h$-gons $H_h$ and $iH_h$ and add the origin, where
+$H_h=\{z:z^h=1\}$. There are no antipodal pairs. The code
+$v/\overline v$ of a direction is $-xy$ for a chord between
+$x,y\in\T$, and $x^2$ for a radius to $x$. The three chord classes
+are $-H_h$, $-iH_h$ and $H_h$. They already include all radii, so
+$m=3h$ for $n=2h+1$.
+
+\subsection*{The least degree}
+For $n\le M$ let $d(n,M)$ be the least degree $[K:\Q]$ of a
+real number field admitting a set of $n$ points in $K^2$ in general
+position with at most $M$ directions. Existence for $n\ge3$ follows
+from a regular polygon. Set
+\[
+ A=\tfrac12 e^{-\gamma},\qquad
+ \alpha_j=2-\frac1j,\qquad
+ U(n,d)=\frac{\log\log n}{A n}\,d ,
+\]
+where $\gamma$ is Euler's constant. We use $\operatorname{Cl}$ for
+the set of finite subsequential limits as $n\to\infty$.
+
+\begin{theorem}[Staircase in general position]\label{th:stair}
+For $1<\alpha<2$ put $r=(2-\alpha)^{-1}$. Then
+\[
+ \operatorname{Cl}\,U(n,d(n,\lfloor\alpha n\rfloor))
+ =\left[\frac1{\lfloor r\rfloor},\frac1{\lceil r\rceil-1}\right].
+\]
+In each open interval $\alpha_j<\alpha<\alpha_{j+1}$ the sequence
+converges to $1/j$. Moreover, for fixed $c<2$ and all sufficiently
+large $n$, the minimum is unchanged by requiring convex position,
+or containment in an ellipse, simultaneously for $n\le M\le cn$.
+\end{theorem}
+In particular, throughout $3/2<\alpha<5/3$ the least degree
+multiplied by $(\log\log n)/n$ tends to $e^{-\gamma}/4$. The proof uses the arithmetic theorem of~\cite{FDII}.
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{staircase.pdf}
+\cpt{Figure 1}{Subsequential limits as a function of the direction ratio $\alpha$.
+At $3/2$ the full interval $[1/2,1]$ occurs. At $5/3$ it is $[1/3,1/2]$.}
+\fresh
+
+\subsection*{Recovering all smaller layers in the original set}
+There is a geometric meaning to a value strictly below the upper
+endpoint of a jump. We use the same constant $A$ in all the
+inequalities. A point $g\in\T$ has infinite order if none of its
+positive integral powers is $1$.
+
+\begin{theorem}[Simultaneous deletion]\label{th:drop}
+Fix an integer $q\ge2$ and $\eps>0$. Let $P\subset K^2$ be in general
+position, for a real number field $K$ of degree $d$. Suppose that
+\[
+ n\ge N(q,\eps),\qquad m\le(2-1/q)n,\qquad
+ U(n,d)\le\frac1{q-1}-\eps .
+\]
+There is an even $h$ such that
+\[
+ n=qh,\qquad m=(2q-1)h,\qquad
+ K=\Q(\zeta_h+\zeta_h^{-1}),\qquad 2d=\varphi(h),
+\]
+where $\zeta_h=e^{2\pi i/h}$.
+There are a single invertible real affine map $T$ and an
+infinite-order $g\in\Q(\zeta_h)\cap\T$ such that
+\[
+ P=P_q,\qquad
+ P_p=T\left(\bigcup_{j=0}^{p-1}g^j H_h\right),\qquad 1\le p\le q .
+\]
+These nested subsets in the given frame satisfy
+\[
+ |P_p|=ph,\quad |\mathcal D(P_p)|=(2p-1)h,\quad
+ d(ph,(2p-1)h)=d .
+\]
+\end{theorem}
+
+For $q=3$, the budget is $5n/3$ and the height condition is
+$U(n,d)\le1/2-\eps$. The theorem supplies $2h$ of the original
+points determining exactly $3h$ directions, then $h$ determining
+exactly $h$. Taking the first $p$ layers is a choice in one
+representation. No uniqueness of this choice is asserted.
+
+The count has a simple explanation once the layers are known.
+The product of two points on layers $i,j$ lies in $g^{i+j}H_h$.
+Each of the $2p-1$ sums of indices occurs and fills the whole
+coset, also for chords within one layer since $h\ge3$. Infinite
+order makes the cosets disjoint.
+
+\smallskip
+\noindent\includegraphics[width=\linewidth]{layers.pdf}
+\cpt{Figure 2}{The count for $h=8$ and $g=(63+16i)/65$. The drawing
+illustrates the layer formula at small size.}
+
+\lean{See \code{seven\_directions} in \code{Linear},
+\code{StairGeneral}, \code{StairLimits}, \code{BelowCorollary},
+\code{Deletion} and \code{DropComplete} for \code{chains} and
+\code{delete\_layers}. The full statement in the given coordinates
+is \code{Drop.sharp\_deletion} in \code{PaperChain}.}
+\fresh

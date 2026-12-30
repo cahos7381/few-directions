@@ -1,0 +1,32 @@
+Local modules 29
+Directions 29
+Source SHA-256 with LF endings and module names 9db7a43b35641177367f5f1ca40f0116a799188f3191870c7d649fd482cd8334
+Directions
+Directions.AlmostPair
+Directions.CapBound
+Directions.ClusterPair
+Directions.DirectionChart
+Directions.GaugeResidue
+Directions.JetEffective
+Directions.JetGap
+Directions.JetMasked
+Directions.JetPrimitive
+Directions.JetResidue
+Directions.JetRoots
+Directions.LocalBinomial
+Directions.LocalGauge
+Directions.LocalHasse
+Directions.LocalMasked
+Directions.LocalOrder
+Directions.LocalRoots
+Directions.MarkedSlope
+Directions.MissingMask
+Directions.PlaceDegree
+Directions.ReducedDegree
+Directions.ReducedPlane
+Directions.ResidueDirections
+Directions.ResidueFan
+Directions.RobustCross
+Directions.ShortArcs
+Directions.ShortColors
+Directions.WeightedCap

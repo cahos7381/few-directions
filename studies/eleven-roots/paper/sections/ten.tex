@@ -1,0 +1,57 @@
+\fresh
+\section{Infinitely many classes at ten}\label{sec:tenfam}
+Fix $q\ge3$, a primitive $(6q)$th root $z$ and $r=z+z^{-1}$.
+The real number $r$ lies outside $\{0,1,-1\}$ by the order of $z$.
+Use $J_r$ as in \eqref{eq:real}.
+
+\begin{proposition}\label{pr:trace}
+The group $\mu_{6q}$ contains the entire torsion domain of $J_r$.
+Its size is ten except when $q=10$, when it is fourteen.
+For $q\ne10$ the exponents of the ten inputs, paired by $J_r$, are
+\[
+ \begin{gathered}
+ (0,3q),\quad (1,3q-3),\quad (6q-1,3q+3),\\
+ (q-1,q+1),\quad (5q-1,5q+1).
+ \end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+The ten labels are distinct. The second pair uses
+$z-z^{-3}=r(1-z^{-2})$, and the third is its conjugate.
+The last two pairs follow from $1+u^2=u$ for $u=z^{\pm q}$.
+If there is another match, Theorem~\ref{th:eleven} and the
+five lists imply that $z/1$ is a sixtieth root. Thus $q=5$ or $10$.
+
+If $q=5$, the ordinary pole is impossible since $r$ has degree
+$[\Q(z):\Q]/2=4$, whereas an ordinary real pole has degree two.
+In the shifted layer $z$ would satisfy $z^{2m}=-1$ for some odd
+$m$, impossible for a primitive thirtieth root. If $q=10$, put
+$w=-z^2$. It has order fifteen, and $r^2=2-w-w^{-1}$. Apply
+Theorem~\ref{th:poles} at order $60$.
+\end{proof}
+
+For $z=\exp(2\pi i/(6q))$, replacing $r$ by $1/r$ inverts the output.
+The five interior diagonals so obtained are the fourth family in
+\cite[Table~6]{PR}, with parameter $1/(6q)$. Our use of this family
+requires the count over all orders.
+
+\begin{proof}[Infinitude up to semilinear equivalence]
+Fix a finite target. In any embedding record the images of
+$1,-1,z,z^qz$ and the conjugate $u$ of $z^q$. There are finitely
+many records. Two embeddings with the same record give a projectivity
+fixing $1,-1$ and taking $x,ux$ to $y,uy$, where $x,y$ are the
+respective conjugates of the primitive roots. Write it as
+$(aX+b)/(bX+a)$. Subtraction after clearing denominators gives
+$b(u-1)(uxy+1)=0$. Thus $x=y$ or $uxy=-1$.
+As $u^6=1$, the two orders, both multiples of six, divide one another.
+Hence each record determines $q$. Even containment in a finite
+target is therefore impossible for all but finitely many $q$.
+For $q>10$ the order test also excludes any extremal completion.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.85\linewidth]{traces.pdf}
+\end{center}
+\vspace{-8pt}
+\cpt{Figure 4}{The interior point $1/(z+z^{-1})$ for $q=7$ and
+$q=10$. The two extra diagonals at order sixty are in red.}

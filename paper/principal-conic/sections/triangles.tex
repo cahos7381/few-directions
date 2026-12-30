@@ -1,0 +1,227 @@
+\section{Finding a triangle at positive frequency}\label{sec:triangles}
+The aim of this section is to put all three crossings of a triangle
+within a fixed distance of the sampled column. A collection of
+large ordered rectangles would obstruct such a conclusion without
+the assumption that no conic is large. We first explain how to
+count their contributions globally.
+
+\subsection*{Marking points on traces}
+Call a consecutive interval in any regular projection order a
+projection interval. For a nonsingular conic trace $X$ we will
+mark a set $M_X\subseteq X$. Let $M$ be the maximum size of such
+a trace. Given $\xi>0$, we can choose the marking and a threshold
+$u=u(B,\xi)$ so that
+\begin{align}
+ |J\setminus M_X|&\le\xi |J|+C_\xi(|J\setminus X|+1),
+       \label{eq:marks}\\
+ \sum_{|M_X|\ge u}|M_X|^2&\le 2nM+n^2/256 .
+       \label{eq:sum}
+\end{align}
+Here $J$ ranges over \emph{all} projection intervals. We need only
+traces with at least five points. There are finitely many.
+
+We give the geometric version of the marking argument from
+\cite{FDI}. Cut each component of the conic into consecutive lists
+of $k$ points with a possibly shorter final list. On a closed
+component first choose a cut away from the points. Mark both
+members of a pair $p,q$ from one list, with $p_x<q_x$, if a
+regular projection $f=\pm\ell_t$ has $f(p)<f(q)$ and
+\begin{enumerate}
+\item the whole projection interval between them lies on the trace,
+\item at least three intermediate points have horizontal coordinate
+strictly between $p_x$ and $q_x$.
+\end{enumerate}
+For fixed sign the pair determines the trace. If two choices work,
+one projection is obtained from the other by adding a nonnegative
+multiple of the horizontal coordinate. The three intermediate
+points for the former order of comparison stay between the
+endpoints when this multiple is added. The traces share five points.
+
+In any interval contained in $X$, a list contains at most sixteen
+unmarked points of the interval. Among seventeen there would be
+a subsequence of five monotone in both coordinates, witnessing a
+mark. A strip cuts out at most six runs in the component orders,
+since its two boundaries have at most four intersections with the
+conic. Thus the unmarked count is at most $16|J|/k+192$ for a
+pure interval. Split at points off $X$ to get \eqref{eq:marks}.
+\fresh
+
+\subsection*{The global count}
+Let $f_t$ count traces with at least $t$ marks. On each such
+conic draw one witnessing subarc per list with marks. Keep one
+copy of each endpoint pair. The resulting simple graph has
+at least $tf_t/(2k)$ edges and crossing number at most
+$4\binom{f_t}2$. Indeed, the arcs on any one conic are disjoint.
+Local adjustments inside small disjoint discs about multiple
+intersections and vertices can turn each contact into at most
+one crossing per pair of strands. Distinct conics share at most
+four points. The crossing lemma therefore gives
+\[
+                 f_t\ll_k n/t+n^2/t^3 .
+\]
+For completeness, if a simple graph with $e$ edges has $b$ crossings
+in a minimal drawing, removing one edge per crossing gives
+$e-b\le3n$. Adjacent edges do not cross in a minimal drawing.
+Sampling vertices independently at probability $p$ gives
+$p^2e-p^4b\le3pn$. Use $p=6n/e$ when $e\ge6n$.
+
+For $t<6\sqrt n$ the estimate is $O_k(n^2/t^3)$. Summing
+dyadically above $u$ and below $6\sqrt n$ costs $O_k(n^2/u)$
+in \eqref{eq:sum}. For the larger traces use the bound of four on
+pairwise intersections directly. If $I$ is the sum of sizes of
+these traces, of which there are $f$, Cauchy--Schwarz gives
+\[
+                I^2\le n(I+4 f^2),\qquad f\le I/(6\sqrt n).
+\]
+Thus $I\le2n$, and their squared mark counts sum to at most
+$2nM$. Choose $k$ first and then $u$ large. This proves
+\eqref{eq:sum}. In particular when $M<n/256$, fewer than $n^2/64$
+ordered pairs are both marked for a trace with at least $u$ marks.
+We call those pairs tagged.
+
+The formal proof uses a discrete drawing count along branches and
+selects representatives of the marked arcs. Its size cutoff is
+on the number of representatives, which is comparable to the
+number of marks for fixed $k$. The version above needs no ambient
+general-position condition. In the formal proof we take the cutoff
+larger than $2B$, so any full quadratic trace counted at that level
+is automatically in general position.
+
+\lean{\code{CapMarksSpan} proves the local interval estimate.
+\code{CapMarksSurvey}, \code{CapMarksTraffic} and
+\code{CapMarksTotals} give the global estimate and
+\code{score\_gain}.}
+\fresh
+
+\subsection*{The two ranks}
+Choose axes so all abscissae are distinct and at least half the
+unordered pairs have slope in $[-1,1]$. For example, take
+perpendicular generic axes and interchange their roles if needed.
+A uniform dilation puts $P$ in the unit disc. The slopes in the
+chosen sector form a consecutive part of the list of all slopes,
+called the physical columns. At slope $t$, each group of equal
+values of $\ell_t$ reverses its order. Refine every column into
+the same number of slots, at most $2B+1$. Within each tie label
+the points $0,\ldots,b-1$ in increasing horizontal order, and
+swap $i<j$ at slot $i+j$.
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{sweep.pdf}
+\cpt{Figure 4}{One reversal of length five. All swaps on the right
+carry the same physical slope. The two unused endpoint slots have
+been omitted.}
+
+Indeed, when $i,j$ swap, particle $i$ has already crossed all
+smaller labels and the labels strictly between $i$ and $j$.
+Particle $j$ has crossed just the labels smaller than $i$.
+Their positions are $j-i-1$ and $j-i$ within the tie. Thus
+each slot is a matching of neighbours. Let $T$ be the number of
+refined columns in the sector. It satisfies $T=O_{D,B}(n)$
+and $T\gg n$ since each column handles at most $n/2$ pairs.
+
+A site is a column and a rank immediately before that column.
+At a triangle site the occupant of that rank swaps with its
+successor and both swap with a common third particle within a
+fixed number of columns, in either temporal direction. We will
+show that for constants $L_0,c>0$ depending only on $B,D$,
+\begin{equation}\label{eq:sites}
+ \#\{\text{triangle sites of radius }L_0\}\ge c nT
+\end{equation}
+for all large sets failing concentration. A triangle in this
+statement concerns three swaps. The original points can lie on
+one line.
+
+\lean{\code{SplitEvent} and \code{SplitBoard} refine the sweep.
+\code{ProjectionLinear} makes the normalization.}
+\fresh
+
+\subsection*{Charging pairs to sites}
+Work first with unrefined columns. Partition the full list of
+slopes into blocks of length $L=Kr$, padding the last one if
+necessary. In one block call an endpoint clear if its neighbours
+in the crossing graph have no edges among themselves.
+A clear endpoint has at most one neighbour per physical column.
+If $xy$ has two clear endpoints, it is an adjacent swap in the
+unrefined ordering at its column. Otherwise a third point in
+the tie would give a triangle.
+
+We count pairs in the sector oriented by increasing abscissa, of
+which there are at least $n^2/8$ for $n\ge2$. Set $R=(2B+1)L$.
+Pairs with an uncleared endpoint cost at most
+\[
+                 2Rn+4R\cdot\#\{\text{triangle sites of radius }R\}.
+\]
+The first term handles the ends of the sector. Away from them,
+an endpoint of the pair belongs to a triangle in the block.
+Choose one of its triangle swaps, which gives a site of radius
+$R$. Either participant at the site has at most $2R$ relevant
+partners within that many columns. This proves the bound.
+
+Discard also those pairs whose rank gap at either end of their block
+is less than $H$. Their number is at most $2(D+1)n^2H/L$ for
+$L\le n$. Specify the block, endpoint of the time interval,
+first point and a rank difference. For the remaining pairs
+discard the tagged pairs and group the rest by
+\begin{equation}\label{eq:bucket}
+ \left(\text{physical column of }xy,\
+   \left\lfloor\frac{r_0(x)+r_1(x)}H\right\rfloor\right),
+\end{equation}
+where $r_0,r_1$ are the initial and final ranks in the block.
+
+Two pairs in one group have their first endpoints in the same
+relative order at the two ends. At the crossing column they are
+parallel disjoint adjacent swaps. An earlier or later inversion
+of the first endpoints would also force a crossing of one first
+endpoint with the other second endpoint and give a triangle.
+As the sums in \eqref{eq:bucket} differ by less than $H$, each
+of the two first-endpoint ranks differs by less than $H$.
+The rank gaps for the original pairs are at least $H$. Thus every
+first endpoint crosses every second endpoint in the block.
+
+\lean{See \code{WindowOrder}, \code{WindowBad},
+\code{WindowSnug}, \code{WindowBuckets} and \code{WindowTally}.}
+\fresh
+
+\subsection*{Why no group can have $3r$ members}
+Assume it does. Take $3r$ swaps in rank order at their common
+column. Let $U$ be the first endpoints in the first third and
+$V$ the second endpoints in the last third. Every pair between
+$U,V$ inverts during the block. Each side has fixed internal
+order by clearness on the other. Let $J$ be the interval between
+the two sides immediately before the common swaps. It contains
+the middle third. Every member of $J$ crosses all of $U$ or all
+of $V$. Indeed, compare its final position with those of $U$,
+all of which finish beyond $V$. This also gives $|J|\le2Kr$
+using one clear member of each side.
+
+By Lemma~\ref{lem:rect} a full trace $X$ contains $s$ members of
+each side, where $s$ may be taken to be any sufficiently small
+fixed fraction of $r$. Fewer than $s$ points off $X$ cross all
+of $U$ from the indicated side. Otherwise apply the same lemma
+to $s$ of them and $s$ points of $U\cap X$, now with label bound
+$(Kr/s)s$. It would give a conic through at least five points of
+$X$ and a point outside $X$. Here $r/s$ is fixed before sending
+$r$ large. The same argument works for $V$. Hence $|J\setminus X|
+\le2s$.
+
+Choose $\xi$ small compared with $1/K$ in \eqref{eq:marks}, then
+$s/r$ small compared with $1/C_\xi$, and $r$ sufficiently large.
+Fewer than $r/2$ points of $J$ can be unmarked for $X$.
+There are at least $u$ marks on $X$, and both endpoints of a
+middle swap must be marked. This contradicts the deletion of
+tagged pairs.
+
+The surviving pairs therefore number at most
+$3r Dn(2n/H+1)$. For example, take $H=1024(D+1)r$ and
+$K=128(D+1)\cdot1024(D+1)$, before choosing the interval
+parameters and $r$. The near pairs, tagged pairs and surviving
+pairs each cost at most $n^2/64$ for $n$ large. Comparing with
+$n^2/8$ gives \eqref{eq:sites}, with $L_0=R$. All parameters
+are fixed before the limit in $n$.
+
+\lean{\code{WindowSlice}, \code{WindowCenter},
+\code{WindowConic} and \code{WindowFill} construct and fill the
+interval. \code{WindowScale} fixes the order of the choices.
+The resulting finite theorem is \code{SpanCount.supply} in
+\code{WindowMass}.}
+\fresh

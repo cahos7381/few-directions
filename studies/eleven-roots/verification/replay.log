@@ -1,0 +1,1816 @@
+Local modules 180
+Fourteen 180
+Source SHA-256 with LF endings and module names b6c20ce9a5c086f9848303382340f1d9359214acbe8d1c7e6395edb7c6c71f63
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+OK Fourteen.Base
+OK Fourteen.Residue
+OK Fourteen.Transport
+OK Fourteen.Form
+OK Fourteen.Extension
+OK Fourteen.Compare
+OK Fourteen.Chord
+OK Fourteen.Radius
+OK Fourteen.Product
+OK Fourteen.Secants
+OK Fourteen.Signs
+OK Fourteen.Periods
+OK Fourteen.Missing
+OK Fourteen.Galois
+OK Fourteen.Pole
+OK Fourteen.SixField
+OK Fourteen.Halving
+OK Fourteen.IntegerBounds
+OK Fourteen.Diameter
+OK Fourteen.SixOrder
+OK Fourteen.Multiplicity
+OK Fourteen.SixNorm
+OK Fourteen.Weights
+OK Fourteen.SixEnergy
+OK Fourteen.Twelve
+OK Fourteen.SixData
+OK Fourteen.Weighted
+OK Fourteen.SixPrime
+OK Fourteen.NoThirteen
+OK Fourteen.SixMove
+OK Fourteen.Doubling
+OK Fourteen.Anti
+OK Fourteen.Resultant
+OK Fourteen.Mobius
+OK Fourteen.Eliminate
+OK Fourteen.MaxGraph
+OK Fourteen.SixDigits
+OK Fourteen.MirrorScale
+OK Fourteen.SixFourier
+OK Fourteen.MaxPair
+OK Fourteen.SixLift
+OK Fourteen.All
+OK Fourteen.SixDescend
+OK Fourteen.Reduce
+OK Fourteen.SixHigh
+OK Fourteen.SixTwo
+OK Fourteen.Words
+OK Fourteen.SixBase
+OK Fourteen.Rigidity
+OK Fourteen.SixTrace
+OK Fourteen.Phases
+OK Fourteen.SixSupport
+OK Fourteen.Examples
+OK Fourteen.SixEleven
+OK Fourteen.TwelvePanel
+OK Fourteen.SixTraceBasis
+OK Fourteen.TwelveExample
+OK Fourteen.SixFive
+OK Fourteen.SixOdd
+OK Fourteen.SixSevenData
+OK Fourteen.SixThird
+OK Fourteen.SixSevenShape
+OK Fourteen.SixShort
+OK Fourteen.SixLengths
+OK Fourteen.Layers
+OK Fourteen.SixBalance
+OK Fourteen.SevenSum
+OK Fourteen.SixThree
+OK Fourteen.EqualSum
+OK Fourteen.SixEcho
+OK Fourteen.Seventh
+OK Fourteen.SixSeptic
+OK Fourteen.TripleFactor
+OK Fourteen.SixPairs
+OK Fourteen.TripleLink
+OK Fourteen.SixShapes
+OK Fourteen.SixSevenZero
+OK Fourteen.SixSlices
+OK Fourteen.SixSeven
+OK Fourteen.SixSides
+OK Fourteen.SecantPower
+OK Fourteen.SixFinalThree
+OK Fourteen.SecantClasses
+OK Fourteen.SixSum
+OK Fourteen.ShiftedDual
+OK Fourteen.Triples
+OK Fourteen.Golden
+OK Fourteen.TwelveTrace
+OK Fourteen.Ordinary
+OK Fourteen.TwelveMultiset
+OK Fourteen.Classify
+OK Fourteen.TwelveMixed
+OK Fourteen.Realize
+OK Fourteen.TwelveFive
+OK Fourteen.Match
+OK Fourteen.TwelveOrbit
+OK Fourteen.Sufficient
+OK Fourteen.TwelvePacket
+OK Fourteen.Gap
+OK Fourteen.TwelveSplit
+OK Fourteen.Five
+OK Fourteen.TwelveTypes
+OK Fourteen.Paired
+OK Fourteen.TwelveChoices
+OK Fourteen.TracePole
+OK Fourteen.TwelveColumn
+OK Fourteen.TraceFamily
+OK Fourteen.TwelveProjective
+OK Fourteen.TraceCount
+OK Fourteen.TwelveCoefficients
+OK Fourteen.TraceSharp
+OK Fourteen.TwelveCyclotomic
+OK Fourteen.Eight
+OK Fourteen.TwelveTyped
+OK Fourteen.Orbits
+OK Fourteen.TwelveFormula
+OK Fourteen.Maps
+OK Fourteen.TwelveTypeTwo
+OK Fourteen.Symmetries
+OK Fourteen.Automorphisms
+OK Fourteen.TwelveTypeOne
+OK Fourteen.TwelveRelation
+OK Fourteen.TwelveCompare
+OK Fourteen.TwelveTip
+OK Fourteen.TwelveReduction
+OK Fourteen.TwelveCells
+OK Fourteen.TwelveEndRatio
+OK Fourteen.Overlap
+OK Fourteen.TwelveOrder
+OK Fourteen.Ten
+OK Fourteen.TwelveCanonical
+OK Fourteen.Puncture
+OK Fourteen.CoreVertices
+OK Fourteen.TwelveNormalize
+OK Fourteen.Fiber
+OK Fourteen.Unpaired
+OK Fourteen.Carrier
+OK Fourteen.FourMarks
+OK Fourteen.Fill
+OK Fourteen.InfiniteTen
+OK Fourteen.Extend
+OK Fourteen.Eleven
+OK Fourteen.Pins
+OK Fourteen.CoreMap
+OK Fourteen.Blocks
+OK Fourteen.TwoCosets
+OK Fourteen.Twenty
+OK Fourteen.FullGraph
+OK Fourteen.Flags
+OK Fourteen.Double
+OK Fourteen.SevenClasses
+OK Fourteen.SharpSeven
+OK Fourteen.Specialize
+OK Fourteen.Cosets
+OK Fourteen.Tag
+OK Fourteen.Encode
+OK Fourteen.CountTable
+OK Fourteen.CountRun
+OK Fourteen.Finite
+OK Fourteen.CountValues
+OK Fourteen.Score
+OK Fourteen.Arm
+OK Fourteen.Frame
+OK Fourteen.CountSelect
+OK Fourteen.CountValid
+OK Fourteen.CountFour
+OK Fourteen.CountAction
+OK Fourteen.Table
+OK Fourteen.Strong
+OK Fourteen.Models
+OK Fourteen.Packing
+OK Fourteen.Fragments
+OK Fourteen.LabelSet
+OK Fourteen.CountRel
+OK Fourteen.CountGalois
+OK Fourteen.CountCriterion
+OK Fourteen.CountCodes
+OK Fourteen.CountSizes
+OK Fourteen.ClassCounts
+OK Fourteen
+Compilation time in seconds 178
+Checked Fourteen.Base Fourteen.mul_mem_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.Polar.injective_power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.Grid.quadratic_vanish #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.Apex.edge_root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.Polar.half_sign #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.roots_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.mem_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.unit_ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Base Fourteen.unit_conj #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Base 14
+Checked Fourteen.Transport Fourteen.Torsion.Arcs.scales #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.Sign.rel #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.Arcs.left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.transport #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.Sign.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.Sign.ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.Scaled.part #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.larger #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Transport Fourteen.Torsion.Arcs.right #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Transport 20
+Checked Fourteen.Form Fourteen.Torsion.Form.proper_of_many #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.Top.scale #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.Proper.unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.few_zeros #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.Holds.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.Proper.den #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.scale_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.vanish #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.Proper.top #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.Proper.inject #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.scale.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Form Fourteen.Torsion.Form.line_zero #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Form 40
+Checked Fourteen.Compare Fourteen.Torsion.Form.not_both #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Compare Fourteen.Torsion.Form.moved #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Compare Fourteen.Torsion.Form.squared #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Compare Fourteen.Torsion.Form.compare #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Compare 4
+Checked Fourteen.Product Fourteen.scale_proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Product Fourteen.Torsion.Form.Mixed.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Product Fourteen.fourth_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Product Fourteen.full_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Product Fourteen.scale_mixed #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Product 6
+Checked Fourteen.Signs Fourteen.factors #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.moved #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.toSample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.four #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.cell.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.hj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.hx #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.hy #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.transformed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.saturated #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.head.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.power_proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.holds #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.split #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.hi #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.seven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Chart.power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.mem_cell #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.twice_coprime #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.halfClass.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.cut #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Signs Fourteen.Sample.twice #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Signs 53
+Checked Fourteen.Missing Fourteen.missing_root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.sign_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.Spare.extra #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.foot.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.sign_distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.triple_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.Spare.forced #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.sign_cube #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.complete #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Missing Fourteen.Chart.spare #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Missing 12
+Checked Fourteen.Chord Fourteen.Chord.Through.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Chord.through_unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Chord.Through.partner_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Solo.rotate_through #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Chord.through_partner #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Polar.hit_chord #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Polar.mem_hits #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Chord Fourteen.Chord.tangent_bound #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Chord 11
+Checked Fourteen.Pole Fourteen.swap_hit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.pole_proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.ray_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.pole_sample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.ray.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.ray_symm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.ends_sample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.transformed_ray #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.pole_mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.hit_sample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.hit_chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pole Fourteen.ray_holds #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Pole 15
+Checked Fourteen.Halving Fourteen.Polar.big_half #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.sign_pinned #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.quadratic_case #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.block #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.odd_bound #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.same_coset #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Halving Fourteen.Polar.chord_y #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Halving 15
+Checked Fourteen.Diameter Fourteen.reflected #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Diameter Fourteen.ends_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Diameter Fourteen.swap_sector #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Diameter Fourteen.last_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Diameter Fourteen.opposite #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Diameter Fourteen.diameter_iff #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Diameter 12
+Checked Fourteen.Multiplicity Fourteen.quartic_degree #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.quartic_fixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.weighted_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.quartic.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.quartic_head #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.quartic_root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.quartic_foot #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Multiplicity Fourteen.quartic_nonzero #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Multiplicity 10
+Checked Fourteen.Weights Fourteen.weight_even #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weights Fourteen.diagonal_even #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weights Fourteen.weighted_cut #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weights Fourteen.diagonal_product #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Weights 14
+Checked Fourteen.Twelve Fourteen.diagonal_spare #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Twelve Fourteen.no_fourth #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Twelve Fourteen.weighted_twice #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Twelve Fourteen.wide_off_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Twelve Fourteen.weighted_seven #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Twelve 12
+Checked Fourteen.Weighted Fourteen.weighted_bound #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weighted Fourteen.all_bound #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weighted Fourteen.twelve #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weighted Fourteen.weighted_all #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Weighted Fourteen.halve_weight #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Weighted 13
+Checked Fourteen.Anti Fourteen.rescale #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Anti Fourteen.normal_pole #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Anti Fourteen.antipodal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Anti Fourteen.real_pole #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Anti 7
+Checked Fourteen.Mobius Fourteen.mobius #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Mobius Fourteen.Sample.free #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Mobius Fourteen.descend #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Mobius Fourteen.fourteen #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Mobius 12
+Checked Fourteen.MaxGraph Fourteen.reflected_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.swap_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Chart.swap_chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Chart.neighbour #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Sample.den #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.graph_sample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.swap_proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Sample.domain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.swap_cell #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Chart.three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.swap_mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.reflect.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.value_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Torsion.Form.Proper.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.swap.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Sample.defined #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxGraph Fourteen.Torsion.Form.Top.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.MaxGraph 30
+Checked Fourteen.MaxPair Fourteen.maximal_antipodal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxPair Fourteen.Chart.pullback #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxPair Fourteen.fourth_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MaxPair Fourteen.twice_antipodal #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.MaxPair 15
+Checked Fourteen.All Fourteen.dom_subset #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.All Fourteen.projective_fourteen #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.All Fourteen.common_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.All Fourteen.fu #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.All Fourteen.realized #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.All Fourteen.torsion_finite #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.All 8
+Checked Fourteen.Reduce Fourteen.align #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.domain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.full_align #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.first #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.second #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.nz #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.relation #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.Aligned.off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Reduce Fourteen.ends.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Reduce 20
+Checked Fourteen.Words Fourteen.model.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.phase_coprime #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_half #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.phase_model #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.phase_power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.phase_half #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_inv #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_axis #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_neg #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_neg_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_axis #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.phase_labels #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_length #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.labels_range #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Words Fourteen.model_card #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Words 24
+Checked Fourteen.Rigidity Fourteen.Rotated.of_inclusion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.projective_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.mixed_rotation #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.inv_root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.Rotated.follow #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.Rotated.trans #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.Rotated.symm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.Rotated.projective #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.monomial_rotation #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Rigidity Fourteen.rotation_unique #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Rigidity 19
+Checked Fourteen.Phases Fourteen.phase_square #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.phase_conj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.shifted_real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.RealPole.off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.radius_real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.RealPole.nz #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.primary_real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.RealPole.real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.phase_real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.cyclo_sixty #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Phases Fourteen.shifted_square #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Phases 25
+Checked Fourteen.Examples Fourteen.Covered.subset #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.primary_cover #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.model_extremal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.through_exchange #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.Covered.equal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.realization #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.radius.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.radius_cover #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.shifted_cover #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.model_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Examples Fourteen.primary_identity #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Examples 18
+Checked Fourteen.Radius Fourteen.Normal.real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.reflect #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.partner #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Radius Fourteen.Normal.nz #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Radius 19
+Checked Fourteen.Secants Fourteen.Secant.left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Normal.pos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Normal.root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.cosine_mul #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.chord #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.same_left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.alternatives #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Normal.secants #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.second #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.cosine_neg #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.pair_nonzero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.first #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.cosine_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.reflected #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Secants Fourteen.Secant.proper #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Secants 59
+Checked Fourteen.Extension Fourteen.Extension.countable_poly #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Extension Fourteen.Extension.countable_simple #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Extension Fourteen.Extension.extend #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Extension Fourteen.Extension.complex_large #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Extension 4
+Checked Fourteen.Galois Fourteen.exists_galois #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Galois Fourteen.power_galois #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Galois 4
+Checked Fourteen.SecantPower Fourteen.Secant.sum_formula #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.sum_squares #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.product_diff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.value.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.opposite_powered #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.cosine.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.same_powered #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.right_square #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.powered #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.difference_squares #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.left_square #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.opposite_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.product_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.different #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Squaring.double #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Normal.square_off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantPower Fourteen.Secant.same_product #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SecantPower 23
+Checked Fourteen.SecantClasses Fourteen.Secant.val_ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.positive_angle #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.shifted_same #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.shifted_cross #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.negative_angle #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.factor_ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.ordinary_same #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SecantClasses Fourteen.Secant.ordinary_cross #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SecantClasses 8
+Checked Fourteen.Golden Fourteen.ordinary_algebra #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Golden 4
+Checked Fourteen.Periods Fourteen.three_dvd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Periods Fourteen.five_dvd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Periods Fourteen.fifteen_dvd #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Periods 5
+Checked Fourteen.Ordinary Fourteen.CosineAt.five #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ordinary Fourteen.Ordinary.classes #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ordinary Fourteen.CosineAt.three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ordinary Fourteen.Normal.golden #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ordinary Fourteen.Ordinary.triple #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ordinary Fourteen.Ordinary.cover #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Ordinary 11
+Checked Fourteen.ShiftedDual Fourteen.Secant.polar_same #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ShiftedDual Fourteen.Secant.polar_value_ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ShiftedDual Fourteen.Shifted.no_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ShiftedDual Fourteen.Secondary.inv #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ShiftedDual Fourteen.Secant.dual_chord #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ShiftedDual Fourteen.Secant.polar_value #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ShiftedDual Fourteen.Secant.dual_proper #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.ShiftedDual 19
+Checked Fourteen.Doubling Fourteen.Doubling.step.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.bad.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.minus.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.cleared_value #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.coprime #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.step_map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.bad_map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.radius.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.shifted #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.positive #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.forced_bad #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.ratio_map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Doubling Fourteen.Doubling.minus_map #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Doubling 25
+Checked Fourteen.Resultant Fourteen.Doubling.prime_to_twice #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.force_target #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.spare.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.twice.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.factor #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.identify #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.freeCoef.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.sumCoef.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Resultant Fourteen.Doubling.two_equations #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Resultant 26
+Checked Fourteen.Eliminate Fourteen.eliminate #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Eliminate 1
+Checked Fourteen.Classify Fourteen.Shifted.sum_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Classify Fourteen.Shifted.match_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Classify Fourteen.Shifted.opposite_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Classify Fourteen.Normal.secondary #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Classify 4
+Checked Fourteen.Layers Fourteen.RealHits.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.partner #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.half #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.nz #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.layers #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.reflect #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.rotate #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.real_hits #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.layers #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Layers Fourteen.RealHits.off #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Layers 28
+Checked Fourteen.Realize Fourteen.radii_large #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Realize Fourteen.ends_fourteen #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Realize Fourteen.rotate_ends #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Realize Fourteen.radii #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Realize 6
+Checked Fourteen.Match Fourteen.phase_match #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.Companion.polar #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.phase_index #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.primary_golden #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.phase_cases #[propext, Quot.sound]
+Checked Fourteen.Match Fourteen.Golden.companion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.phase_eight #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.radius_companion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.Companion.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.dual_through #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Match Fourteen.Secondary.companion #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Match 19
+Checked Fourteen.Sufficient Fourteen.Companion.regular #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.ends_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.real_shape #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.companion_shape #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.sign_in #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.fourteen_real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.primary_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.sign_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Sufficient Fourteen.roots_mono #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Sufficient 9
+Checked Fourteen.Five Fourteen.rotated_model_extremal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Five Fourteen.full_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Five Fourteen.extremal_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Five Fourteen.five_classes #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Five 5
+Checked Fourteen.Orbits Fourteen.map_primitive #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.projective_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.move_second #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.thirtieth #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.Rotated.subgroup #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.semilinear_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.map_model #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Orbits Fourteen.two_orbits #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Orbits 9
+Checked Fourteen.Maps Fourteen.Action.comp #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.mixed_symmetry #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.action_sample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.monomial_action #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.compose_holds #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.Action.inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.Action.graph #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.compose.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.Action.closed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.model_rigid #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Maps Fourteen.compose_proper #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Maps 25
+Checked Fourteen.Symmetries Fourteen.Action.fixes #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.chord_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.action_chord #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.Action.twice #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.symmetries #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.Action.axis #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.action_inv #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Symmetries Fourteen.Action.commutes #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Symmetries 8
+Checked Fourteen.Automorphisms Fourteen.automorphisms.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Automorphisms Fourteen.four_automorphisms #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Automorphisms 8
+Checked Fourteen.SevenSum Fourteen.seven_odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenSum Fourteen.symmetric_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenSum Fourteen.seven_polynomial #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenSum Fourteen.seven_moments #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenSum Fourteen.symmetric_four #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SevenSum 10
+Checked Fourteen.EqualSum Fourteen.seven_opposite #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.EqualSum Fourteen.third_term #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.EqualSum Fourteen.opposite_sum #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.EqualSum 6
+Checked Fourteen.Seventh Fourteen.thirteen_antipodal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Seventh Fourteen.seventh #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Seventh Fourteen.wide_column #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Seventh 12
+Checked Fourteen.NoThirteen Fourteen.over_twelve #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.NoThirteen Fourteen.axis_fixed_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.NoThirteen Fourteen.no_thirteen #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.NoThirteen 7
+Checked Fourteen.Gap Fourteen.dom_scale_le #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.torsion_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.scaled_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.dom_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.complete_thirteen #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.align_thirteen #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.align_eleven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Gap Fourteen.paired #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Gap 21
+Checked Fourteen.Overlap Fourteen.ten_labels #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Overlap 27
+Checked Fourteen.Ten Fourteen.ten_unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ten Fourteen.shared_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Ten Fourteen.nine_common #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Ten 5
+Checked Fourteen.Puncture Fourteen.Admissible13.completion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Puncture Fourteen.admissible13_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Puncture Fourteen.Extremal.carries #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Puncture Fourteen.Extremal.unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Puncture Fourteen.maximal_domain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Puncture Fourteen.Extremal.erase #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Puncture Fourteen.Admissible13.puncture #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Puncture 12
+Checked Fourteen.Carrier Fourteen.Carries.into #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.missing #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Projective.trans #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.eval_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Projective.symm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Extremal.torsion_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.lift_mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.projective_carrier #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.drop #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.reverse #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.count #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Projective.refl #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Carrier Fourteen.Carries.torsion_set #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Carrier 22
+Checked Fourteen.Fill Fourteen.labels_fill #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fill Fourteen.Carries.complete #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fill Fourteen.Extremal.fill #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fill Fourteen.Extremal.fill_roots #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Fill 9
+Checked Fourteen.Extend Fourteen.erase_projective #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Extend Fourteen.Carries.lift #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Extend Fourteen.erase_index #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Extend Fourteen.Extremal.monomial_image #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Extend 12
+Checked Fourteen.Pins Fourteen.shifted_picks #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.pin.eq_1 #[propext]
+Checked Fourteen.Pins Fourteen.pin_unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.pin_model #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.primary_picks #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.pin_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.firstPin.eq_1 #[propext]
+Checked Fourteen.Pins Fourteen.mate_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.pick #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.in_block #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Pins Fourteen.mate.eq_1 #[propext]
+Checked Fourteen.Pins Fourteen.lastPin.eq_1 #[propext]
+Verified Fourteen.Pins 29
+Checked Fourteen.Blocks Fourteen.block.eq_1 #[propext, Quot.sound]
+Checked Fourteen.Blocks Fourteen.deletion_block #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Blocks Fourteen.phase_inv #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Blocks Fourteen.deletion_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Blocks Fourteen.deletion_admissible #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Blocks Fourteen.relates_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Blocks Fourteen.deletion.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Blocks 10
+Checked Fourteen.Twenty Fourteen.Admissible13.representative #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Twenty Fourteen.twenty_classes #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Twenty Fourteen.rotated_erase #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Twenty 3
+Checked Fourteen.Flags Fourteen.class_repr13 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Flags Fourteen.reach13 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Flags Fourteen.flag_table #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Flags 41
+Checked Fourteen.CountTable Fourteen.Count.turns #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountTable Fourteen.Count.powers_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountTable Fourteen.Count.alpha #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountTable Fourteen.Count.one #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountTable 53
+Checked Fourteen.CountAction Fourteen.Count.move.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountAction Fourteen.Count.perm_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountAction Fourteen.Count.action_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountAction Fourteen.Count.move_action #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountAction Fourteen.Count.move_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountAction Fourteen.Count.bow_eq #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountAction 30
+Checked Fourteen.MirrorScale Fourteen.common_multiple #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MirrorScale Fourteen.mirror_norm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MirrorScale Fourteen.mirror_of_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.MirrorScale Fourteen.Chart.mirrors #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.MirrorScale 6
+Checked Fourteen.TripleFactor Fourteen.triple_factor #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleFactor Fourteen.Fourth.card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleFactor Fourteen.Fourth.unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleFactor Fourteen.Fourth.prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleFactor Fourteen.Chart.fourth #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleFactor Fourteen.Fourth.lead #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleFactor Fourteen.Fourth.factor #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TripleFactor 23
+Checked Fourteen.TripleLink Fourteen.Chart.fourth_distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleLink Fourteen.Fourth.transformed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleLink Fourteen.Fourth.opposite #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleLink Fourteen.seven_extra #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TripleLink Fourteen.third_term_extra #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TripleLink 9
+Checked Fourteen.Residue Fourteen.Residue.vpower #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Residue Fourteen.Residue.valroot #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Residue Fourteen.Residue.finite_place #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Residue Fourteen.Residue.kernel_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Residue Fourteen.Residue.coprime_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Residue Fourteen.Residue.primitive_cube #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Residue 6
+Checked Fourteen.SixField Fourteen.Six.powers #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.fixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.commute #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.map_cyc #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.map_conj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.mem_cyc #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.root_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixField Fourteen.Six.eq_maps #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixField 9
+Checked Fourteen.IntegerBounds Fourteen.Six.integer_torsion #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.IntegerBounds 3
+Checked Fourteen.SixOrder Fourteen.Six.joint #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOrder Fourteen.Six.can_move #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOrder Fourteen.Six.torsion_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOrder Fourteen.Six.unit_order #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixOrder 4
+Checked Fourteen.SixNorm Fourteen.Six.large #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixNorm Fourteen.Six.disk #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixNorm 2
+Checked Fourteen.SixData Fourteen.Six.Bad.card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.nonintegral #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.rotate #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.norm_one_of #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.pos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.split #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.divided_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.phase #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.within #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.sum_zero_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.integral #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.bad #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.nz #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixData Fourteen.Six.Bad.roots #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixData 31
+Checked Fourteen.SixDigits Fourteen.Six.Digits.bound #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.group_exists #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.read #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.block.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.sum_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.root_of_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.term #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.sums.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.integer #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.inside #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.terms.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDigits Fourteen.Six.Digits.sum_terms #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixDigits 38
+Checked Fourteen.SixFourier Fourteen.Six.orthogonal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFourier Fourteen.Six.wave.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFourier Fourteen.Six.parseval #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFourier Fourteen.Six.recover #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFourier Fourteen.Six.geom #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFourier Fourteen.Six.wave_constant #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFourier Fourteen.Six.wave_unique #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixFourier 11
+Checked Fourteen.SixPrime Fourteen.Six.Bad.prime #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPrime Fourteen.Six.Bad.place #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPrime Fourteen.Six.coprime_kill #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPrime Fourteen.Six.prime_root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPrime Fourteen.Six.prime_factor #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPrime Fourteen.Six.val_unit #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixPrime 8
+Checked Fourteen.SixMove Fourteen.Six.sum_diff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixMove Fourteen.Six.Bad.inertia #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixMove Fourteen.Six.product_move #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixMove Fourteen.Six.val_power_diff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixMove Fourteen.Six.Bad.move_ratio #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixMove 17
+Checked Fourteen.SixLift Fourteen.Six.shift_action #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.Shift.iter #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.power_of #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.Shift.fixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.Shift.eigen #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.Shift.inertia #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.primitive_step #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLift Fourteen.Six.Shift.fixes #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixLift 9
+Checked Fourteen.SixDescend Fourteen.Six.Bad.drop #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDescend Fourteen.Six.Bad.smaller #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixDescend Fourteen.Six.Shift.fixed_sum #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixDescend 4
+Checked Fourteen.SixHigh Fourteen.Six.Bad.high #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixHigh Fourteen.Six.Digits.ramified #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixHigh Fourteen.Six.action_pow #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixHigh Fourteen.Six.complementary #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixHigh 4
+Checked Fourteen.SixEnergy Fourteen.Six.two_count #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEnergy Fourteen.Six.two_norm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEnergy Fourteen.Six.energy_large #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEnergy Fourteen.Six.sq_map #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixEnergy 5
+Checked Fourteen.SixTwo Fourteen.Six.Bad.no_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTwo Fourteen.Six.Bad.no_energy #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTwo Fourteen.Six.Bad.not_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTwo Fourteen.Six.pair_cancel #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTwo Fourteen.Six.Bad.no_high #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixTwo 6
+Checked Fourteen.SixBase Fourteen.Six.inverting #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBase Fourteen.Six.coprime_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBase Fourteen.Six.Bad.invariant #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBase Fourteen.Six.Inverts.fixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBase Fourteen.Six.Bad.base #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBase Fourteen.Six.Inverts.invert #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBase Fourteen.Six.Bad.reduce #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixBase 15
+Checked Fourteen.SixTrace Fourteen.Six.Digits.symmetric #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.co #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.powers_fixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.prime #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.pos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.phase #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Bad.layer #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.wave_map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.bad #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.Layer.mirror #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTrace Fourteen.Six.unique_relation #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixTrace 28
+Checked Fourteen.SixSupport Fourteen.Six.Layer.active_le #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSupport Fourteen.Six.Layer.active.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSupport Fourteen.Six.Layer.energy #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSupport Fourteen.Six.Layer.sparse #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSupport Fourteen.Six.Layer.mem_active #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSupport Fourteen.Six.Layer.energy_real #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSupport 7
+Checked Fourteen.SixEleven Fourteen.Six.rational_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEleven Fourteen.Six.Layer.odd_n #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEleven Fourteen.Six.Layer.same_sparse #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEleven Fourteen.Six.Layer.nonempty #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEleven Fourteen.Six.Layer.small_prime #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEleven Fourteen.Six.Layer.odd_p #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixEleven 13
+Checked Fourteen.SixTraceBasis Fourteen.Six.unique_five #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTraceBasis Fourteen.Six.unique_seven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTraceBasis Fourteen.Six.no_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTraceBasis Fourteen.Six.ci #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTraceBasis Fourteen.Six.no_perpendicular #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixTraceBasis Fourteen.Six.conjugate #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixTraceBasis 6
+Checked Fourteen.SixFive Fourteen.Six.five_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFive Fourteen.Six.Layer.no_five #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFive Fourteen.Six.conj_power #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixFive 3
+Checked Fourteen.SixSevenData Fourteen.Six.seven_terms #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenData Fourteen.Six.Seven.first #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenData Fourteen.Six.Layer.seven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenData Fourteen.Six.Seven.second #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenData Fourteen.Six.Seven.const #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenData Fourteen.Six.seven_eq #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSevenData 12
+Checked Fourteen.SixSevenShape Fourteen.Six.Seven.third #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenShape Fourteen.Six.three_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenShape Fourteen.Six.Layer.pattern #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenShape Fourteen.Six.Seven.zero #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSevenShape 5
+Checked Fourteen.SixOdd Fourteen.Six.three_not_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOdd Fourteen.Six.four_not_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOdd Fourteen.Six.pair_determine #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOdd Fourteen.Six.positive #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOdd Fourteen.Six.never_neg #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixOdd Fourteen.Six.two_not_one #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixOdd 8
+Checked Fourteen.SixLengths Fourteen.Six.Layer.one_coeff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.singleton_value #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.zero_len #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.base_raised #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.raised #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.odd_len #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.grouped #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.singleton_power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.two_coeff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.positive_len #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.three_coeff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixLengths Fourteen.Six.Layer.even_len #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixLengths 15
+Checked Fourteen.SixBalance Fourteen.Six.Layer.digit_total #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBalance Fourteen.Six.Layer.coeff_balance #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBalance Fourteen.Six.Layer.isolated #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBalance Fourteen.Six.Layer.digit_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixBalance Fourteen.Six.Layer.digit_balance #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixBalance 8
+Checked Fourteen.SixSevenZero Fourteen.Six.Layer.seven_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenZero Fourteen.Six.Layer.seven_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenZero Fourteen.Six.Layer.seven_shift #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSevenZero Fourteen.Six.Layer.seven_digits #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSevenZero 17
+Checked Fourteen.SixSeven Fourteen.Six.Layer.no_seven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSeven Fourteen.Six.Layer.seven_last #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSeven Fourteen.Six.Layer.seven_two #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSeven 15
+Checked Fourteen.SixThird Fourteen.Six.no_triad #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThird Fourteen.Six.nontrivial #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThird Fourteen.Six.no_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThird Fourteen.Six.forbid_cube #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixThird 5
+Checked Fourteen.SixShort Fourteen.Six.no_short #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShort Fourteen.Six.four_not_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShort Fourteen.Six.three_not_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShort Fourteen.Six.sum_not_unit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShort Fourteen.Six.three_not_two #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixShort 8
+Checked Fourteen.SixThree Fourteen.Six.Layer.no_two_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThree Fourteen.Six.Layer.equal_third #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThree Fourteen.Six.Layer.partition_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThree Fourteen.Six.Layer.third_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThree Fourteen.Six.Layer.third_active #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixThree Fourteen.Six.Layer.at_three #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixThree 19
+Checked Fourteen.SixEcho Fourteen.Six.uneven_echo #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.echo_conj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.double_echo #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.no_one_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.echo_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.echo_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.echo.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.no_double_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.echo_map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixEcho Fourteen.Six.echo_minus #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixEcho 11
+Checked Fourteen.SixSeptic Fourteen.Six.Septic.project #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSeptic Fourteen.Six.Septic.incompatible #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSeptic Fourteen.Six.Septic.norm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSeptic Fourteen.Six.Septic.eliminate #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSeptic 25
+Checked Fourteen.SixPairs Fourteen.Six.Septic.trace_end #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPairs Fourteen.Six.Septic.quad #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPairs Fourteen.Six.Septic.shift_total #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPairs Fourteen.Six.Septic.next_link #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixPairs Fourteen.Six.no_two_pairs #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixPairs 5
+Checked Fourteen.SixShapes Fourteen.Six.no_quad #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShapes Fourteen.Six.echo_change #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShapes Fourteen.Six.norm_change #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShapes Fourteen.Six.no_flat #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixShapes Fourteen.Six.no_middle #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixShapes 6
+Checked Fourteen.SixSlices Fourteen.Six.Layer.part_prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.prod_balance #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.choice #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.part_all #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.equal_prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.part.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.part_map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.part_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.full_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.full_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSlices Fourteen.Six.Layer.full.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSlices 23
+Checked Fourteen.SixSides Fourteen.Six.Layer.split_four #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSides Fourteen.Six.Layer.nz #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSides Fourteen.Six.Layer.no_four_side #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSides Fourteen.Six.Layer.partial_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSides Fourteen.Six.Layer.split_two #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSides 6
+Checked Fourteen.SixFinalThree Fourteen.Six.Layer.no_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixFinalThree Fourteen.Six.Layer.no_two_side #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixFinalThree 2
+Checked Fourteen.SixSum Fourteen.six_quotient #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSum Fourteen.six_terms #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SixSum Fourteen.Six.criterion #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SixSum 13
+Checked Fourteen.Triples Fourteen.Chart.triples #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Triples Fourteen.Chart.extra_antipode #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Triples Fourteen.fourth_torsion #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Triples 6
+Checked Fourteen.TwelveTrace Fourteen.Panel.paired #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.trace_leads #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.sext.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.triple.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.trace_shape #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.double_sext #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.sext_shape #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.trace_rule #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTrace Fourteen.Panel.trace_polynomial #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveTrace 12
+Checked Fourteen.TwelveMultiset Fourteen.Panel.tracePoly.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.trace_cons #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.traceProd.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.trace_four_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.trace_remainder #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.trace_pick #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.echo_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.pair_pick #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.eval_trace #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMultiset Fourteen.Panel.trace_zero #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveMultiset 14
+Checked Fourteen.TwelveMixed Fourteen.Panel.seven_of_trace #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMixed Fourteen.Panel.five_seven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMixed Fourteen.Panel.seven_prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveMixed Fourteen.Panel.five_traces #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveMixed 4
+Checked Fourteen.TwelveFive Fourteen.Panel.five_separate #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFive Fourteen.Panel.five_contradiction #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveFive 3
+Checked Fourteen.TwelveOrbit Fourteen.Panel.cube_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrbit Fourteen.Panel.choose_orbit #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrbit Fourteen.Panel.orbit_distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrbit Fourteen.Panel.orbit_formulas #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrbit Fourteen.Panel.orbit_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrbit Fourteen.Panel.triple_trace #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveOrbit 6
+Checked Fourteen.TwelvePacket Fourteen.Panel.packet_left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.aligned_kind #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.packet.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.classify_kind #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.packet_right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.packet_prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.cube_nonzero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePacket Fourteen.Panel.packet_sum #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelvePacket 10
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.all_product #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.bundle.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.bundle_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.split #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.witness #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.inverse #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.card_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.bundle_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.split_kind #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.all_roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveSplit Fourteen.Panel.Sextet.cubic #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveSplit 28
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.nw #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.quad.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.nonzero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.flip #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.duo_swap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.type_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.nx #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.type_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.pos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.join_cons #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.duo.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.type_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.ny #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.turn #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.regroup #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.cube #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.swap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypes Fourteen.Panel.Matched.distinct #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveTypes 35
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.separated #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.same #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.principal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.together #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.inverse_both #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Sextet.typed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.inverse_opposite #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.typed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.packet_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveChoices Fourteen.Panel.Matched.inverses #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveChoices 11
+Checked Fourteen.TwelveColumn Fourteen.Panel.shade.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.quartic_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.neg_power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.extra #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.shifted #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.graph #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.sample #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.alone #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.shade_holds #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.shade_proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.doubled_root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.roots #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.defined #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.negative #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.holds #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.neg_not #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.no_anti #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.pos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.large #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveColumn Fourteen.Panel.Column.power #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveColumn 37
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.first #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.positive #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.last #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.second #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.wronskian_left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.discriminant_right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.third #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.discriminant_left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.fourth #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.test #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.wronskian_right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.lead #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveProjective Fourteen.Panel.Expansion.negative #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveProjective 23
+Checked Fourteen.TwelveCoefficients Fourteen.Panel.normHead.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCoefficients Fourteen.Panel.Column.first_coeffs #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCoefficients Fourteen.Panel.Column.sextet #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCoefficients Fourteen.Panel.Column.next_coeffs #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCoefficients Fourteen.Panel.Column.factored #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCoefficients Fourteen.Panel.Column.expansion #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveCoefficients 6
+Checked Fourteen.TwelveCyclotomic Fourteen.Panel.interpolate_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCyclotomic Fourteen.Panel.Column.cyc_value #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCyclotomic Fourteen.Panel.interpolate.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCyclotomic Fourteen.Panel.shift_root #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveCyclotomic 8
+Checked Fourteen.TwelveTyped Fourteen.Panel.Column.no_single #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTyped Fourteen.Panel.Column.no_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTyped Fourteen.Panel.Column.typed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTyped Fourteen.Panel.Column.last_pair #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveTyped 4
+Checked Fourteen.TwelveFormula Fourteen.Panel.Test.rescaled #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFormula Fourteen.Panel.Column.noncube #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFormula Fourteen.Panel.quad_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFormula Fourteen.Panel.duo_prod #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFormula Fourteen.Panel.quad_sum #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFormula Fourteen.Panel.Column.formula #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveFormula Fourteen.Panel.duo_sum #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveFormula 8
+Checked Fourteen.TwelveTypeTwo Fourteen.Panel.cross_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypeTwo Fourteen.Panel.Column.no_type_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypeTwo Fourteen.Panel.halve_power #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveTypeTwo 3
+Checked Fourteen.TwelveTypeOne Fourteen.Panel.Column.no_type_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypeOne Fourteen.Panel.Column.survivor #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypeOne Fourteen.Panel.cross_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTypeOne Fourteen.Panel.cross_one_small #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveTypeOne 11
+Checked Fourteen.TwelveRelation Fourteen.Panel.alone_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.flip_neg #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.flip.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.left #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.flip_ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.card_le #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.right #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.alone #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.flip_pow #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveRelation Fourteen.Panel.Relation.pair #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveRelation 45
+Checked Fourteen.TwelveCompare Fourteen.Panel.compare_five #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCompare Fourteen.Panel.simple_form #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCompare Fourteen.Panel.composition_iff #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveCompare 11
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.fourth #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.point_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.pos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.point_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.dual.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.tip.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.phase #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.mirror #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.odd #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.nw #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.cube #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.nt #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.nonzero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.third #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.twopos #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.pole.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.point_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.point_four #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveTip Fourteen.Panel.Shape.regular #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveTip 53
+Checked Fourteen.TwelveReduction Fourteen.Panel.Column.positive #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveReduction Fourteen.Panel.minus_image #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveReduction Fourteen.Panel.Column.reduce #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveReduction Fourteen.Panel.Column.shape #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveReduction Fourteen.Panel.Column.relation #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveReduction Fourteen.Panel.plus_images #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveReduction 10
+Checked Fourteen.TwelveCells Fourteen.Panel.Shape.full_diagonal #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.Panel.six_max #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.Panel.Shape.pole_cell #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.Panel.Shape.plane #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.Panel.choose_column #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.sector.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.dom.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.Panel.Shape.hit_domain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCells Fourteen.Panel.squareCell.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveCells 19
+Checked Fourteen.TwelveEndRatio Fourteen.Panel.Shape.parameter #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveEndRatio Fourteen.Panel.Shape.rotate #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveEndRatio Fourteen.Panel.num.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveEndRatio Fourteen.Panel.Shape.factor #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveEndRatio Fourteen.Panel.den.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveEndRatio Fourteen.Panel.Shape.phase_ratio #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveEndRatio 16
+Checked Fourteen.TwelveOrder Fourteen.Panel.Shape.fifth #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrder Fourteen.Panel.primitive_phase #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrder Fourteen.Panel.Shape.no_other_cube #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveOrder Fourteen.Panel.lift_phase #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveOrder 11
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.distinct #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.panel.eq_1 #[propext, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.holds #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.exampleMap.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.root #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.full #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelvePanel Fourteen.TwelvePanel.table.eq_1 #[propext, Quot.sound]
+Verified Fourteen.TwelvePanel 16
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.root_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.free #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.domain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.count #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.active_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.example_twelve #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.neg_index #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.opposite_domain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveExample Fourteen.TwelvePanel.pairs #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveExample 10
+Checked Fourteen.TwelveCanonical Fourteen.Panel.model_anti #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCanonical Fourteen.Panel.Column.canonical #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveCanonical Fourteen.Panel.model_relation #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveCanonical 10
+Checked Fourteen.TwelveNormalize Fourteen.Panel.sign_power #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveNormalize Fourteen.Panel.sign_square #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveNormalize Fourteen.Panel.normal_scale #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveNormalize Fourteen.Panel.normalized #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwelveNormalize Fourteen.Panel.canonical_twice #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwelveNormalize 6
+Checked Fourteen.Unpaired Fourteen.unpaired #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Unpaired Fourteen.Panel.canonical #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Unpaired Fourteen.unpaired_count #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Unpaired Fourteen.Panel.lower_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Unpaired Fourteen.unpaired_classification #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Unpaired 13
+Checked Fourteen.Paired Fourteen.dom_mono #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Paired Fourteen.paired_torsion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Paired Fourteen.Extremal.sixty #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Paired Fourteen.paired_obstruction #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Paired Fourteen.extremal_domain #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Paired 5
+Checked Fourteen.Eleven Fourteen.completion_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eleven Fourteen.eleven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eleven Fourteen.double_eleven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eleven Fourteen.extremal_from_eleven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eleven Fourteen.projective_eleven #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Eleven 10
+Checked Fourteen.Eight Fourteen.Cosets.scheduled #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eight Fourteen.Cosets.model_order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eight Fourteen.Extremal.order_of_eight #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Eight Fourteen.Cosets.order_of_edge #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Eight 12
+Checked Fourteen.CoreVertices Fourteen.Extremal.axis #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreVertices Fourteen.Extremal.core_thirty #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreVertices Fourteen.core_phase #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreVertices Fourteen.Extremal.unique_axis #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreVertices Fourteen.core_sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreVertices Fourteen.off_axis_parity #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreVertices Fourteen.Extremal.core_card #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CoreVertices 10
+Checked Fourteen.Fiber Fourteen.Extremal.some_core #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fiber Fourteen.Extremal.fiber_split #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fiber Fourteen.Extremal.fills_core #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fiber Fourteen.Extremal.full_fiber #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Fiber 9
+Checked Fourteen.CoreMap Fourteen.Carries.core_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreMap Fourteen.Carries.image_mem #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreMap Fourteen.Carries.canonical #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreMap Fourteen.Carries.paired #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreMap Fourteen.Carries.axis #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CoreMap Fourteen.core.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CoreMap 8
+Checked Fourteen.TwoCosets Fourteen.Carries.fibers #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TwoCosets Fourteen.Carries.eight #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TwoCosets 3
+Checked Fourteen.FullGraph Fourteen.panel_subset #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FullGraph Fourteen.Carries.panel_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FullGraph Fourteen.full_graph #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.FullGraph 4
+Checked Fourteen.SevenClasses Fourteen.class_invariant #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenClasses Fourteen.conjugate_repr #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenClasses Fourteen.seven_classes #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenClasses Fourteen.sevenModel.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenClasses Fourteen.Projective.map #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SevenClasses Fourteen.conjugate_deletion #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SevenClasses 7
+Checked Fourteen.Specialize Fourteen.Packing.castTag #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Specialize Fourteen.Packing.d.eq_1 #[propext]
+Checked Fourteen.Specialize Fourteen.Packing.primitive_six #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Specialize Fourteen.Packing.prime181 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Specialize Fourteen.Packing.specialize #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Specialize Fourteen.Packing.tag_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Specialize Fourteen.Packing.tag.eq_1 #[propext]
+Checked Fourteen.Specialize Fourteen.Packing.power_cancel #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Specialize Fourteen.Packing.castD #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Specialize 15
+Checked Fourteen.Finite Fourteen.Packing.nums_ok #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Finite Fourteen.Packing.check_zero #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Finite 18
+Checked Fourteen.Arm Fourteen.Packing.pre_big #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Arm Fourteen.Packing.large_block #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Arm Fourteen.Packing.pre_subset #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Arm Fourteen.Packing.arm_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Arm Fourteen.Packing.block_disjoint #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Arm Fourteen.Packing.arm_data #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Arm 29
+Checked Fourteen.Frame Fourteen.Packing.ok.eq_1 #[]
+Checked Fourteen.Frame Fourteen.Packing.move_block #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Frame Fourteen.Packing.frame #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Frame Fourteen.Packing.witnessed #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Frame 5
+Checked Fourteen.Table Fourteen.Packing.check_four #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.check_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.checked #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.check_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.scrutinize.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.finite_test #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.check_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Table Fourteen.Packing.checkAll.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Table 13
+Checked Fourteen.Tag Fourteen.Packing.distance #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Tag Fourteen.Packing.cross #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Tag Fourteen.Packing.tag_zero #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Tag Fourteen.Packing.tag_preserved #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Tag 6
+Checked Fourteen.Encode Fourteen.Packing.single #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Encode Fourteen.Packing.encoded_count #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Encode Fourteen.Packing.encode.eq_1 #[propext, Classical.choice]
+Checked Fourteen.Encode Fourteen.Packing.encoded #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Encode Fourteen.Packing.or_sum #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Encode 7
+Checked Fourteen.Score Fourteen.Packing.distinct_keys #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Score Fourteen.Packing.key_preserved #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Score Fourteen.Packing.key.eq_1 #[propext]
+Checked Fourteen.Score Fourteen.Packing.shadow.eq_1 #[propext, Classical.choice]
+Checked Fourteen.Score Fourteen.Packing.score_bound #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Score Fourteen.Packing.shadow_eq #[propext, Classical.choice]
+Checked Fourteen.Score Fourteen.Packing.score.eq_1 #[propext, Classical.choice]
+Verified Fourteen.Score 23
+Checked Fourteen.Strong Fourteen.Packing.arm.eq_1 #[propext, Quot.sound]
+Checked Fourteen.Strong Fourteen.Packing.frame_action #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Strong Fourteen.Packing.frame_matches #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Strong 5
+Checked Fourteen.Models Fourteen.Packing.left_chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Models Fourteen.Packing.models #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Models Fourteen.Packing.right_chart #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Models 3
+Checked Fourteen.Packing Fourteen.MaximalCopy.chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Packing Fourteen.extend_ten #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Packing Fourteen.Extremal.copy #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Packing Fourteen.projective_ten_unique #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Packing 5
+Checked Fourteen.Fragments Fourteen.Carries.image_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.Carries.omitted #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.Action.image_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.Action.projective_image #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.omitted_equivalence #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.Carries.injOn #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.retained_extension #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Fragments Fourteen.Carries.restrict #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Fragments 8
+Checked Fourteen.LabelSet Fourteen.Count.piece_exists #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.marks_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.index_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.piece_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.ordinary #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.pin_inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.marks.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.marks_sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.piece_sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.piece.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.perm_sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.LabelSet Fourteen.Count.marks_eq #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.LabelSet 16
+Checked Fourteen.CountRel Fourteen.Count.rows.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.chart #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.rows_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.Rel.trans #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.Rel.extend #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.Rel.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.plain #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.Rel.of_projective #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.Rel.symm #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Semilinear.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.semi #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountRel Fourteen.Count.Rel.refl #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountRel 15
+Checked Fourteen.CountGalois Fourteen.Count.rotate_marks #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountGalois Fourteen.Count.rotate_piece #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountGalois Fourteen.Count.lift_exponent #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountGalois Fourteen.Count.rotate.eq_1 #[propext]
+Checked Fourteen.CountGalois Fourteen.Count.rotate_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountGalois Fourteen.Count.rotate_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountGalois Fourteen.Count.rotate_sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountGalois Fourteen.Count.exponent #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountGalois 8
+Verified Fourteen.CountRun 13
+Checked Fourteen.CountSelect Fourteen.Count.select.eq_1 #[]
+Checked Fourteen.CountSelect Fourteen.Count.select.match_1.congr_eq_2 #[]
+Checked Fourteen.CountSelect Fourteen.Count.select.eq_def #[]
+Checked Fourteen.CountSelect Fourteen.Count.select_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountSelect Fourteen.Count.select.eq_3 #[]
+Checked Fourteen.CountSelect Fourteen.Count.select.eq_2 #[]
+Checked Fourteen.CountSelect Fourteen.Count.select.match_1.congr_eq_1 #[]
+Checked Fourteen.CountSelect Fourteen.Count.select.match_1.congr_eq_3 #[]
+Verified Fourteen.CountSelect 12
+Checked Fourteen.CountValid Fourteen.Count.mask_inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.mem_good #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.score.match_1.congr_eq_1 #[]
+Checked Fourteen.CountValid Fourteen.Count.Best.eq_1 #[propext, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.test_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.score_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.score.eq_1 #[propext]
+Checked Fourteen.CountValid Fourteen.Count.verified #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.score.match_1.congr_eq_2 #[]
+Checked Fourteen.CountValid Fourteen.Count.score.eq_2 #[propext]
+Checked Fourteen.CountValid Fourteen.Count.test.eq_1 #[propext]
+Checked Fourteen.CountValid Fourteen.Count.score.eq_def #[propext]
+Checked Fourteen.CountValid Fourteen.Count.good.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValid Fourteen.Count.mask.eq_1 #[propext, Quot.sound]
+Verified Fourteen.CountValid 24
+Checked Fourteen.CountCriterion Fourteen.Count.act_sub #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCriterion Fourteen.Count.perm_inj #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCriterion Fourteen.Count.act_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCriterion Fourteen.Count.criterion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCriterion Fourteen.Count.best_iff #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCriterion Fourteen.Count.local_rotate #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountCriterion 6
+Checked Fourteen.CountCodes Fourteen.Count.some_good #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCodes Fourteen.Count.good_unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCodes Fourteen.Count.showCode.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCodes Fourteen.Count.unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCodes Fourteen.Count.valid #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCodes Fourteen.Count.all #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountCodes Fourteen.admissible_iff_within #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountCodes 14
+Checked Fourteen.CountFour Fourteen.Count.primary_four #[propext]
+Checked Fourteen.CountFour Fourteen.Count.second_four #[propext]
+Checked Fourteen.CountFour Fourteen.Count.primary_one #[propext]
+Checked Fourteen.CountFour Fourteen.Count.usual_one #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountFour Fourteen.Count.usual_four #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountFour Fourteen.Count.second_one #[propext]
+Checked Fourteen.CountFour Fourteen.Count.small_zero #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountFour 31
+Checked Fourteen.CountValues Fourteen.Count.usual_three #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValues Fourteen.Count.second_three #[propext]
+Checked Fourteen.CountValues Fourteen.Count.primary_two #[propext]
+Checked Fourteen.CountValues Fourteen.Count.second_two #[propext]
+Checked Fourteen.CountValues Fourteen.Count.usual_two #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountValues Fourteen.Count.primary_three #[propext]
+Verified Fourteen.CountValues 20
+Checked Fourteen.CountSizes Fourteen.Count.plain_size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountSizes Fourteen.Count.sizes #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountSizes Fourteen.Count.semi_size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountSizes Fourteen.Count.book_size #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.CountSizes Fourteen.Count.book.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.CountSizes 5
+Checked Fourteen.TracePole Fourteen.TracePole.sectors #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.proper #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.Golden.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.no_golden #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.cubic #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.sector #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.half #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.off #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.mixed #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.real #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.nz #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.graph.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.opposite #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TracePole Fourteen.TracePole.r.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TracePole 32
+Checked Fourteen.TraceFamily Fourteen.TracePole.vertices_dom #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.pairs #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.exponent_lt #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.exponents.eq_1 #[propext, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.endpoints #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.vertices_card #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.vertices.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceFamily Fourteen.TracePole.length #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TraceFamily 32
+Checked Fourteen.TraceCount Fourteen.TracePole.domain_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceCount Fourteen.TracePole.outside #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceCount Fourteen.TracePole.exceptional #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceCount Fourteen.dom.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceCount Fourteen.TracePole.sixty #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TraceCount 10
+Checked Fourteen.TraceSharp Fourteen.TracePole.full_ten #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceSharp Fourteen.TracePole.no_completion #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.TraceSharp Fourteen.TracePole.trace_counts #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.TraceSharp 6
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.plus #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.next #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.order #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.unique #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.ne #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.order_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.fixed_pair #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.first #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.minus #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.FourMarks Fourteen.TracePole.Marked.proper #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.FourMarks 18
+Checked Fourteen.InfiniteTen Fourteen.TracePole.avoids #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.InfiniteTen Fourteen.TracePole.no_finite_list #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.InfiniteTen Fourteen.TracePole.mark #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.InfiniteTen Fourteen.TracePole.infinitely_many #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.InfiniteTen 14
+Checked Fourteen.ClassCounts Fourteen.Count.classes #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ClassCounts Fourteen.no_ten_count #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ClassCounts Fourteen.class_counts #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.ClassCounts Fourteen.Count.pair #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.ClassCounts 5
+Checked Fourteen.Double Fourteen.panel_mono #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Double Fourteen.polygon_eleven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Double Fourteen.sixty_gap #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Double Fourteen.Carries.recover #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Double Fourteen.panel_same #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Double 9
+Checked Fourteen.Cosets Fourteen.window_eq #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Cosets Fourteen.coset_eleven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.Cosets Fourteen.window_card #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.Cosets 6
+Checked Fourteen.SharpSeven Fourteen.thirty_primary #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SharpSeven Fourteen.primary_seven #[propext, Classical.choice, Quot.sound]
+Checked Fourteen.SharpSeven Fourteen.sharp_seven #[propext, Classical.choice, Quot.sound]
+Verified Fourteen.SharpSeven 3
+Verified Fourteen 0
+Constants 2490, theorem constants 2100, public theorem constants 1265
+All local constants passed the axiom check.
+replaying Fourteen
+replaying Fourteen.Words
+replaying Fourteen.Weights
+replaying Fourteen.Weighted
+replaying Fourteen.Unpaired
+replaying Fourteen.TwoCosets
+replaying Fourteen.Twenty
+replaying Fourteen.TwelveTypeTwo
+replaying Fourteen.TwelveTypes
+replaying Fourteen.TwelveTypeOne
+replaying Fourteen.TwelveTyped
+replaying Fourteen.TwelveTrace
+replaying Fourteen.TwelveTip
+replaying Fourteen.TwelveSplit
+replaying Fourteen.TwelveRelation
+replaying Fourteen.TwelveReduction
+replaying Fourteen.TwelveProjective
+replaying Fourteen.TwelvePanel
+replaying Fourteen.TwelvePacket
+replaying Fourteen.TwelveOrder
+replaying Fourteen.TwelveOrbit
+replaying Fourteen.TwelveNormalize
+replaying Fourteen.TwelveMultiset
+replaying Fourteen.TwelveMixed
+replaying Fourteen.TwelveFormula
+replaying Fourteen.TwelveFive
+replaying Fourteen.TwelveExample
+replaying Fourteen.TwelveEndRatio
+replaying Fourteen.TwelveCyclotomic
+replaying Fourteen.TwelveCompare
+replaying Fourteen.TwelveColumn
+replaying Fourteen.TwelveCoefficients
+replaying Fourteen.TwelveChoices
+replaying Fourteen.TwelveCells
+replaying Fourteen.TwelveCanonical
+replaying Fourteen.Twelve
+replaying Fourteen.Triples
+replaying Fourteen.TripleLink
+replaying Fourteen.TripleFactor
+replaying Fourteen.Transport
+replaying Fourteen.TraceSharp
+replaying Fourteen.TracePole
+replaying Fourteen.TraceFamily
+replaying Fourteen.TraceCount
+replaying Fourteen.Ten
+replaying Fourteen.Tag
+replaying Fourteen.Table
+replaying Fourteen.Symmetries
+replaying Fourteen.Sufficient
+replaying Fourteen.Strong
+replaying Fourteen.Specialize
+replaying Fourteen.SixTwo
+replaying Fourteen.SixTraceBasis
+replaying Fourteen.SixTrace
+replaying Fourteen.SixThree
+replaying Fourteen.SixThird
+replaying Fourteen.SixSupport
+replaying Fourteen.SixSum
+replaying Fourteen.SixSlices
+replaying Fourteen.SixSides
+replaying Fourteen.SixShort
+replaying Fourteen.SixShapes
+replaying Fourteen.SixSevenZero
+replaying Fourteen.SixSevenShape
+replaying Fourteen.SixSevenData
+replaying Fourteen.SixSeven
+replaying Fourteen.SixSeptic
+replaying Fourteen.SixPrime
+replaying Fourteen.SixPairs
+replaying Fourteen.SixOrder
+replaying Fourteen.SixOdd
+replaying Fourteen.SixNorm
+replaying Fourteen.SixMove
+replaying Fourteen.SixLift
+replaying Fourteen.SixLengths
+replaying Fourteen.SixHigh
+replaying Fourteen.SixFourier
+replaying Fourteen.SixFive
+replaying Fourteen.SixFinalThree
+replaying Fourteen.SixField
+replaying Fourteen.SixEnergy
+replaying Fourteen.SixEleven
+replaying Fourteen.SixEcho
+replaying Fourteen.SixDigits
+replaying Fourteen.SixDescend
+replaying Fourteen.SixData
+replaying Fourteen.SixBase
+replaying Fourteen.SixBalance
+replaying Fourteen.Signs
+replaying Fourteen.ShiftedDual
+replaying Fourteen.SharpSeven
+replaying Fourteen.Seventh
+replaying Fourteen.SevenSum
+replaying Fourteen.SevenClasses
+replaying Fourteen.Secants
+replaying Fourteen.SecantPower
+replaying Fourteen.SecantClasses
+replaying Fourteen.Score
+replaying Fourteen.Rigidity
+replaying Fourteen.Resultant
+replaying Fourteen.Residue
+replaying Fourteen.Reduce
+replaying Fourteen.Realize
+replaying Fourteen.Radius
+replaying Fourteen.Puncture
+replaying Fourteen.Product
+replaying Fourteen.Pole
+replaying Fourteen.Pins
+replaying Fourteen.Phases
+replaying Fourteen.Periods
+replaying Fourteen.Paired
+replaying Fourteen.Packing
+replaying Fourteen.Overlap
+replaying Fourteen.Ordinary
+replaying Fourteen.Orbits
+replaying Fourteen.NoThirteen
+replaying Fourteen.Multiplicity
+replaying Fourteen.Models
+replaying Fourteen.Mobius
+replaying Fourteen.Missing
+replaying Fourteen.MirrorScale
+replaying Fourteen.MaxPair
+replaying Fourteen.MaxGraph
+replaying Fourteen.Match
+replaying Fourteen.Maps
+replaying Fourteen.Layers
+replaying Fourteen.LabelSet
+replaying Fourteen.IntegerBounds
+replaying Fourteen.InfiniteTen
+replaying Fourteen.Halving
+replaying Fourteen.Golden
+replaying Fourteen.Gap
+replaying Fourteen.Galois
+replaying Fourteen.FullGraph
+replaying Fourteen.Frame
+replaying Fourteen.Fragments
+replaying Fourteen.FourMarks
+replaying Fourteen.Form
+replaying Fourteen.Flags
+replaying Fourteen.Five
+replaying Fourteen.Finite
+replaying Fourteen.Fill
+replaying Fourteen.Fiber
+replaying Fourteen.Extension
+replaying Fourteen.Extend
+replaying Fourteen.Examples
+replaying Fourteen.EqualSum
+replaying Fourteen.Encode
+replaying Fourteen.Eliminate
+replaying Fourteen.Eleven
+replaying Fourteen.Eight
+replaying Fourteen.Doubling
+replaying Fourteen.Double
+replaying Fourteen.Diameter
+replaying Fourteen.CountValues
+replaying Fourteen.CountValid
+replaying Fourteen.CountTable
+replaying Fourteen.CountSizes
+replaying Fourteen.CountSelect
+replaying Fourteen.CountRun
+replaying Fourteen.CountRel
+replaying Fourteen.CountGalois
+replaying Fourteen.CountFour
+replaying Fourteen.CountCriterion
+replaying Fourteen.CountCodes
+replaying Fourteen.CountAction
+replaying Fourteen.Cosets
+replaying Fourteen.CoreVertices
+replaying Fourteen.CoreMap
+replaying Fourteen.Compare
+replaying Fourteen.Classify
+replaying Fourteen.ClassCounts
+replaying Fourteen.Chord
+replaying Fourteen.Carrier
+replaying Fourteen.Blocks
+replaying Fourteen.Base
+replaying Fourteen.Automorphisms
+replaying Fourteen.Arm
+replaying Fourteen.Anti
+replaying Fourteen.All
+Kernel replay of all 180 local modules passed.
+replaying Fourteen with --fresh
+Complete closure replayed from an empty environment.
+Total time in seconds 751

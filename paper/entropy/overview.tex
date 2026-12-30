@@ -1,0 +1,95 @@
+\newcommand{\shorttitle}{Gradient entropy and the Cauchy transform}
+\hypersetup{pdftitle={Gradient entropy and the values of the Cauchy transform},
+pdfauthor={Few Directions Project},
+pdfsubject={Subharmonic functions, logarithmic capacity and principal values. Research draft. CC BY 4.0}}
+\begin{document}
+\openingtitle{PLANAR POTENTIAL THEORY}{Gradient entropy and the values\\of the Cauchy transform}{For a finite positive measure in the plane, consider the points of zero upper linear density at which its Cauchy principal value exists. We prove that the image of any Borel subset of positive measure contains a compact set of positive logarithmic capacity. On compact pieces of arbitrarily large relative mass the image measure has a uniformly bounded negative logarithmic potential. A related argument gives a direct proof of the length theorem for logarithmic equilibrium measures. The common estimate comes from counting vertices, edges and faces of sublevel sets on translated square grids.}
+
+\section{Results and method}\label{intro:results}
+
+For a finite positive Borel measure \(\mu\) on \(\mathbb C\), put
+\[
+ D^*\mu(p)=\limsup_{r\downarrow0}\frac{\mu(\overline B(p,r))}{r},
+ \qquad F(p)=\lim_{r\downarrow0}\int_{|w-p|\ge r}\frac{d\mu(w)}{p-w}.
+\]
+We only assign \(F(p)\) where the limit exists and is finite. A set is
+polar if every compact subset has logarithmic capacity zero. Our main
+conclusion is the following local restriction on the values of \(F\).
+
+\begin{theorem}\label{intro:polar}
+Let \(S\) be Borel with \(\mu(S)>0\). If \(D^*\mu=0\) and \(F\) exists
+at every point of \(S\), then \(F(S)\) contains a compact set of positive
+logarithmic capacity. In particular, for every Borel polar set \(Z\),
+\[
+   \mu\{p:D^*\mu(p)=0,\ F(p)\text{ exists and } F(p)\in Z\}=0.
+\]
+\end{theorem}
+
+Theorem~\ref{traces:main} and Corollary~\ref{traces:finite} give the
+stronger integral estimate behind this statement. The exceptional set
+discarded in obtaining that estimate can have arbitrarily small mass and
+is independent of the centre of the logarithm. Corollary~\ref{traces:field}
+also treats an added field, including any entire function.
+In Theorem~\ref{traces:polar-graph} we allow a nonconstant holomorphic
+function of both \(p\) and \(F(p)\) in place of \(F(p)\). In
+Theorem~\ref{levels:riesz} we prove that the Riesz measure of a
+subharmonic function has positive upper linear density almost
+everywhere on each prescribed level, including the level \(-\infty\).
+
+\paragraph{A length theorem.}
+For compactly supported \(\mu\) let
+\(U_\mu(z)=\int\log|z-w|\,d\mu(w)\), allowing \(-\infty\).
+At \(\mu\)-almost every global minimum the upper linear density is
+positive. The restriction of \(\mu\) to these minima is therefore
+carried by a countable union of sets of finite length
+(Theorem~\ref{minima:main}). This includes the case in which
+\(U_\mu\) takes its minimum \(\mu\)-almost everywhere. The minimum
+theorem also follows from Theorem~\ref{intro:polar} and
+Lemma~\ref{minima:cauchy}. We give the shorter direct proof first, since
+it introduces the smoothing argument needed for the more general result.
+
+\paragraph{Relation to earlier work.}
+Wolff proved that planar harmonic measure is carried by a set of
+\(\sigma\)-finite length and identified the positive upper density
+criterion in his remarks \cite[Theorem~1 and Remark~3]{wolff}.
+The equilibrium probability of a compact set of positive capacity
+agrees with harmonic measure from infinity
+\cite[p.~2]{ctv}. This supplies the classical context for
+Corollary~\ref{minima:equilibrium}. The proof below works directly with
+the inequalities for \(U_\mu\).
+
+The question of vanishing Cauchy transforms of finite measures was
+studied by Tolsa and Verdera \cite{tv} and by Melnikov, Poltoratski
+and Volberg \cite{mpv}. The latter prove uniqueness for non-atomic
+complex measures under an integrability assumption on the maximal
+transform. Our proof uses positivity of the source measure. It imposes
+no integrability hypothesis on its maximal transform and permits an
+arbitrary Borel polar target on the zero-density part.
+In Section~\ref{rect:section} we combine this with a theorem of Tolsa to
+describe the part of a positive measure on which these targets occur.
+
+\paragraph{Two steps in the proof.}
+Let \(u\) be smooth and subharmonic on a square slightly larger than
+\(Q\), with bounded first derivatives. The first step is a bound for
+\[
+   \int_Q\log^-\!|\nabla u|\,\Delta u\,dA
+\]
+in terms of the size of the square and a bound for the first derivatives.
+Here \(\log^-t=\max(0,-\log t)\) for \(t>0\). A four-vertex difference
+on a square detects the signed mixed derivative
+\(\operatorname{sgn}(u_xu_y)u_{xy}\). Its sum over a grid is controlled
+by boundary terms, because each high vertex has a path to the boundary
+through high vertices. A divergence identity converts the resulting
+integral inequality into the logarithmic estimate.
+
+The second step is to apply this estimate to a smoothed logarithmic
+potential. If \(E\) is a compact set on which the density decay and
+the principal values are uniform, we smooth a source at \(w\) on a disk
+of radius
+\[
+   \max\{\varepsilon,\tfrac12\operatorname{dist}(w,E)\}.
+\]
+Near \(E\) the gradient approximates the prescribed values. Away from
+\(E\) the larger radii keep the gradient bounded. The Laplacian of the
+smoothed potential retains the mass of each source, so the integral
+estimate transfers back to the measure on \(E\).

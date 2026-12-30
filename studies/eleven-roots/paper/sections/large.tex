@@ -1,0 +1,49 @@
+\fresh
+\section{From eleven matches to fourteen}\label{sec:large}
+For clarity, a pair of \emph{simultaneous antipodes} means
+$(x,y),(-x,-y)$ on one graph. The presence of two opposite inputs
+alone does not impose this condition.
+
+\begin{proposition}\label{pr:11finite}
+If $|D_h|\ge11$, the following alternatives are exhaustive.
+\begin{enumerate}
+\item There are simultaneous antipodes. Then $|D_h|=14$.
+\item There are none. Then $30\mid h$, $60\nmid h$,
+$|D_h|=12$ and $|D_{2h}|=14$.
+\end{enumerate}
+In the second case neither coordinate set contains opposite points.
+\end{proposition}
+\begin{proof}
+In the first case rotate the coordinates as in the proof of
+Proposition~\ref{pr:gap}. The resulting $J_r$ has at least nine
+inputs outside its diameter, so Lemma~\ref{lem:layer} and
+Sections~\ref{sec:products}--\ref{sec:doubling} apply. They give
+the necessary pole value \emph{and divisor of $h$} in
+Theorem~\ref{th:poles}. The explicit realizations of
+Section~\ref{sec:models} give fourteen in the same group.
+
+In the second case apply Appendix~\ref{app:unpaired},
+Theorem~\ref{th:unpaired}. That proof only needs the bound already
+established in Proposition~\ref{pr:gap}. Here is where the threshold
+enters. With at least eleven inputs we may descend to twice an odd
+order and must have a column of six. A column of seven is excluded
+by Lemma~\ref{lem:seventh}. The split $3+3$ is impossible by a
+six-term cyclotomic calculation. In the split $4+2$, the quartic
+coefficients leave one family. Its other column has at least five
+entries, forcing a parameter of order fifteen. The resulting graph
+is the twelve-point part of an explicit fourteen-point graph.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:eleven}]
+Choose a common order for any eleven torsion pairs. By
+Proposition~\ref{pr:11finite}, doubling it if necessary yields
+fourteen pairs. Proposition~\ref{pr:gap} gives the matching upper
+bound. Any two candidate extremal completions contain at least
+eleven common points, hence coincide by the difference table of
+Section~\ref{sec:models}. Conversely, the defining projectivity
+of any extremal set witnesses admissibility for every subset.
+\end{proof}
+
+In particular a nonmonomial graph with at least eleven torsion
+pairs has simultaneous antipodes over $\muall$. Its torsion domain
+and image are rotations of the same one of the five models.

@@ -1,0 +1,59 @@
+\fresh
+\section{Verification and scope}\label{sec:verify}
+The companion Lean library \file{Fourteen} uses Lean 4.37.1 and
+Mathlib. Each entry in the right column is relative to the
+namespace \file{Fourteen}. The library includes the earlier proofs
+for thirteen and fourteen points.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Selected declarations\\
+\midrule
+Global gap & \file{projective\_eleven}, \file{eleven}\\
+Completion & \file{completion\_iff}, \file{Admissible13.completion}\\
+Finite groups & \file{paired}, \file{unpaired\_classification}, \file{double\_eleven}\\
+Two polygons & \file{coset\_eleven}, \file{Carries.eight}, \file{sharp\_seven}\\
+Ten inputs & \file{TracePole.trace\_counts}, \file{TracePole.infinitely\_many}\\
+Upper bound & \file{projective\_fourteen}, \file{weighted\_bound}\\
+Poles & \file{Normal.golden}, \file{Normal.secondary}, \file{ends\_iff}\\
+Models & \file{extremal\_iff}, \file{five\_classes}, \file{two\_orbits}\\
+Symmetries & \file{symmetries}, \file{four\_automorphisms}\\
+Recovery & \file{extend\_ten}, \file{projective\_ten\_unique}, \file{nine\_common}\\
+All counts & \file{class\_counts}, \file{TracePole.no\_finite\_list}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal statements use affine charts containing the finite sets.
+In the proof of the gap one may always take a common multiple of
+the finitely many relevant orders. Some polynomial coprimality
+checks use integral B\'ezout identities in place of reduction modulo a
+prime. The finite tests for Theorem~\ref{th:ten} use kernel reduction.
+The formal count of deletion classes enumerates canonical masks
+for the group action. This gives an independent route to the cycle
+counts in Section~\ref{sec:del}. The script \file{certificates.py}
+checks polynomial identities, the five models, the recovery test
+and the orbit counts in ordinary integer arithmetic.
+The second script \file{panels.py} checks (A.2), the two-coordinate
+restrictions, sample trace families and the eliminations in the appendix.
+
+We rebuilt all $180$ local modules in an empty build directory,
+audited the axiom dependencies of all $2{,}490$ local constants and
+replayed the proof terms, including imported dependencies, from
+an empty environment. The allowed dependencies were propositional
+extensionality, classical choice and quotient soundness. The formal
+checks concern the statements encoded in the library. The correspondence
+with the text and the attribution of earlier results require
+independent review.
+
+\medskip
+\noindent\term{Contributions.}
+\href{https://github.com/cahos7381}{@cahos7381} initiated the
+Few Directions Project and requested Lean verification and comparison
+with earlier work. OpenAI Codex and parallel Codex agents developed
+the arguments in this draft, searched the literature, wrote the
+formalization and prepared the text, figures and verification files.
+The manuscript and figures are licensed under CC BY 4.0 and the
+accompanying code under Apache 2.0.

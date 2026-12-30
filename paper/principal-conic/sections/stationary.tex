@@ -1,0 +1,145 @@
+\section{A stationary limit of the two ranks}\label{sec:law}
+Suppose, towards a contradiction, that a sequence of sets with
+$n\to\infty$ violates Proposition~\ref{prop:concentration}.
+Use the normalization just described. Both the number $T$ of
+refined columns and the number $n$ of ranks go to infinity.
+Choose a root uniformly in the $T$-by-$n$ rectangle. The rank
+at the root is called zero and the sampled column is called
+column zero. Particles are indexed by their ranks just before
+that column.
+
+\subsection*{What to record}
+Record the adjacent swaps, the bounded abscissae carried by the
+particles, and a bit for membership in the finite rectangle.
+At a refined column $j$ retain its actual slope $t_j$ for the
+finite drawing. To record ratios use
+\[
+    s_j=t_j+j\delta_n,\qquad g_j=s_{j+1}-s_j,
+    \qquad \theta_{eh}^{(n)}=\frac{g_e}{g_e+g_h}.
+\]
+Here $\delta_n>0$ is at most the least positive difference of
+physical slopes divided by $T+1$. In the absence of any positive
+difference take an arbitrary positive value. Each fixed run longer
+than $2B+1$ eventually includes a positive difference. This
+artificial spacing is used only to compare gaps. The geometric
+equations use $t_j$. The ratio data are the same across an
+entire column.
+
+These data belong to a countable product of compact metrizable
+spaces. Pad the record outside its rectangle, and pass to a weak
+limit of its law. Each fixed window lies in the rectangle with
+probability tending to one. Shifting the root by fixed integers
+changes the sampling rectangle by a vanishing fraction, so the
+limit is stationary under both rank shifts. Every fixed set of
+particle trajectories is read from finitely many entries on any
+bounded time interval, because a particle moves at most one
+rank per column.
+
+Almost every sample has a sequence of actual finite readings,
+with the discrete entries eventually equal on each fixed window
+and the continuous entries converging there. This follows by
+taking neighbourhoods of points in the support and a diagonal
+selection. In particular a pair interchanges at most once.
+No assertion about the scale of the limiting abscissae is made.
+
+\lean{\code{DrawingResolve} fixes the auxiliary spacing.
+See also \code{DrawingFrame}, \code{DrawingWeak},
+\code{DrawingLimit} and \code{DrawingActive}.
+The finite readings need not be chosen measurably for the later
+pointwise arguments.}
+\fresh
+
+\subsection*{The view from a particle}
+Write $\rho_i(j)$ for the rank of particle $i$ just before
+column $j$. Moving one column forward and rerooting on the same
+particle preserves the law. For a bounded test function split
+the integral by the displacement $-1,0,1$. Shift the root in
+each term. The incoming events partition the space because the
+rank update is a bijection. The backward map is the inverse.
+The two-sided ergodic theorem now gives, simultaneously for
+$i\in\Z$,
+\begin{equation}\label{eq:drifts}
+ \rho_i(j)=i+\sigma_i j+o(|j|)\quad (j\to\pm\infty),
+                  \qquad |\sigma_i|\le1.
+\end{equation}
+Two particles of different speeds $\sigma_i$ meet exactly once,
+as their order at the two ends differs. Write $h_{ik}$ for the
+column of this meeting.
+
+Almost surely particles of equal speed never meet. Fix $\eps>0$.
+Call a particle bad if
+$\max_{0\le j\le R}|\rho_i(j)-i-\sigma_i j|>\eps R$.
+For the root its probability tends to zero. Among good particles,
+two of equal speed that meet during this interval have initial
+rank difference at most $2\eps R+1$. Hence any good particle
+can meet at most $4\eps R+2$ good particles of its own speed.
+Every bad particle can have at most $R$ meetings in $R$ columns.
+Transport the two ends of each swap to their initial ranks.
+Spatial stationarity gives the same mean count sent and received
+at rank zero, by summing over the possible offsets. Temporal
+stationarity then bounds the probability of a same-speed swap
+at a given site by
+\[
+             4\eps+2/R+2\prob(\text{root particle bad}).
+\]
+Let $R$ tend to infinity, then let $\eps$ tend to zero. A
+countable union deals with all sites.
+
+By \eqref{eq:sites} a triangle occurs with positive probability.
+Indeed a triangle in fixed radius is detected by finitely many
+discrete entries. Its three speeds are distinct. Restrict the
+law to the invariant event that the sample has at least three
+different speeds, and normalize. From now on all statements
+about typical samples refer to this law.
+
+\lean{\code{FlowSpeed}, \code{FlowSwap}, \code{FlowSeparate}
+and \code{DrawingTriangle} supply the drift and the positive
+mass needed for the restriction.}
+\fresh
+
+\subsection*{Eliminating repeated speeds}
+If a speed occurs twice, take consecutive occurrences $x,u$ in
+its spatial order, always choosing the next occurrence when it
+exists. Equal-speed particles never change their order, so the
+partner is preserved by changing either origin. Choose a particle
+$y$ of a different speed. There are arbitrarily many particles
+$z$ with speed different from both. Indeed, the events that
+three distinct speeds occur to the right of rank $r$ are nested
+and have constant probability by spatial stationarity. Their
+union over $r\in\Z$ has probability one.
+
+Thus the five swaps on $xz,xy,yz,uz,uy$ occur with more than
+$2B$ possible particles $z$, in some finite time window about
+the swap $xy$. If this happens on a set of positive measure,
+some fixed radius $L$ has positive probability at a root site
+after a countable union of translations. We include both choices
+of orientation of the root swap.
+
+Look in an $R$-by-$R$ rectangle of the limiting sample. The
+particles involved have initial ranks in an interval of length
+$O(R+L)$. Read the whole finite enlargement in an actual
+arrangement, keeping the partners selected in the limit. The
+partner of any given $x$ is fixed across the rectangle. One
+of the $z$'s avoids both lines $xy$ and $uy$ by the line bound.
+All five directions are specified by the central column and
+four offsets bounded by $L$. There are only $O_L(R)$ possible
+records. Distinct sites give distinct ordered pairs $x,y$ up
+to the two orientations. The five-direction estimate in
+Section~\ref{sec:window} gives $o_{B,L}(R^2)$ sites, uniformly
+in the sample. This contradicts stationarity.
+
+It follows that the speeds are almost surely injective and all
+pairs meet once. The spatial empirical speed distribution is
+diffuse. For example, the atoms of mass at least $1/k$ form an
+invariant random set of at most $k$ values. At most $k$ particles
+in the entire sample can have these values. The probability
+of membership for the root is zero by stationarity, and by
+conditioning on the spatial invariant information it equals
+the expected mass of that set. Take the union over $k$.
+The same argument applies to any stationary injective real mark.
+
+\lean{See \code{FlowFollowers}, \code{FlowPattern},
+\code{FlowPlot}, \code{FlowSparse}, \code{FlowDistinct} and
+\code{RankFlowLaw}. Finite drawings for different rectangles
+need not agree.}
+\fresh

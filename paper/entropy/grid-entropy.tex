@@ -1,0 +1,368 @@
+\section{A grid estimate for the entropy of the gradient}
+\label{grid:section}
+
+Write \(Q_R=[-R,R]^2\), let \(dA\) denote planar area, and set
+\(\operatorname{sgn}(0)=0\).  We use \(\Delta u=u_{xx}+u_{yy}\).
+The estimate needed below is that the Laplacian of a subharmonic function
+with bounded gradient places uniformly little mass where the gradient is
+small.  We first establish a logarithmic bound.  The constants are explicit
+to make the uniformity clear.
+
+\begin{theorem}\label{grid:entropy}
+Let \(R>0\) and \(M\ge 1\).  Suppose that \(u\) is real-valued and
+\(C^2\) on a neighbourhood of \(Q_{R+2}\), with
+\[
+  \Delta u>0,\qquad |u_x|\le M,\qquad |u_y|\le M
+  \quad\text{on }Q_{R+2}.
+\]
+Put
+\begin{align*}
+ C_R&=80R+1, & B_M&=2M^2+1,\\
+ G_M&=B_M+(M+1)\frac{\pi}{2}, &
+ H_{R,M}&=8R(G_M+M)+\frac{\pi}{2}C_R M+1 .
+\end{align*}
+Then, for every \(\varepsilon>0\),
+\begin{equation}\label{grid:entropy-bound}
+  \int_{Q_R}\log\sqrt{|\nabla u|^2+\varepsilon^2}\,
+                 \Delta u\,dA \ \ge -H_{R,M}.
+\end{equation}
+\end{theorem}
+
+The proof has two steps.  Counting vertices, edges and faces in grid
+sublevel sets gives an upper bound for the integral of
+\(\operatorname{sgn}(u_xu_y)u_{xy}\).  We then construct a smooth vector
+field whose divergence contains the regularized logarithm in
+\eqref{grid:entropy-bound}.  Its remaining mixed derivative term converges
+to a positive multiple of the integrand just bounded.
+
+\subsection{Sublevel sets on a finite grid}
+
+Consider the square grid with vertices \((i,j)\), \(0\le i,j\le n\),
+where \(n\ge 1\) is an integer.  Adjacent vertices differ by one unit in
+one coordinate and agree in the other.  Mark each vertex low or high.
+Keep the low vertices, the edges with both endpoints low, and the unit
+squares with all four vertices low.  Write \(V,E,F\) for the respective
+counts. Figure~\ref{fig:sublevels} illustrates the rule.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{sublevels.pdf}
+\caption{The grid for \(u(x,y)=x^2+y^2+4xy\) at three thresholds.
+Filled vertices have \(u\le t\). A square is shaded if all four of
+its vertices are kept. Below each panel we compute \(V-E+F\).}
+\label{fig:sublevels}
+\end{figure}
+
+\begin{lemma}\label{grid:euler}
+If each high vertex can be joined to the boundary by a path of adjacent
+high vertices, then \(V-E+F\ge 0\).
+\end{lemma}
+
+\begin{proof}
+Orient horizontal edges to the right and vertical edges upwards.  Consider
+the map from real flows on the kept edges to their net outflows at the low
+vertices.  Its rank is at most \(V\).  We show that every flow in its kernel
+is a linear combination of the oriented boundaries of the kept squares.
+
+Extend the flow by zero to all other edges of the integer lattice.  Denote
+the horizontal and vertical flows out of \((i,j)\) by \(X_{ij}\) and
+\(Y_{ij}\).  At every vertex,
+\[
+ X_{ij}-X_{i-1,j}+Y_{ij}-Y_{i,j-1}=0.
+\]
+Assign to the square with lower left corner \((i,j)\) the value
+\(P_{ij}=\sum_{k\le j}X_{ik}\).  The preceding identity gives
+\[
+ X_{ij}=P_{ij}-P_{i,j-1},\qquad
+ Y_{ij}=P_{i-1,j}-P_{ij}.
+\]
+The values \(P_{ij}\) vanish below the grid and outside its range of
+columns.  Above the grid the second identity makes them constant in
+\(i\), so they vanish there as well.  At any high vertex all four incident
+flows vanish, and hence the four surrounding squares have equal values.
+Following a high path to the boundary shows that this common value is
+zero.  Thus only kept squares can have nonzero \(P_{ij}\).  The two
+identities express the flow as the sum of their counterclockwise boundaries
+with coefficients \(P_{ij}\).  The kernel has dimension at most \(F\),
+giving \(E\le V+F\).
+\end{proof}
+
+Give the vertices arbitrary real values \(u(v)\).  For a face \(f\) let
+\begin{equation}\label{grid:face}
+ D_f u=\sum_{v\in f}u(v)-2\sum_{e\subset f}\max_{v\in e}u(v)
+                +4\max_{v\in f}u(v),
+\end{equation}
+where the sums and maxima are over vertices and edges of the indicated
+cell.
+
+\begin{lemma}\label{grid:boundary}
+Suppose every interior vertex has a neighbour of strictly larger value
+and adjacent values differ by at most \(b\ge0\).  Then
+\[
+ \sum_f D_f u\le 40nb.
+\]
+\end{lemma}
+
+\begin{proof}
+At threshold \(t\) mark the vertices with \(u(v)\le t\) low.  From a high
+interior vertex one can follow strictly increasing values until reaching
+the boundary.  All vertices of this path are high.  Each threshold
+therefore satisfies Lemma~\ref{grid:euler}.
+
+Set \(H=u(0,0)+2nb\) and \(W(v)=H-u(v)\), so \(0\le W(v)\le 4nb\)
+by a path of at most \(2n\) steps from \((0,0)\).  For an edge or face
+\(c\) put \(W(c)=\min_{v\in c}W(v)\).  A cell is kept for a set of
+thresholds of length \(W(c)\) in \([\min_v u(v),H]\).  Integration of
+the counting inequality gives
+\[
+ J:=\sum_v W(v)-\sum_e W(e)+\sum_f W(f)\ \ge 0.
+\]
+Let \(L\) run over the four outer sides and \(K\) denote the four corner
+vertices.  Counting incidences yields
+\begin{equation}\label{grid:walls}
+ \sum_f D_f u=-4J+
+ 2\sum_L\left(\sum_{v\in L} W(v)-\sum_{e\subset L} W(e)\right)
+              -\sum_{v\in K}W(v).
+\end{equation}
+Indeed, in terms of \(W\) each face contributes coefficient \(-1\) at
+each vertex, \(2\) at each edge, and \(-4\) on the face itself.  Relative
+to \(-4J\), the boundary corrections are \(2\) at a boundary vertex
+away from the corners, \(3\) at a corner and \(-2\) on each boundary edge.
+This gives
+\eqref{grid:walls}, including the subtraction at the corners.
+
+On each side pair the first \(n\) vertices in order with the edges that
+follow them.  Each pair contributes at most \(b\) to the parenthesis
+in \eqref{grid:walls}.  The last vertex contributes at most \(4nb\).
+Thus the upper bound is \(2\cdot4\cdot5nb=40nb\).
+\end{proof}
+
+\subsection{The integral of a signed mixed derivative}
+
+For \(z\in Q_R\) and \(0<h\le 1\) let \(D_hu(z)\) be \eqref{grid:face}
+for the square of side \(h\) with lower left corner \(z\), parallel to the
+coordinate axes.
+
+\begin{lemma}\label{grid:mixed}
+Under the hypotheses of Theorem~\ref{grid:entropy},
+\begin{equation}\label{grid:mixed-bound}
+ \int_{Q_R}\operatorname{sgn}(u_xu_y)\,u_{xy}\,dA\le 80RM.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take \(h=2R/n\) with \(n\) a sufficiently large integer.  Uniformly
+for \(z\in Q_{R+1}\) the expression
+\[
+ \frac{1}{h^2}\sum_{j=1}^2
+       \bigl[u(z+he_j)+u(z-he_j)-2u(z)\bigr]
+\]
+tends to \(\Delta u(z)\), where \(e_1,e_2\) are the coordinate vectors.
+This follows from uniform continuity of the second derivatives on
+\(Q_{R+2}\).  The limit has a strictly positive minimum on \(Q_{R+1}\).
+Consequently at least one of the four neighbours has larger value than
+\(u(z)\).
+
+For each \(s\in[-R,-R+h]^2\), use the grid
+\(s+h(i,j)\), \(0\le i,j\le n\).  Its vertices belong to \(Q_{R+1}\)
+and adjacent values differ by at most \(Mh\).  Lemma~\ref{grid:boundary}
+gives
+\[
+ \sum_{i,j=0}^{n-1} D_hu\bigl(s+h(i,j)\bigr)
+       \le 40nMh=80RM .
+\]
+Integrate over the square of offsets \(s\).  Its \(n^2\) translates by
+\(h(i,j)\), \(0\le i,j<n\), tile \(Q_R\) up to overlaps of area zero.
+Thus
+\begin{equation}\label{grid:tiles}
+ \int_{Q_R}\frac{D_hu(z)}{h^2}\,dA(z)\le80RM .
+\end{equation}
+
+We next identify the limit as \(h\downarrow0\).  Denote the values at
+the lower left, lower right, upper left and upper right corners by
+\(a,b,c,d\), respectively.  If \(a+d=b+c\), the four values are sums
+of a row value and a column value, and direct substitution into
+\eqref{grid:face} gives zero.  Changing only \(d\) changes the vertex
+sum, the weighted edge sum and the weighted face maximum by at most
+\(1,4,4\) times the size of the change, respectively.  Comparing with
+\(d=b+c-a\) gives
+\begin{equation}\label{grid:local}
+ |D_hu(z)|\le 9|d-b-c+a|
+          \le 9h^2\sup_{w\in z+[0,h]^2}|u_{xy}(w)|.
+\end{equation}
+The second inequality follows from the one-dimensional mean value
+theorem applied successively in the two coordinate directions.
+
+If \(u_x(z)u_y(z)\ne0\), each of the two partials has fixed sign on
+the square for all sufficiently small \(h\).  The four possible orders
+along the edges give
+\[
+ D_hu(z)=\operatorname{sgn}\bigl(u_x(z)u_y(z)\bigr)(d-b-c+a).
+\]
+For example, when both partials are positive the edge maxima are
+\(b,c,d,d\) and the face maximum is \(d\).  Reversing either coordinate
+leaves \(D_hu\) unchanged and reverses the sign of \(d-b-c+a\).
+Also \((d-b-c+a)/h^2\to u_{xy}(z)\).
+
+On the set \(\{u_x=0\}\) we have \(u_{xy}=0\) almost everywhere.
+In fact, on each vertical line the function \(y\mapsto u_x(x,y)\)
+has derivative zero at every accumulation point of its zeros that is
+itself a zero.  The remaining zeros are isolated and form a countable
+set.  Fubini's theorem gives the assertion, and interchanging the
+coordinates gives it on \(\{u_y=0\}\) as well.  At such a point with
+\(u_{xy}=0\), the last bound in \eqref{grid:local} and continuity show
+that \(D_hu(z)/h^2\to0\).
+
+We have \(D_hu/h^2\to\operatorname{sgn}(u_xu_y)u_{xy}\) almost
+everywhere.  The bound \(9\sup_{Q_{R+1}}|u_{xy}|\) is uniform.
+Dominated convergence in \eqref{grid:tiles} now gives
+\eqref{grid:mixed-bound}.
+\end{proof}
+
+The integral in \eqref{grid:tiles} has the same limit along all positive
+mesh sizes tending to zero.  In particular, it is bounded above by
+\(C_RM=(80R+1)M\) for all sufficiently small \(h>0\).
+
+\subsection{The divergence identity}
+
+\begin{proof}[Proof of Theorem~\ref{grid:entropy}]
+Fix \(0<\varepsilon\le1\).  For real \(p,q\) put
+\[
+ P=\sqrt{p^2+\varepsilon^2},\qquad Q=\sqrt{q^2+\varepsilon^2},\qquad
+ T=\sqrt{p^2+q^2+\varepsilon^2}.
+\]
+Consider the smooth vector field
+\[
+ A_\varepsilon(p,q)=
+ \bigl(p\log T+Q\arctan(p/Q),\
+       q\log T+P\arctan(q/P)\bigr).
+\]
+For its first component differentiation gives
+\begin{align*}
+ \partial_p A_{\varepsilon,1}
+    &= \log T+\frac{p^2}{T^2}+\frac{Q^2}{T^2}=1+\log T,\\
+ \partial_q A_{\varepsilon,1}
+    &= \frac{pq}{T^2}+\frac{q}{Q}\arctan(p/Q)-\frac{pq}{T^2}
+     =\frac{q}{Q}\arctan(p/Q).
+\end{align*}
+The second component has the symmetric formulas.  Define
+\[
+ L_\varepsilon(p,q)=\log T,\qquad
+ b_\varepsilon(p,q)=\frac{q}{Q}\arctan(p/Q)+\frac{p}{P}\arctan(q/P).
+\]
+By the chain rule and equality of the mixed partials,
+\begin{equation}\label{grid:divergence}
+ \operatorname{div}\bigl[A_\varepsilon(\nabla u)\bigr]
+ =\bigl(1+L_\varepsilon(\nabla u)\bigr)\Delta u
+  + b_\varepsilon(\nabla u)u_{xy}.
+\end{equation}
+
+We have \(|b_\varepsilon|\le\pi\).  For \(pq\ne0\) its pointwise limit is
+\[
+ \arctan(p/q)+\arctan(q/p)=\frac{\pi}{2}\operatorname{sgn}(pq),
+\]
+where \(\arctan\) takes values in \((-\pi/2,\pi/2)\).
+If \(pq=0\) both summands of \(b_\varepsilon\) vanish for every
+\(\varepsilon>0\).  Since \(u_{xy}\) is bounded on the square,
+dominated convergence and Lemma~\ref{grid:mixed} show that for
+all sufficiently small \(\varepsilon>0\),
+\begin{equation}\label{grid:remainder}
+ \int_{Q_R} b_\varepsilon(\nabla u)u_{xy}\,dA
+ \ \le\ \frac{\pi}{2}C_R M+1 .
+\end{equation}
+The size of the allowed \(\varepsilon\) here may depend on \(u\).
+
+For \(|p|,|q|\le M\) each component of \(A_\varepsilon\) has absolute
+value at most \(G_M\).  Indeed, \(P,Q\le M+1\) and
+\[
+ |p\log T|\le T|\log T|\le\max(1,T^2)\le B_M .
+\]
+The middle bound uses \(\log T\le T\) for \(T\ge1\) and
+\(\log(1/T)\le1/T\) for \(T\le1\).
+
+If the two components of a \(C^1\) vector field on \(Q_R\) are bounded
+in absolute value by \(K\), the absolute value of its integrated divergence
+is at most \(8RK\).  For each horizontal line the integral of the first
+partial of the first component is a difference of endpoint values, of
+absolute value at most \(2K\).  Integrating over a vertical interval of
+length \(2R\) gives \(4RK\), and the other component gives the same
+bound.  Applying this to \(A_\varepsilon(\nabla u)\) and to \(\nabla u\)
+gives
+\[
+ \left|\int_{Q_R}\operatorname{div}
+       \bigl[A_\varepsilon(\nabla u)\bigr]\,dA\right|\le 8RG_M,
+ \qquad
+ 0\le\int_{Q_R}\Delta u\,dA\le8RM.
+\]
+Substituting these inequalities and \eqref{grid:remainder} into the
+integral of \eqref{grid:divergence} gives
+\[
+ \int_{Q_R}L_\varepsilon(\nabla u)\Delta u\,dA
+ \ge -8RG_M-8RM-\frac{\pi}{2}C_RM-1=-H_{R,M}.
+\]
+This holds for every sufficiently small positive \(\varepsilon\) for
+each fixed \(u\).  The left side is nondecreasing in \(\varepsilon\)
+because \(\Delta u\ge0\).  Hence the same lower bound holds for every
+\(\varepsilon>0\).
+\end{proof}
+
+\begin{remark}
+With the convention \(\log 0=-\infty\), the same lower bound holds with
+\(\log|\nabla u|\) in place of the regularized logarithm.  Indeed, apply
+monotone convergence to
+\(L_1(\nabla u)-L_\varepsilon(\nabla u)\) with respect to
+\(\Delta u\,dA\) as \(\varepsilon\downarrow0\).
+Its integral stays bounded by \eqref{grid:entropy-bound}, so the set
+\(\{\nabla u=0\}\) has zero \(\Delta u\,dA\)-mass in \(Q_R\).
+\end{remark}
+
+\subsection{Laplacian mass where the gradient is small}
+
+\begin{corollary}\label{grid:mass}
+For every \(R>0\), \(M\ge0\) and \(\delta>0\), there is a \(t>0\)
+such that every real-valued function \(u\) of class \(C^2\) on a
+neighbourhood of \(Q_{R+2}\) satisfying
+\[
+ \Delta u\ge0,\qquad |u_x|\le M,\qquad |u_y|\le M
+ \quad\text{on }Q_{R+2}
+\]
+obeys
+\begin{equation}\label{grid:small-mass}
+  \int_{Q_R\cap\{|u_x|<t,\ |u_y|<t\}}\Delta u\,dA<\delta .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+First suppose the assumptions of Theorem~\ref{grid:entropy} hold.
+For \(0<s<1\) let \(S\subseteq Q_R\) be measurable with
+\(|u_x|,|u_y|\le s\) on \(S\).  Then
+\(L_s(\nabla u)\le\log s+\tfrac12\log 3\le\log s+2\) on \(S\),
+and \(L_s(\nabla u)\le B_M\) on \(Q_R\).  Consequently
+\[
+ L_s(\nabla u)\Delta u
+ \le (B_M+2)\Delta u+(\log s)\mathbf{1}_S\Delta u
+ \quad\text{on }Q_R .
+\]
+Integrating, using \eqref{grid:entropy-bound} with \(\varepsilon=s\)
+and the upper bound on the total Laplacian, gives
+\begin{equation}\label{grid:quantitative}
+ (-\log s)\int_S\Delta u\,dA\le H_{R,M}+(B_M+2)\,8RM.
+\end{equation}
+
+Now let \(u\) satisfy the hypotheses of the corollary.  Choose \(0<s<1\)
+so small that the right side of \eqref{grid:quantitative}, with \(M+1\)
+in place of \(M\), is less than \((-\log s)\delta\).  Set \(t=s/2\)
+and take \(\eta>0\) with \(2\eta(R+2)<t\).  The function
+\[
+ v(z)=u(z)+\eta|z|^2
+\]
+has \(\Delta v=\Delta u+4\eta>0\) on \(Q_{R+2}\).  Its two partials
+differ from those of \(u\) by less than \(t\) there, so they are bounded
+in absolute value by \(M+1\).  On the set
+\(S=Q_R\cap\{|u_x|<t,\ |u_y|<t\}\) both have absolute value less than
+\(s\).  Thus \eqref{grid:quantitative} applied to \(v\) yields
+\[
+ \int_S\Delta u\,dA\le \int_S\Delta v\,dA<\delta .
+\]
+All choices depend only on \(R,M,\delta\).
+\end{proof}

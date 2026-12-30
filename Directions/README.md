@@ -1,6 +1,8 @@
-# A guide to the Lean proof
+# Guide to the proofs of Papers I and II
 
 [Paper I](../paper/README.md) · [Paper II](../paper/field-degree/README.md) · [Alphabetical index](../MODULES.md) · [Verification](../VERIFICATION.md) · [Project overview](../README.md)
+
+This guide follows the original `Directions` library. Continue to [Paper III](../Lift30/README.md) for the general-position staircase, the principal conic and simultaneous deletion.
 
 ## Where to start
 

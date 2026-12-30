@@ -1,0 +1,19 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.hash
+*.ir
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+
+# Keep the verification records for this release.
+!/verification/arithmetic.log
+!/verification/panels.log
+!/verification/replay.log

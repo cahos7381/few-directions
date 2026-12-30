@@ -1,0 +1,63 @@
+\fresh
+\section{One to four deletions}\label{sec:del}
+\begin{corollary}\label{cor:13}
+There are exactly twenty projective and seven semilinear classes
+of thirteen-element sets of roots of unity admitting a nonmonomial
+projectivity into $\muall$.
+\end{corollary}
+\begin{proof}
+These sets are precisely the one-point deletions from extremal sets
+by Theorem~\ref{th:complete}. By Theorem~\ref{th:ten} every
+projectivity between two deletions extends to their completions and
+carries the two missing points to each other. Each of the five models
+has four orbits of possible omissions, represented by $0$ and the
+three labels in $P_i$. This gives twenty classes.
+
+For $M_0$, multiply labels by a unit $k$ modulo $60$ and translate
+by $30$ if $k\equiv\pm2\bmod5$. This preserves the four orbits
+individually when $k\equiv\pm1\bmod5$ and interchanges just the
+orbits of $2$ and $4$ otherwise. This leaves three classes.
+For the shifted models we can transport each deletion to $M_1$.
+The units preserving its class are $1,-1,31,-31$. After the
+necessary translation by $30$ in the last two cases, all preserve
+each of the four orbits. Thus there are four more classes.
+\end{proof}
+By Theorem~\ref{th:eleven}, the first four columns below count all
+admissible inputs up to the two equivalences. The last column
+counts only ten-element subsets of extremal sets. All five columns
+use Theorem~\ref{th:ten} to identify equivalences with the action on
+the omitted points.
+\[
+\begin{array}{lrrrrr}
+\toprule
+\text{Points retained}&14&13&12&11&10\\
+\midrule
+\text{Projective classes}&5&20&140&470&1330\\
+\text{Semilinear classes}&2&7&37&111&292\\
+\bottomrule
+\end{array}
+\]
+Here are details of the count. Use cycle notation $1^a2^b4^c$ for
+$a$ fixed points, $b$ transpositions and $c$ cycles of length four.
+For $d$ omissions a permutation of this type fixes
+$[t^d](1+t)^a(1+t^2)^b(1+t^4)^c$ subsets. Average over the group.
+On each model the four projective symmetries have types
+$1^{14},1^2 2^6,2^7,2^7$.
+
+For semilinear equivalence one takes the ordinary and shifted models
+separately. Compose the label maps stabilizing each model with
+its four projective symmetries and retain distinct permutations.
+The table lists the frequencies used in these two averages.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{lrrrrrrrr}
+\toprule
+ &1^{14}&1^{12}2&1^6 2^4&1^4 2^5&1^2 2^6&2^7&2\,4^3&1^4 2\,4^2\\
+\midrule
+ M_0&1&0&1&2&2&2&4&4\\
+ M_1&1&1&0&0&3&3&0&0\\
+\bottomrule
+\end{array}
+\]
+The averages give $(1,3,12,32,81)$ and $(1,4,25,79,211)$.
+Their sum is the semilinear row.

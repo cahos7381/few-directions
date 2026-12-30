@@ -1,0 +1,96 @@
+\section{First-order contact and arbitrary level sets}\label{levels:section}
+
+The minimum principle used in Section~\ref{minima:section} also works
+with a variable lower support. We first give a pointwise statement.
+Throughout this section the Riesz measure of a subharmonic function
+\(u\) is normalized as \((2\pi)^{-1}\Delta u\).
+
+\begin{lemma}\label{levels:slope}
+Let \(\mu\) be a compactly supported finite positive measure. Suppose its
+potential is finite near \(p\), \(D^*\mu(p)=0\), and \(a\in\mathbb C\)
+satisfies
+\begin{equation}\label{levels:support}
+ \liminf_{h\to0,\,h\ne0}
+ \frac{U_\mu(p+h)-U_\mu(p)-\Re(ha)}{|h|}\ge0 .
+\end{equation}
+Then \(F(p)\) exists and equals \(a\). In particular, such a lower
+support has a unique first-order term.
+\end{lemma}
+
+\begin{proof}
+Fix \(\delta>0\). For sufficiently small \(r>0\) and \(|h|\le r\),
+the left increment in \eqref{levels:support} before division is at
+least \(-\delta r\). By the estimate in the proof of
+Lemma~\ref{minima:cauchy}, under \eqref{minima:linear} and for
+\(2r\le\rho\) it is bounded above by
+\[
+       \Re\big(h(T_r(p)-a)\big)+6Ar+4m_0 r^2/\rho^2.
+\]
+Choose \(h\) of modulus \(r\) to minimize the real part. We get
+\[
+       |T_r(p)-a|\le \delta+6A+4m_0 r/\rho^2.
+\]
+The density hypothesis lets us choose \(\rho>0\) for any \(A>0\).
+First take the upper limit in \(r\), then let \(A,\delta\downarrow0\).
+\end{proof}
+
+For example, fix a nonconstant entire function \(A\) on
+\(\mathbb C^2\) and a Borel polar set \(T\). Up to a null set, the
+points of finite local potential admitting a lower support \(a\) with
+\(A(p,a)\in T\) lie in a countable union of Borel sets of finite length.
+This follows immediately by applying Theorem~\ref{traces:polar-graph}
+and Lemma~\ref{minima:cover}. There is no assumption that the support
+\(a\) has been selected measurably.
+
+\begin{theorem}\label{levels:riesz}
+Let \(u\) be subharmonic on a planar domain, not identically
+\(-\infty\), and let \(\mu\) be its Riesz measure. For each fixed
+\(c\in[-\infty,\infty)\) one has \(D^*\mu>0\) at \(\mu\)-almost every
+point of \(\{u=c\}\). In particular, the restriction to this level is
+carried by countably many Borel sets of finite length.
+\end{theorem}
+
+\begin{proof}
+The proof uses the classical local Riesz decomposition
+\cite[Theorem~1.9]{levenberg}. On a relatively compact disk \(B\)
+we can write \(u=U_{\mu|_B}-\Re P\) with \(P\) holomorphic in \(B\).
+Local results on such disks suffice by a countable cover. At a point
+of zero upper density, \eqref{minima:near} ensures the logarithmic
+potential is finite. This takes care of the level \(-\infty\).
+
+For a finite \(c\), put \(v=\max(u-c,0)\) and let \(\nu\) be its
+Riesz measure. On the same disk write
+\(v=U_{\nu|_B}-\Re G\) with \(G\) holomorphic there. The new potential
+is finite throughout \(B\). On \(S=B\cap\{u=c\}\) we have \(v=0\),
+so \(U_{\nu|_B}\) has the lower support \(G'(p)\) at each \(p\in S\).
+By Lemma~\ref{levels:slope} and Theorem~\ref{traces:local} with
+target \(\{0\}\), we have \(D^*\nu>0\) at \(\nu\)-almost every point of
+\(S\). Hence \(\nu|_S\) is carried by countably many finite-length sets.
+
+We claim \(\mu|_S\ll\nu|_S\). At \(p\in S\) the inequality
+\(u-c\le v\) is an equality. Taking circle means about \(p\) and
+subtracting the value at the centre gives, for all sufficiently small
+\(r>0\),
+\begin{equation}\label{levels:contact}
+ \int_0^r\mu(B(p,t))\,\frac{dt}{t}
+ \le \int_0^r\nu(B(p,t))\,\frac{dt}{t}.
+\end{equation}
+Indeed the mean of \(\log|z-w|\) on \(|z-p|=r\) is
+\(\log\max(r,|p-w|)\), and the harmonic terms cancel.
+If a Borel subset \(A\subseteq S\) had \(\nu(A)=0\) and \(\mu(A)>0\),
+differentiation of measures would give
+\(\nu(B(p,t))/\mu(B(p,t))\to0\) at \(\mu\)-almost every point of
+\(A\). At such a support point the integral on the left of
+\eqref{levels:contact} is finite and strictly positive, a contradiction.
+This proves the claim and transfers the countable cover to \(\mu|_S\).
+The zero-density part of any locally finite measure vanishes on
+every set of finite length, by the covering argument in
+Section~\ref{rect:section}. This proves the density assertion.
+\end{proof}
+
+In particular, if \(\mu\) gives zero mass to sets of finite length,
+then \(u_*\mu\) has no atoms. The same conclusion holds for \(u\)
+minus any harmonic function, which has the same Riesz measure.
+The exceptional null set in Theorem~\ref{levels:riesz} can depend on
+the level. Taking an uncountable union would give an invalid
+strengthening.

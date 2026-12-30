@@ -1,0 +1,8 @@
+2503 Lean files, source and lockfile SHA-256 de23a5f0034d13d06d03e5c3ab81be028ec1a8dbeac43153d9fe1eef0b6fc6ae
++ lake env lean --version
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lake build Directions
+Build completed successfully (12729 jobs).
++ lake env lean Check.lean
+7811 dependency checks passed. Allowed axioms: ['Classical.choice', 'Quot.sound', 'propext']
+All requested checks passed.

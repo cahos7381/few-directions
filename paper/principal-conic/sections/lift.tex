@@ -1,0 +1,194 @@
+\section{A stationary third coordinate}\label{sec:lift}
+The next assertion is the key extra rigidity in the proof. It uses
+actual finite drawings with a line bound. The order of the steps is
+important, since bounded collinearity has not yet been transferred
+to the limiting points.
+
+\begin{proposition}[Affine third coordinate]\label{prop:affine}
+In a jointly stationary extension of the row, let $z_i$ be bounded
+real marks that travel with the particles. Suppose each active label
+has a number $c_j$ unchanged by spatial translation and shifted with
+time, with
+\[
+                   z_i-z_l=c_j(v_i-v_l)
+                       \qquad(h_{il}=j).
+\]
+Then almost surely $z_i=\alpha v_i+\beta$ for every particle,
+where the two constants may depend on the sample.
+\end{proposition}
+
+Allowing inactive labels with $c_j=0$ is harmless. A triangle of
+particles gives three differences in $\R^3$ of the form
+\[
+         (v_i-v_l,u_i-u_l,z_i-z_l)
+                   =(v_i-v_l)(1,\tau_j,c_j).
+\]
+Their oriented sum vanishes. Thus the corresponding labels
+$(\tau_j,c_j)$ are collinear in a second plane. We count the
+resulting six labels on a quadruple. The relationship between
+directions in a spatial lift and lines in a direction plane is
+also useful in the problem of directions in three dimensions
+\cite{PPS}. We need a version allowing many labels at the
+same horizontal coordinate.
+
+\subsection*{A finite count with lists of original directions}
+Take $N$ actual plane points with line bound $B$. Let $\Lambda$
+be a set of $O(N)$ labels in a real plane. Give each label
+$p$ a list $G(p)$ of at most $B$ actual directions, increasing
+$B$ by a fixed factor if necessary. Consider ordered quadruples
+$(x,u,y,z)$ of distinct points admitting the following assignments.
+Edge labels $p,q,r$ on $xu,xz,xy$ have distinct first coordinates.
+The labels on $uz,zy,uy$ lie on $pq,qr,pr$ respectively. Each
+of those three lines contains at most $H$ labels, and the
+direction of each of the six actual edges belongs to the list
+of its assigned label.
+
+\begin{lemma}\label{lem:lists}
+For fixed $B$ and $|\Lambda|=O(N)$, if $H=o(N)$ the number
+of such quadruples is $o(N^4)$. Count a quadruple once even if
+several assignments are possible.
+\end{lemma}
+\fresh
+
+\begin{proof}
+There are at most $2BN^3$ quadruples with $z$ on $xy$ or on
+$uy$. Discard these to ensure that the five-side estimate of
+Section~\ref{sec:window} applies.
+
+Fix a large integer $k$. Put $L=|\Lambda|$. Among ordered pairs
+of labels with distinct first coordinates, at most
+\[
+                            8HL+1152 L^2/k
+\]
+span lines containing between $k$ and $H$ labels. This follows
+by summing the Szemer\'edi--Trotter rich-line bound
+\cite{ST} over doubling intervals of richness. A line with $s$
+labels contributes at most $s^2$, so the terms on a dyadic level
+of size $j$ are $O(jL+L^2/j)$. Only the absolute constants
+are specific to the formal count.
+
+If $p,q$ form such a pair, specify $x,y$, the two directions in
+their lists and one index per direction choosing the endpoint
+on that line through $x$. This determines $u,z$. There are at
+most $B^4 N^2$ choices. The same estimate applies to the other
+two pairs of central labels. These cases cost $O_B(N^4/k)+o(N^4)$.
+
+In the remaining case fix both $p,q$, their listed directions
+and the two endpoint indices. This specifies $u=u(x)$ and
+$z=z(x)$. For each $r$ there are at most $B^2(kB)^3$ possible
+five-direction records on $xz,xy,zy,uz,uy$. The first two
+come from $G(q),G(r)$, and the other three from the unions of
+lists on the three short lines. With $k$ fixed this gives
+$O_{B,k}(N)$ records. The five-side estimate bounds the
+number of pairs $(x,y)$ by $o(N^2)$ uniformly in the fixed
+choices. Since $z$ is specified too, the same bound holds for
+the corresponding quadruples. The number of fixed choices is
+at most $(LB^2)^2$. Now let $N$ grow and then let $k$ grow.
+\end{proof}
+
+Other lines of the label plane may contain linearly many labels.
+In particular the lemma puts no restriction on horizontal lines,
+as long as the three lines actually used are short. The indexing
+of the endpoints is also important. A direction alone does not
+specify a unique neighbour if collinear triples are allowed.
+
+\lean{\code{LiftRich}, \code{LiftDictionary}, \code{LiftCount},
+\code{LiftGeometry} and \code{LiftSparse} prove the estimate.
+The assignment of a label to a finite direction need not be
+one-to-one.}
+\fresh
+
+\subsection*{A uniform estimate on moving lines}
+We show that in $|j|\le CT$ and $|c_j|\le C$ every nonhorizontal,
+nonvertical line contains $o(T)$ distinct labels, uniformly in
+the line. Fix an integer $r\ge C$. At each index $i$ consider
+the lines joining its label to labels at distance at most $r$
+in index, with different heights and different first coordinates.
+For each such line record the largest distance from $i$ to an
+index on this line with height at most $r$ in absolute value.
+Include also all indices at the same real time as $i$.
+The resulting maximum is finite, since the horizontal range
+of each of these lines at bounded height is bounded and
+$|\tau_j|\to\infty$.
+
+This radius is stationary in $i$. For a prescribed small
+exceptional fraction choose a bound $D_1$ on the radius outside
+that fraction of $[-CT,CT]$, for all large $T$. This uses
+conditional monotone convergence and the temporal ergodic theorem.
+Choose one representative index per distinct label, omitting bad
+indices first. On any line in question two representatives
+within index distance $r$ confine all its representatives to
+an interval of length $2D_1$. Otherwise they are spaced by
+more than $r$. This gives the claimed estimate by taking $r$
+arbitrarily large and the exceptional fraction arbitrarily small.
+
+Likewise, the multiplicity of $\tau_j$ is finite at every index
+and stationary as a function of $j$. For every prescribed
+$\eps>0$, a fixed $B_1$ suffices to discard at most $\eps T$
+indices of multiplicity greater than $B_1$ in this window for
+large $T$. The constants may depend on the sample.
+
+\subsection*{Producing a positive fraction of quadruples}
+Let $\rho$ be the spatial empirical probability of $(v_i,z_i)$.
+Its first marginal is diffuse, and every actual mark belongs to
+its support by the countable neighbourhood argument. Unless the
+conclusion of Proposition~\ref{prop:affine} holds, we can find
+four support points of distinct first coordinates, with one
+seeing the other three at three different finite slopes. Start
+with a noncollinear triangle, perturbing in the support to
+separate first coordinates. Choose a fourth point with another
+first coordinate. If it is on a side line, take the opposite
+vertex as the observer. Otherwise any original vertex works.
+Take small disjoint bounded neighbourhoods of the four points
+keeping these strict separations.
+\fresh
+
+For $|i|\le T$ one has
+\[
+ \frac1T\sum_{|i|\le T}\delta_{(u_i/T,v_i,z_i)}
+       \ \Longrightarrow\
+       {\mathcal L}^1\!\restriction_{[-1,1]}\otimes\rho .
+\]
+Indeed this follows for rectangular tests by spatial averaging
+and $u_i/i\to1$, then by approximation. Choose four small
+position intervals in $(-1,1)$ for the four neighbourhoods.
+At their centres we may avoid equality of any two of the
+three numbers
+\[
+                      \frac{u_i/T-u_l/T}{v_i-v_l}
+\]
+from the observer, since each equality excludes a proper
+hyperplane in the four position variables. Shrink the intervals
+and neighbourhoods to preserve the separations.
+
+There are now $\gg T^4$ quadruples. All six velocity differences
+stay away from zero. Thus the six labels have $|\tau_j|\le CT$,
+$|c_j|\le C$, and hence $|j|\le C'T$ after increasing the
+constant. The three central labels have distinct heights and
+distinct first coordinates. Each of the three lines they span
+is short by the preceding argument.
+
+Discard labels of excessive time multiplicity. One column is a
+matching, so the total cost of the discarded columns in
+quadruples is $O(\eps T^4)$. Choose $\eps$ small enough to
+retain a positive fraction. For this $T$, read the finite list
+of points and meetings in one actual drawing. For each remaining
+label keep the directions of all the columns giving that label.
+There are at most $B_1$ directions per label. The number of
+labels is $O(T)$ and the line bound in the drawing is fixed.
+By the triangle identity every retained quadruple has the
+assignments in Lemma~\ref{lem:lists}. That lemma gives $o(T^4)$
+quadruples, a contradiction.
+
+This proves Proposition~\ref{prop:affine}. The argument uses
+stationarity in time for the short-line estimate and in space for
+the four neighbourhoods. It never identifies a limiting label
+with a finite direction. This distinction allows its use before
+the removal of accidental coincidences.
+
+\lean{The local radius argument is in \code{LiftRadius},
+\code{LiftRoutine}, \code{LiftNearby} and \code{LiftShort}.
+For the lower count and the transfer to finite drawings see
+\code{LiftFan}, \code{LiftPassage}, \code{LiftProhibition},
+\code{LiftTransfer} and \code{LiftAffine}.}
+\fresh

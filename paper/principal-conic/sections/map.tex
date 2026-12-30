@@ -1,0 +1,124 @@
+\begingroup
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0pt}{2.25em}{\bfseries#1}{\bfseries#2}}
+\makeatother
+\setlength{\parskip}{2pt}
+\tableofcontents
+\endgroup
+
+\subsection*{Reading the proof}
+The proof of the main theorem has a finite part and a compactness
+part. The finite part reduces it to Proposition~\ref{prop:concentration}
+and gives the matching examples. The compactness part starts in
+Section~\ref{sec:window}. The arithmetic applications can be read
+directly from Theorem~\ref{th:principal} and the earlier arithmetic
+work of the project.
+
+The sections give the main estimates and the reasons for the
+successive choices of coordinates. Some arguments, especially
+measure-theoretic extractions and uniform finite bounds, are
+compressed. The Lean files supply the full proofs. The \textsf{Lean} paragraphs use short file names.
+The file \code{Guide.md} links them to their locations under \code{Lift30}
+and \code{Directions}. Neither the
+correspondence of the exposition with the code nor a claim of
+historical priority can be certified by a kernel replay.
+\fresh
+
+\section{Background and the obstruction to concentration}\label{sec:overview}
+What can one recover from a set of directions? In general position
+the minimum for $n\ge3$ is $n$, and equality gives an affine image
+of a regular polygon \cite{Jamison}. Pilatte treated $n+1$
+directions and discussed a larger range in an addendum
+\cite{Pilatte}. A pair of concentric regular polygons can have
+only $3n/2$ directions while escaping the predicted affine
+regularity \cite{MP}. Our earlier draft \cite{FDI} obtained
+affine regularity for all sufficiently large sets under the strict
+bound $m<3(n-1)/2$. The centre example on page~\pageref{sec:two}
+explains its endpoint.
+
+The conic question separates this polygon problem from the
+geometry of a general linear direction budget. It is formulated
+in \cite[Conjecture~3.31]{Elekes} and
+\cite[Conjecture~14]{Solymosi}. Solymosi gives a density theorem
+in convex position, allowing a dense collection of pairs. Here
+every pair is used, and no assumption on the convex hull is
+needed. These differences in the hypotheses matter. Two large
+subsets with few directions \emph{between} them need not
+satisfy the linear bound for all the directions within them.
+
+\begin{proposition}[Concentration]\label{prop:concentration}
+Fix $D,B\ge2$. For sufficiently large $n$, if
+$b(P)\le B$ and $m\le Dn$, there is a conic subset $X\subseteq P$
+in general position with $|X|\ge n/256$.
+\end{proposition}
+
+We explain why the failure of this weak-looking assertion would
+be very restrictive. Order the points by a moving real projection.
+Choose both a column of the sweep and a rank of the ordering
+uniformly. This gives a stationary law in a limit of counterexamples.
+We use the language of particles and their speeds, familiar from
+local limits of random sorting networks \cite{ADHV,DV}.
+Our finite arrangements are deterministic. A single column can
+reverse several intervals, and the spacing of consecutive columns
+in the physical projection parameter can vary by any factor.
+
+The first aim is to see at least three speeds together. If they
+are missing, many point pairs admit long ordered lists of neighbours.
+Repeated triples of sightlines to these neighbours force a conic
+already in the finite arrangement. A different count with five
+directions then rules out two particles of the same speed on the
+part of the process we retain.
+\fresh
+
+\subsection*{Why an infinite arrangement leads to arithmetic}
+The limiting process still remembers ratios of actual projection
+gaps. We recover points $(v_i,u_i)$, indexed by the initial rank
+$i\in\Z$, and times $\tau_j$ indexed by columns $j\in\Z$.
+After a choice of units, $v_i$ is bounded and $u_i\sim i$.
+Every pair meets once. A meeting at $j$ means
+\begin{equation}\label{eq:row}
+                  u_i-u_k=\tau_j(v_i-v_k).
+\end{equation}
+At first a short list of these equations can have collapsed in
+the limit. We need exact realization on finite lists.
+
+\term{A finite source of coordinates.}
+Intersections of lines through six auxiliary particles
+recover distant, frequently used times from nearer ones. This
+recursion gives finite generation of the direction field and
+controls the growth of first-order motions.
+
+\term{Rigidity.}
+There are two steps. A stationary third coordinate satisfying
+the same direction equations must be affine in $v$. The proof
+counts finite configurations after projecting from three dimensions.
+We then apply this fact to rescaled first-order motions. The
+motion of time is a single quadratic polynomial in time. Thus
+direction cross-ratios are killed by every derivation. They
+generate a number field $K$. The same first-order rigidity
+isolates normalized finite data, which permits exact recovery.
+
+\term{Other places of $K$.}
+In a suitable frame the points have coordinates in $K$.
+At a second real or complex embedding, or a finite place, an
+unbounded scale of the point cloud would produce a limiting image
+of \eqref{eq:row}. Its possible shapes are severely restricted
+by stationarity and by the fact that $v$ has a diffuse law.
+The only surviving archimedean image would fix all cross-ratios.
+A separate argument controls the union of the denominator events
+for all sufficiently large primes.
+
+\term{The contradiction.}
+Take a long interval of $T$ particles. A positive fraction have
+bounded denominators and bounded other conjugates. Norms of
+algebraic integers separate their distinct differences by a fixed
+distance. The differences live in a strip of length $O(T)$ and
+bounded width, so there are only $O(T)$ of them. The finite
+incidence estimate in the proof rules this out. All stages use
+typical samples for the indicated invariant measures. There is
+no ergodicity assumption.
+
+\lean{\code{DrawingAll} assembles the implication from coordinate
+recovery to concentration. \code{RecoverMarks} supplies that
+recovery. The contradiction is assembled in \code{BelowTwo}.}
+\fresh

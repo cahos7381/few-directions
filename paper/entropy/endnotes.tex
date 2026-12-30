@@ -1,0 +1,111 @@
+\section{Guide to the formal statements}\label{formal:guide}
+
+Lean treats the complex plane as a real normed space.
+The table lists file stems. The accompanying \texttt{README.md} links to
+the declarations in \texttt{Directions} and \texttt{Addenda}.
+Sections~\ref{grid:section} and~\ref{minima:section} also appear as
+Appendices~A and~B of Paper~I. For the geometric application start with
+\texttt{jamison\_length\_at\_equilibrium} in \texttt{JamisonSharpRigidity}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\hline
+Result & Lean file stem\\
+\hline
+Grid integral and entropy & \texttt{JamisonGridIntegral}, \texttt{JamisonEntropy}\\
+Small-gradient mass & \texttt{JamisonWeakGradient}\\
+Truncated negative logarithm & \texttt{JamisonNegativeGradient}\\
+Length at equilibrium & \texttt{JamisonSharpRigidity}\\
+Arbitrary minima & \texttt{JamisonBandGapMinima}\\
+Approximation and log energy & \texttt{JamisonBandGapTrace}, \texttt{JamisonBandGapTraceLog}\\
+Finite positive measures & \texttt{JamisonBandGapTraceFree}\\
+Perturbations & \texttt{JamisonBandGapTraceField}\\
+Local analytic fields & \texttt{JamisonBandGapTraceLocal}\\
+Analytic and algebraic relations & \texttt{JamisonBandGapTraceCurve}\\
+Polar targets on graphs & \texttt{JamisonBandGapTracePolar}\\
+Lower supports and comparison & \texttt{JamisonTraceContact}\\
+\hline
+\end{tabular}
+\end{center}
+
+In the formalization, capacity zero is expressed directly by the
+energy criterion on every compact subset. The negative logarithmic
+kernel takes the extended value \(+\infty\) at zero. Discrete sampled
+radii occur in auxiliary definitions, with a separate equivalence
+theorem for the full limit on the zero-density set. The
+formalization of the grid estimate uses globally defined smooth
+test functions and bounds on specified squares. A function smooth
+only near the closed square may be extended after multiplication by
+a cutoff equal to one on a neighbourhood of that square.
+
+Corollary~\ref{rect:cor} is a written application of Tolsa's decomposition.
+The formal results on polar targets and analytic equations are
+independent of this input.
+
+In Section~\ref{levels:section} the formal results include the
+slope lemma and a transfer theorem given suitable representations by
+ordinary logarithmic potentials and analytic fields. For general
+subharmonic functions the proof of Theorem~\ref{levels:riesz} here
+also uses the classical local Riesz decomposition and a circle-mean
+argument allowing the value \(-\infty\) off the chosen finite level.
+These last steps are given on paper.
+
+\clearpage
+\section*{Contributions and reuse}
+\href{https://github.com/cahos7381}{\texttt{@cahos7381}} initiated
+and directed the \href{https://github.com/cahos7381/few-directions}{Few Directions Project}
+and requested Lean verification. OpenAI Codex developed the arguments,
+wrote the Lean proofs and prepared this manuscript and its figures.
+This companion to \emph{The Sharp Rigidity Theorem for Planar Point
+Sets with Few Directions} is a research draft. Independent review is
+welcome.
+
+Please cite the Few Directions Project, the title and the date of
+the draft. The text and figures are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Credit the project and indicate changes. The Lean and Python sources
+are available under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ctv}
+J.~Cuf\'i, X.~Tolsa and J.~Verdera,
+\href{https://arxiv.org/abs/1809.08026}{About the Jones--Wolff theorem
+on the Hausdorff dimension of harmonic measure},
+arXiv:1809.08026.
+
+\bibitem{levenberg}
+N.~Levenberg,
+\href{https://www.math.stonybrook.edu/~ebedford/PapersForM543/LevenbergNotes.pdf\#page=12}{Weighted
+pluripotential theory}, lecture notes, Indiana University, 2017, Theorem~1.9, p.~12.
+
+\bibitem{mpv}
+M.~Melnikov, A.~Poltoratski and A.~Volberg,
+\href{https://arxiv.org/abs/0704.0621}{Uniqueness theorems for Cauchy
+integrals}, arXiv:0704.0621.
+
+\bibitem{tolsaicm}
+X.~Tolsa,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.2/ICM2006.2.ocr.pdf\#page=1527}{Analytic
+capacity, rectifiability, and the Cauchy integral},
+\emph{Proceedings of the International Congress of Mathematicians},
+Madrid, 2006, Vol.~II, Theorem~3.1, p.~1517.
+See also \href{https://doi.org/10.1007/s00039-007-0598-7}{Growth estimates
+for Cauchy integrals of measures and rectifiability},
+\emph{Geom. Funct. Anal.} \textbf{17} (2007), 605--643.
+
+\bibitem{tv}
+X.~Tolsa and J.~Verdera,
+\href{https://www.acadsci.fi/mathematica/Vol31/tolsa.pdf}{May the Cauchy
+transform of a non-trivial finite measure vanish on the support of the
+measure?} \emph{Ann. Acad. Sci. Fenn. Math.} \textbf{31} (2006), 479--494.
+
+\bibitem{wolff}
+T.~H.~Wolff,
+\href{https://doi.org/10.1007/BF02559503}{Plane harmonic measures live
+on sets of \(\sigma\)-finite length},
+\emph{Ark. Mat.} \textbf{31} (1993), 137--172.
+\end{thebibliography}

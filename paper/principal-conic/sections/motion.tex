@@ -1,0 +1,244 @@
+\section{First-order motions of the clock}\label{sec:motion}
+We now prove the rigidity assertion behind the field argument.
+It concerns all solutions of one set of linear equations on a
+typical infinite diagram. The exceptional null set is chosen
+\emph{before} any solution is selected.
+
+\begin{theorem}[Infinitesimal rigidity]\label{th:motion}
+Almost surely, every solution of \eqref{eq:tangent} has
+$d_j=Q(\tau_j)$ on the active labels for a single real polynomial
+$Q$ of degree at most two.
+\end{theorem}
+
+The three coefficients correspond to the infinitesimal action of
+a projectivity on the slope line. In the proof we keep one
+well-populated column where a normalized error is visible, and
+use all the others to identify a continuous function of scaled
+time. A spatial average in the frame of a moving projection
+is what makes the function continuous.
+
+\subsection*{A normalization independent of the observation window}
+If $d$ agrees with a quadratic on $W$, subtract it by
+Section~\ref{sec:anchors}. For any pair of target particles
+choose the large-scale centred frame of that section. With
+$H=0$ the two target motions vanish in a common normalization.
+Their actual meeting then has $d_j=0$. Thus it suffices to
+prove the theorem on $W$.
+
+Suppose this fails. For a positive integer $T$ put
+$W_T=\{j\in W:|\tau_j|\le T\}$. The heavy labels have positive
+time density once $k$ is sufficiently large. This follows from
+the ergodic theorem for the active labels, which form a nonempty
+stationary set, and $W_k\uparrow J$. In particular there are
+three distinct heavy times. Interpolation at three and failure
+at one further label give a finite obstruction for all large $T$.
+
+Choose three labels of $W_T$ whose times $a,b,c$ maximize
+$|(a-b)(b-c)(c-a)|$. Interpolate $d$ at these times by $Q_T$.
+Each Lagrange basis function has modulus at most $1$ on the
+times of $W_T$ by replacing the corresponding node. Hence, for
+every polynomial $Q$ of degree at most two,
+\[
+ 0<E_T:=\max_{j\in W_T}|d_j-Q_T(\tau_j)|
+             \le4\max_{j\in W_T}|d_j-Q(\tau_j)|.
+\]
+In what follows a quadratic may have degree less than two.
+\fresh
+
+Put $t_j=\tau_j/T$ and
+$c_j=(d_j-Q_T(\tau_j))/E_T$ on active labels. All these symbols
+now depend on $T$. We have
+\begin{equation}\label{eq:nofit}
+      |c_j|\le1\quad(j\in W_T),\qquad
+      \max_{j\in W_T}|c_j-Q(t_j)|\ge1/4
+\end{equation}
+for every quadratic $Q$. On $W_{C_0T}$, with $C_0=256/g$,
+we have $|c_j|\le L$ for a fixed $L$ by \eqref{eq:enlarge}.
+There is no corresponding pointwise bound on light labels.
+
+\subsection*{Choosing one witness before passing to a limit}
+In three index intervals of radii $\lfloor T/8\rfloor$ about
+$-\lfloor T/2\rfloor,0,\lfloor T/2\rfloor$, take the heavy
+labels. For all large $T$ each of the three sets has at least
+$\beta T$ elements, for some fixed $\beta>0$. All belong to
+$W_T$, and scaled times from distinct intervals differ by
+at least $\gamma=1/8$. Indeed $\tau_j-j=o(T)$ uniformly in
+$|j|\le T$.
+
+For each triple, one index per interval, interpolate $c$ in
+scaled time. Let $P_T$ be the average of these polynomials.
+The three basis polynomials have modulus at most $4/\gamma^2$
+on $[-1,1]$. For any quadratic $Q$ this gives
+\[
+ \sup_{|t|\le1}|P_T(t)-Q(t)|
+   \le\frac{12}{\gamma^2\beta T}
+          \sum_{j\in W_T}|c_j-Q(t_j)|.
+\]
+By \eqref{eq:nofit} select $j_T\in W_T$ with error at least
+$1/4$ for $P_T$. For this one label and \emph{every} quadratic $Q$,
+\begin{equation}\label{eq:witness}
+ \frac14\le |c_{j_T}-Q(t_{j_T})|
+          +\frac{12}{\gamma^2\beta T}
+                       \sum_{j\in W_T}|c_j-Q(t_j)|.
+\end{equation}
+The second term can be controlled by an average. The first
+will use a positive fraction of the particles meeting at the
+chosen label. This is the reason for the uniform heavy condition
+at every sufficiently large spatial radius.
+
+\lean{See \code{QuadraticFit}, \code{InterpolatedMean} and
+\code{OneWitness}. The order of the two quantifiers in
+\code{SingleWitness} permits $Q$ to be obtained only after
+taking a subsequence.}
+\fresh
+
+\subsection*{A single spatial normalization}
+Write $x_i=u_i/T$. Take the motion after subtraction and division
+by $E_T$, multiplying the first component by $T$. Denote the
+new marks by $a_i,b_i$. Thus
+\begin{equation}\label{eq:scaled}
+      b_i-b_l-t_j(a_i-a_l)=(v_i-v_l)c_j
+                   \quad (h_{il}=j).
+\end{equation}
+We can bound $a_i,b_i$ uniformly in $T$ for all $|x_i|\le13$
+in one common normalization.
+
+Indeed choose two reference particles $p,q$ from the first and
+last boxes at scale $T$ with $Z=0$. They have $|v_p-v_q|\ge g$
+and $|x_p|,|x_q|\le13$. For each $i$ in the desired range apply
+the estimate of Section~\ref{sec:anchors} to $p,q,i$ at scale
+$C_0 T$ with $Z=-hC_0 T$. All are targets, since $13/C_0\le g/16$.
+Their marks are bounded in some normalization, by the uniform
+bound $L$ on heavy labels in the larger interval. Return to
+scale $T$ and require
+\[
+                         a_p=a_q=b_p=0 .
+\]
+The coefficient of the common dilation used to do this is bounded
+because of the gap $g$. This last normalization is unique, so
+it works simultaneously for every $i$ in the range.
+
+Pass to a subsequence with
+\begin{equation}\label{eq:cloud}
+   \Pi_T=\frac1T\sum_{|i|\le12T}\delta_{(x_i,v_i,a_i,b_i)}
+           \ \Longrightarrow\ \Pi,\qquad
+   \Pi_{x,v}=\mathcal L^1\!\restriction_{[-12,12]}\otimes\nu .
+\end{equation}
+We used $x_i-i/T=o(1)$ uniformly on this interval.
+The marks are in a common compact set. Define
+$\chi(x)=\max(1-2|x|,0)$ and
+\[
+  M(t)=\int\chi(x-tv)v^2\,\dd\Pi,\qquad
+  H(t)=\int\chi(x-tv)v(b-ta)\,\dd\Pi .
+\]
+The corresponding functions $M_T,H_T$ converge uniformly on
+compact time intervals by uniform continuity. On $[-2,2]$,
+$M$ is bounded below by a positive constant, since the velocity
+law is diffuse. Define $F=H/M$ there and extend it continuously
+to the line. We prove that for every finite $L_1>0$,
+\begin{equation}\label{eq:smooth}
+ \frac1T\sum_{\substack{j\in J,\ |t_j|<3/2\\|c_j|\le L_1}}
+                          |c_j-F(t_j)|\longrightarrow0 .
+\end{equation}
+\fresh
+
+\subsection*{Sampling again at unit rank scale}
+Choose a uniform site $(j,l)$ with $|j|,|l|\le5T$, where $l$
+is the current spatial rank. The original unaugmented process
+has an empirical limit here for almost every initial sample.
+For a bounded continuous test use spatial averages first.
+The supremum of their absolute errors beyond length $N$
+is a bounded function decreasing almost surely to zero.
+Temporal averages of this function converge to its conditional
+mean. Let $N$ grow. This proves convergence of the square
+averages for a countable determining family in the compact
+encoding. The limiting law is stationary by the boundary estimate.
+Averaging the limiting laws over the initial sample restores
+the original law. Thus for almost every sample the limiting law
+has the original almost-sure properties used in
+Proposition~\ref{prop:affine}.
+
+We also use that the spatial mean velocity is zero. The spatial
+mean of the speed is unchanged by any fixed number of steps
+since only a bounded number of particles can cross a boundary.
+For every event invariant under both shifts, integrate the
+displacement of the particle at the origin in one step. Its
+integral is zero because the two ends of every swap cancel by
+spatial stationarity. Following the particle preserves the event
+and the law. Time averaging gives the same identity for its
+speed. Spatial averaging then gives zero for the spatial mean
+on every such event. The mean itself is invariant, proving
+the assertion.
+
+Let $i=i(j,l)$ be the current occupant and add the marks
+\[
+    z_{j,l}=b_i-t_j a_i,\qquad
+    (r_j,s_j)=
+       \begin{cases}
+         (1,c_j)/(1+|c_j|)&j\in J,\\
+         (0,0)&j\notin J.
+       \end{cases}
+\]
+Clip $z$ far outside the range in use. A fixed enlargement of
+the sampling square only sees particles of initial rank at most
+$10T+O(1)$ in modulus, and $|t_j|\le5+o(1)$ there. Thus a
+fixed clipping bound can be chosen so that the clipping is
+inactive on every fixed enlargement for large $T$.
+
+Pass to a further joint limit in the compact encoding. The
+extra marks may depend on the whole sample and on $T$. No
+ergodic theorem has been applied to these added marks. The
+boundary estimate still gives stationarity. Along the particle,
+the change of $z$ over any fixed number of columns tends uniformly
+to zero, because the change of scaled time does.
+\fresh
+
+\subsection*{A spatial average removes the intercept}
+In the new stationary extension, $z$ travels with particles.
+The column marks satisfy $r+|s|=\mathbf1_{\rm active}$.
+At every swap equation~\eqref{eq:scaled} gives in the limit
+\[
+                      r(z_i-z_l)=s(v_i-v_l).
+\]
+The original process includes the active flag. It agrees almost
+surely with existence of a swap somewhere in the column, by
+inheritance from the unaugmented law. As velocities are distinct,
+$r>0$ on active columns. Proposition~\ref{prop:affine} yields
+$z_i=\alpha v_i+\beta$ with $s/r=\alpha$ at each active column.
+
+Use the bounded continuous score
+\[
+       W_{j,l}=\frac{v_i(r_j z_{j,l}-s_j v_i)}
+                          {\max(r_j,1/(1+L_1))}.
+\]
+Its spatial average in the limit is zero. It vanishes at an
+inactive column, and at an active one it is a column constant
+times the velocity. In the finite sampling square, when
+$|c_j|\le L_1$ at an active column it is exactly
+$v_i(b_i-t_j a_i-c_jv_i)$. For $|t_j|<3/2$ we have
+\begin{equation}\label{eq:score}
+ T\big(H_T(t_j)-c_j M_T(t_j)\big)
+     =\sum_{|l|\le5T}\chi(x_i-t_jv_i) W_{j,l}.
+\end{equation}
+To check the endpoints, $|j|\le2T$ eventually, and nonzero
+weight implies $|x_i|<2$, so every contributing initial rank
+has modulus at most $(2+o(1))T$.
+
+The arguments of $\chi$ increase weakly with $l$ by the order
+of the moving levels. The weights have total variation at most
+two. Replacing $W_{j,l}$ in \eqref{eq:score} by its mean over
+$m$ successive spatial ranks costs at most $4m\sup|W|$ per
+column, by shifting the weights and accounting for both ends.
+Therefore the limsup of the left side of \eqref{eq:smooth}
+with summand $|H_T(t_j)-c_jM_T(t_j)|$ is bounded by
+\[
+        100\,\EE\left|m^{-1}\sum_{l=0}^{m-1}W_{0,l}\right|
+\]
+in the joint limiting law. Send $m$ to infinity. Dominated
+convergence and the zero spatial mean make this vanish. Uniform
+convergence of $H_T,M_T$ and the lower bound for $M$ give
+\eqref{eq:smooth}.
+
+\lean{See \code{ScoreMarks}, \code{ScoreExtension},
+\code{ScoreInherited}, \code{ScoreLocation} and \code{ScoreGrid}.}
+\fresh

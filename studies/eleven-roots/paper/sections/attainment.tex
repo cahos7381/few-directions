@@ -1,0 +1,110 @@
+\fresh
+\section{Realization and the five classes}\label{sec:models}
+Put $r_0=\omega^{12}-\omega^{18}$ and $r_1=\omega^{11}-\omega^{19}$.
+The following pairs of labels describe $J_{r_0}$ on $M_0$ and
+$J_{r_1}$ on $M_1$. The first column is the common diameter.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|ccccccc}
+ M_0 &(0,30)&(2,38)&(4,44)&(6,48)&(12,54)&(16,56)&(22,58)\\
+ M_1 &(0,30)&(59,21)&(1,39)&(3,49)&(5,53)&(7,55)&(11,57)
+\end{array}
+\]
+To check a pair $(a,b)$ in either row, substitute $x=\omega^a$,
+$y=\omega^b$ in \eqref{eq:real} and reduce by
+\[
+       \Phi_{60}(T)=T^{16}+T^{14}-T^{10}-T^8-T^6+T^2+1 .
+\]
+All fourteen remainders vanish. Both poles are real since
+$-\omega^{30-j}=\omega^{-j}$. Also
+$r_0^4-3r_0^2+1=0$ and $r_1^2=2-\omega^8-\omega^{-8}$.
+For $q=7,11,13$ multiply all labels in the second row by $q$ and
+replace $\omega$ by $\omega^q$ in the pole. This gives $M_2,M_3,M_4$
+and $r_2,r_3,r_4$, respectively.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:poles}]
+The absolute value of $r_0$ is $\varphi^{-1}$. The residues
+$\pm2q$ for $q=1,7,11,13$ exhaust the units modulo $15$, so the
+four shifted poles supply all the indicated squared chord lengths.
+None of these lengths is zero or one. Replacing $(x,y,r)$ by
+$(x,y^{-1},r^{-1})$ keeps the input set and realizes the reciprocal.
+Multiplying both coordinates by $u\in\mu_h$ rotates the pole by $u$.
+In both rows $h$ is even, so this includes sign changes. The first
+row uses only $\mu_{30}$ and the others use $\mu_{60}$. The upper
+bound in Proposition~\ref{pr:gap} proves equality in every case.
+\end{proof}
+
+\begin{proof}[Projective classes in Theorem~\ref{th:five}]
+The displayed pairs and the upper bound show that each $M_i$ is
+extremal. Conversely, choose a common order for all fourteen input
+and output pairs. The proof of Proposition~\ref{pr:gap} rotates the
+two coordinates separately to put the graph in real pole form.
+Theorem~\ref{th:poles} and its realizations then give a rotation of
+one of the five models. Indeed, for a fixed pole the fourteen inputs
+already exhibited exhaust its entire torsion domain.
+
+If a nonmonomial projectivity carries one model onto another, the
+same two rotations take the input and output sets to the same set,
+since $J_r$ is an involution. Thus the original sets differ by a
+rotation. This also holds for a monomial map, since each model is
+closed under inversion. The only antipodal pair in each model is
+$\{1,-1\}$. The rotation is therefore $1$ or $-1$. The five lists
+$L_i$ are distinct even modulo translation by $30$.
+\end{proof}
+
+\fresh
+\subsection{Symmetries and field automorphisms}
+\begin{proof}[Remaining assertions of Theorem~\ref{th:five}]
+Each $M_i$ has trivial rotation group. The pair $\{1,-1\}$
+leaves only the possibility of negation, and $L_i+30\ne L_i$.
+Write $\inv(x)=x^{-1}$ and $J=J_{r_i}$. Both are automorphisms of
+$M_i$, and they commute because $r_i$ is real.
+
+Every nonmonomial automorphism becomes an involution $J_r$ after
+rotations of the two coordinates. Those rotations must agree because
+they send $M_i$ to the same set and its rotation group is trivial.
+Hence the original automorphism has order two. The only monomial
+automorphisms are the identity and $\inv$. It follows that the
+automorphism group is abelian, since every square is the identity.
+Thus each automorphism preserves the fixed pair $\{1,-1\}$ of $\inv$.
+An automorphism fixing both points is the identity or $\inv$. Indeed,
+in coordinates sending them to $0,\infty$ it is a scaling whose
+square is the identity. Composing with $J$ deals with maps
+interchanging the pair. We have precisely
+\[
+                  \{1,\inv,J,\inv J\}.
+\]
+
+A field automorphism acts on the labels by multiplication by a unit
+$k$ modulo $60$. Every such action occurs. For the ordinary set
+$kA=A$ when $k\equiv\pm1\bmod 5$, and $kA=A+30$ otherwise.
+For the shifted sets use $-B=B$ and $31B=B+30$ to reduce $k$ to
+$1,7,11,13$. This proves the two-class assertion.
+\end{proof}
+
+\subsection{Overlap in torsion coordinates}
+For two rotations of models to share a point, the ratio of the two
+rotations must belong to $\mu_{60}$. Thus their overlap can be
+computed by translating the labels. For reference, the largest
+overlaps between distinct rotations, excluding coincidence, are
+\[
+\left(\max_{\substack{d\in\Z/60\Z\\ (i,d)\ne(j,0)}}
+  |(L_i+d)\cap L_j|\right)_{0\le i,j\le4} =
+\begin{pmatrix}
+8&9&9&9&9\\
+9&8&9&8&9\\
+9&9&8&9&8\\
+9&8&9&8&9\\
+9&9&8&9&8
+\end{pmatrix}.
+\]
+One way to obtain an entry is to tally the $196$ differences
+$b-a$, $a\in L_i,b\in L_j$, discarding the zero bin on the diagonal.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{overlap.pdf}
+\end{center}
+\vspace{-9pt}
+\cpt{Figure 2}{The horizontal coordinate is the exponent modulo $60$.
+The nine vertical bars mark the common points of $\omega M_0$ and
+$M_1$. These sets belong to different projective classes.}

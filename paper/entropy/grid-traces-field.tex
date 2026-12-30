@@ -1,0 +1,39 @@
+\begin{corollary}\label{traces:field}
+Let \(\mu\) be any finite positive Borel measure on \(\mathbb C\).
+Suppose \(h\) is continuous and, on each square \(Q_R\), is a
+uniform limit of complex gradients \(D\psi\) of \(C^2\) functions
+on the plane satisfying \(\Delta\psi\ge0\) on \(Q_R\).
+All conclusions of Theorem~\ref{traces:main} remain valid for
+\(F+h\) on \(P_\mu\).  In particular, for every entire function
+\(g\),
+\[
+             \mu\{p\in P_\mu:F(p)=g(p)\}=0.
+\]
+\end{corollary}
+
+\begin{proof}
+Keep \(E\), \(R\) and \(M_0\) from the proof of
+Corollary~\ref{traces:finite}.  Set
+\(B=1+\sup_E|F+h|\) and \(H=\sup_{Q_{R+2}}|h|\).
+For \(0<\delta\le1\), take \(\psi\) with
+\(\Delta\psi\ge0\) and \(|D\psi-h|<\delta/4\) on \(Q_{R+2}\).
+Choose \(\varepsilon\) so small that the error in
+\eqref{traces:disk} is less than \(\delta/4\), and that
+\(|h(z)-h(p)|<\delta/4\) on every source disk
+\(\overline B(p,\varepsilon)\), \(p\in E\).
+Choose \(K\supseteq E\) so the gradient error from the omitted
+sources is less than \(\delta/4\).  For \(|c|\le B\), set
+\[
+     v(z)=u_{\varepsilon,K}(z)+\psi(z)-\operatorname{Re}(cz).
+\]
+On \(Q_{R+2}\) we have
+\(\Delta v\ge\Delta u_{\varepsilon,K}\ge0\) and
+\(|D v|\le M_0+H+B+2\).
+Also \(|D v(z)-(F(p)+h(p)-c)|<\delta\) on every source disk.
+The weight in \eqref{traces:weak} is nonnegative, so we may
+replace \(\Delta v\) by the smaller \(\Delta u_{\varepsilon,K}\)
+when taking a lower bound.  The argument following
+\eqref{traces:weak} now proves the assertion for \(F+h\).
+For the last statement take \(h=-g\), which is the complex
+gradient of the real part of an entire primitive of \(-g\).
+\end{proof}

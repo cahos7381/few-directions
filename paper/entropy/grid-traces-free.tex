@@ -1,0 +1,33 @@
+\begin{corollary}\label{traces:finite}
+Theorem~\ref{traces:main} holds for every finite positive Borel
+measure on \(\mathbb C\).
+\end{corollary}
+
+\begin{proof}
+The selection of \(E\) uses only finiteness of \(\mu\).  Define
+\(G_\varepsilon(z)\) by integrating the gradients of the smoothed
+kernels against \(\mu\), with the radii determined by \(E\) as above.
+This integral converges since the kernel has modulus at most
+\(2/\varepsilon\).  All the estimates leading to
+\eqref{traces:disk} concern this gradient integral alone, so
+\(|G_\varepsilon|\le M_0\) and \eqref{traces:disk} holds with
+\(G_\varepsilon\) in place of \(D u_\varepsilon\).
+
+For a compact \(K\supseteq E\) let \(u_{\varepsilon,K}\) be the
+smoothed potential for \(\mu|_K\), keeping the same radii.  Then
+\[
+ \sup_{z\in\mathbb C}|G_\varepsilon(z)-D u_{\varepsilon,K}(z)|
+     \le (2/\varepsilon)\,\mu(\mathbb C\setminus K).
+\]
+Thus \(G_\varepsilon\) is continuous for every \(\varepsilon>0\),
+and \(F|_E\) is continuous by uniform convergence.  For fixed
+\(0<\delta\le1\) choose \(\varepsilon\) so that the error in
+\eqref{traces:disk} is less than \(\delta/2\), then choose \(K\)
+so that the last display is less than \(\delta/2\).  Apply
+\eqref{traces:weak} to \(u_{\varepsilon,K}-\operatorname{Re}(cz)\)
+with \(M=M_0+1+B\).  The error on each source disk is less than
+\(\delta\), and the restriction to \(K\) preserves every source in
+\(E\).  Hence the same lower bound
+\(2\pi\int_E\log^-(\delta+|F-c|)\,d\mu\) holds, and the remaining
+argument is unchanged.
+\end{proof}

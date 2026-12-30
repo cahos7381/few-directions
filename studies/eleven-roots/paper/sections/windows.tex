@@ -1,0 +1,55 @@
+\fresh
+\section{Restricting either coordinate}\label{sec:windows}
+For an extremal set $A'$ define its \emph{core} to consist of the
+twelve points outside its unique pair of opposite points. If an
+extremal graph carries $A'$ onto $B'$, it carries core to core.
+Indeed Proposition~\ref{pr:11finite} at a common order for all the
+pairs gives simultaneous antipodes.
+
+\begin{lemma}\label{lem:8}
+A coset of $\mu_h$ containing at least eight points of $A'$ has
+$30\mid h$. Its intersection with $A'$ is all of $A'$ or its core.
+In the latter case $60\nmid h$.
+\end{lemma}
+\begin{proof}
+Rotating and applying a cyclotomic automorphism reduces the check
+to the two lists $A,B$ of Section~\ref{sec:five}. In each list,
+partition the labels into the following seven pairs.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|ccccccc}
+ A&(0,2)&(4,6)&(12,38)&(16,30)&(22,48)&(44,58)&(54,56)\\
+ B&(0,1)&(3,5)&(7,21)&(11,49)&(30,59)&(39,53)&(55,57)
+\end{array}
+\]
+Each difference has greatest common divisor at most two with $60$.
+Eight points therefore supply a quotient of order $30$ or $60$.
+All core labels have the same parity, hence any coset containing
+one of them contains all of them once $30\mid h$. The two remaining
+labels differ by $30$, so they are included or omitted together.
+When $60\mid h$ every quotient belongs to $\mu_h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:window}]
+Pass to $G(z)=F(uz)/v$. Theorem~\ref{th:eleven} gives fourteen
+torsion pairs for $G$. If that count is known in advance, it suffices
+to assume eight matches in $W_{h,k}$. Apply Lemma~\ref{lem:8}
+to the inputs and outputs separately. The two restrictions retain
+both cores, and either both ends of the simultaneous antipodes or
+neither. Doubling both orders brings back every point.
+\end{proof}
+
+For sharpness restrict the inputs of $J_{r_0}$ to $\mu_{15}$ and
+its outputs to $\mu_{30}$. The seven labels of $A$ divisible by four
+are $0,4,12,16,44,48,56$. The order $15$ thus gives exactly seven
+matches. The example in Appendix~\ref{app:unpaired} gives twelve
+at $h=k=30$ and fourteen at $h=k=60$.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{window.pdf}
+\end{center}
+\vspace{-8pt}
+\cpt{Figure 3}{The fourteen matches in (A.2), with coordinates
+labelled in sixtieths of a turn. At order thirty only the even
+labels occur. The two red segments join the pairs added at order
+sixty. They are simultaneous antipodes.}

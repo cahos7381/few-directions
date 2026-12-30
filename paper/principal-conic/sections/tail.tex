@@ -1,0 +1,177 @@
+\section{Simultaneous integrality and packing}\label{sec:tail}
+Theorem~\ref{th:local} handles one place at a time. Even
+tightness at each finite place would allow the prime in a
+denominator to move with the particle. We first prevent this
+by averaging local affine coordinates.
+
+For a positive integer $N$ let $R_N\subset K$ be the ring of
+elements integral at every finite place above a rational prime
+$p>N$. These rings are increasing with union $K$. Use the
+points $P_i$ of \eqref{eq:repr} in a fixed frame of the row.
+
+\begin{lemma}[A simultaneous majority]\label{lem:major}
+Almost surely for all sufficiently large $N$, every $r\ge0$
+satisfies
+\[
+       2\#\{i:|i|\le r,\ P_i\in R_N^2\}>2r+1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Work with a fixed field as in Section~\ref{sec:local}. At
+each column $j$ take $k$ consecutive particles starting at the
+current rank $s$, before the swaps. For each noncollinear ordered
+triple $x,y,z$ of their points and every point $w$ in the same
+block write
+\[
+                       w=x+a(y-x)+b(z-x).
+\]
+Call the block bad if one of the coefficients lies outside
+$R_N$. This indicator is stationary under the two shifts.
+Indeed all the coefficients are invariant under affine changes,
+so they can be read in the physical row. The indicator decreases
+to zero as $N$ increases, for each fixed $k$.
+
+For every pair of positive integers $A,k$, almost surely
+\begin{equation}\label{eq:bad}
+ \lim_{N\to\infty}\limsup_{r\to\infty}\frac1{r^2}
+    \#\{(s,j)\in[-Ar,Ar]^2:\text{the block is bad}\}=0 .
+\end{equation}
+Use the square ergodic averages as in Section~\ref{sec:motion}
+and conditional monotone convergence. One full-measure set
+suffices for these countably many choices. Monotonicity gives
+$o(r^2)$ bad blocks also when $N$ and $r$ tend to infinity
+together in any sample-dependent manner.
+\fresh
+
+\subsection*{The first interval to lose its majority}
+Colour particles white if $P_i\in R_N^2$, black otherwise.
+The colour travels with the particle from the chosen initial
+frame. We do not assert stationarity of this colouring.
+
+If the lemma fails, take arbitrarily large $N$ and the first
+$r$ where the white proportion is at most half. As every fixed
+finite set of particles is eventually white, $r\to\infty$.
+Removing the two ends restores a strict majority, so $[-r,r]$
+has exactly $r$ white particles and $r+1$ black ones.
+
+By diffuseness of $\nu$ choose $\delta>0$ so that for large
+$r$ fewer than $r^2/2$ ordered pairs in this interval have
+velocity gap less than $\delta$. Indeed the product empirical
+laws converge and the mass of closed strips about the diagonal
+tends to zero with their width. There are at least $r^2/2$
+mixed pairs with gap at least $\delta$. Each meets in
+$|j|\le Cr$ for a fixed $C$ by \eqref{eq:row} and linear
+growth. Its lower rank at the meeting has modulus at most
+$(C+1)r$. Choose an integer $A>C+2$.
+
+Each specified meeting belongs to $k-1$ blocks of length $k$
+in that column, all starting in the square of \eqref{eq:bad}
+for large $r$. In a good block three noncollinear white points
+force all points to be white, by closure of $R_N$ under addition
+and multiplication. Otherwise the white points are collinear
+and number at most $B'=2B+2$ by Proposition~\ref{prop:exact}.
+A matching in a good block therefore contributes at most $B'$
+mixed pairs. Allowing $k$ for each bad block gives
+\[
+            (k-1)r^2/2\le B'(2Ar+1)^2+k\,o_k(r^2).
+\]
+Choose $k>8B'A^2+1$ before letting $r$ tend to infinity.
+This contradiction proves the lemma.
+\end{proof}
+
+\lean{See \code{TailIntegral}, \code{TailRepresentation},
+\code{TailStationary}, \code{TailBlocks}, \code{TailMajority}
+and \code{TailFields}. The formal counting argument also works
+for other increasing families of rings.}
+\fresh
+
+\subsection*{Separation of distinct differences}
+Fix a sample satisfying the preceding conclusions and choose
+$N$ from Lemma~\ref{lem:major}. At the finitely many remaining
+finite places use Theorem~\ref{th:local} to exclude large norms.
+Do the same for all complex embeddings other than $\iota$.
+By tightness, with fixed sufficiently large cutoffs the total
+excluded fraction in every sufficiently large centred rank
+window is less than $1/4$. An integer $d>0$ divisible by
+sufficiently high powers of primes up to $N$ clears the remaining
+denominators. Consequently, for some fixed $H\ge1$, at least
+one quarter of the particles with $|i|\le r$ satisfy
+\begin{equation}\label{eq:goodpoints}
+          dP_i\in\mathcal O_K^2,\qquad
+          \|\phi(P_i)\|_\infty\le H\quad(\phi\ne\iota),
+\end{equation}
+where the second condition is over complex embeddings.
+
+Take $S_r$ to be the corresponding points of the original real
+row. Two distinct differences in $S_r-S_r$ pull back by $C^{-1}$
+to distinct differences of $P$-coordinates. For some coordinate
+their difference $x$ is nonzero. By \eqref{eq:goodpoints}
+and the field norm, writing $l=[K:\Q]$,
+\[
+      1\le |\operatorname{Norm}_{K/\Q}(dx)|
+                      \le d\,|\iota(x)|\,(4dH)^{l-1}.
+\]
+Thus all distinct differences in $S_r-S_r$ are separated by a
+fixed positive distance. The separation may depend on this
+sample. Since $|v_i|\le1$ and $u_i/i\to1$, these differences
+lie in $[-2,2]\times[-4r,4r]$ for large $r$. Packing disjoint
+small discs gives $|S_r-S_r|=O(r)=O(|S_r|)$.
+
+Now \eqref{eq:diff} applies with the line bound $B'$ and a
+fixed integer doubling bound. It bounds $|S_r|$ independently
+of $r$. This is impossible since $|S_r|\ge (2r+1)/4$.
+
+\lean{See \code{LatticeGap}, \code{LatticePlace},
+\code{LatticeLimits}, \code{LatticeRow}, \code{LatticeTail},
+\code{TailFields} and \code{RatioObstruction}. The argument
+uses every embedding in the norm product, including both members
+of a nonreal conjugate pair.}
+\fresh
+
+\subsection*{Conclusion of the principal conic argument}
+For clarity we collect the implications, with their quantifiers.
+
+\begin{proof}[Proof of Proposition~\ref{prop:concentration}]
+Fix $D$ and $B$. If the claimed size threshold does not exist,
+take arbitrarily large counterexamples and form the probability
+limit of Section~\ref{sec:law}. By Section~\ref{sec:triangles}
+a triangle occurs with positive probability. Restricting to
+at least three speeds and using the finite five-direction
+estimate gives a nonzero stationary law with distinct speeds.
+Section~\ref{sec:recover} gives the calibrated row with the
+finite readings retained.
+
+The heavy frames, affine lifting argument and
+Theorem~\ref{th:motion} apply on a set of full measure for this
+law. Proposition~\ref{prop:exact} gives bounded collinearity
+in the row. Proposition~\ref{prop:field} supplies its field of
+definition. Theorem~\ref{th:local} and Lemma~\ref{lem:major}
+then give \eqref{eq:goodpoints} on a positive fraction of the
+same arbitrarily long rank intervals. The packing contradiction
+just proved excludes this row. Thus there exists a threshold
+for each fixed pair $D,B$.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{th:principal}
+and~\ref{th:real}]
+For sufficiently large $n$ the conic in the proposition is
+nondegenerate. Indeed the union of two lines meets a set
+in general position in at most four points, and a
+degenerate quadratic with no real line component has at most
+one real point. Take the full trace. Section~\ref{sec:upgrade}
+applies with $J=256$ and yields the asserted exception counts
+and containment. Its extension to real budgets combines with
+the constructions in Section~\ref{sec:sharp}.
+\end{proof}
+
+The density $1/256$ was used only to start the last application
+of the finite estimate. In particular, an improvement of the
+density alone would not change either sharp exception count.
+
+\lean{The contradiction is \code{no\_rows} in \code{BelowTwo}.
+The steps \code{Recovery.concentration}, \code{Recovery.linear}
+and \code{Recovery.bounded} are in \code{DrawingAll}.
+The recovery itself is \code{Flow.Marked.recover} in
+\code{RecoverMarks}. See also \code{Linear} and \code{CapLinear}.}
+\fresh

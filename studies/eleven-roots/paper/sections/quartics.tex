@@ -1,0 +1,56 @@
+\fresh
+\section{Two quartics in a column}\label{sec:quartics}
+We work with a finite list of pairs $(x,y)\in\mu_h^2$ on the graph of
+a nonmonomial projectivity $F$, with distinct inputs. Write the graph as
+\begin{equation}\label{eq:F}
+       (ax+b)y=cx+d,\qquad ad\ne bc.
+\end{equation}
+The nonmonomial condition is $(a,d)\ne(0,0)$ and $(b,c)\ne(0,0)$.
+When there are at least three pairs, $F$ maps the unit circle onto
+itself, since a generalized circle is determined by three distinct
+points. In particular $F$ has no pole on that circle.
+
+For $\gcd(e,h)=1$, let $\sigma$ act on $\mu_h$ by $x\mapsto x^e$
+and put $G=\sigma F$. One may extend the cyclotomic automorphism
+to $\C$. Alternatively, any three pairs determine $F$ over the
+cyclotomic field. Write $A,B,C,D$ for the coefficients of $G$ in
+the order of \eqref{eq:F}. For nonzero $s,t$ the equation
+$G(sx^2)=tF(x)^2$ gives the polynomial
+\begin{equation}\label{eq:quartic}
+ P_{s,t}(X)=(aX+b)^2(CsX^2+D)-t(AsX^2+B)(cX+d)^2 .
+\end{equation}
+This polynomial is nonzero. Otherwise $F(X)^2=F(-X)^2$ in
+$\C(X)$, so $F$ would be even or odd. Injectivity excludes the
+first case. In the second case $F$ permutes the fixed points
+$0,\infty$ of negation, which makes it monomial.
+
+If $h$ is odd we can take $e=2$. Then $P_{1,1}$ contains all
+inputs among its roots, giving at most four pairs. Now let $h=2m$
+with $m$ odd. Take $e=m+2$, which is coprime to $2m$. Assign a
+pair to the cell
+\[
+        (s,t)=(x^m,y^m)\in\{1,-1\}^2 .
+\]
+The inputs in each cell are roots of $P_{s,t}$ because
+$\sigma x=sx^2$ and $\sigma y=ty^2$. Call the two cells for a
+fixed $t$ a column.
+
+\begin{lemma}[Product comparison]\label{lem:product}
+Each column contains at most seven pairs.
+\end{lemma}
+\begin{proof}
+Each cell has at most four inputs. The coefficients of degrees
+$4$, $3$ and $0$ in \eqref{eq:quartic} are, respectively,
+\[
+  s(a^2C-tAc^2),\qquad 2s(abC-tAcd),\qquad b^2D-tBd^2.
+\]
+Changing the sign of $s$ reverses the first two signs and keeps
+the last coefficient fixed. If both cells have
+four inputs, both polynomials have degree four and the two products
+of inputs are negatives of one another. Each product has $m$th power
+one, which is impossible for odd $m$.
+\end{proof}
+
+This already proves the bound of fourteen at orders twice an odd
+number. For the gap at thirteen we use the coefficient of degree
+three as well.

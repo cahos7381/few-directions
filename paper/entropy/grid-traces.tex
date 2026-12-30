@@ -1,0 +1,175 @@
+\section{Cauchy principal values on sets of zero linear density}
+\label{traces:section}
+
+Let \(\mu\) be a finite positive Borel measure of compact support in
+\(\mathbb C\).  Retain the notation \(D^*\mu\) and \(T_r\) of
+Section~\ref{minima:section}.  Define
+\[
+  P_\mu=\{p:D^*\mu(p)=0,\;
+         \lim_{r\downarrow0}T_r(p)\text{ exists in }\mathbb C\}.
+\]
+Write \(F(p)=\lim_{r\downarrow0}T_r(p)\) for \(p\in P_\mu\).
+We use \(\log^- t=\max\{0,-\log t\}\) for \(t>0\) and
+\(\log^-0=+\infty\).  A compact set has positive logarithmic capacity
+if it carries a probability \(\nu\) with
+\[
+  \iint \log^-|v-w|\,d\nu(v)\,d\nu(w)<\infty .
+\]
+This is the energy definition, since the positive part of
+\(\log|v-w|\) is bounded on compact sets.  We call a set polar if
+it has no compact subset of positive logarithmic capacity.
+
+\begin{theorem}\label{traces:main}
+The set \(P_\mu\) and the function \(F\) on it are Borel.
+For every Borel \(S\subseteq P_\mu\) and every \(\eta>0\) there is a
+compact \(E\subseteq S\) with \(\mu(S\setminus E)\le\eta\) on which
+\(F\) is continuous and
+\begin{equation}\label{traces:bound}
+   \sup_{c\in\mathbb C}\int_E\log^-|F(p)-c|\,d\mu(p)<\infty .
+\end{equation}
+If \(\mu(S)>0\), the image \(F(S)\) contains a compact set of positive
+logarithmic capacity.  Consequently \(F_*(\mu|_{P_\mu})\) gives zero
+mass to every Borel polar set.  In particular, for each fixed
+\(c\in\mathbb C\),
+\[
+  \mu\{p\in P_\mu:F(p)=c\}=0 .
+\]
+\end{theorem}
+
+The bound in \eqref{traces:bound} may depend on the compact set \(E\).
+No minimum condition on the logarithmic potential is imposed.
+
+\subsection{Uniform control on compact subsets}
+
+Set \(t_n=1/(n+1)\).  For \(0<r\le t\le 2r\) the two kernels
+agree outside the annulus \(r\le |p-w|<t\), so
+\begin{equation}\label{traces:annulus}
+ |T_r(p)-T_t(p)|
+ \le\frac{\mu(\overline B(p,t))}{r}
+ \le 2\frac{\mu(\overline B(p,t))}{t}.
+\end{equation}
+For \(t_{n+1}<r\le t_n\) one has \(t_n\le2r\).  Thus
+\(P_\mu\) is exactly the set where
+\[
+  \frac{\mu(\overline B(p,t_n))}{t_n}\longrightarrow0
+    \quad\text{and}\quad T_{t_n}(p)\ \text{converges}.
+\]
+Both sequences consist of Borel functions by integration of bounded
+Borel kernels.  The Cauchy criterion proves the asserted measurability
+of \(P_\mu\), and \(F\) is Borel as a pointwise limit there.
+
+Given \(S,\eta\) as in the theorem, use Egorov's theorem and inner
+regularity on \(S\) to obtain a compact \(E\subseteq S\), losing at
+most \(\eta\) in measure, on which both convergences are uniform.
+The mass comparison at \(t_n\) and \eqref{traces:annulus} give
+\eqref{minima:uniform} on \(E\) and
+\begin{equation}\label{traces:uniform}
+  \lim_{r\downarrow0}\ \sup_{p\in E}|T_r(p)-F(p)|=0 .
+\end{equation}
+The case \(E=\varnothing\) is immediate, so assume it is nonempty.
+In particular \(F\) is bounded on \(E\), since
+\(|T_r(p)|\le m_0/r\) for \(m_0=\mu(\mathbb C)\).
+
+\subsection{Comparison on each source disk}
+
+Smooth using \(E\) as in Section~\ref{minima:section}.
+For each \(z\) set \(d=\max\{\varepsilon,\operatorname{dist}(z,E)\}\).
+The proof of \eqref{minima:compare} only uses \(p\in E\) and
+\(|z-p|\le d\).  The estimate for \(J_{2d}(p)\) in
+\eqref{minima:hard} only uses the mass bound.  Therefore, whenever
+\(A,\rho\) satisfy \eqref{minima:uniform} and \(4d\le\rho\),
+\[
+ |D u_\varepsilon(z)-F(p)|
+   \le 48A+\frac{96m_0d}{\rho^2}+|T_{2d}(p)-F(p)|
+   \qquad (p\in E,\ |z-p|\le d).
+\]
+The right hand side can be made uniformly small by first fixing a
+small \(A\), then taking \(d\) sufficiently small using
+\eqref{traces:uniform}.  Choosing \(p\) nearest to \(z\) for small
+\(d\), and using \eqref{minima:global} for larger \(d\), now gives
+a constant \(M_0\) independent of \(\varepsilon\) with
+\[
+    |D u_\varepsilon(z)|\le M_0\qquad (z\in\mathbb C).
+\]
+For \(p\in E\) and \(z\in\overline B(p,\varepsilon)\) one has
+\(d=\varepsilon\), so the same estimate yields
+\begin{equation}\label{traces:disk}
+  \lim_{\varepsilon\downarrow0}\;
+  \sup_{p\in E}\ \sup_{|z-p|\le\varepsilon}
+    |D u_\varepsilon(z)-F(p)|=0 .
+\end{equation}
+In particular \(F|_E\) is continuous, being a uniform limit of
+continuous functions there.
+
+\subsection{Transferring the entropy estimate to the sources}
+
+We first record a consequence of Theorem~\ref{grid:entropy}.  If
+\(v\) is \(C^2\) on a neighbourhood of \(Q_{R+2}\), with
+\(\Delta v\ge0\) and \(|v_x|,|v_y|\le M\) on \(Q_{R+2}\), then
+for \(0<\delta\le1\) one has
+\begin{equation}\label{traces:weak}
+  \int_{Q_R}\log^-\!\max\{\delta,|v_x|,|v_y|\}\,\Delta v\,dA
+      \le C(R,M)
+\end{equation}
+for a finite constant independent of \(v\) and \(\delta\).
+Indeed, apply \eqref{grid:entropy-bound} to
+\(v(z)+a|z|^2\) with derivative bound \(M+1\) for sufficiently
+small \(a>0\).  For fixed \(\delta>0\) the integrands converge
+uniformly on \(Q_R\) as \(a\downarrow0\), giving the same lower
+bound for \(v\).  With
+\[
+  W=\max\{\delta,|v_x|,|v_y|\},\qquad
+  L=\sqrt{|\nabla v|^2+\delta^2},
+\]
+we have \(L\le\sqrt3\,W\) and \(L\le\sqrt{2M^2+1}\).
+Consequently
+\[
+ \log^- W\le \tfrac12\log(3(2M^2+1))-\log L.
+\]
+Integration and \(\int_{Q_R}\Delta v\,dA\le8RM\) prove
+\eqref{traces:weak}.  The latter inequality follows by integrating
+each second derivative between opposite sides of the square.
+
+Choose \(R>0\) so that \(Q_R\) contains the closed unit neighbourhood
+of \(E\), and fix \(B\ge1+\sup_E|F|\).  It suffices to consider
+\(|c|\le B\), since the integrand in \eqref{traces:bound} vanishes
+for larger \(|c|\).  Put
+\[
+    v(z)=u_\varepsilon(z)-\operatorname{Re}(cz).
+\]
+Then \(D v=D u_\varepsilon-c\) and
+\(\Delta v=\Delta u_\varepsilon\), so \eqref{traces:weak} applies
+with \(M=M_0+B\) for all these \(c\).
+
+Fix \(0<\delta\le1\) and choose \(0<\varepsilon\le1\) so small
+that the supremum in \eqref{traces:disk} is less than \(\delta\).
+For \(p\in E\) and \(|z-p|\le\varepsilon\) this gives
+\[
+ W(z)\le\delta+|F(p)-c|,
+ \qquad
+ \log^- W(z)\ge\log^-(\delta+|F(p)-c|).
+\]
+For each \(p\in E\), the contribution to the Laplacian from that
+source is supported in \(\overline B(p,\varepsilon)\subset Q_R\)
+and has mass \(2\pi\).  Using \eqref{minima:laplacian}, Tonelli's
+theorem and this pointwise inequality, we find
+\begin{align*}
+ C(R,M)
+ &\ge \int_{Q_R}\log^- W(z)\,\Delta v(z)\,dA(z)\\
+ &\ge \int_E\int_{Q_R}\log^- W(z)\,
+       (\Delta\ell_\varepsilon)(z-p)\,dA(z)\,d\mu(p)\\
+ &\ge 2\pi\int_E\log^-(\delta+|F(p)-c|)\,d\mu(p).
+\end{align*}
+The last expression has no smoothing parameter \(\varepsilon\).
+Fatou's lemma as \(\delta\downarrow0\) proves \eqref{traces:bound},
+including the infinite integrand where \(F(p)=c\).
+
+If \(\mu(S)>0\), take \(\eta<\mu(S)\).  The probability
+\(\nu=F_*(\mu|_E)/\mu(E)\) is carried by the compact set \(F(E)\).
+By \eqref{traces:bound}, the function
+\(c\mapsto\int\log^-|c-w|\,d\nu(w)\) is bounded on \(\mathbb C\).
+Integrating against \(\nu\) gives finite logarithmic energy, so
+\(F(E)\subseteq F(S)\) has positive logarithmic capacity.
+Applying this conclusion to the inverse image of any Borel polar set
+proves the last assertions of Theorem~\ref{traces:main}, since
+singletons are polar.

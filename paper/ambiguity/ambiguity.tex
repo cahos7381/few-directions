@@ -1,0 +1,890 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=27mm,bottom=29mm,left=28mm,right=28mm,headheight=22pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor}
+\definecolor{ink}{RGB}{19,43,55}
+\definecolor{teal}{RGB}{0,90,94}
+\definecolor{ash}{RGB}{74,91,103}
+\definecolor{ruleblue}{RGB}{183,203,204}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Critical square roots and prescribed directions},
+pdfsubject={Reconstruction in the equality case of Kneser's inequality}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\itshape\color{ash}Critical square roots and prescribed directions}
+\fancyhead[R]{\small\color{ash}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\color{ash}\thepage}}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.4pt plus .4pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\res}{\mathbin{\widehat{\cdot}}}
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\shorthand}[1]{\textcolor{teal}{\textbf{#1}}}
+\definecolor{ochre}{RGB}{161,80,36}
+\newcommand{\st}{\operatorname{Stab}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cnt}{\mathcal N}
+\newcommand{\roots}{\mathcal R}
+\newcommand{\choices}{\mathcal P}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\mi}{\mathrm{m}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\sffamily\color{teal}\bfseries ADDITIVE COMBINATORICS}\hfill
+{\small\sffamily\color{ash}Companion note \(\cdot\) 28 December 2026}\par
+\vspace{4pt}\noindent{\color{ruleblue}\rule{\linewidth}{0.6pt}}\par
+
+\vspace{9pt}
+{\raggedright\fontsize{21}{25}\selectfont\bfseries\color{ink}
+Critical square roots on the circle\\and prescribed planar directions\par}
+\vspace{12pt}
+\begingroup\small\setlength{\leftskip}{1.05em}\setlength{\rightskip}{1.05em}
+\noindent\shorthand{Abstract.}
+Given an aperiodic set \(T\) of \(2k-1\) points of the unit circle, we count
+the sets \(X\) of \(k\) points with \(XX=T\). Each recursive step uses a
+single smaller support determined by the input. The maximum is the number
+of primitive binary words of length \(k\). For \(k\ge3\) only a regular
+\(2k\)-gon with one vertex removed attains it. Every other support has at
+most \(2^{1+\lfloor k/3\rfloor}\) roots. We give an integer recursion for
+the entire spectrum. We then count affine classes of general-position
+planar sets with prescribed directions, including realizations with an
+interior point. The geometric result assumes \(m+7\le 2n\) and \(n>C_0d^3\),
+where \(d\) is the number of rotation orbits of the \(m\) directions.
+\par\endgroup
+
+\section{Two reconstruction questions}\label{intro}
+
+Write \(\T\) for the multiplicative unit circle, \(H_j=\{z:z^j=1\}\) for
+\(j>0\), and \(\pi_j(z)=z^j\). Products of sets include diagonal products.
+For a nonempty finite \(T\subset\T\) write
+\[
+ \st(T)=\{a\in\T:aT=T\},\quad
+ \roots(T)=\{X\subset\T: |X|=k,\ XX=T\},\quad
+ \cnt(T)=|\roots(T)|,
+\]
+where \(|T|=2k-1\). Throughout the counting problem \(T\) is
+\emph{aperiodic}, meaning \(\st(T)=\{1\}\). In particular a root is
+aperiodic too. Kneser's inequality gives \(|XX|\ge2|X|-1\) under this
+hypothesis. We call the equality case critical. Roots are literal subsets
+of the whole circle. For example \(X\) and \(-X\) count separately.
+
+\begin{theorem}\label{main}
+The input \(T\) alone determines a recursion for \(\cnt(T)\) of depth at
+most \(\lfloor\log_3 k\rfloor\) in recursive calls. For \(k\ge3\) the
+maximum is
+\[
+ M(k)=\sum_{e\mid k}\mu(e)\,2^{k/e}
+\]
+and occurs exactly on rotations of \(H_{2k}\) with one point deleted.
+On all other supports \(\cnt(T)\le 2^{1+\lfloor k/3\rfloor}<M(k)\).
+The coefficient \(1/3\) in the exponent is sharp.
+\end{theorem}
+
+There is a geometric reason to keep track of reflections as well.
+We represent an unoriented direction by \(u=z/\bar z\), with \(z\ne0\)
+any vector along it. A chord joining distinct points \(x,y\in\T\) has
+code \(-xy\). Let \(D\subset\T\) be a prescribed finite nonempty set
+of direction codes. Put
+\begin{equation}\label{data}
+ m=|D|,\quad h=|\st(D)|,\quad d=m/h,\qquad
+ T=\{(-u)^h:u\in D\}.
+\end{equation}
+Then \(|T|=d\), \(T\) is aperiodic and \(D=-\pi_h^{-1}(T)\).
+Indeed, a period of \(T\) lifts to a period of \(D\). Let \(F(D,n)\)
+count the invertible real affine equivalence classes represented by
+\(n\)-point subsets of the real plane, with no three collinear and
+direction set exactly \(D\).
+
+\begin{theorem}\label{plane}
+Let \(m+7\le2n\) and \(n>C_0d^3\), with the absolute constant
+in \eqref{large}. If \(d\) is even then \(F(D,n)=0\). If \(d=2k-1\)
+then \(F(D,n)\) is given by Theorem~\ref{formula} in terms of \(k,h,n\),
+the number \(\cnt(T)\), reflection symmetry of \(T\) and the one-point
+deletion test. In particular it is zero for \(n>kh+1\).
+For fixed \(k\ge3,h,n\) satisfying these hypotheses and \(n\le kh\), the
+unique maximizing \(D\) up to rotation is a regular \(2kh\)-gon of codes
+with a whole coset of \(H_h\) deleted.
+\end{theorem}
+
+No convexity hypothesis is made. The number \(d\) measures how many
+full \(h\)-orbits constitute the directions. The condition on \(d\) is
+essential to the scope of the theorem. It leaves open the general case
+of direction sets with small or trivial rotational stabilizer.
+
+\begin{figure}[ht]
+\input{supports.tex}
+\caption{Three supports \(T\) of size \(17\). Filled dots are present and
+rings are absent. For \(D=-\pi_h^{-1}(T)\), \(n=9h\) and sufficiently
+large \(h\), the respective counts are \(3,2,133\).
+Reflection identifies more roots in the middle example than on the left.}
+\label{pictures}
+\end{figure}
+
+\paragraph{Relation to earlier results.}
+The structure of a single critical pair is governed by Kemperman's
+theorem. We use the formulation of Lev \cite[Theorem 2]{Lev}. Our issue
+is that a decomposition chosen from one root need not initially be
+available for another. Lemma~\ref{cavity} recovers a common subgroup from
+the missing products. This permits counting without enumerating roots.
+General sumset recognition, as in \cite{recognition}, has different input
+conditions. For the planar reduction, the fixed-\(d\) case of the circle
+conclusion also follows from Bhowmick, Roche-Newton and Warren
+\cite[Theorem 1]{angles}. Indeed the ratios of codes give at most
+\(d^2h\) values, hence at most \(2d^2h=O_d(n)\) angles at each point.
+We give a direct cubic threshold by a roots-of-unity argument.
+The reduction uses neither an asymptotic rigidity theorem for few
+directions nor a conjectured description at the next critical ratio.
+
+\section{The two terminal supports}\label{terminal}
+
+Call \(T\) a \emph{one-hole support} if it is a rotated \(H_{2k}\)
+missing a point. Equivalently \(T/T\subseteq H_{2k}\). Multiplying \(T\)
+by a phase multiplies all roots by a chosen square root of that phase.
+We can therefore write
+\[
+ T=H_{2k}\setminus\{\delta\},\qquad \delta^k=-1.
+\]
+Call \(X\) \emph{antipode-free} if \(X\cap(-X)=\varnothing\).
+
+\begin{proposition}\label{punct}
+A one-hole support has \(M(k)\) roots. Exactly
+\[
+ A(k)=\sum_{\substack{e\mid k\\ e\ {\rm odd}}}\mu(e)\,2^{\lceil k/(2e)\rceil}
+\]
+are antipode-free, and these are precisely the roots fixed by a reflection.
+\end{proposition}
+
+\begin{proof}
+Take \(x_0\in X\). Then \(x_0^{-1}X\subset H_{2k}\) since
+\(x_0 X\subset T\) and \(x_0^2\in T\). On \(H_{2k}\) the involution
+\(z\mapsto\delta/(x_0^2 z)\) has no fixed point. Otherwise it has two,
+neither can be selected and the remaining pairs allow at most \(k-1\)
+points. Thus \((\delta/x_0^2)^k=-1\) and \(x_0^{2k}=1\).
+In particular \(X\subset H_{2k}\).
+
+Select exactly one from each pair \(\{z,\delta/z\}\). The resulting
+\(k\)-set satisfies \(H_{2k}\setminus X=\delta/X\).
+A product \(w\in H_{2k}\) is absent precisely when \(w/X=\delta/X\),
+or \(w/\delta\in\st(X)\). Every missing product lies outside \(H_k\)
+by the same fixed-point argument. Hence \(\st(X)\subset H_k\).
+All selections are
+\[
+ X=B\ \cup\ \delta/(H_k\setminus B),\qquad B\subset H_k.
+\]
+A translation in \(H_k\) stabilizes \(X\) exactly when it stabilizes
+\(B\). The selections giving exactly \(T\) therefore correspond to
+binary words of least period \(k\). Decomposition by least period gives
+the stated formula by M\"obius inversion.
+
+A reflection \(z\mapsto a/z\) preserving \(X\) preserves \(T\) by the
+map \(z\mapsto a^2/z\). It must fix the missing point, so \(a=\pm\delta\).
+The positive sign exchanges \(X\) with its complement. The negative
+sign works exactly when \(-X=H_{2k}\setminus X\).
+
+Before excluding periods, antipode-free choices for odd \(k\) demand
+equal bits at \(z\) and \(-\delta/z\) in \(H_k\). This involution has
+one fixed point. For even \(k\) the bits at \(z,-z\) must be opposite.
+There are \(2^{\lceil k/2\rceil}\) choices in either case. Every period
+subgroup has odd order, since \(-1\) cannot be a period. For odd
+\(e\mid k\), selections invariant under \(H_e\) project bijectively
+under \(\pi_e\) to the antipode-free selections with parameters
+\(k/e,\delta^e\). Inverting over the odd divisors proves the formula.
+\end{proof}
+
+Write \(I(a,v,L)=\{av^i:0\le i<L\}\), where \(\ord(v)\) may be
+infinite. A \emph{proper arc} has \(\ord(v)\ge L+1\). It is
+\emph{long} in the terminology below when \(\ord(v)\ge L+2\).
+The order refers to the step, irrespective of the angular order on the
+circle.
+
+\begin{lemma}\label{arc}
+Suppose \(T=I(a,v,L)\) is a proper arc with \(L=2k-1\).
+For a long arc the only roots are \(I(b,v,k)\) with \(b^2=a\).
+For any proper arc and a specified \(b^2=a\), there is exactly one
+root containing \(b\) in which \(b^2\) has only the representation
+\(b\cdot b\). It is \(I(b,v,k)\).
+\end{lemma}
+
+\begin{proof}
+For \(x\in X\) write \(xX=\{av^i:i\in B\}\), with
+\(B\subset[0,L-1]\cap\Z\), and \(x^2=av^r\), \(r\in B\).
+No \(i+j-r\) with \(i,j\in B\) equals \(-1\) or \(L\).
+In the auxiliary group \(\Z/(L+1)\), \(B\) and \(r-1-B\)
+therefore partition the group by size. This uses only the bounds
+\(-(L-1)\le i+j-r\le2L-2\).
+
+For \(i>r\) in \(B\), if \(i-1\notin B\), the partition gives
+\(r-i+L+1\in B\), producing the exponent \(L+1\). For \(i<r\)
+with \(i+1\notin B\), necessarily \(i\le r-2\), and \(r-i-2\in B\)
+produces \(-2\). Both exponents are forbidden for a long arc.
+Thus \(B\) is an interval. The square of the first point of the
+corresponding progression in \(X\) must be \(a\), since the support
+has trivial period. For the pinned assertion take \(x=b\), \(r=0\).
+The only additional possibility, \(L+1=\ord(v)\), would yield a
+second representation of \(b^2\) in the first argument. This too is
+excluded. The claimed progressions have the required products.
+\end{proof}
+
+
+\section{A common decomposition for all roots}\label{cuts}
+
+For an integer \(q\ge2\) an occupied fibre of \(A\) means a nonempty
+\(A_y=A\cap\pi_q^{-1}(y)\). We write \(Y=\pi_q(X)\) and
+\(S=\pi_q(T)\). A fibre is full if its size is \(q\).
+
+\begin{lemma}\label{split}
+Let \(X\in\roots(T)\), \(t=|Y|\ge2\) and \(qt-k<q\).
+Then there is a \(b\in Y\) such that, writing \(E=X_b\), \(e=|E|\)
+and \(z=b^2\), we have
+\begin{align*}
+  &k=(t-1)q+e,\qquad 1\le 2e\le q,\qquad |S|=2t-1,\\
+  &X=E\cup\pi_q^{-1}(Y\setminus\{b\}),\qquad
+    T=V\cup\pi_q^{-1}(S\setminus\{z\}),\qquad V=EE,\quad |V|=2e-1.
+\end{align*}
+Here \(b\cdot b\) is the only representation of \(z\) in \(YY\), and
+\(V\) is aperiodic.
+\end{lemma}
+
+\begin{proof}
+Some occupied product fibre is incomplete by aperiodicity.
+If \(y,y'\in Y\) contribute to it, then
+\(|X_y|+|X_{y'}|\le q\) by the pigeonhole principle in a coset.
+Two distinct fibres with this property use up at least \(q\) missing
+points. Thus \(y=y'\) and at most one such thin fibre exists.
+This proves the stated uniqueness and the description of \(T\).
+Any period of \(V\) belongs to \(H_q\), hence stabilizes \(T\).
+
+The unique representation gives \(|S|\ge 2t-1\) by the
+Kemperman--Scherk inequality. Kneser's inequality gives
+\(|V|\ge 2e-1\). Thus
+\[
+ 2k-1=(|S|-1)q+|V|\ge 2(t-1)q+2e-1\ge 2k-1.
+\]
+Equality proves all remaining assertions.
+\end{proof}
+
+The important direction is to deduce the hypothesis of
+Lemma~\ref{split} from \(T\), uniformly over all its roots.
+For an arc quotient Kneser's inequality will suffice. A full quotient
+needs a separate argument.
+
+\begin{lemma}\label{cavity}
+Suppose \(T=W\setminus D_0\), where \(W\) is a coset of \(H_N\),
+\(\ell=|D_0|\ge2\) and
+\(\ang{D_0/D_0}=H_q\) with \(q<N\). Then every root \(X\) satisfies
+\(t=|\pi_q(X)|\ge2\) and \(qt-k<q\).
+\end{lemma}
+
+\begin{proof}
+Fix \(\delta\in D_0\). The holes lie in \(\delta H_q\), and
+\(\ell<q\) since deleting a full coset would leave a period.
+All of \(X\) lies in a coset \(\Omega\) of \(H_N\) with
+\(\Omega\Omega=W\), as one sees from \(xX\subset W\) for any \(x\in X\).
+The sets \(X,\delta/X\) are disjoint subsets of \(\Omega\), leaving
+\(N-2k=\ell-1\) points uncovered.
+
+Suppose \(y,y'\in Y=\pi_q(X)\) and \(yy'=\delta^q\). Put
+\(A=X_y,\ B=X_{y'}\). The set \(D_0/B\) is disjoint from \(A\).
+Its stabilizer \(K\) is a proper subgroup of \(H_q\), as \(A\ne\varnothing\).
+Since the hole ratios generate \(H_q\), \(D_0\) meets at least two
+\(K\)-cosets. Hence
+\[
+ |D_0/B|\ge |BK|+|D_0K|-|K|\ge |B|+\ell/2
+\]
+by Kneser's inequality. The fibre at \(y\) has at least
+\(q-|A|-|B|\ge \ell/2\) uncovered points. There is room for at most
+one such label. Consequently
+\(2t\le N/q+1\), and
+\(qt-k\le(q+\ell-1)/2<q\).
+All the \(N/q\) product fibres are occupied, so \(t\ge2\).
+\end{proof}
+
+\subsection{The counting rule}\label{scan}
+
+Test first for a one-hole support and next for a long arc.
+Return \(M(k)\) and \(2\), respectively, on success.
+Otherwise try \(2\le q<k\). Keep \(q\) only when \(S=\pi_q(T)\)
+has odd size \(s=2r+1\ge3\) and all occupied fibres except one are
+full. Write \(V=T_z\) for the exception and require
+\(|V|=2e-1<q\). Accept either of the following two cases.
+\begin{enumerate}
+\item \emph{Arc.} \(S=I(z,v,s)\) is a proper arc starting at \(z\).
+Return \(\cnt(V)\).
+\item \emph{Full.} \(S=zH_s\). The set
+\(D_0=\pi_q^{-1}(z)\setminus V\) has at least two elements and
+\(\ang{D_0/D_0}=H_q\). Return \(2^r\cnt(V)\).
+\end{enumerate}
+Use any accepted \(q\). If no test succeeds, return zero.
+All tests involve only the input. For example an arc step is a ratio
+of two elements and the condition on its order requires just finitely
+many powers. For a singleton the first test applies.
+
+\begin{theorem}\label{algorithm}
+This rule gives the exact number of roots. At every accepted cut
+\(k=rq+e\) and \(3|V|+2\le |T|\).
+\end{theorem}
+
+\begin{proof}
+The size identities follow by counting, using \(q\ge2e\).
+A period of \(V\) stabilizes \(T\), so the recursion is well defined.
+Consider first the correctness of a cut when a root exists.
+For an arc, \(S\) is aperiodic. Kneser applied to \(YY=S\) gives
+\(|Y|\le r+1\), and \(k>rq\) gives \(|Y|\ge r+1\).
+For a full quotient use Lemma~\ref{cavity} with \(N=sq\).
+In both cases Lemma~\ref{split} applies, and \(t=r+1\).
+
+Conversely choose a root \(E\) of \(V\). It projects to a single
+label \(b\), since the product of any fixed member with every member
+lies in the fibre at \(z\). In particular \(b^2=z\).
+To complete the root one must choose \(Y\) of size \(r+1\)
+with \(YY=S\), \(b\in Y\), and \(b^2\) uniquely represented.
+Each such choice works by filling the other \(q\)-fibres, and
+different choices are recovered from \(X\). There is exactly one
+choice for the arc by Lemma~\ref{arc}. In the full case \(Y/b\)
+contains \(1\) and takes one of each of the \(r\) reciprocal pairs
+in \(H_s\setminus\{1\}\). Every such set covers \(H_s\) by products
+since its size exceeds \(s/2\). This proves both multipliers, including
+the conclusion when \(V\) has no root.
+
+It remains to find a test which succeeds whenever \(X\) exists.
+Translate \(X\) to contain \(1\) and work in the subgroup it generates.
+Apply \cite[Theorem 2]{Lev} to the pair \((X,X)\). The hypotheses are
+the critical cardinality and aperiodicity of \(XX\).
+In the elementary cases, type I gives a singleton, type II a
+progression, type III an entire coset and type IV a coset with one
+point missing. A full nonsingleton coset violates aperiodicity.
+For a progression the step order is at least \(2k-1\), with equality
+again impossible. The first two tests cover all remaining cases.
+
+In the non-elementary case a proper nontrivial finite subgroup \(H_q\)
+has all occupied fibres of \(X\) full except one. Indeed the theorem
+removes a nonempty subset of one coset, leaving a union of cosets, and
+a completely full partition would give a period. At least two fibres
+occur since \(X\) generates the ambient group. Lemma~\ref{split} applies.
+The projected pair is elementary with a unique representation of the
+exceptional label \(z\). Thus it gives a full coset or a proper arc,
+with \(z\) at an endpoint in the arc case. Both conclusions follow
+directly from types II--IV, since type IV has no uniquely represented
+element. The arc gives an accepted cut.
+
+In the full case the support lies in a coset \(W\) of order \(N=sq\).
+Its holes are contained in one \(q\)-fibre. A single hole was already
+handled. Otherwise let \(H_j\) be the group generated by the hole ratios.
+Then \(2\le j\mid q\), the holes occupy part of one \(j\)-fibre,
+and all other fibres of \(W\) are full. Indeed equality of the holes
+with a fibre would contradict aperiodicity. Lemmas~\ref{cavity} and
+\ref{split} applied at \(j\) give a full quotient of odd size at least
+three and \(j<k\). This is an accepted full cut, even if the first
+subgroup supplied by the structure theorem was larger.
+\end{proof}
+
+Call a finite set reflective if \(a/T=T\) for some \(a\in\T\).
+The one-hole support and a long arc are reflective.
+At a cut a reflection must preserve the exceptional fibre.
+An arc quotient of size \(s\ge3\) cannot have a reflection fixing its
+initial endpoint, since the inverse step from that endpoint is absent.
+For a full quotient a reflection exists exactly when \(V\) is reflective.
+In fact any reflection of \(V\) acts on the quotient as \(w\mapsto z^2/w\)
+and preserves all the full fibres together. No root at either kind of
+cut is reflective. Such a reflection would fix its thin fibre and act
+on \(Y\) by \(y\mapsto b^2/y\), violating uniqueness at \(b^2\).
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A recursive call replaces \(k\) by \(e\le k/3\).
+We prove the nonexceptional bound by induction, using \(M(e)\le2^e\).
+For an arc cut this is immediate. For a full cut \(q>2e\).
+If \(e=1\) the answer is \(2^{r+1}\), with \(3r+1\le k\).
+For a one-hole child of size \(2e-1\) with \(e\ge2\), its ratios
+generate \(H_{2e}\). Thus \(2e\mid q\), \(q\ge4e\), and
+\(r+e\le k/3+1\). In the remaining case induction gives an exponent
+at most \(r+1+\lfloor e/3\rfloor\), as required. For the outer one-hole
+support, counting all words of smaller period gives
+\[
+ M(k)\ge2^k-\sum_{i=1}^{\lfloor k/2\rfloor}2^i>2^{k-1}\qquad(k\ge3).
+\]
+In fact every other count satisfies \(2\cnt(T)<M(k)\).
+For \(k\ge5\) this follows from the bounds, for \(k=4\) use
+\(M(4)=12\), and at \(k=3\) the only possible cut has \(q=2,e=1\)
+and is an arc cut. Finally \(q=3,e=1\) and a full quotient of
+size \(2r+1\) give \(2^{r+1}\) roots for \(k=3r+1\).
+One can take \(H_{3(2r+1)}\setminus(H_3\setminus\{1\})\).
+\end{proof}
+
+
+\section{Which counts occur?}\label{spectrum}
+
+Let \(\sig_N^\epsilon(k)\) consist of the pairs \((p,f)\) where
+\(p=\cnt(T)>0\) and \(f\) is \(1\) for a reflective support and \(0\)
+otherwise. We require aperiodicity and size \(2k-1\) as before.
+For \(N\ge2\) we require \(T\subset aH_N\). If \(\epsilon=1\)
+we also require that the ratios of the points missing from \(aH_N\)
+generate \(H_N\). The case \(N=0,\epsilon=0\) imposes no ambient
+restriction. Positive integers divide zero in the rules below.
+
+\begin{theorem}\label{rules}
+The following five rules, taking unions and discarding duplicates,
+compute \(\sig_N^\epsilon(k)\).
+\begin{enumerate}
+\item For \(k=1\) include \((2,1)\) if \(\epsilon=0\) or \(N>2\).
+\item For \(k\ge2\) include \((M(k),1)\) if \(2k\mid N\) and either
+\(\epsilon=0\) or \(N>2k\).
+\item For \(k\ge2\) include \((2,1)\) if \(N=0\) or \(N>2k\).
+\end{enumerate}
+For the last two rules, take all \(2\le q<k\) with \(q\mid N\)
+and write \(k=rq+e\), \(1\le e\le q/2\), \(s=2r+1\).
+Ignore choices of \(q\) whose remainder is outside that range.
+\begin{enumerate}\setcounter{enumi}{3}
+\item If \(N=0\) or \(sq<N\), include \((p,0)\) for each
+\((p,f)\in\sig_q^0(e)\).
+\item If \(2e<q\), \(sq\mid N\), and either \(\epsilon=0\)
+or \(sq<N\), include \((2^r p,f)\) for each \((p,f)\in\sig_q^1(e)\).
+\end{enumerate}
+Every pair has a witness with rational angles, even when \(N=0\).
+\end{theorem}
+
+\begin{proof}
+For necessity take a successful test in Section~\ref{scan}.
+A one-hole support of rank at least two generates \(H_{2k}\) by ratios.
+A long arc has step order exceeding \(2k\). A cut contains a full
+\(q\)-fibre, so \(q\mid N\) when there is an ambient restriction.
+The quotient lies in a coset of order \(N/q\), giving the asserted
+inequality or divisibility. If \(N=sq\) in the full case the holes
+lie in a single \(q\)-fibre, precluding \(\epsilon=1\). In the full
+case their ratios are required to generate \(H_q\) at the inner step.
+The multipliers and reflections have already been proved.
+
+For sufficiency we construct witnesses in \(H_N\) missing \(1\) and,
+when \(\epsilon=1\), also missing a generator. For a singleton take
+the inverse of a fixed generator. For the next two rules take
+\(H_{2k}\setminus\{1\}\), or powers \(1,\ldots,2k-1\) of a generator
+of \(H_N\), respectively. Here and below if \(N=0\) we choose a
+suitable finite order, namely \(2\), \(2k\), \(2k+1\), \((s+1)q\)
+or \(sq\) in rules 1 through 5.
+
+For a cut, take the inner witness \(V\subset H_q\) missing \(1\).
+In rule 4 use \(S=I(1,v,s)\) with \(v\) a generator of \(H_{N/q}\).
+In rule 5 use \(S=H_s\). Set
+\[
+ T=V\ \cup\ \pi_q^{-1}(S\setminus\{1\}).
+\]
+This is aperiodic because every period fixes the unique partial fibre
+and must then stabilize \(V\). It misses \(1\). In the arc case the
+inverse of a suitable generator of \(H_N\) projects to \(v^{-1}\),
+outside \(S\). In the full case \(sq<N\) leaves every generator outside
+\(H_{sq}\). Thus the required gap condition holds. The cut argument
+in Theorem~\ref{algorithm} proves the specified count directly.
+\end{proof}
+
+The list has polynomial size. Every positive answer is of the form
+\(2^j M(e)\) with \(1\le e\le k\) and \(0\le j\le k\), as follows by
+induction, taking \(M(1)=2\) at a long arc. All recursive ambient orders
+are less than the initial rank. Memoizing the rules therefore gives a
+polynomial-time procedure in \(k\) for the unrestricted list, with
+integers of \(O(k)\) bits. This is separate from the direct input
+algorithm, which uses exact circle operations or integer residues for
+rational angles.
+
+For \(k\ge3\), zero is always possible in the unrestricted problem.
+Put \(q=2k-2\) and \(T=\{1\}\cup\{z:z^q=-1\}\). A nonidentity
+period would send the whole second set into \(\{1\}\), which is
+impossible. For any root take \(xy=1\) and \(z\in X\setminus\{x,y\}\).
+Then \((xz)^q=(yz)^q=-1\) gives \((z^2)^q=1\), so \(z^2=1\).
+For every \(u\in X\), \((uz)^{2q}=1\) now gives \((u^2)^q=1\)
+and hence \(u^2=1\), contradicting \(k\ge3\).
+
+\section{Why a circle appears}\label{round}
+
+We give a direct argument for the geometric reduction. It applies even
+when the prescribed directions occupy only part of their covering cosets.
+For integers \(j\ge2\) put
+\begin{equation}\label{large}
+ L_j=(j!)^2\prod_{\substack{p\le j!\\p\ {\rm prime}}}p,\qquad
+ C_0=64\big(76L_6+2L_6^2+900\big).
+\end{equation}
+Only the dependence on the number of cosets will matter.
+
+\begin{lemma}\label{mann}
+Fix nonzero complex coefficients \(a_1,\ldots,a_j\).
+The solutions of \(\sum_i a_i z_i=0\) in roots of unity are covered by
+at most \(L_j\) conditions of the form \(z_1/z_i=c\), \(i\ne1\).
+The same holds when each variable runs in its own fixed multiple of
+the roots of unity.
+\end{lemma}
+
+\begin{proof}
+Absorb the fixed multiples in the coefficients. Suppose there are
+solutions. Take a basis of the span of the solution rows, consisting
+of \(r\le j-1\) such rows. The first column is dependent on the others.
+Choose \(r\) independent columns avoiding it, adjoin column one and
+append an arbitrary solution row. Expand the resulting zero determinant
+into at most \(j!\) signed monomials. The coefficient of the new \(z_1\)
+is nonzero. Partition the terms into minimal vanishing subsums.
+At least one subsum contains a term involving \(z_1\) and a term
+involving another \(z_i\), by the nonzero cofactor. Mann's theorem
+\cite{Mann} confines the ratio of the two monomials to the roots of
+unity of order dividing the displayed primorial. There are at most
+\((j!)^2\) ordered pairs of terms. Their other factors are fixed.
+\end{proof}
+
+\begin{lemma}\label{off}
+Let \(a\) lie on a circle and \(p\) be neither on it nor its centre.
+Suppose \(x\ne a\) varies on it and the two directions to \(x\) from
+\(a,p\) have codes in two prescribed cosets of \(H_h\), respectively.
+There are at most \(B=4L_4\) choices of \(x\).
+\end{lemma}
+
+\begin{proof}
+Normalize the circle to \(\T\) by a direct similarity.
+The first code is \(-ax\), so \(x\) lies in a fixed coset.
+The second code \(u=x(x-p)/(1-\bar p x)\) gives
+\[
+ x^2-px-u+\bar p xu=0.
+\]
+Apply Lemma~\ref{mann} to the four monomials with first entry \(x^2\).
+The ratios \(x,x^2/u,x/u\) are nonconstant rational functions of degree
+at most two since \(p\ne0\) and \(|p|\ne1\). Each condition cuts out
+at most two choices, giving even \(2L_4\).
+\end{proof}
+
+\begin{proposition}\label{circle}
+If all directions of a planar set of \(n>C_0d^3\) points in general
+position lie in \(d\ge1\) cosets of \(H_h\), the points lie on one
+Euclidean circle, possibly with its centre.
+\end{proposition}
+
+\begin{proof}
+Fix three points \(a,b,c\). For any other point \(x\) let \(u,v,w\)
+be the codes to \(x\) from \(a,b,c\), in that order. Eliminating
+\(x,\bar x\) from \(x-u\bar x=a-u\bar a\) and its companions gives
+\begin{align*}
+ 0={}&(c-b)u+(a-c)v+(b-a)w\\
+     &+(\bar c-\bar b)vw+(\bar a-\bar c)wu+(\bar b-\bar a)uv.
+\end{align*}
+Fix the three cosets, in at most \(d^3\) ways. Use Lemma~\ref{mann}
+first with distinguished entry \(u\), then with \(v\). For \(u\)
+the possible ratios are
+\[
+ u/v,\quad u/w,\quad u/(vw),\quad 1/w,\quad 1/v.
+\]
+A prescribed individual code determines at most one other point
+by general position. A fixed \(u/v\) puts \(x\) on a circle through
+\(a,b\), by the inscribed angle theorem. The collinear case is excluded.
+Unless \(c\) is on the circle or its centre, Lemma~\ref{off} leaves
+at most \(B\) choices. The same applies to any two pivots. There
+are at most four exceptional circles in total, independent of the
+cosets, namely the circumcircle and the three possible circles centred
+at one pivot through the other two.
+
+The only case left in both applications has \(u/(vw)\) and \(v/(uw)\)
+fixed. Their product determines \(w^2\), giving at most two points.
+Thus outside the exceptional circles there are at most
+\[
+ 3+d^3\big(4L_6(B+1)+2L_6^2\big)
+\]
+points. This is less than \(n/2\) by \eqref{large} since \(B+1<L_6\).
+One circle contains at least \(n/8\) points. If a point \(p\) were
+neither on this circle nor its centre, choose a sample point \(a\)
+on the circle. Lemma~\ref{off} bounds the circle's population by
+\(1+Bd^2<n/8\), a contradiction.
+\end{proof}
+
+
+\section{From direction sets to critical roots}\label{dense}
+
+Assume the hypotheses of Theorem~\ref{plane}. A putative realization
+can be translated and scaled by a positive real number so that it consists
+of a set \(P\subset\T\), possibly with the centre \(0\), by
+Proposition~\ref{circle}. This normalization preserves \(D\).
+Write \(l=|P|\in\{n-1,n\}\). Thus
+\[
+ l\ge (dh+5)/2,\qquad h>2(d+1),
+\]
+the latter because the \(n-1\) directions from any one point are
+distinct, so \(dh\ge n-1\). In this section \(X^{[2]}=\{x^2:x\in X\}\)
+denotes the diagonal alone.
+
+\begin{lemma}\label{diagonal}
+With \(X=\pi_h(P)\), one has \(T=XX\), \(d=2|X|-1\).
+Each \(x\in X\) has at least \((h+5)/2\) preimages in \(P\).
+\end{lemma}
+
+\begin{proof}
+Let \(U\subset X\) consist of labels with at least two preimages.
+All of \(UX\) occurs in \(T\) by the chord formula.
+Also \(|X|\le d+1\), by pairing a point from one label with a point
+from every other label. From \(l\le h|U|+|X\setminus U|\) we have
+\(|U|\ge d/2\), since \(h>2(d+1)\). Clearly \(|X|>d/2\).
+
+Let \(K=\st(UX)\) and \(b=|K|\).
+If \(UK\ne XK\), then \(|XK|\ge|UK|+b\), and Kneser gives
+\[
+ d\ge|UX|\ge |UK|+|XK|-b\ge 2|UK|\ge d.
+\]
+Now \(UX=T\) implies \(b=1\). Equality would require \(|U|=d/2\),
+\(|X|=d/2+1\), giving \(l\le dh/2+1\), impossible. Thus \(UK=XK\)
+and \(UX=XX\).
+
+Only radii to a possible centre can supply extra labels.
+These labels lie in \((-1)^h X^{[2]}\). If \(h\) or \(b\) is even,
+there is no extra label. Otherwise suppose \(-x^2\notin XX\).
+Put \(a=|XK|\), \(u=a-|X|\). The entire coset \(-x^2K\)
+is disjoint from \(XX\). Squaring on \(xK\) is injective since \(b\)
+is odd. At least \(b-u\) radial labels are then extra. But
+\[
+ |T|-|XX|\le d-2a+b < b-u
+\]
+since \(|X|>d/2\). This contradiction proves \(T=XX\).
+Aperiodicity gives \(2|X|-1\le d\), proving the size claim.
+The most one can place outside any one occupied fibre is
+\((|X|-1)h\). Subtracting from \(l\) proves the last assertion.
+\end{proof}
+
+Conversely take a root \(X\) of \(T\) and any \(l\)-subset of
+\(\pi_h^{-1}(X)\) in this range. It occupies every fibre in at least
+\((h+5)/2\) points. For any prescribed product in a product fibre the
+two corresponding point sets match in at least five positions. At
+most two positions are diagonal. Thus the chords alone give exactly
+\(D\). The points on a circle are already in general position.
+
+\begin{lemma}\label{centre}
+A centre can be added to such an \((n-1)\)-subset exactly when \(h\)
+is odd, \(k=|X|\) is even, \(T\) is a one-hole support and \(X\)
+is antipode-free. These conditions are independent of the deletions.
+\end{lemma}
+
+\begin{proof}
+General position requires no opposite points on the circle. The fibre
+lower bound makes this equivalent to \(h\) odd and \(X\) antipode-free.
+With \(h\) odd the remaining condition is
+\begin{equation}\label{radial}
+ -X^{[2]}\subset XX.
+\end{equation}
+In the normalization of Proposition~\ref{punct}, even \(k\) suffices
+since \(-X^{[2]}\subset H_k\). For odd \(k\), \(-\delta\in H_k\)
+has two opposite square roots in \(H_{2k}\), one necessarily in
+the antipode-free \(k\)-set \(X\). This contradicts \eqref{radial}.
+
+To exclude the other cases, first consider a progression
+\(Y=I(b,v,t)\), \(t\ge2\), \(\ord(v)\ge 2t\), satisfying
+\(-Y^{[2]}\subset YY\). The order must be even, say \(2a\), as
+\(-1\) is a power of \(v\). Every \(a+2j\) for \(0\le j<t\) must lie
+modulo \(2a\) in \([0,2t-2]\). In particular \(t\le a\le2t-2\).
+The first term exceeding \(2t-2\) is \(2t-1\) or \(2t\), forcing
+\(a=t\) and \(t\) even. This excludes long arcs.
+
+At a cut the presence of a full \(q\)-fibre forces \(q\) odd by
+antipode-freeness. Projecting \eqref{radial} gives
+\(-Y^{[2]}\subset YY\). For a full quotient \(Y/b\subset H_s\)
+with \(s\) odd, which makes this impossible. For an arc quotient
+Lemma~\ref{arc} gives the progression just considered, starting at \(b\)
+with \(b^2\) the incomplete label. Thus the order is \(2t\) with
+\(t\) even. The label \(bv^{t/2}\) carries a full fibre, and its
+negative square is \(b^2\). Since \(q\) is odd, the negative squares
+of the entire fibre fill the incomplete product fibre. This is the
+last contradiction.
+\end{proof}
+
+\section{Affine classes and exact formulas}\label{classes}
+
+Fix \(d=2k-1\). For sample size \(l\) write \(W_l\) for the number of
+orbits of \(l\)-subsets of a completed lift under rotations in \(H_h\).
+Let \(L_l\) denote the corresponding count when a reflection of the
+lift is included, in the symmetric cases specified below. Both are
+zero for \(l>kh\). Define
+\begin{align}
+ W_l&=\frac1h\sum_{j\mid\gcd(h,l)}
+        \varphi(j)\binom{kh/j}{l/j}, \label{W}\\
+ B_i(l)&=[x^l](1+x)^i(1+x^2)^{(kh-i)/2}, \label{B}\\
+ J_l&=\begin{cases}
+ hB_0(l)& k\text{ even},\\
+ hB_1(l)& k,h\text{ odd},\\
+ h(B_0(l)+B_2(l))/2& k\text{ odd},\ h\text{ even},
+ \end{cases}
+ & L_l&=\frac{hW_l+J_l}{2h}. \label{L}
+\end{align}
+In \eqref{B} only indices \(i\le kh\) of the correct parity are used.
+
+\begin{theorem}\label{formula}
+Assume \eqref{data}, \(m+7\le2n\) and \(n>C_0d^3\).
+If \(d\) is even or \(d=2k-1\) with \(n>kh+1\), the answer is zero.
+Otherwise put \(p=\cnt(T)\). For a one-hole support the answer is
+\begin{equation}\label{grid}
+ F(D,n)=\frac{M(k)-A(k)}4 W_n+\frac{A(k)}2 L_n
+       +\ind{\{k\ {\rm even},\,h\ {\rm odd}\}}\frac{A(k)}2 L_{n-1}.
+\end{equation}
+This includes \(k=1,2\). For all other supports it is
+\begin{equation}\label{score}
+ F(D,n)=
+ \begin{cases}
+    p W_n/2 & T\text{ nonreflective},\\
+    L_n & T\text{ reflective and }p=2,\\
+    p W_n/4 & T\text{ reflective and }p\ne2 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The zero cases follow from Lemma~\ref{diagonal}. By Lemma~\ref{centre}
+an interior point, when present, is the centre. It is distinguished
+by the convex hull. Two realizations normalized to the unit circle
+are affinely equivalent exactly when an orthogonal map identifies
+them. Indeed the affine image of one circle and the other share
+at least five points, so are identical. For example a quadratic
+equation restricted to the unit circle becomes a polynomial of degree
+at most four after multiplication by \(z^2\). An affine automorphism
+of the unit circle fixes its centre and is orthogonal.
+
+Every admissible sample recovers its root \(X\) by taking \(h\)-th
+powers on the circle. A rotation \(x\mapsto cx\) changes the root to
+\(c^hX\), hence \(c^{2h}T=T\), which means \(c^h=\pm1\).
+There are two distinct roots \(X,-X\) in this orbit. A reflection
+\(x\mapsto c/x\) gives \(c^h/X\) and requires \(c^{2h}/T=T\).
+There is at most one reflecting parameter for \(T\) since two
+reflections compose to a rotation. When \(T\) is reflective, the two
+possible reflected roots join the first two to form a class of four
+unless \(X\) itself is reflective. In that case its class has two.
+Every transformation at the label level lifts to a circle isometry.
+
+The stabilizer of a lift under rotations is \(H_h\).
+For an element of order \(j\) the point cycles have length \(j\),
+giving \eqref{W} by Burnside's lemma. A reflective root is either a
+long progression or an antipode-free root from Proposition~\ref{punct},
+by the reflection analysis after Theorem~\ref{algorithm}. Equivalently
+among non-one-hole supports with roots, a reflective support has a
+reflective root exactly when \(p=2\). Indeed a reflective cut must be
+full and has at least four roots.
+
+A reflection of a symmetric root fixes exactly one label if \(k\)
+is odd and none if \(k\) is even. This follows by reversal of the
+progression, or because its two geometric fixed points are antipodal
+and parity then determines the number. There are \(h\) lifted
+reflections. When there is a fixed label, their restrictions to its
+fibre have the form \(j\mapsto a-j\) modulo \(h\), one for each \(a\).
+They have one fixed point each for odd \(h\), and zero or two equally
+often for even \(h\). The remaining points are paired.
+Equation~\eqref{B} counts fixed subsets, so Burnside gives \eqref{L}.
+Combining the orbit sizes with the centre criterion proves
+\eqref{grid} and \eqref{score}. The two kinds of realization are
+disjoint because the numbers of extreme points differ.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{plane}]
+Only the maximum remains. For \(n\le kh\), \(W_n>0\) and
+\(W_n/2\le L_n\le W_n\). Equation~\eqref{grid} gives at least
+\(M(k)W_n/4\). Every other answer is at most \(pW_n/2\), which
+is strictly smaller by the strict bound in the proof of
+Theorem~\ref{main}. Lifting a one-hole support gives exactly the
+described direction set, unique up to rotation.
+\end{proof}
+
+
+\section{An example and reproducibility}\label{example}
+
+For \(k\ge3\), under the hypotheses of Theorem~\ref{plane} and
+\(n\le kh\), one obtains all possible affine counts for fixed \(k,h,n\)
+by taking zero, \eqref{grid} and the values of \eqref{score} on
+\(\sig_0^0(k)\setminus\{(M(k),1)\}\). Every support in that list
+lifts by \eqref{data} and has exact stabilizer order \(h\) after the lift.
+Conversely every direction set gives such a support. In particular the
+spectrum admits rational-angle witnesses.
+
+For \(k=9\), Theorem~\ref{rules} gives
+\[
+ \sig_0^0(9)=\{(2,0),(2,1),(4,1),(6,0),(8,1),(504,1)\}.
+\]
+For \(n=9h\) we have \(W_n=L_n=1\) and \(A(9)=28\).
+The attainable affine counts are exactly \(0,1,2,3,133\).
+In Figure~\ref{pictures} we identify \(H_N\) with residues modulo
+\(N\) starting at the top and moving clockwise.
+The first support omits \(0,3,7,11,15,19,23\) modulo \(24\).
+Its arc cut has \(q=6\) and a one-hole child of rank three.
+The second omits \(0,10,15\) modulo \(20\). Its full cut has
+\(q=4\), \(r=2\) and a singleton child. The third omits \(0\)
+modulo \(18\). In particular, sorting supports by their numbers
+of roots does not sort their numbers of affine classes.
+
+\paragraph{Formal statements.}
+The companion Lean development proves the counting and realization
+statements without assuming the literature results invoked in the
+short proofs here. It uses a separate critical-pair decomposition
+and a density argument for rational directions.
+The entry points below are in the namespace \file{Directions}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Lean declaration\\
+\hline
+Input recursion & \file{jamison\_critical\_scan}\\
+Root maximum & \file{jamison\_critical\_square\_roots}\\
+Numerical rules & \file{Bands.Critical.rows\_exact}\\
+Geometric count & \file{jamison\_direction\_count}\\
+All geometric counts & \file{jamison\_all\_direction\_counts}\\
+Maximum & \file{jamison\_grid\_maximum}\\
+\hline
+\end{tabular}
+\end{center}
+
+\begingroup\raggedright
+\paragraph{Computational checks.}
+The independent scripts use integers for rational angles. In
+\file{pilot/critical\_count.py}, the option \file{--check 22} compares
+the recursion with direct subset enumeration on all \(4\,194\,150\)
+aperiodic odd supports of moduli up to \(22\), counting each modulus
+separately. There are \(12\,149\) positive inputs.
+The script \file{pilot/critical\_spectrum.py} constructs witnesses
+from the five rules. The option \file{--test 300} checks \(8\,714\)
+positive entries. Finally \file{pilot/direction\_count.py} accepts
+unoriented directions or compressed labels. Its option \file{--test}
+checks actual chords, radii and dihedral equivalence for \(259\,620\)
+small configurations and evaluates large compressed examples.
+At sample sizes below \eqref{large} these enumeration tests concern
+the constructed families alone. The formal theorem supplies the
+exhaustiveness statement under its stated hypotheses.
+
+\par\endgroup
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{recognition}
+A. Abboud, N. Fischer, R. Safier and N. Wallheimer,
+\emph{Recognizing sumsets is NP-complete},
+\href{https://arxiv.org/abs/2410.18661}{arXiv:2410.18661}, 2024.
+\bibitem{angles}
+K. Bhowmick, O. Roche-Newton and A. Warren,
+\emph{Point sets determining few angles are almost contained in a line
+or circle}, \href{https://arxiv.org/abs/2609.15270}{arXiv:2609.15270}, 2026.
+\bibitem{Lev}
+V. F. Lev, \emph{Critical pairs in abelian groups and Kemperman's
+structure theorem}, \href{https://arxiv.org/abs/math/0508179}{arXiv:math/0508179},
+version 2, 2006.
+\bibitem{Mann}
+H. B. Mann, \emph{On linear relations between roots of unity},
+\href{https://doi.org/10.1112/S0025579300005210}{Mathematika \textbf{12}
+(1965), 107--117}.
+\end{thebibliography}
+\endgroup
+\end{document}

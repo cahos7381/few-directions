@@ -128,7 +128,7 @@ def main():
     run("lake", "env", "lean", "--version")
     if args.cache:
         run("lake", "exe", "cache", "get", *imports)
-    run("lake", "build")
+    run("lake", "build", "Directions")
     audit(run("lake", "env", "lean", "Check.lean", capture=True))
     if not args.quick:
         run("lake", "env", "leanchecker", "--fresh", "-v", "Directions")

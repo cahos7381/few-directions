@@ -1,0 +1,117 @@
+\thispagestyle{opening}
+\noindent{\small\sffamily\color{teal}\bfseries FEW DIRECTIONS\enspace\textperiodcentered\enspace TORSION}
+\hfill{\small\sffamily\color{ash}Research draft\enspace\textperiodcentered\enspace 29 December 2026}\par
+\vspace{3pt}\noindent{\color{line}\rule{\linewidth}{0.6pt}}\par
+\vspace{9pt}
+{\raggedright\fontsize{22}{26}\selectfont\bfseries\color{ink}
+Eleven Roots of Unity\\Force Fourteen\par}
+\vspace{6pt}
+\noindent{\sffamily\color{ash}Few Directions Project\hfill Version 0.2}\par
+\vspace{9pt}
+\begingroup\small\setlength{\leftskip}{1em}\setlength{\rightskip}{1em}
+\noindent\term{Abstract.}
+A nonmonomial M\"obius transformation that takes eleven roots of
+unity to roots of unity takes exactly fourteen. The input set alone
+determines its fourteen-point completion. The threshold is sharp.
+At ten points there are infinitely many classes even up to
+semilinear projectivity. We determine the full torsion intersection
+of an explicit family at this threshold. For two prescribed regular
+polygons, eleven matches force twelve or fourteen and doubling both
+orders gives fourteen. We also give a proof of Fu's bound and
+extremal classification, and count the projective and semilinear
+classes at every size from eleven to fourteen. The main results
+have been formalized in Lean.
+\par\endgroup
+
+\section{The threshold at eleven}\label{sec:intro}
+Write $\mu_h=\{x\in\C:x^h=1\}$ for $h\ge1$ and
+$\muall=\bigcup_{h\ge1}\mu_h$. A projectivity is an element of
+$\PGL_2(\C)$. We call $F$ \emph{monomial} if $F(x)=\lambda x$
+or $\lambda/x$ for some $\lambda\ne0$. Put
+\[
+  \dom(F)=\{x\in\muall:F(x)\in\muall\}.
+\]
+A monomial map with one such input has $\dom(F)=\muall$.
+For every other projectivity, Fu proved $|\dom(F)|\le14$
+and described the cases of equality \cite[Theorem~3]{Fu}.
+Call a set of the form $\dom(F)$ with $14$ elements \emph{extremal}.
+
+\begin{theorem}[The gap]\label{th:eleven}
+For every nonmonomial projectivity $F$,
+\[
+       |\dom(F)|\le 10\qquad\text{or}\qquad |\dom(F)|=14.
+\]
+If $U\subset\muall$ has at least eleven points, the existence of such
+an $F$ with $F(U)\subset\muall$ is equivalent to containment of $U$
+in a unique extremal set. That set is $\dom(F)$ for every witness $F$.
+\end{theorem}
+
+Call an input set satisfying the existence condition \emph{admissible}.
+We compare sets by projectivities, or by projectivities preceded by
+a field automorphism of $\C$. Here are the numbers of classes.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ |U| &14&13&12&11&10\\
+\midrule
+ \text{Projective}&5&20&140&470&\infty\\
+ \text{Semilinear}&2&7&37&111&\infty\\
+\bottomrule
+\end{array}
+\]
+
+\fresh
+\section{Completion in a prescribed polygon}\label{sec:windowsIntro}
+Let $h,k$ be positive integers and $u,v\in\C^\times$. The two
+polygons $u\mu_h$ and $v\mu_k$ may have different radii and
+orientations. Write
+\[
+   W_{h,k}=\{x\in u\mu_h : F(x)\in v\mu_k\}.
+\]
+
+\begin{theorem}[Two polygons]\label{th:window}
+Suppose $F$ is nonmonomial. If $|W_{h,k}|\ge11$, then $30$ divides
+both $h$ and $k$, and
+\[
+  |W_{h,k}|\in\{12,14\},\qquad |W_{2h,2k}|=14 .
+\]
+If both orders are divisible by $60$, all fourteen matches are
+already present in the original polygons.
+\end{theorem}
+
+The conclusion holds with eight in place of eleven if the normalized
+map $z\mapsto F(uz)/v$ is known to have fourteen torsion inputs.
+Seven are insufficient in this version. Section~\ref{sec:windows}
+also describes exactly which two inputs can be missing.
+
+When thirteen inputs are specified, the missing one can be recovered
+by a monomial expression in two of them. We record this stronger
+conclusion, established in an earlier draft of this work.
+\begin{theorem}[Completion]\label{th:complete}
+Let $U$ consist of thirteen distinct roots of unity. Suppose that
+$F$ is nonmonomial and $F(U)\subset\muall$. Then
+$\dom(F)=U\cup\{a\}$ for a unique $a\notin U$. The point $a$ is
+independent of the choice of $F$. For some $b,c\in U$,
+\[
+                a=c^2/b \quad\text{or}\quad a=c^6/b^5.
+\]
+The same alternatives hold for $F(a)$ using two elements of $F(U)$.
+In particular $U\subset\mu_h$ and $F(U)\subset\mu_k$ imply
+$a\in\mu_h$ and $F(a)\in\mu_k$.
+\end{theorem}
+
+There is also a recovery statement after arbitrary changes of
+projective coordinates. The points need no longer be roots of unity.
+\begin{theorem}[Ten-point recovery]\label{th:ten}
+Let $A,B\subset\PP^1(\C)$ be projective images of extremal sets.
+If a projectivity carries at least ten points of $A$ into $B$, it
+carries $A$ onto $B$. In particular, $|A\cap B|\ge10$ implies $A=B$.
+Two projectively inequivalent extremal sets can share nine points.
+\end{theorem}
+
+The hypothesis on $F$ matters. For example, thirteen elements of
+$\mu_{17}$ cannot form such a set $U$. Its completion would lie in $\mu_{17}$ by Theorem~\ref{th:complete}
+and contain an antipodal pair by Theorem~\ref{th:five}.
+No such pair lies in $\mu_{17}$.
+The ten-point family of Section~\ref{sec:tenfam}
+escapes every finite list of models up to semilinear equivalence.

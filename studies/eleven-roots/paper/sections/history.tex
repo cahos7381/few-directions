@@ -1,0 +1,60 @@
+\fresh
+\section{Earlier work and the proof strategy}\label{sec:history}
+Fu classifies pairs of tuples under operations that include Galois
+conjugation \cite{Fu}. His two first-coordinate lists, written with
+the common denominator $60$, are $A+6$ and $B+1$. Thus the two
+semilinear types in Theorem~\ref{th:five} agree with his list.
+The difference between two types and five projective classes comes
+from keeping the primitive root fixed when comparing subsets of
+$\PP^1(\C)$. In particular the four choices of a primitive root
+in the second formula need separate treatment.
+
+Fu's proof uses a classification of vanishing sums and a computer
+search. Hubbard \cite{Hub} gives an elementary bound of $18$ by
+the method of Beukers and Smyth \cite{BS}. He also analyzes the
+loss in that bound on the extremal examples. Our proof starts with
+the same cyclotomic substitutions. The extra information we use is
+the relation between the leading and constant coefficients of two
+quartics. Comparing their root products gives $14$. Comparing their
+root sums then explains why thirteen matches force a simultaneous
+antipodal pair. This last step leads to both the gap at thirteen and
+a short reduction of the equality case.
+
+The chord formulation connects these questions to the diagonals of
+a regular polygon. Poonen and Rubinstein \cite{PR} found the interior
+multiplicities and the maximum of seven diagonals off the centre.
+The project \cite{Lines} treats the supporting lines in the entire
+plane, with verification scripts and a Lean formalization. Its exterior
+count at multiplicity seven is
+\[
+            h\bigl(\mathbf 1_{30\mid h}+4\mathbf 1_{60\mid h}\bigr).
+\]
+We recover the locations of the corresponding poles, including
+the inside and outside choices, from three chord products.
+We do not need the general multiplicity formulas.
+
+\begin{theorem}[Pole classification]\label{th:poles}
+Let $p\ne0$, $|p|\ne1$ and $h\ge1$. Exactly fourteen $x\in\mu_h$
+satisfy $J_p(x)\in\mu_h$ if and only if $p=ur$ for some $u\in\mu_h$
+and a real $r$ in one of the two rows below. Write
+$\varphi=(1+\sqrt5)/2$.
+\[
+\begin{array}{lll}
+\toprule
+ &\text{Required divisor of } h & \text{Possible values of } |r|\\
+\midrule
+\text{Ordinary} &30 &\varphi,\ \varphi^{-1}\\
+\text{Shifted} &60 &(2\sin(j\pi/15))^{\pm1},\quad j\in\{1,2,4,7\}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+
+Sections~\ref{sec:quartics}--\ref{sec:gap} prove the bound and exclude
+thirteen. Sections~\ref{sec:layers}--\ref{sec:models} prove the pole
+classification with only nine inputs outside a diameter.
+Section~\ref{sec:large} and Appendix~\ref{app:unpaired} settle the
+remaining case at eleven. We then prove the polygon and ten-point
+results, recover the configurations in arbitrary coordinates and
+count admissible inputs.

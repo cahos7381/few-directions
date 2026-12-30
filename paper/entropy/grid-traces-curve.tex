@@ -1,0 +1,76 @@
+\section{Analytic equations for Cauchy principal values}
+\label{traces:curves}
+
+With \(X_\mu\), \(P_\mu\) and \(F\) as in
+Section~\ref{traces:local-section}, consider a function
+\(A:\mathbb C^2\to\mathbb C\).  No global regularity assumption on
+\(A\) is needed.
+
+\begin{theorem}\label{traces:analytic}
+Consider the points \(p\in X_\mu\) where \(A(p,F(p))=0\),
+\(A\) is holomorphic near \((p,F(p))\), and \(A\) does not vanish
+identically on any neighbourhood of \((p,F(p))\).  At
+\(\mu\)-almost every such point \(D^*\mu(p)>0\).
+Up to a \(\mu\)-null set, all these points lie in a countable
+union of Borel sets of finite length.
+\end{theorem}
+
+The theorem applies to any nontrivial holomorphic equation on a
+connected open subset of \(\mathbb C^2\).  Indeed, extend its left
+side arbitrarily outside the open set and use the identity theorem
+inside it.
+
+\begin{proof}
+It suffices to prove that the points in question lying in \(P_\mu\)
+form a null set.  The length conclusion then follows from the last
+paragraph of the proof of Theorem~\ref{traces:local}.
+
+Write \((z,w)\) for the coordinates in \(\mathbb C^2\).  First
+consider any equation \(B(z,w)=0\) at points where \(B\) is
+holomorphic and \(\partial_w B\ne0\).  By the holomorphic implicit
+function theorem each such point has an open neighbourhood in which
+all solutions satisfy \(w=g(z)\) for a holomorphic function \(g\)
+on a disk.  A countable family of these neighbourhoods covers this
+part of the zero set by second countability.  For each member,
+Theorem~\ref{traces:local} with \(T=\{0\}\) gives nullity of the
+points \(p\in P_\mu\) with \((p,F(p))\) on the corresponding graph.
+
+At a zero \((a,b)\) of \(A\), suppose first that the
+function \(w\mapsto A(a,w)\) has a zero of finite order \(m\ge1\)
+at \(b\).  Then \(B=\partial_w^{m-1}A\) vanishes there and
+\(\partial_w B(a,b)\ne0\).  The preceding argument, followed by a
+countable union over \(m\), handles all such points.
+
+It remains to consider zeros \((a,b)\) where \(A(a,w)\)
+vanishes identically near \(b\).  Choose a product of disks
+\(D_1\times D_2\) about \((a,b)\) on which \(A\) is holomorphic.
+There is a point \((a',b')\) in the product with \(A(a',b')\ne0\).
+The function \(z\mapsto A(z,b')\) on \(D_1\) is therefore nontrivial.
+After shrinking \(D_1\) about \(a\), its only possible zero there
+is \(a\).  If \((z,w)\) in the smaller product has an identically
+vanishing vertical germ, the identity theorem on \(D_2\) gives
+\(A(z,b')=0\), hence \(z=a\).  Again take a countable subcover.
+The first coordinates of these exceptional points form a countable
+set.  Each point of \(P_\mu\) has zero singleton mass by its zero
+linear density, completing the proof.
+\end{proof}
+
+\begin{corollary}\label{traces:algebraic}
+For each fixed nonzero polynomial \(A\in\mathbb C[Z,W]\), the
+points of \(X_\mu\) satisfying \(A(p,F(p))=0\) have positive upper
+linear density \(\mu\)-almost everywhere and, up to a null set, lie
+in a countable union of Borel sets of finite length.
+
+For any fixed countable subfield \(k\subseteq\mathbb C\), the pair
+\((p,F(p))\) is algebraically independent over \(k\) for
+\(\mu\)-almost every \(p\in P_\mu\).  If \(\mu\) gives zero mass to
+all Borel sets of finite length, this conclusion holds for
+\(\mu\)-almost every \(p\in X_\mu\).
+\end{corollary}
+
+\begin{proof}
+A nonzero polynomial is nontrivial in every neighbourhood.  Apply Theorem~\ref{traces:analytic}, then take the countable
+union of the exceptional sets for nonzero polynomials in \(k[Z,W]\).
+For the last assertion, the countable union of sets of finite
+length also has zero mass.
+\end{proof}

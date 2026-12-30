@@ -1,0 +1,84 @@
+\section{Where a prescribed relation can hold}\label{rect:section}
+
+In this section we use an external decomposition theorem of Tolsa
+\cite[Theorem~3.1]{tolsaicm}. The preceding sections are independent of
+this input. Write \(\mathcal H^1\) for one-dimensional Hausdorff measure.
+By a rectifiable measure here we mean a measure absolutely continuous
+with respect to \(\mathcal H^1\) and carried by countably many
+rectifiable curves.
+
+\begin{corollary}\label{rect:cor}
+Let \(\mu\) be a finite positive Borel measure in the plane. Let \(B\)
+be a Borel subset of \(X_\mu\) on which one of the following holds.
+\begin{enumerate}
+\item \(F(p)-g(p)\in T\), with \(g\) holomorphic on a neighbourhood
+of \(B\) and \(T\) a fixed Borel polar set.
+\item \((p,F(p))\) satisfies the conditions of
+Theorem~\ref{traces:polar-graph} for fixed \(A,T\).
+\item \(p,F(p)\) are algebraically dependent over a fixed countable
+subfield of \(\mathbb C\).
+\end{enumerate}
+Then \(\mu|_B\) is the sum of a discrete measure and a rectifiable
+measure. In particular a finite atomless positive measure whose Cauchy
+principal value is zero almost everywhere with respect to itself is
+rectifiable.
+\end{corollary}
+
+\begin{proof}
+Theorems~\ref{traces:local} and~\ref{traces:polar-graph} and the countable
+union argument in Corollary~\ref{traces:algebraic} put the restriction
+on a Borel set \(L\) of \(\sigma\)-finite length. On \(X_\mu\)
+the maximal Cauchy transform is finite. Indeed, convergence gives
+boundedness for sufficiently small truncation radii. For larger radii
+use \(\mu(\mathbb C)/r\). Either convention for points on the truncating
+circle has the same supremum by taking one-sided limits at each
+positive radius.
+
+On the part of the support with finite maximal Cauchy transform, the
+decomposition in \cite{tolsaicm} writes the measure as a sum of
+a discrete part, a rectifiable part and countably many finite positive
+measures \(\sigma_j\) with \(D^*\sigma_j=0\) almost everywhere for
+\(\sigma_j\). We do not use the further curvature estimates in that
+theorem.
+
+Each \(\sigma_j\) vanishes on \(L\). To see this, let \(K\) have finite
+length and fix \(b>0\). Exhaust the zero-density points by the sets
+where \(\sigma_j(\overline B(p,r))\le br\) for all \(0<r<1/m\),
+with \(m\) increasing. It suffices to test rational radii, so these
+sets are Borel. Cover \(K\) by sets of diameter less than \(1/m\).
+For each set meeting the indicated points of \(K\), take a closed disk
+centred at one such point with radius equal to the diameter. Singleton
+sets there are null. Taking the infimum over covers gives an upper
+bound \(b\mathcal H^1(K)\) for this part of the mass, with the usual
+diameter normalization. Let \(m\to\infty\) and then \(b\downarrow0\).
+Restriction to \(B\cap L\) now proves the first assertion. For the last
+one use \(g=0\), \(T=\{0\}\). The domain of convergence and the level
+in question are Borel, by the Cauchy criterion on positive rational
+radii and one-sided limits.
+\end{proof}
+
+\paragraph{Why zero density matters.}
+On \((-1,1)\) the probability \(dt/(\pi\sqrt{1-t^2})\) has zero
+Cauchy principal value at every interior point. For \(x\in(-1,1)\)
+put \(a=\sqrt{(1-x)/(1+x)}\) and substitute
+\(s=\sqrt{(1-t)/(1+t)}\). The truncated integral becomes
+\[
+ \frac{2}{\pi(1+x)}\int \frac{ds}{s^2-a^2}
+\]
+on the positive half-line with the interval corresponding to
+\((x-r,x+r)\) deleted. The primitive
+\((2a)^{-1}\log|(s-a)/(s+a)|\) vanishes at both outer endpoints.
+The distances of the two inner endpoints to \(a\) have ratio tending
+to one by differentiability with nonzero derivative. This proves the
+claim. Here the upper linear density is positive throughout the
+open interval.
+
+\paragraph{A singular image even at zero density.}
+For normalized area measure of the unit disk, \(F(p)=\overline p\)
+at every interior point. This follows by integrating on concentric
+circles about the origin, using absolute integrability of
+\(1/|p-w|\). The mean of \(1/(p-w)\) on a circle of radius \(s\)
+is \(1/p\) for \(s<|p|\) and zero for \(s>|p|\), with \(p=0\)
+handled by rotation. Thus \(F(p)-p\) takes values in an imaginary
+line segment. The image measure in Theorem~\ref{traces:local} can
+be singular with respect to area.

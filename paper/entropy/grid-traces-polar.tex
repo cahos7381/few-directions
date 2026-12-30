@@ -1,0 +1,86 @@
+\section{Polar targets of analytic functions on the graph}
+\label{traces:polar-section}
+
+The zero set in Theorem~\ref{traces:analytic} can be replaced by the
+inverse image of any Borel polar set.  The symbol \(F\) continues to
+denote the Cauchy principal value of a finite positive measure \(\mu\).
+
+\begin{theorem}\label{traces:polar-graph}
+Fix a function \(A:\mathbb C^2\to\mathbb C\) and a Borel polar set
+\(T\subseteq\mathbb C\).  Consider the points \(p\in X_\mu\) at
+which \(A\) has a nonconstant holomorphic germ at \((p,F(p))\)
+and \(A(p,F(p))\in T\).  Almost every such point for \(\mu\) has
+positive upper linear density.  Up to a \(\mu\)-null set these
+points lie in a countable union of Borel sets of finite length.
+In particular this applies to any nonconstant holomorphic function
+on a connected open set containing the graph points in question.
+\end{theorem}
+
+\begin{proof}
+As before it suffices to prove nullity on \(P_\mu\).  Write
+\(H(p)=A(p,F(p))\).  At points where \(\partial_w A\) vanishes
+but has a nonzero germ, apply Theorem~\ref{traces:analytic} to
+\(\partial_w A\).  The same argument applies to \(\partial_z A\).
+Here the derivatives can be extended by zero outside the open set
+where \(A\) is holomorphic.  The two derivative germs cannot both
+vanish identically, since that would make \(A\) constant on a
+small bidisk.  Thus it remains to treat two kinds of neighbourhoods.
+A countable subcover suffices in each case.
+
+Suppose first that \(\partial_w A(a,b)\ne0\).  In a neighbourhood
+of \((a,b)\) we have
+\[
+             w=\phi(z,A(z,w))
+\]
+by the holomorphic inverse function theorem.  Shrink the neighbourhood
+so that \(z\in B(a,s)\) and \(A(z,w)\) lies in a disk \(D\)
+about \(A(a,b)\), with \(\phi\) holomorphic on a neighbourhood of
+\(\overline B(a,8s)\times\overline D\).  On this compact product
+let \(|\phi|\le H_0\) and \(|\partial_2\phi|\le L\) with \(L\ge1\).
+For each \(c\in D\) put \(g_c(z)=\phi(z,c)\).  At the relevant graph
+points we have
+\begin{equation}\label{traces:inverse-control}
+             |F(p)-g_c(p)|\le L|H(p)-c|.
+\end{equation}
+
+If a positive mass of the exceptional set lay in this neighbourhood,
+we could select a compact subset \(E\subseteq P_\mu\) of positive
+measure there with \(H(E)\subseteq T\), uniform convergence of the
+truncations, and uniformly vanishing linear density.  This uses the
+Borel principal value and the selection in Theorem~\ref{traces:main}.
+Both \(F\) and \(H\) are continuous on \(E\).  The proof of
+Theorem~\ref{traces:local} gives
+\[
+   \sup_{c\in D}\int_E\log^-|F(p)-g_c(p)|\,d\mu(p)<\infty .
+\]
+Indeed the dilation by \(1/s\) is fixed.  The Taylor polynomials of
+each rescaled \(g_c\) approximate it on \(Q_4\), and those with
+uniform error at most one have norm at most \(H_0+1\) there.
+The estimate therefore uses the same gradient bound for every
+\(c\).  By \eqref{traces:inverse-control},
+\[
+ \log^-|H(p)-c|\le\log L+\log^-|F(p)-g_c(p)|.
+\]
+Integrating first over \(p\in E\) and then over
+\(c\in H(E)\) against the image of \(\mu|_E\) gives finite
+logarithmic energy after normalization.  This contradicts polarity
+of \(T\).
+
+In the remaining case \(\partial_w A\) is identically zero locally
+and \(\partial_z A(a,b)\ne0\).  On a small bidisk we have
+\(A(z,w)=g(z)\) with \(g\) holomorphic and
+\(|z-z'|\le L|g(z)-g(z')|\) by the inverse function theorem.
+If a positive mass were present, choose \(E\) as above.  There is
+a constant \(K\) with
+\(\mu(\overline B(p,r))\le Kr\) for every \(p\in E\) and \(r>0\),
+by uniform vanishing at small radii and finiteness at larger radii.
+The measure \(\eta=g_*(\mu|_E)\) satisfies
+\(\eta(\overline B(c,r))\le KLr\) for \(c\in g(E)\).  Hence
+\[
+       \int \log^-|y-c|\,d\eta(y)
+       =\int_0^1\eta(B(c,r))\,\frac{dr}{r}\le KL .
+\]
+Again \(g(E)\subseteq T\) would support a probability measure of
+finite logarithmic energy.  The length assertion follows as in
+Theorem~\ref{traces:local}.
+\end{proof}

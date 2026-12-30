@@ -1,0 +1,360 @@
+Local modules 36
+Cotangent 36
+Source SHA-256 with LF endings and module names 8be300741ff78d9309031f350c2bb7356e0c85cef501e2af4a7b1c4f54d02f7e
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+OK Cotangent.Base
+OK Cotangent.Chord
+OK Cotangent.Divisibility
+OK Cotangent.Extension
+OK Cotangent.Orthogonal
+OK Cotangent.Galois
+OK Cotangent.Contacts
+OK Cotangent.Descent
+OK Cotangent.ReductionTwo
+OK Cotangent.Separate
+OK Cotangent.Exceptions
+OK Cotangent.Eight
+OK Cotangent.WittResidue
+OK Cotangent.WittJet
+OK Cotangent.WittMoments
+OK Cotangent.WittCubic
+OK Cotangent.WittChords
+OK Cotangent.WittMixed
+OK Cotangent.WittAxis
+OK Cotangent.CotSecond
+OK Cotangent.CotSigns
+OK Cotangent.CotSeparate
+OK Cotangent.CotFifth
+OK Cotangent.CotThird
+OK Cotangent.CotEight
+OK Cotangent.CotStrict
+OK Cotangent.CotFour
+OK Cotangent.CotFive
+OK Cotangent.CotAngle
+OK Cotangent.CotPole
+OK Cotangent.CotBound
+OK Cotangent.CotFinite
+OK Cotangent.CotList
+OK Cotangent.CotTheorem
+OK Cotangent.CotPencil
+OK Cotangent
+Compilation time in seconds 56
+Checked Cotangent.Base Cotangent.mem_roots #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.inv_mem_roots #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.Apex.edge_root #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.unit_conj #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.one_mem_roots #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.Grid.quadratic_vanish #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.Polar.half_sign #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.unit_ne #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.Polar.injective_power #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.roots_unit #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Base Cotangent.mul_mem_roots #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Base 17
+Checked Cotangent.Chord Cotangent.Polar.hit_chord #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Chord.through_unique #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Chord.Through.swap #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Chord.Through.partner_eq #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Polar.mem_hits #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Chord.through_partner #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Chord.Through.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Solo.rotate_through #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Chord Cotangent.Chord.tangent_bound #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Chord 12
+Checked Cotangent.Divisibility Cotangent.Chord.integral_root #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.odd_factor #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.clears #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.geom_factor #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.fourth_factor #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.odd_half #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.eighth_factor #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Divisibility Cotangent.Chord.fourth_of_integral #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Divisibility 11
+Checked Cotangent.Orthogonal Cotangent.Chord.Touch.centre_eq #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Twin.third_dvd #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Chord.Touch.not_opposite #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Chord.Touch.polar #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Twin.quarter_secant #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Chord.Touch.dichotomy #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Chord.orthogonal #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Orthogonal Cotangent.Chord.Touch.secant_eq #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Orthogonal 10
+Checked Cotangent.Contacts Cotangent.double_hits #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.Chord.second_contact #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.diameter_iff #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.ends_gap #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.swap_hit #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.ends.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.double_weight #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.rotate_ends #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.reflected #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.swap_ends #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Contacts Cotangent.different #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Contacts 14
+Checked Cotangent.Extension Cotangent.Extension.countable_simple #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Extension Cotangent.Extension.extend #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Extension Cotangent.Extension.complex_large #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Extension Cotangent.Extension.countable_poly #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Extension 4
+Checked Cotangent.Galois Cotangent.power_galois #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Galois Cotangent.twice_coprime #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Galois 2
+Checked Cotangent.Descent Cotangent.off #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.halfClass.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.quadratic_case #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.transfer #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.many_lines #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.identify_chart #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.chord_y #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.sign_pinned #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.weighted_coset #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.mem_cell #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.sign_sum #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.cell.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.cut #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Descent Cotangent.sector.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Descent 31
+Checked Cotangent.ReductionTwo Cotangent.Reduction.reduced_nonzero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.ReductionTwo Cotangent.Reduction.pow_lift #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.ReductionTwo Cotangent.Reduction.coe_lift #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.ReductionTwo Cotangent.Reduction.separate #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.ReductionTwo Cotangent.Reduction.exists_prime #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.ReductionTwo Cotangent.Reduction.lift.congr_simp #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.ReductionTwo 10
+Checked Cotangent.Separate Cotangent.Reduction.mod_two_add #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Separate Cotangent.Reduction.tangencies #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Separate Cotangent.Reduction.antipodal_pencil #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Separate Cotangent.Reduction.mod_two_zero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Separate Cotangent.Reduction.opposite #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Separate Cotangent.Reduction.tangent_pencil #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Separate 8
+Checked Cotangent.Exceptions Cotangent.tangents_odd #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Exceptions Cotangent.exceptional_odd #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Exceptions Cotangent.antipodal_odd #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Exceptions Cotangent.through_opposite #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Exceptions 10
+Checked Cotangent.Eight Cotangent.exceptional_bound #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Eight Cotangent.two_tangent_bound #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Eight Cotangent.antipodal_bound #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.Eight Cotangent.halve_exceptional #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.Eight 10
+Checked Cotangent.WittResidue Cotangent.Witt.Red.add #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.neg_one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.pow #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.mul #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.eq #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.choose_residue #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.nonzero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.two_zero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.two #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.unique #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.sub #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.inv #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.integral #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittResidue Cotangent.Witt.Red.zero #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittResidue 17
+Checked Cotangent.WittJet Cotangent.Witt.Jet.value #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.delta_add #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.sub #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.delta.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.from_relation #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.delta_sub #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.delta_mul #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.add #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.negative.moved #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.positive.jet #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.negative.jet #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.mul #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.positive.moved #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.change #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittJet Cotangent.Witt.Jet.moved #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittJet 28
+Checked Cotangent.WittMoments Cotangent.Witt.mixed #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittMoments Cotangent.Witt.diagonal_neg #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittMoments Cotangent.Witt.diagonal_pos #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittMoments 9
+Checked Cotangent.WittCubic Cotangent.Witt.exclude_three #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.cubic_pair #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.cubic_three #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.division #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.quartic_pair #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.cubic_three_unique #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.quartic_three #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittCubic Cotangent.Witt.reduce #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittCubic 19
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.roots #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.neg #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.swap #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.nonzero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.s_ne #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.inj #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.avoid #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.pair #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.sum #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.s_one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.pos #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.reduced #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.bounds #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.fixed #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.scalar #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.symm #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.split #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.first #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.second #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.order #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittChords Cotangent.Witt.Pencil.involution #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittChords 44
+Checked Cotangent.WittMixed Cotangent.Witt.Pencil.common #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittMixed Cotangent.Witt.Pencil.cross #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittMixed Cotangent.Witt.Pencil.triple #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittMixed 7
+Checked Cotangent.WittAxis Cotangent.Witt.separation #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.residue_one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.residue.congr_simp #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.force_product #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.square_axis #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.minus_axis #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.angle_inj #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.angle_clear #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.residue_root #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.WittAxis Cotangent.Witt.scalar #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.WittAxis 13
+Checked Cotangent.CotSecond Cotangent.Witt.Next.add #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.Next.first #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.positive.second #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.Next.one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.Next.next #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.Next.mul #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.Next.sub #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.negative.second #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSecond Cotangent.Witt.Next.two #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotSecond 27
+Checked Cotangent.CotSigns Cotangent.Witt.alternative #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSigns Cotangent.Witt.diagonal_second_neg #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSigns Cotangent.Witt.diagonal_second_pos #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSigns Cotangent.Witt.translate #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSigns Cotangent.Witt.signs_test #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotSigns 15
+Checked Cotangent.CotSeparate Cotangent.Witt.single_mixed #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSeparate Cotangent.Witt.shift_zero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotSeparate Cotangent.Witt.separated_shift #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotSeparate 13
+Checked Cotangent.CotFifth Cotangent.Witt.forced_eight #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFifth Cotangent.Witt.zero_either #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotFifth 8
+Checked Cotangent.CotThird Cotangent.Witt.mixed_third #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotThird 3
+Checked Cotangent.CotEight Cotangent.Witt.third_exclusion #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotEight Cotangent.Witt.third_eight #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotEight 5
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.strict #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.both_diag #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.second_second #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.first_second #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.negative_only #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.reflect #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotStrict Cotangent.Witt.Pencil.cross_third #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotStrict 13
+Checked Cotangent.CotFour Cotangent.tangent_total #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFour Cotangent.Witt.pencil_strict #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFour Cotangent.Witt.strict_one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFour Cotangent.tangent_rotation #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFour Cotangent.Witt.angle.congr_simp #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFour Cotangent.tangent_four #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotFour 17
+Checked Cotangent.CotFive Cotangent.Tangent.normalized #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotFive 2
+Checked Cotangent.CotAngle Cotangent.point_injective #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotAngle Cotangent.point_root #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotAngle Cotangent.reciprocal #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotAngle Cotangent.point_ne_one #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotAngle Cotangent.point.eq_1 #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotAngle 9
+Checked Cotangent.CotPole Cotangent.quarter #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPole Cotangent.chord_iff #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPole Cotangent.linearize #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPole Cotangent.tangent #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPole Cotangent.nonzero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPole Cotangent.pole.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPole Cotangent.outside #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotPole 9
+Checked Cotangent.CotBound Cotangent.bounded_order #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotBound Cotangent.endpoint_count #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotBound 5
+Checked Cotangent.CotFinite Cotangent.at_most_three #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFinite Cotangent.at_most_four #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFinite Cotangent.finite_subsets #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotFinite Cotangent.finite #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotFinite 5
+Checked Cotangent.CotList Cotangent.positive_subset #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.reflect.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.card_positive #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.reflect_mem #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.solutions.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.card_negative #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.negative.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.positive.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotList Cotangent.negative_subset #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotList 15
+Checked Cotangent.CotTheorem Cotangent.solutions_zero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotTheorem Cotangent.classification #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotTheorem Cotangent.solutions_neg_two #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotTheorem Cotangent.infinite_zero #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotTheorem Cotangent.solutions_two #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotTheorem Cotangent.four_iff #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotTheorem Cotangent.finite_iff #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotTheorem 7
+Checked Cotangent.CotPencil Cotangent.Tangent.existence #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPencil Cotangent.Tangent.rotate_le #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPencil Cotangent.Tangent.rotate #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPencil Cotangent.Tangent.endpoints #[propext, Classical.choice, Quot.sound]
+Checked Cotangent.CotPencil Cotangent.Tangent.five_iff #[propext, Classical.choice, Quot.sound]
+Verified Cotangent.CotPencil 9
+Verified Cotangent 0
+Constants 438, theorem constants 360, public theorem constants 241
+All local constants passed the axiom check.
+replaying Cotangent
+replaying Cotangent.WittResidue
+replaying Cotangent.WittMoments
+replaying Cotangent.WittMixed
+replaying Cotangent.WittJet
+replaying Cotangent.WittCubic
+replaying Cotangent.WittChords
+replaying Cotangent.WittAxis
+replaying Cotangent.Separate
+replaying Cotangent.ReductionTwo
+replaying Cotangent.Orthogonal
+replaying Cotangent.Galois
+replaying Cotangent.Extension
+replaying Cotangent.Exceptions
+replaying Cotangent.Eight
+replaying Cotangent.Divisibility
+replaying Cotangent.Descent
+replaying Cotangent.CotThird
+replaying Cotangent.CotTheorem
+replaying Cotangent.CotStrict
+replaying Cotangent.CotSigns
+replaying Cotangent.CotSeparate
+replaying Cotangent.CotSecond
+replaying Cotangent.CotPole
+replaying Cotangent.CotPencil
+replaying Cotangent.CotList
+replaying Cotangent.CotFour
+replaying Cotangent.CotFive
+replaying Cotangent.CotFinite
+replaying Cotangent.CotFifth
+replaying Cotangent.CotEight
+replaying Cotangent.CotBound
+replaying Cotangent.CotAngle
+replaying Cotangent.Contacts
+replaying Cotangent.Chord
+replaying Cotangent.Base
+Kernel replay of all 36 local modules passed.
+replaying Cotangent with --fresh
+Complete closure replayed from an empty environment.
+Total time in seconds 552

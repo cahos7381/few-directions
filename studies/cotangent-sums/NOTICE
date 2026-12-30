@@ -1,0 +1,12 @@
+Few Directions Project
+Triple and Quadruple Representations by Sums of Cotangents at Rational Angles
+Version 0.2, 29 December 2026
+
+Copyright 2026 Few Directions Project, to the extent applicable.
+Project home https://github.com/cahos7381/few-directions
+
+The Lean files and scripts include work developed by OpenAI Codex
+in collaboration with the project initiator @cahos7381.
+Several elementary lemmas were adapted from the Few Directions Project.
+Mathlib and its dependencies are external libraries and retain
+their own licences. See README.md for scope and attribution.

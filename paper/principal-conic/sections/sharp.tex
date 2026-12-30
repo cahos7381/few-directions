@@ -1,0 +1,179 @@
+\section{Counting and constructing the exceptions}\label{sec:sharp}
+There are two reasons to retain the signs in the preceding argument.
+A pair of opposite points can contribute almost the same directions
+as one of them. The origin need not contribute any direction.
+This gives the two sharp counts.
+
+\subsection*{The gap below the next integer}
+We record the argument for \eqref{eq:gap}. Suppose $D$ nonzero
+classes occur when $m\le(D+1)n$ and we have the conclusion of
+the principal conic theorem for $D+1$. Thus $a\ge n-2D-1$.
+Take $K=D+1$ and $s=D$ in \eqref{eq:gain}. We obtain
+\[
+                        11z+16Da\le16m.
+\]
+In particular $2z<3a$ for large $n$. The lower bounds for the
+parabola and hyperbola rule them out. On the circle, the
+restricted-product theorem used in \cite{FDI} gives, after a
+rotation, $A\subseteq H_h$ with all $h$ chord codes $-H_h$.
+
+For an observer $p$ off the circle and different from $0$,
+at most eighteen vertices of the entire polygon give a code in
+$-H_h$. Indeed, the second intersection of the line through $p$
+and a vertex must also be a vertex, counting a tangent as a fixed
+point. The involution taking one intersection to the other is
+\[
+                           z\longmapsto\frac{p-z}{1-\bar p z}.
+\]
+It is nonmonomial. The bound used here is the earlier
+eighteen-point estimate \cite{Hubbard}. The sharp fourteen-point
+bound \cite{Fu} is useful for finer questions. For two observers
+in different nonzero classes, the simultaneous count costs at
+most $56$ common directions outside the polygon codes. This is
+the two-observer torsion estimate in the formal library. It
+counts the common direction once even when both rays are secants.
+
+Consequently
+\[
+       m\ge h+D(a-18)-56\binom D2=h+Da+10D-28D^2 .
+\]
+Since $h\ge a\ge n-2D-1$, this implies
+$m\ge(D+1)n+7D-30D^2-1$, proving \eqref{eq:gap} by
+contraposition.
+
+\lean{See \code{Lift30.Background.Structure.StableBudget},
+\code{Lift30.Background.Structure.StableUnion}, \code{ArbitraryOrbit} and
+\code{ArbitraryTwentyFive}.}
+\fresh
+
+\subsection*{The form at equality}
+In this paragraph let $D=k+1\ge2$ and $m\le Dn$.
+Suppose every conic misses at least $2k$ points in general
+position, or at least $2k+1$ in the bounded-collinearity case.
+For sufficiently large $n$, we have affine coordinates in which
+\begin{equation}\label{eq:extreme}
+ P=A\cup\{\pm p_1,\ldots,\pm p_k\}\cup Z_0,\qquad
+ A\subseteq H_h,\qquad h\ \text{even},
+\end{equation}
+where $Z_0$ is empty or $\{0\}$, respectively. The exceptions
+$p_i$ are nonzero and off the circle. The chords of $A$ fill
+$-H_h$.
+
+Indeed, the number of nonzero classes must be $k$, so the preceding
+argument gives a single polygon. If the origin is present and $h$
+is odd, the $a$ distinct radii have codes disjoint from the chords.
+If the origin is absent, there is a complete pair. For a complete
+pair the fan from one member may be taken over $A\cup(-A)$ by
+reflection. When $h$ is odd this doubles its number of sources.
+In either case carry out the overlap count inside $H_{2h}$.
+The extra $a$ contributions, up to a bounded error depending on $k$,
+contradict $m\le(k+1)n$. Thus $h$ is even. Since $h<3a/2$, the
+trace contains antipodes. General position excludes the origin,
+and the size count forces all the pairs. With $2k+1$ exceptions
+the origin and all pairs are forced directly.
+
+Put $A^\pm=A\cup(-A)$, $b=|A^\pm|-a$ and $e=|Z_0|$.
+Adding the missing partners and toggling the centre leave the
+directions unchanged. Reflection takes care of the rays from each
+$p_i$, and each radius occurs among chords or as a pair axis.
+The maximum count at fixed trace and $k$ is
+\[
+                         U=h+k(a+b)+k^2 .
+\]
+Indeed, adding $\{\pm p\}$ to a symmetric nonempty set $T$ that
+omits zero gives at most $|T|+1$ new directions. Summing this
+bound gives $U$. The refined lower count with the reflected
+sources gives
+\[
+   0\le U-m\le29k^2-10k,\qquad
+   U+D^2+De=Dn+1+(h-a)+kb .
+\]
+In particular both the number of missing vertices and the number
+of missing antipodes are bounded in terms of $D$.
+\fresh
+
+\subsection*{Choosing a prescribed loss}
+Start with $A\subseteq H_h$ for even $h$, with $h+2<2a$.
+Every element $w\in H_h$ has a representation $xy=w$ by distinct
+$x,y\in A$ since $A\cap wA^{-1}$ has more than two points.
+Suppose $a-b\ge3$. The symmetric portion $A\cap(-A)$ contains
+at least three points and surrounds a small disc about the origin.
+We use this disc for the exceptional pairs, starting the construction
+with the whole of $A^\pm$.
+
+A generic new pair attains the full increment $|T|+1$. The
+forbidden coincidences put its first member on finitely many lines.
+To lose exactly one direction, first choose an old direction
+whose parallel through the origin contains no point of $T$.
+There are at least $|T|-1$ old directions, by general position,
+and at most $|T|/2$ radial directions. Place $p$ on that parallel.
+A coincidence between a ray to a point of $T$ and an old
+direction excludes at most one position on it. A coincidence
+between two rays would be such an old direction. Avoid the
+finite list and zero. The $|T|$ rays are new and distinct, the
+pair axis is old and the union remains in general position.
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{sharp.pdf}
+\cpt{Figure 3}{Both sets have $n=12$ and $m=24$. Start from a
+regular dodecagon, and take the opposite pair of modulus $0.29$
+on the axis at angle $\pi/12$. The highlighted chord is parallel
+to the axis. Open circles are deleted vertices. The right-hand set
+has one extra deletion and includes the centre.}
+
+Thus any loss $\delta\in\{0,\ldots,k\}$ from $U$ can be prescribed.
+Remove $A^\pm\setminus A$ and include the origin if desired.
+The directions persist by reflection and the full chord condition.
+All exceptions are interior points. For $a\ge2k+6$ any conic
+subset of size at least $a$ contains five circular vertices and
+hence equals $A$.
+
+\lean{See \code{CapSharpStable}, \code{CapSharpRay},
+\code{CapSharpGrow} and \code{CapSharpModels}.}
+\fresh
+
+\subsection*{Filling an interval of direction counts}
+Fix $a\ge2k+6$. Choose $b\equiv a\pmod2$ with $0\le b\le a-4$.
+From the regular polygon with $h=a+b+2l$ vertices remove $l$
+complete pairs and one vertex from each of $b$ more pairs.
+Then $|A^\pm|=a+b$. The peak becomes
+\[
+                M_b+2l,\qquad M_b=(k+1)(a+b)+k^2.
+\]
+For every $M_b-k\le m\le M_b+a-b-4$ choose
+$l=\lceil\max(0,m-M_b)/2\rceil$. As $a-b$ is even, $2l\le a-b-4$,
+so $h+2<2a$. The desired loss from the peak is between $0$ and $k$.
+
+In particular every integer in the interval
+\begin{equation}\label{eq:wide}
+  (k+1)(a+(a\bmod2))+k^2-k\le m\le2(k+1)(a-2)
+\end{equation}
+occurs. Choose the largest $b\ge0$ of the required parity with
+$M_b\le m+k$. The upper bound in \eqref{eq:wide} gives $b+4\le a$.
+If $a-b\ge k+5$, use $m+k<M_{b+2}$ to get
+$m\le M_b+a-b-4$. Otherwise use the upper bound in
+\eqref{eq:wide} directly.
+
+\begin{proof}[Proof of Theorems~\ref{th:sharp} and \ref{th:real}]
+Given $D=k+1$ and $e\in\{0,1\}$, set $a=n-2k-e$.
+When $n\ge4D+3$ we have $a\ge2k+6$ and $2a\ge n+4$.
+The lower endpoint in \eqref{eq:wide} is at most $Dn$ and
+the upper endpoint is at least $Dn$. This proves
+Theorem~\ref{th:sharp}. If $n\ge8D+4$, then $4a\ge3n+8$ and
+$2D(a-2)\ge(D+1)n$. Thus \emph{every} count from $Dn$ to
+$(D+1)n$ occurs with the prescribed number of exceptions.
+Use $D=\lfloor C\rfloor$ and take $m=\lfloor Cn\rfloor$.
+The upper bound was proved in Section~\ref{sec:upgrade}.
+\end{proof}
+
+At zero loss every subfamily of the pairs attains its corresponding
+peak. In general, deleting at most $U-m$ pairs restores this
+property on the symmetric enlargement. Peel off the last pair.
+A deficient increment pays for its deletion. A full increment
+allows reinsertion after the inductive deletions because its new
+directions stay new over a smaller set.
+
+\lean{The interval is \code{CapSharp.wide} in
+\code{CapSharpInterval}. See also
+\code{CapSharpRigid} and \code{FanStrip}.}
+\fresh

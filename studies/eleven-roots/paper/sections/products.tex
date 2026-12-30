@@ -1,0 +1,106 @@
+\fresh
+\section{Three chord products}\label{sec:products}
+In the setting of Lemma~\ref{lem:layer} write $x^{2m}=e$ on $V$.
+For $y=J_r(x)$ set
+\[
+       L=xy,\qquad w=C(L),\qquad C(z)=\frac{z+z^{-1}}2.
+\]
+There are at least three distinct values of $w$. Indeed
+$C(L)=C(L')$ gives $L'=L$ or $L^{-1}$. For each product, the
+sum $x+y=r(1+L)$ determines the unordered pair. Thus at most four
+inputs give any one $w$. Nine inputs suffice for three values.
+
+The endpoints belong to $\mu_{4m}$, and $\gcd(m+2,4m)=1$.
+Let $\sigma$ raise these roots to the power $m+2$. Put
+\[
+       s=x^m,\qquad t=y^m,\qquad X=r^2,\qquad R=\sigma r,
+       \qquad Y=R^2=\sigma X .
+\]
+We have $s^2=t^2=e$, so $s=t$ or $s=-t$. Applying $\sigma$ to
+\eqref{eq:real} gives
+\begin{equation}\label{eq:moved}
+            R(1+stL^2)=s x^2+t y^2 .
+\end{equation}
+For later use, if $\xi\in\mu_m$ then
+$\sigma C(\xi)=2C(\xi)^2-1$. We can apply this rule to $w$ if
+$L^m=1$, and to $-w$ if $L^m=-1$, since $m$ is odd.
+
+By \eqref{eq:real} and $2Lw=L^2+1$ we have
+\begin{equation}\label{eq:four}
+\begin{aligned}
+ (x+y)^2 &= 2LX(1+w),\\
+ x^2+y^2 &= 2L\{X(1+w)-1\},\\
+ (x^2-y^2)^2 &= (2L)^2X(1+w)\{X(1+w)-2\},\\
+ (1-L^2)^2 &= (2L)^2(w^2-1).
+\end{aligned}
+\end{equation}
+Here $2L\ne0$ and $1+w=(1+L)^2/(2L)\ne0$.
+
+\subsection{The ordinary layer}
+Now $s,t\in\{1,-1\}$. For $s=t$, divide \eqref{eq:moved} by
+$2L$ and multiply by $s$. For $s=-t$, square and divide by
+$(2L)^2(1+w)$. We obtain
+\[
+   w(sR-X)=X-1 \quad(s=t),\qquad
+   Y(w-1)=X\{X(1+w)-2\}\quad(s=-t).
+\]
+Each of $++$, $--$ and opposite signs permits at most one value.
+Indeed $sR=X$ would force $X=1$ and $Y=X^2$ in the second
+equation would give $2X(X-1)=0$. Hence all three classes occur.
+Let $a,b$ be the equal-sign values in the indicated order and $c$
+the negative of the opposite-sign value. All three are cosines of
+$m$th roots, and
+\begin{equation}\label{eq:abc}
+ a(R-X)=X-1,\quad b(-R-X)=X-1,\quad c(Y-X^2)=2X-X^2-Y .
+\end{equation}
+
+\fresh
+Putting the fractions in \eqref{eq:abc} over a common denominator gives
+\[
+        a+b+c=-1,\qquad X(a+b+2ab)=a+b.
+\]
+Apply $\sigma$ once and twice to the first identity. With the sum
+taken over $a,b,c$, this gives $\sum a^2=1$ and $\sum a^4=1/2$.
+Consequently $ab+bc+ca=0$ and $abc=1/8$ by Newton's identities.
+The three numbers are the roots of
+\[
+     T^3+T^2-\tfrac18=(T+\tfrac12)(T^2+\tfrac12T-\tfrac14).
+\]
+Substituting $T=C(z)$ in the two factors and clearing powers of $z$
+gives $\Phi_3$ and $\Phi_5$. In particular $15\mid m$.
+
+If $c=-1/2$, then $a+b=-1/2$ and $ab=-1/4$ imply
+$X=1/2$, hence $Y=1/2$, contradicting the last equation of
+\eqref{eq:abc}. If $a=-1/2$, the second identity above gives
+$X=1-2b$, so $X^2-3X+1=0$. The same argument works if $b=-1/2$.
+We obtain the ordinary row of Theorem~\ref{th:poles}.
+
+\subsection{The shifted layer}
+Here $s^2=t^2=-1$. Put $K=X^2+Y$. Squaring \eqref{eq:moved}
+and applying \eqref{eq:four} gives the two quadratics
+\begin{equation}\label{eq:shiftquad}
+\begin{array}{ll}
+ K w^2+2X(X-1)w+(X-1)^2-Y=0 & (s=t),\\
+ K w^2+2X(X-1)w+X(X-2)=0 & (s=-t).
+\end{array}
+\end{equation}
+Both linear coefficients are nonzero. Of the three distinct values
+chosen, two must come from one row and the third from the other.
+
+We may arrange that two come from the first row. The replacement
+$(x,y,r)\mapsto(x,y^{-1},r^{-1})$ preserves the pair equation and
+changes the sign of $t$ because $t^2=-1$. The new cosine is
+$C(x/y)=X(1+w)-1$ by \eqref{eq:four}, preserving distinctness.
+The desired list of radii is closed under inversion.
+
+Write the first-row values as $-a,-b$ and the other as $c$.
+Again $a,b,c$ are cosines of $m$th roots. The sum and product
+of the first two roots and the remaining equation give
+\begin{equation}\label{eq:shift}
+\begin{aligned}
+     (a+b)K&=2X(X-1),\\
+     (1-a)(1-b)K&=1,\\
+     K\{c^2+(a+b)c\}+X(X-2)&=0 .
+\end{aligned}
+\end{equation}
+In particular $K\ne0$. The doubling rule will determine $Y$ and eliminate $c$.

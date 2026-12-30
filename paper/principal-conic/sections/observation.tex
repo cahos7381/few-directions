@@ -1,0 +1,192 @@
+\section{Direction records in a finite window}\label{sec:window}
+We now prove Proposition~\ref{prop:concentration}. Several finite
+counts are adaptations of \cite{FDI}. Throughout these sections
+$B$ is fixed. The point set $S$ used in a local count may be
+much smaller than $P$. Write $N=|S|$ and assume $b(S)\le B$.
+
+\subsection*{A small difference set forces collinear points}
+We will use the following fact twice, with different choices
+of $S$. Let $K\ge1$ be an integer. Then
+\begin{equation}\label{eq:diff}
+ |S-S|\le KN\quad\Longrightarrow\quad
+ N\le K^{L(L+1)},\qquad L=BK^3+1 .
+\end{equation}
+For $S\ne\varnothing$ fix $b\in S$. For $a,x_0,\ldots,x_{L-1}\in S$
+form the vector
+\[
+           \big(x_j+ja+(L-j)b\big)_{0\le j<L}.
+\]
+Each coordinate lies in the $(L+1)$-fold sumset, of size at most
+$K^{L+1}N$ by Pl\"unnecke--Ruzsa \cite{Petridis}. Injectivity gives \eqref{eq:diff}.
+A collision would give $a\ne a'$ and $j(a-a')\in S-S$ for
+$0\le j<L$. The map $(x,j)\mapsto x+j(a-a')$ then takes values
+in $2S-S$, of size at most $K^3N$. Its fibres have size at most
+$B$, since the possible $x$ lie on one line and determine $j$.
+This contradicts $L>BK^3$.
+
+Consequently the additive energy $E(S)$, the number of ordered
+solutions of $a+b=c+d$ in $S^4$, is $o_B(N^3)$. Here is the
+extraction used in this implication. If $E(S)\ge2\eta N^3$,
+join $x$ to $y$ when $x+y$ lies in the set $H$ of sums with at
+least $\eta N$ representations. We have $|H|\le N/\eta$ and
+at least $\eta N^2$ ordered edges. Call a difference good if it
+has at least $\eta^2 N/16$ representations in $H-H$.
+There are $O_\eta(N)$ good differences. A pair with bad difference
+has fewer than $\eta^2 N/16$ common neighbours. If $V(x)$ is the
+neighbourhood and $b_X$ counts ordered bad pairs in $X$, then
+\[
+      \sum_x (|V(x)|^2-8b_{V(x)})\ge\eta^2 N^3/2 .
+\]
+Some such neighbourhood $X$ is large with $b_X\le|X|^2/8$.
+\fresh
+
+Remove vertices with more than $|X|/4$ bad partners, leaving at
+least $|X|/2$ vertices. Each remaining difference has at least
+$|X|/2$ representations as a difference of good differences.
+The resulting set has linear difference-set size, contradicting
+\eqref{eq:diff}.
+
+\subsection*{Arbitrary scales}
+Let $X\subseteq S$ and $s:X\to\R\setminus\{0\}$.
+Count ordered collisions
+\[
+        \frac{p-x}{s(x)}=\frac{p'-y}{s(y)},\qquad
+             (x,p),(y,p')\in X\times S .
+\]
+Their number $W$ is $o_B(N^3)$ uniformly in $s$. To prove this,
+separate scales used more than $\eta N$ times. Each such scale
+contributes at most $E(S)$ to its own squared multiplicity norm.
+Cauchy--Schwarz bounds the combined squared norm of these scales
+by $\eta^{-2} E(S)$. It suffices to treat the remaining scales.
+
+For these scales use homotheties and translations
+(cf.\ \cite{AS})
+\[
+       G_{xy}(v)=x+\frac{s(x)}{s(y)}(v-y).
+\]
+Let $m_G$ be the number of pairs representing $G$ and put
+$k_G=|S\cap G^{-1}(S)|$, $R=\sum_Gm_G^2$. Two different
+preimages and the first image allow at most $B$ choices of the
+second image. Thus $\sum_G k_G(k_G-1)\le BN^3$. The remaining
+collision count is at most $N^2+(BN^3 R)^{1/2}$.
+
+To bound $R$, use $G_{xy}=G_{zw}$ as an edge from $(x,w)$ to
+$(z,y)$. Its equations are
+\[
+ s(x)s(w)=s(z)s(y),\qquad s(y)(x-z)=s(x)(y-w).
+\]
+We have $R\le N^3$. Count ordered pairs of neighbours at a left
+vertex. Equal values of $s(y)$ cost at most $\eta N R$ in total.
+For unequal values, the two right vertices must have the same
+product $s(z)s(y)$, allowing at most $\eta N^4$ choices of the
+two vertices. The equation
+\[
+ (s(y)-s(y'))x=s(y)z-s(y')z'+s(x)(y-y')
+\]
+puts $x$ on a line and then determines $w$. Thus
+$R^2\le N^2(\eta NR+B\eta N^4)$. First send $N$ to infinity
+and then $\eta$ to zero. This proves the assertion.
+
+\lean{\code{CapDifference}, \code{CapMoments} and \code{CapEnergy}
+give a quantitative version, including
+$W^5\le65536(B+1)^3 |X|^6 N^6 E(S)$.}
+\fresh
+
+\subsection*{Three sightlines and five sides}
+Take $O(N)$ ordered noncollinear triangles $(a_i,b_i,c_i)$ in
+$S$ with distinct first vertices. For each triangle allow some
+observers $p\in S$ off its baseline $a_ib_i$ and distinct from
+its vertices. Record the ordered directions of $pa_i,pb_i,pc_i$.
+Suppose there are $\gg N^2$ observations and $O(N)$ records.
+We claim that a conic contains one of the triangles and
+$\gg N$ of its observers.
+
+Indeed, Cauchy--Schwarz gives $\gg N^3$ matches. Use as $s(a_i)$
+the first nonzero coordinate of $b_i-a_i$. When the two baselines
+are parallel, the normalized baselines agree. Equal records then
+give equal normalized displacements of the observers, because
+the two sightlines to the normalized baseline locate the observer.
+All these matches together number $o_B(N^3)$.
+
+Some two triangles with nonparallel baselines therefore give
+$\gg N$ matched observers. The records within one triangle
+are injective. Write the triangles as $(a_j)_{j=1}^3$ and
+$(b_j)_{j=1}^3$. With $J(x,y)=(-y,x)$, the three rows
+\[
+          (J(a_j-p),\ -J(a_j-p)\cdot b_j)
+\]
+have determinant zero whenever the record at $p$ matches.
+Subtract the first row from the other two. Only the first row
+and the last column can still depend on $p$, so the determinant
+has degree at most two. It vanishes at each $a_j$ and is nonzero
+at the midpoint of $a_1a_2$, where the first two lines are
+distinct and parallel while the third has another direction.
+The resulting conic has more than $2B$ points. A degenerate
+quadratic cannot do so, hence its trace is in general position.
+
+A second consequence of the scale estimate will be used in the
+limit. Fix an arbitrary partner $u=u(x)\ne x$ in $S$. Consider
+ordered $(x,u,y,z)$ with both $xyz$ and $uyz$ noncollinear.
+The five directions
+\[
+                          xz,\ xy,\ yz,\ uz,\ uy
+\]
+determine the shape up to translation and signed dilation.
+Thus, putting $s(x)$ equal to the first nonzero coordinate of
+$u-x$, the record fixes $(y-x)/s(x)$. A list of $O(N)$ such
+records covers $o_B(N^2)$ distinct ordered $(x,y)$ by
+Cauchy--Schwarz and the bound for $W$.
+
+\lean{See \code{CapSample} in \code{CapObservation}, and
+the proofs in \code{CapObservationTrace} and \code{CapFrames}. Requiring the observer to miss the baseline
+is essential for the first two sightlines to determine it.}
+\fresh
+
+\subsection*{An ordered rectangle}
+Let $U,V$ have $r$ elements each and $b(U\cup V)\le B$.
+For $x\in U$ suppose its directions to $V$ have integer labels
+in $[0,Kr)$, with a label determining a direction. Assume there
+is a single ordering of $V$ in which every row is strictly
+increasing and its directions are distinct. We use this assertion
+for disjoint $U,V$.
+
+\begin{lemma}\label{lem:rect}
+For sufficiently large $r$ there is a nonsingular conic containing
+at least $c r$ points of $U$ and at least $c r$ points of $V$,
+where $c>0$ depends only on $K,B$.
+\end{lemma}
+\begin{proof}
+Divide the list into disjoint blocks of length $B+3$, ignoring
+the remainder. In each block retain the first two points and
+a third making a noncollinear triangle. Every observer in $U$
+is off every baseline. The label spans of its blocks sum to at
+most $Kr$. Consequently at least half the blocks have span at
+most $4K(B+3)$ for large $r$. In these blocks record the three
+sightlines. The first label and two bounded offsets suffice, so
+the number of distinct records is $O_{B,K}(r)$.
+
+Use the preceding argument to get a conic $C$ containing
+$\gg_{B,K} r$ observers in $U$. Each such observer saw $\gg_B r$
+of the retained triangles in short blocks. If fewer than a
+sufficiently small fixed multiple of $r$ first vertices are on
+$C$, discard all those blocks. The remaining observations from
+$U\cap C$ still number $\gg_{B,K}r^2$. Apply the argument again.
+The new conic shares at least five points with $C$, and so
+equals $C$. It also contains one of the remaining first vertices,
+a contradiction.
+\end{proof}
+
+To apply this to a sweep, order by
+$\ell_t(x,y)=y-tx$ as $t$ increases. At the ends of a block of
+slope labels the order of two points is inverted exactly if their
+slope belongs to the block. Suppose all pairs across $U,V$ invert,
+all of $U$ start below all of $V$, and no two points of $V$
+invert. The fixed order on $V$, or its reverse, orders the
+successive crossings for each observer. Two equal crossing times
+would also invert a pair within $V$. Thus the hypotheses hold.
+
+\lean{The passage from records to a large trace on both sides
+is \code{CapSample.both} in \code{CapObservationBoth}.
+See \code{CapOrdered},
+\code{CapStillOrder} and \code{CapStill} for the sweep.}
+\fresh

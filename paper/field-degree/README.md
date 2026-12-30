@@ -18,6 +18,8 @@ For example, take the first transition and divide heights by $A=e^{-\gamma}/2$. 
 
 ## Scope
 
+**Later result.** [Paper III](../principal-conic/README.md) proves Conjecture 9.1 of this paper, including the second jump at $5/3$. It gives the finite minimum for general position throughout $n\le M\le2n-7$ for all sufficiently large $n$. The table below describes the original manuscript.
+
 | Model | Result | Range |
 | --- | --- | --- |
 | Points on an ellipse | Exact minimum degree | $n\ge5$, $n\le M\le2n-5$ |
@@ -68,7 +70,7 @@ This paper can be read separately. For the geometric results imported from [Pape
 * **Theorem 7.3.** The [near-conic alternatives](../../Directions/Occupancy/HullFull.lean) and [convex subset bound](../../Directions/Occupancy/TenthRatio.lean) feed into the [cyclic model](../../Directions/Occupancy/AllModels.lean). Its [phase and deletion conditions](../../Directions/Occupancy/Cyclic.lean) explain the orbit count on page 10.
 * **Theorem 8.1.** The fixed-field problem reaches closer to $2n$. This requires the [four alternatives](../../Directions/Occupancy/Alternatives.lean), the [hyperbola estimate](../../Directions/Occupancy/Five.lean), the [centred ellipse at gap five](../../Directions/Occupancy/GapFive.lean) and the [odd case at gap four](../../Directions/NearMinimum/OddFour.lean).
 
-The written and formal proofs can take different routes. For instance, the formal proof uses a finite geometric reduction throughout. It derives the needed analytic input from the product theorem in factorial form. At $\alpha\ge2$ the paper uses integral parabola points and the supplementary Lean check uses the lattice ellipse construction. The [verification logs](../../VERIFICATION.md#recorded-run) distinguish the library audit from the separate scripts.
+The written and formal proofs can take different routes. For instance, the formal proof uses a finite geometric reduction throughout. It derives the needed analytic input from the product theorem in factorial form. At $\alpha\ge2$ the paper uses integral parabola points and the supplementary Lean check uses the lattice ellipse construction. The [verification logs](../../VERIFICATION.md#earlier-verification-of-papers-i-and-ii) distinguish the library audit from the separate scripts.
 
 ## Reproduction and citation
 

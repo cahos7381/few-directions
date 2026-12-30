@@ -1,0 +1,321 @@
+\section{Changing the place of the field}\label{sec:local}
+We shall need control of the points of \eqref{eq:repr} at all
+places except the one in which they were drawn. Write
+$\iota:K\hookrightarrow\R$ for the given inclusion. Absolute
+values below are ordinary complex modulus or a multiplicative
+absolute value at a finite place. We work in $\C$ or a completion
+of $K$ at a finite place, denoted in both cases by $E$. Closed
+bounded balls in $E$ are compact.
+
+\begin{theorem}[Local control]\label{th:local}
+Almost surely, for each complex embedding $\phi\ne\iota$ and
+each finite place with completion map $\phi$, the measures
+\[
+       \frac1{2N+1}\sum_{|i|\le N}\delta_{\phi(P_i)}
+\]
+converge weakly to a probability measure on $E^2$.
+\end{theorem}
+
+We prove this over the next several sections. The following
+choice of coordinates will matter. The $P_i$ in the triangle
+frame are measurable but they are not stationary particle marks.
+Even differences of their coordinates can be rescaled when
+we shift the origin. We first construct a stationary projection
+to one copy of $E$. Either a second such projection exists or
+the direction values leave every bounded set in a precise
+averaged sense. In the latter case large windows of the row
+give a relation between conditional probability laws.
+
+\subsection*{Fixing one field and one embedding}
+The field $K$ is unchanged by either shift. Its possible values
+form a countable family, since all are number fields in $\R$.
+The events specifying it are measurable by enumerating rational
+expressions in the countable list of cross-ratios. Restrict to
+one positive-probability event and renormalize. It suffices to
+prove the assertion for one $\phi$, as there are countably
+many to consider on this event.
+
+Any two affine realizations over $K$ as in \eqref{eq:repr}
+differ by an affine map over $K$, as is seen on a noncollinear
+triple. The convergence event is therefore independent of the
+chosen realization. It is measurable by testing on the one-point
+compactification with a countable determining family and requiring
+zero limiting mass at infinity.
+\fresh
+
+\subsection*{Choosing a projective frame}
+The convergence event is invariant. A fixed change of origin
+relabels the particles by a permutation with bounded displacement.
+This changes the averages of bounded tests by $o(1)$, and a
+fixed affine map pushes forward a weak limit. Suppose the event
+fails with positive probability. Restrict to its failure for
+the rest of the argument.
+
+At each distinct active time distinguish the first active label
+having that time. This is possible by Proposition~\ref{prop:exact}.
+Choose three such labels by a fixed enumeration relative to the
+origin. Send their directions to $0,\infty,1$ and write $D_j$
+for the resulting projective directions in $\PP^1(K)$. For an
+empty column copy a realized direction, using the same relative
+selection at that column. In this frame take point coordinates
+$P_i$ over $K$, with the point indexed by $0$ at the origin
+and one nonzero difference coordinate normalized to $1$.
+Indeed one may start in any triangle frame and use the unique
+projectivity on the three directions. All operations can be
+made measurable using countably many choices.
+
+Shifting the spatial rank leaves $D$ fixed and applies only a
+common translation and dilation to the relabelled points.
+Shifting time by one gives a matrix $g\in\GL_2(K)$ such that
+\begin{equation}\label{eq:project}
+         D'_j=gD_{j+1},\qquad P'_{\rho_i(1)}=a gP_i+b
+\end{equation}
+with $a\in K^\times$, $b\in K^2$. The matrix can be chosen
+spatially invariant. Indeed the direction change is determined
+by the two selected triples and their directions, which use no
+information about the spatial origin. One can choose a matrix
+representative using a fixed enumeration. The scalar and
+translation follow by comparison on two points. We apply $\phi$
+to all these formulas.
+
+We will use auxiliary stationary extensions, sometimes restricted
+to a positive invariant set. The unrestricted extensions preserve
+the base law. The restrictions have base law absolutely continuous
+with respect to it, so in particular convergence still fails
+almost surely.
+
+\lean{See \code{LocalBranch}, \code{LocalSelector},
+\code{LocalRays}, \code{LocalPoints}, \code{LocalRepresentation},
+\code{LocalRankRelabel} and \code{LocalConvergesEvent}.}
+\fresh
+
+\subsection*{A stationary choice of a direction at infinity}
+We recall the compact extension argument used here and twice
+more below. Suppose an invertible probability-preserving map is
+equipped with a measurable sequence of coordinate changes, one
+per step, acting by homeomorphisms on a compact metric space $X$.
+The sequences at consecutive origins are translates of one
+another. There is a stationary extension with a mark in $X$
+transported by the changes.
+
+Indeed record the two-sided sequence of changes, with its
+stationary distribution, in a Polish sequence space. In the
+applications the changes belong to a countable discrete group
+or to a group of translations or affine maps with its ordinary
+topology and continuous action on $X$. Start with a fixed
+fibre point and average the joint laws of the sequence and
+the transported point over $[-N,N]$. The first marginal is
+fixed and $X$ is compact, so a subsequential weak limit exists.
+It is invariant by continuity and the endpoint estimate.
+Disintegrate over the sequence and use this conditional kernel
+on the original space. Invertibility gives the required transport
+of the kernels. When the change sequence is spatially invariant
+the spatial shift can leave the fibre point fixed. If the
+averaged laws visit a fixed closed subset of $X$ with positive
+limsup probability we may obtain positive mass there.
+
+Apply this to \eqref{eq:project}, with $X=\PP^1(E)$, the
+one-point compactification of $E$. The random direction $\xi$
+so obtained almost surely misses every realized direction.
+Otherwise the active labels whose directions equal $\xi$ form
+a nonempty finite stationary subset of $\Z$. Its minimum would
+give equal positive masses at all integers after conditioning
+on nonemptiness. The copied directions are avoided as well.
+
+Choose linear coordinates over $E$ taking $\xi$ to the vertical
+direction and the column at zero to the horizontal. Write the
+point coordinates as $(V_i,Y_i)$ and the finite slopes as $S_j$.
+Then $S_0=0$, $V$ is injective, and
+\begin{equation}\label{eq:elink}
+                  Y_i-Y_l=(V_i-V_l)S_{h_{il}}\quad(i\ne l).
+\end{equation}
+
+\lean{See \code{LocalFiber}, \code{LocalOrbitFiber},
+\code{LocalFlagAvoid}, \code{LocalFlagCharts} and
+\code{LocalPoleData}.}
+\fresh
+
+\subsection*{A projection with an unknown scale}
+Under a change of origin to column $t$ and rank $k$, write
+$e(i)$ for the new particle labels. Since the direction at
+infinity is transported, the linear part is triangular in the
+new chart. We have
+\begin{equation}\label{eq:recenter}
+  V'_{e(i)}=aV_i+b,\qquad S_{t+j}-S_t=c_t S'_j ,
+                 \qquad a c_t\ne0 .
+\end{equation}
+The clock $S$ does not depend on the spatial origin. For the
+second equality, the change of slope is affine and the new
+slope at zero is zero.
+
+\begin{lemma}[Stationary projection]\label{lem:stable}
+Let $V_i\in E$ be measurable and injective on each row, with
+the first transformation rule in \eqref{eq:recenter}. Almost
+surely its spatial empirical law converges to a diffuse probability
+$\lambda$. There is a stationary extension preserving the base
+law on which, after a common affine change on each row, the
+new $V_i$ travels unchanged with particle $i$.
+\end{lemma}
+
+\begin{proof}
+First we prove empirical tightness, in the form
+\begin{equation}\label{eq:axis}
+ \lim_{R\to\infty}\limsup_{N\to\infty}
+      \frac1N\#\{i:|i|\le N,\ |V_i|>R\}=0 .
+\end{equation}
+This property is measurable and invariant under both shifts,
+by the bounded displacement of the relabelling and the affine
+rule. If it fails on a positive set, restrict to that set.
+
+For a particle $p$ and column $j$ use the swap partner
+$q_p(j)$ if there is one, and the neighbour to the right
+otherwise. Define
+\[
+ A_p(j)=\log |V_{q_p(j)}-V_p|,\qquad L_j=A_0(j)-A_0(0).
+\]
+Under the probability-preserving transformation $U$ following
+particle zero, the factor in the first part of \eqref{eq:recenter}
+cancels on taking log differences. Hence
+$L_{j+k}=L_j+L_k\circ U^j$. We claim that
+\begin{equation}\label{eq:revisit}
+     \limsup_{N\to\infty}\frac1N
+          \sum_{|j|\le N}\prob\{|L_j|\le\log 2\}>0 .
+\end{equation}
+\fresh
+
+\subsection*{A triangle forces two comparable distances}
+Otherwise stationarity along $U$ gives, for each fixed $D$,
+\[
+ \sum_{|j|,|k|\le DN}
+       \prob\{|A_0(j)-A_0(k)|\le\log 2\}=o_D(N^2).
+\]
+Summing over initial particles $|p|\le N$ gives $o_D(N^3)$
+by spatial stationarity.
+
+On an event of fixed positive probability choose three separated
+real velocity intervals, each receiving a fixed positive
+mass under the spatial law. Such a choice is possible using a
+countable family since the law is diffuse. For large $N$,
+with probability bounded below, each interval contains
+$\gg N$ particles from $[-N,N]$. Each triple with one in each
+interval has all three meetings in $[-DN,DN]$ for some fixed
+$D$, by \eqref{eq:row} and the linear growth of $u,\tau$.
+
+Among the three $E$-distances the two largest are within a
+factor of two. At their common endpoint $p$ this gives a pair
+$j,k$ as in the sum. Each $(p,j,k)$ determines the triple
+because a label is a matching. The expected count is
+$\gg N^3$, a contradiction proving \eqref{eq:revisit}.
+
+Apply the compact extension argument to translations by $L_1$
+on the one-point compactification of $\R$, starting the mark
+at zero. By \eqref{eq:revisit} some invariant lift gives positive
+mass to finite marks. Restrict to these. The transported mark
+at step $j$ is the initial one plus $L_j$. The ergodic theorem
+on this invariant probability gives empirical tightness of
+$A_0(j)$ in two-sided time windows, on a positive part of the
+original samples.
+
+For each fixed $\delta>0$, particles with $|i|\le N$ and
+$|v_i-v_0|>\delta$ meet the root in $|j|\le D_\delta N$ at
+distinct labels. At these labels $|V_i-V_0|=\exp A_0(j)$.
+The tight time averages control this spatial tail for each
+$\delta$. Send $\delta$ down to zero and use diffuseness of
+the real velocities. This proves \eqref{eq:axis} on a positive
+set, contradicting the restriction to its failure.
+
+\lean{See \code{LocalPartnerLog}, \code{LocalTriangles},
+\code{LocalRecurrence}, \code{LocalLogTight} and
+\code{LocalHorizontalTight}.}
+\fresh
+
+\subsection*{Tightness in two coordinate systems}
+Normalize $V_0=0$, $V_1=1$. Write $R$ for the unit spatial
+shift and $\Delta_i=V_{i+1}-V_i$. The affine rule gives
+\[
+ V_{i+j}(\omega)=V_i(\omega)+\Delta_i(\omega)V_j(R^i\omega),
+ \qquad \Delta_i(\omega)\Delta_{-i}(R^i\omega)=1 .
+\]
+By \eqref{eq:axis} and bounded convergence of the upper tail
+proportions as the threshold grows, the laws of $V_i,V_{i+1}$
+are tight after averaging over $|i|\le N$. The same holds for
+$\Delta_i$ and, by the second identity, its inverse.
+
+Take a subsequential weak limit of the joint laws of
+\[
+  \big((V_j(R^i\omega))_{j\in\Z},(V_{i+j}(\omega))_{j\in\Z}\big)
+             \ \in E^\Z\times\widehat E^\Z
+\]
+averaged over $|i|\le N$, where $\widehat E$ adds one point
+at infinity. The first marginal is fixed. The second is
+shift invariant in the limit. Write $v^*,w^*$ for the two
+sequences. The preceding bounds force $w^*_0,w^*_1$ to be
+finite and distinct almost surely. Indeed the good pairs
+with bounded coordinates and a fixed lower bound on the
+distance form a compact set. On this event the closed relation
+\[
+                  w^*_j=w^*_0+(w^*_1-w^*_0)v^*_j
+\]
+passes to the limit for every $j$.
+
+Consequently the second sequence is finite valued and injective
+almost surely. Its spatial empirical law converges by stationarity
+and is diffuse by the argument for real velocities in
+Section~\ref{sec:law}, equivalently by conditioning on
+the invariant law and testing its atoms. The affine relation
+transfers both conclusions to the first marginal. This proves
+the convergence assertion for $V$. The limit $\lambda$ is a
+measurable function of the row, using a countable determining
+family on $\widehat E$.
+
+\lean{See \code{LocalSpaceTails}, \code{LocalShiftJoint},
+\code{LocalPairAligned}, \code{LocalRankDecode},
+\code{LocalSpatialLaw} and \code{LawProperAxes}.}
+\fresh
+
+\subsection*{Two random reference values}
+When $V'_{e(i)}=a V_i+b$, the limiting probability transforms
+by the same affine map because the relabelling has bounded
+displacement. Draw $c,d$ independently from $\lambda$ conditional
+on the row. They are distinct almost surely. Adjoin the sequence
+\[
+                       W_i=\frac{V_i-c}{d-c}
+\]
+to the process. Simultaneously transforming both sampled anchors
+makes $W'_{e(i)}=W_i$. The product law of the anchors transforms
+in just this way, which proves stationarity of the extension
+under both shifts. This proves Lemma~\ref{lem:stable}.
+\end{proof}
+
+Multiply the vertical coordinate by the same linear factor,
+which is recoverable as $(W_1-W_0)/(V_1-V_0)$. This preserves
+\eqref{eq:elink}. From now on use $V$ for the new stationary
+coordinate.
+
+\subsection*{A second direction or escape}
+We claim that on the restriction to failure of convergence,
+for every finite $q$,
+\begin{equation}\label{eq:escape}
+       \frac1N\sum_{|j|\le N}\prob\{|S_j|\le q\}\longrightarrow0 .
+\end{equation}
+If this fails, apply the compact extension argument with fibre
+$\widehat E$ and the time-one action on a slope
+$z\mapsto(z-S_1)/c_1$ in \eqref{eq:recenter}. Start at zero.
+After $j$ steps this reads the old slope at zero in the new
+frame, that is, the value at $-j$ of the new clock. Its law is
+that of $S_{-j}$. Failure of \eqref{eq:escape} therefore gives a
+stationary extension with positive mass at finite slopes.
+
+Restrict to finite slopes and call the new mark $z$. As before
+$z$ almost surely avoids all the $S_j$. Thus $Y_i-zV_i$ is
+injective by \eqref{eq:elink} and has the affine transformation
+rule, as is seen by taking differences. Lemma~\ref{lem:stable}
+gives a second stationary coordinate. The two together have
+a joint spatial empirical probability limit by stationarity.
+Applying the inverse affine map for the given row gives
+convergence for $\phi(P_i)$, a contradiction.
+
+\lean{See \code{LocalSamples}, \code{LocalStabilize},
+\code{LocalClockLift}, \code{LocalSecondAvoid},
+\code{LocalSecondLaw} and \code{LocalPlaces}.}
+\fresh

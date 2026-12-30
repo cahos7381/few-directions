@@ -1,0 +1,54 @@
+\fresh
+\section{The seventh point}\label{sec:seventh}
+Say that a recorded pair $(x,y)$ \emph{has an antipode} if
+$F(-x)=-y$. We do not require the antipode to have been recorded.
+
+\begin{lemma}[Seven odd-order roots]\label{lem:oddseven}
+If $u_1,\ldots,u_7$ are roots of unity of odd order and
+$\sum_i u_i=1$, then some $u_i$ equals $1$. Repetitions are allowed.
+\end{lemma}
+\begin{proof}
+Let $p_j=\sum_i u_i^j$ and let $e_j$ be the elementary symmetric
+functions of the seven entries. Squaring is a Galois action on their
+common odd-order group. Thus $p_1=p_2=p_4=1$. Newton's identities give
+\[
+ e_1=1,\qquad e_2=0,\qquad p_3=1+3e_3,\qquad
+ p_4=p_3+e_3-4e_4.
+\]
+In particular $e_3=e_4$. Since $\bar u_i=u_i^{-1}$, we also have
+$e_{7-j}=e_7\bar e_j$. Hence $e_5=0$ and $e_6=e_7$, giving
+$\prod_i(1-u_i)=0$.
+\end{proof}
+
+\begin{lemma}[Sum comparison]\label{lem:seventh}
+At order $h=2m$ with $m$ odd, a column of seven pairs contains
+a pair with an antipode.
+\end{lemma}
+\begin{proof}
+Write $U$ for the three inputs of sign $s$ and $V$ for the four of
+sign $-s$, with common output sign $t$. Both polynomials have degree
+four, since the leading coefficients are negatives of each other.
+Let $z$ be the remaining root of $P_{s,t}$, with multiplicity.
+The product and sum formulas for the two quartics give
+\[
+          z\prod_{u\in U}u=-\prod_{v\in V}v,\qquad
+          z+\sum_{u\in U}u=\sum_{v\in V}v.
+\]
+The first identity gives $z^m=-s$. By the second,
+\[
+                1=\sum_{v\in V}v/z+\sum_{u\in U}(-u)/z.
+\]
+All seven terms belong to $\mu_m$. Lemma~\ref{lem:oddseven} yields
+$z\in V$ or $-z\in U$.
+
+Since $z$ is on the unit circle, $F(z)$ is finite.
+The quartic identity gives $G(sz^2)=tF(z)^2$.
+If $z\in V$, then $G(-sz^2)$ has the same value, contradicting
+injectivity. If $-z\in U$, the equation for $-z$ gives
+$F(-z)^2=F(z)^2$. The two values are distinct, so they are
+negatives of each other, as required.
+\end{proof}
+
+Only the seven-term relation in Lemma~\ref{lem:oddseven} is needed.
+It follows from the first, second and fourth moments regardless of
+the size or prime factorization of the common odd order.

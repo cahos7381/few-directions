@@ -1,5 +1,17 @@
 # Beyond the strict bound
 
+## What Paper III adds
+
+Write $n=|P|$ and let $m$ count unoriented directions. Assume general position and sufficiently large $n$. The [combined statement check](scripts/CheckPrincipal.lean) applies [the principal conic theorem](Lift30/Linear.lean) to the earlier geometric criteria. The size thresholds in this section are existential.
+
+* **All five conclusions through $m\le 8n/5$.** `PrincipalAudit.classification` uses the geometric input at $D=2$ in [`Breeze.of_principal`](Directions/Margin/Breeze28Forms.lean) with margin $1/10$. The [five conclusions](Directions/Conic/RimSpectrumLimit.lean#L79) include both the shape and the attainable counts of failures.
+* **Shapes for $3m<5n$.** `PrincipalAudit.failure_windows` applies [`Bands.before_five`](Lift30/Background/Structure/Bands28Window.lean). A failure is exactly a member of one of the two original families, expressed in [`Bands.Old`](Lift30/Background/Structure/Bands28Window.lean#L36). The inequality is strict.
+* **Shapes for $4m<7(n-1)$.** The second part of the same check applies [`Bands.window`](Lift30/Background/Structure/Bands28Window.lean). In addition to the previous families it allows the [three-phase models](Lift30/Background/Structure/Bands28Window.lean#L40) with $m=5h$. These are subsets of three regular layers with successive phase ratios equal, or of a regular $2h$-gon and a rotated $h$-gon, with the [precise phase conditions](Lift30/Background/Structure/Bands28Run.lean#L25).
+
+These last two criteria concern a set with its **actual** direction count. They do not give the arithmetic list of possible counts throughout the larger intervals. For the five-clause theorem and the two shape tests, see [the verification guide](VERIFICATION.md#rebuild-the-main-project).
+
+## Original classification used in Papers I and II
+
 Fix a real number $c$ with
 
 $$

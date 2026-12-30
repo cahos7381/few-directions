@@ -1,0 +1,105 @@
+\fresh
+\section{The doubling relation}\label{sec:doubling}
+Put $Z=\sigma Y$ and $u=2X-1$, $v=2Y-1$, $q=2Z-1$.
+Expanding $\sigma a=2a^2-1$ and $\sigma b=2b^2-1$ in terms
+of $a+b$ and $(1-a)(1-b)$ in \eqref{eq:shift} gives
+\[
+ \begin{aligned}
+ K^2(\sigma a+\sigma b)&=2(X^2-Y)(X^2-4X+2-Y),\\
+ K^2(1-\sigma a)(1-\sigma b)&=4u^2 .
+ \end{aligned}
+\]
+Comparing with the images of the first two equations in
+\eqref{eq:shift} yields
+\begin{equation}\label{eq:YZ}
+ \begin{aligned}
+ 4u^2(Y^2+Z)&=K^2,\\
+ 4Y(Y-1)u^2&=(X^2-Y)(X^2-4X+2-Y).
+ \end{aligned}
+\end{equation}
+Thus $u\ne0$ and $v=\sigma u\ne0$. Substitute $X=(u+1)/2$
+and $Y=(v+1)/2$ in the second equation. It factors as
+\begin{equation}\label{eq:fork}
+  (N-(2+4u)v)(N-(2-4u)v)=0,\qquad N=u^2-2u-1 .
+\end{equation}
+
+\begin{lemma}\label{lem:branch}
+The first factor vanishes. Equivalently $(4X-1)Y=X^2$, so $K=4XY$.
+\end{lemma}
+\begin{proof}
+Suppose $N=Mv$ with $M=2-4u$. Then $M\ne0$, since
+$N=-7/4$ at $u=1/2$. Hence $N\ne0$ as well. Applying $\sigma$
+gives $v^2-2v-1=(2-4v)q$. The first equation of
+\eqref{eq:YZ} gives
+\[
+ 32u^2q=(u^2+2u+2v+3)^2-16u^2(v+1)^2-32u^2 .
+\]
+Substitute for $q$ and $v=N/M$. After clearing denominators we have
+\[
+\begin{aligned}
+0={}&32u^2M(N^2-2NM-M^2)\\
+ &+(2M-4N)\bigl[-\{M(u^2+2u+3)+2N\}^2\\
+ &\hspace{42mm}{}+16u^2(N+M)^2+32u^2M^2\bigr]\\
+={}&128(2u-1)N F(u),\qquad F(T)=3T^4-10T^3-2T^2+6T-1 .
+\end{aligned}
+\]
+It follows that $F(u)=0$ and $F(v)=0$. But $F(u)$ and
+$M^4F(N/M)$ are coprime as polynomials in $u$. Both leading
+coefficients survive reduction modulo $5$, where dividing the
+degree-eight polynomial by the quartic gives successive Euclidean
+remainders $u+4$ and $1$. This excludes the second factor in
+\eqref{eq:fork}. Replacing $u,v$ by $2X-1,2Y-1$ in the first
+gives the assertion.
+\end{proof}
+
+\fresh
+\subsection{The fifteenth roots}
+Let $H=1-1/(2X)$. Lemma~\ref{lem:branch} and \eqref{eq:shift}
+give
+\[
+ 4Y(1-H^2)=1,\quad a+b=2H^2+H-1,\quad
+ (1-a)(1-b)=2(1-H)(1-H^2).
+\]
+The first relation gives $\sigma H=2H^2-1$. The other two imply
+$(H-a)(H-b)=0$. In particular $H$ is itself the cosine of an
+$m$th root of unity.
+
+Put $S=2(2H^2+H-1)$ and $P=4H^2+H-3$, and write $T=\sigma S$,
+$R'=\sigma P$. The third equation in \eqref{eq:shift} and its
+image under $\sigma$ give
+\[
+ 2c^2+Sc+P=0,\qquad
+ 2(2c^2-1)^2+T(2c^2-1)+R'=0 .
+\]
+Replace $2c^2-1$ by $-Sc-P-1$ in the second equation. Subtracting
+$S^2$ times the first gives $Mc+N=0$, where the letters $M,N$
+now denote
+\[
+ M=-S^3+4S(P+1)-TS,\qquad
+ N=-PS^2+2(P+1)^2-T(P+1)+R'.
+\]
+We can eliminate $c$ even if $M$ vanishes. Multiplying the first
+equation by $M^2$ and substituting for $Mc$ gives
+\begin{align*}
+ 0&=2N^2-SNM+PM^2=32(H+1)^2 G(H)Q(H),\\
+ G(H)&=16H^4-8H^3-16H^2+8H+1,\\
+ Q(H)&=32H^6-16H^5-48H^4+26H^3+16H^2-10H+1.
+\end{align*}
+The doubling rule for $H$ excludes $H=-1$. If $Q(H)=0$, then
+also $Q(2H^2-1)=0$. The two polynomials have coprime reductions
+modulo $5$ of unchanged degree. For reproducibility, dividing the
+degree-twelve polynomial by the sextic and continuing gives the
+following successive remainders, with coefficients in ascending order.
+\[
+ (1,2,4,4,0,1),\ (2,0,1,2,4),\ (0,4,1,4),\
+ (2,4,3),\ (4,1),\ (4).
+\]
+Thus $G(H)=0$. Take $z\in\mu_m$ with $H=C(z)$. The identity
+\[
+ z^4G(C(z))=z^8-z^7+z^5-z^4+z^3-z+1=\Phi_{15}(z)
+\]
+forces $z$ to have order exactly $15$. Therefore $15\mid m$ and
+$X(2-z-z^{-1})=1$. Reversing the possible replacement of $r$ by
+$r^{-1}$ gives the other option $X=2-z-z^{-1}$. Since $4m\mid h$,
+this proves the necessity of the shifted row in
+Theorem~\ref{th:poles}.

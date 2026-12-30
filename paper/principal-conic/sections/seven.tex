@@ -1,0 +1,124 @@
+\section{Saving seven directions}\label{sec:seven}
+We turn to the proofs of the three arithmetic and geometric
+consequences in Section~\ref{sec:two}. For this section and the
+next two the set is in general position.
+
+\subsection*{A useful product calculation}
+For a nonempty finite subset $X$ of an abelian group write
+$XX$ for its product set and $X\mathbin{\widehat\cdot}X$
+for the products of two distinct elements. If $H$ stabilizes
+$XX$ and is its full stabilizer, Kneser's addition theorem gives
+\begin{equation}\label{eq:kn}
+                         |XX|\ge 2|XH|-|H|.
+\end{equation}
+For the distinct-pair version we use Wang's bound
+\begin{equation}\label{eq:wang}
+ |X\mathbin{\widehat\cdot}X|\ge 2|X|-2
+                   -\min_{z\in XX}\#\{(x,y)\in X^2:xy=z\}.
+\end{equation}
+See \cite{Kneser,DeVos,Wang}. The estimates used in the formal
+proof are proved within the development.
+
+For points on the parabola the chord slopes are sums of
+distinct parameters, giving at least $2|X|-3$ directions
+by pairing first with the least and then with the greatest.
+For the hyperbola $(t,1/t)$ the slopes are negative reciprocal
+products. In $\R^\times$ any finite stabilizer has size at
+most two. If a product is missing in the distinct-pair count,
+it has at most two representations, since all are diagonal.
+Thus \eqref{eq:kn} and \eqref{eq:wang} give at least $2|X|-4$
+directions in this case.
+
+On the circle the chord codes are the negatives of the
+distinct-pair products. If their number $z$ is at most
+$2|X|-5$, no product is missing, again by \eqref{eq:wang}.
+The full stabilizer of $XX$ is $H_h$ for some $h\ge1$.
+Writing $j$ for the number of its cosets met by $X$ gives
+\begin{equation}\label{eq:orb}
+     |X|\le jh,\qquad z=(2j-1)h,\qquad h\ge 2|X|-z.
+\end{equation}
+Indeed $z$ is a multiple of $h$ and \eqref{eq:kn} places it
+in $[(2j-1)h,2jh)$.
+\fresh
+
+\begin{proof}[Proof of Theorem~\ref{th:seven}]
+By Theorem~\ref{th:principal} with $D=2$ there is a conic trace
+$A$ of size $a\ge n-2$. Use the three normal forms of
+Section~\ref{sec:upgrade} and let $z=|\mathcal D(A)|$.
+Suppose there is a nonzero point $p$ of $P$ off the trace.
+All $a$ directions from $p$ to $A$ are distinct by general
+position. Lemma~\ref{lem:fans} with $K=2$ implies
+\[
+                   a+\tfrac{15}{16}z\le m\le2a+4 .
+\]
+Thus $z<3a/2$ for large $n$. The two unbounded conics are
+excluded by the preceding lower bounds. On the circle
+\eqref{eq:orb} forces $j=1$, since
+$z/a\ge 2-1/j$. Rotate so that $A\subset H_h$, with all $h$
+chord codes $-H_h$.
+
+A line through $p$ and $x\in A$ giving an old code meets
+the circle again at some $y\in H_h$, allowing $y=x$ for a
+tangent. This follows from the code formula $-xy$, which
+gives $-x^2$ at a tangent. There are at most two tangents.
+Every other $y$ must be missing from $A$ by general position,
+and two different $x$ cannot use the same $y$, since $p,y$
+determine the line. We obtain
+\[
+                  m\ge h+a-(h-a+2)=2a-2\ge2n-6 .
+\]
+This contradicts the saving of seven.
+
+Only the origin may now occur off the conic. It already lies
+on the parabola, whose count is too large. On the hyperbola,
+even allowing the origin gives $m\ge2(n-1)-4=2n-6$.
+The remaining possibility is precisely the assertion.
+\end{proof}
+
+The nonzero off-circle case explains why the number seven is
+sensitive to counting tangents. In the extremal configuration
+on the next page two tangents use old codes, and a second
+exceptional point uses no new code at all.
+
+\lean{In \code{Directions} see \code{Arithmetic28Applications}
+for \code{Arithmetic.near\_alternatives}, and \code{Alternatives}
+for \code{seven\_of\_alternatives}. In \code{Lift30} see
+\code{DrawingAll} for \code{LinearChief.seven}.}
+\fresh
+
+\subsection*{Why a saving of six is insufficient}
+For every even $h\ge6$ take the $h$ points
+\[
+           X=\{\exp((2j+1)\pi i/h):0\le j<h\}
+\]
+and the two points $p,-p$ on the real axis with
+$p=1/\cos(\pi/h)$. The tangents at the two vertices nearest
+to $p$ meet there. The same holds at $-p$.
+
+\noindent\includegraphics[width=\linewidth]{poles.pdf}
+\cpt{Figure 7}{For $h=8$ there are ten points and fourteen
+directions. Each panel shows the lines from one of the two
+exterior points. The two brown lines at its contacts have
+directions already present in the octagon.}
+
+Each secant from $p$ has one endpoint strictly inside the
+short arc between the contacts. Indeed it first enters the
+disc at a point $x$ with $\Re(\bar x(p-x))>0$, so
+$\Re x>1/p$. This arc contains no vertex. By symmetry the
+same holds at the other pole. The line of the two poles has
+no vertex since $h$ is even. Thus the set is in general
+position.
+
+The chord codes of $X$ fill $H_h$. Exactly two directions
+from $p$ to $X$ are old, by the preceding proof applied to
+the rotated polygon. The directions at $-p$ are the same
+by central symmetry. The line of the two poles has code $1$.
+We obtain $m=2h-2=2n-6$. Any ellipse carrying all but at most
+one point would contain at least five circle vertices, forcing
+it to be that circle. Both poles are off it.
+
+\lean{This is the adjacent-contact instance of the earlier
+two-pole construction. See \code{Twin.Valid.direction\_count}
+and \code{Twin.Short.valid\_iff} in \code{Directions.Occupancy.Twin}
+and \code{Directions.NearMinimum.TwinTest}.}
+\fresh

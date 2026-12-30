@@ -1,0 +1,87 @@
+\subsection*{An identity at every pair of support points}
+For any two points $(x,v,a,b),(y,w,a',b')\in\supp\Pi$ with
+$|x|,|y|<5$, $v\ne w$ and $|t|<3/2$, we have
+\begin{equation}\label{eq:propagate}
+ b-b'-t(a-a')=(v-w)F(t),\qquad t=\frac{x-y}{v-w}.
+\end{equation}
+Indeed, if this failed, take open neighbourhoods of both
+points where the quotient on dividing the left side by $v-w$
+stays bounded and differs from $F(t)$ by at least a fixed
+$\delta>0$. Keep the inequalities strict. In $\Pi_T$ fix
+one particle in the first neighbourhood and take all particles
+in the second. There are at least $\delta' T$ such pairs for
+some $\delta'>0$. Their labels are distinct since a column
+is a matching. By \eqref{eq:scaled} the quotient is the value
+$c_j$ on the actual label, contradicting \eqref{eq:smooth}
+with a sufficiently large fixed $L_1$.
+
+By compactness and \eqref{eq:cloud}, for every $|x|<5$ and
+$v\in\supp\nu$ we may choose marks $A(x,v),B(x,v)$ in the
+support. No regularity of the choice is needed.
+
+\begin{lemma}[Local midpoint identity]\label{lem:mid}
+Let $G$ be bounded on $[-4,4]$. If
+$G(x+h)+G(x-h)=2G(x)$ whenever the endpoints belong to
+the interval and $|h|\le\delta$ for some fixed $\delta>0$,
+then $G$ is affine there.
+\end{lemma}
+\begin{proof}
+Apply the identity with step $h/2$ at $x-h/2,x,x+h/2$.
+Eliminating the two interior values doubles the permitted step.
+Iterate to obtain the full midpoint identity. Subtract the
+line through the two endpoints and call the result $G_0$.
+Then $G_0(2x-4)=2G_0(x)$ for $x\ge0$ and
+$G_0(2x+4)=2G_0(x)$ for $x\le0$. Iterating within the
+interval contradicts boundedness unless $G_0$ vanishes.
+\end{proof}
+
+At $x=y$, \eqref{eq:propagate} gives
+$B(x,v)-B(x,w)=(v-w)F(0)$. Now interchange $v,w$ with
+$x,y$ fixed and subtract. Writing $G_{vw}(x)=A(x,v)+A(x,w)$,
+we get
+\[
+ t(G_{vw}(x)-G_{vw}(y))=(v-w)(2F(0)-F(t)-F(-t)).
+\]
+\fresh
+
+\subsection*{Why three velocities suffice}
+For each pair $v\ne w$, equal steps of size at most $|v-w|$
+give equal increments of $G_{vw}$ on $[-4,4]$.
+Lemma~\ref{lem:mid} makes $G_{vw}$ affine. Its slope, computed
+at $t=1$, is $2p=2F(0)-F(1)-F(-1)$, independent of the pair.
+Taking the three sums for a triple of distinct velocities gives
+\[
+                       A(x,v)=A(0,v)+px .
+\]
+Substituting in \eqref{eq:propagate} with $x-y=t(v-w)$ yields
+\begin{align*}
+ B(x,v)-B(y,v)
+    &=(v-w)(F(t)-F(0))\\
+    &\quad +t(A(0,v)-A(0,w)+pt(v-w)).
+\end{align*}
+For this fixed pair the right side depends only on the step.
+Apply Lemma~\ref{lem:mid} again, obtaining $B(x,v)=B(0,v)+qx$.
+Taking $y=0$ and $x=t(v-w)$ gives, for the full range $|t|<3/2$,
+\begin{equation}\label{eq:Fquad}
+ F(t)=F(0)+\left(q-\frac{A(0,v)-A(0,w)}{v-w}\right)t-pt^2=:Q(t).
+\end{equation}
+Here $|x|<3$ suffices, even at the largest permitted velocity gap.
+
+\subsection*{Returning to the chosen label}
+In \eqref{eq:witness} the sum divided by $T$ tends to zero
+by \eqref{eq:smooth} with $L_1=1$. For the other term,
+$j_T$ has at least $\eta T$ participants with partners, both
+in $|x_i|\le9/2$ and with velocity gap at least $\eta$,
+for a fixed $\eta>0$. In every open neighbourhood of the
+support of $\Pi$ all but $o(T)$ particles in the window are
+present. Since a column is a matching we may select a pair
+whose two distances to the support tend to zero. Any convergent
+subsequence of the pairs has limit satisfying
+\eqref{eq:propagate} with $|t|\le1$ and separated velocities.
+Thus \eqref{eq:scaled} and compactness give
+$c_{j_T}-Q(t_{j_T})\to0$. This contradicts \eqref{eq:witness}
+and proves Theorem~\ref{th:motion}.
+
+\lean{See \code{MacroSupport}, \code{Macro}, \code{Midpoint},
+\code{ScoreFinish} and \code{RigidityConcrete}.}
+\fresh

@@ -1,0 +1,372 @@
+Local modules 29
+Directions 29
+Source SHA-256 with LF endings and module names 9db7a43b35641177367f5f1ca40f0116a799188f3191870c7d649fd482cd8334
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+OK Directions.LocalGauge
+OK Directions.MarkedSlope
+OK Directions.LocalOrder
+OK Directions.ResidueDirections
+OK Directions.MissingMask
+OK Directions.LocalRoots
+OK Directions.ReducedDegree
+OK Directions.DirectionChart
+OK Directions.LocalHasse
+OK Directions.LocalBinomial
+OK Directions.JetRoots
+OK Directions.JetPrimitive
+OK Directions.ClusterPair
+OK Directions.LocalMasked
+OK Directions.JetGap
+OK Directions.JetEffective
+OK Directions.ResidueFan
+OK Directions.PlaceDegree
+OK Directions.JetResidue
+OK Directions.WeightedCap
+OK Directions.GaugeResidue
+OK Directions.JetMasked
+OK Directions.ShortColors
+OK Directions.AlmostPair
+OK Directions.ShortArcs
+OK Directions.RobustCross
+OK Directions.ReducedPlane
+OK Directions.CapBound
+OK Directions
+Compilation time in seconds 21
+Checked Directions.MarkedSlope Directions.MarkedSlope.divided #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.slope_mul #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.leading #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.Regular.unique #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.Regular.mono #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.Regular.agree #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.lower #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.Regular.ne #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.ray_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.Regular.apart #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.interpolate #[propext, Classical.choice, Quot.sound]
+Checked Directions.MarkedSlope Directions.MarkedSlope.Regular.sep #[propext, Classical.choice, Quot.sound]
+Verified Directions.MarkedSlope 25
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_neg #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ord_neg #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_natCast #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_pow #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_zero #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.mul #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ord_one #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.add #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_add #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.mk.sizeOf_spec #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_self #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.mk.inj #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_of_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.le_ord #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_unit_mul_iff #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.mk.injEq #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_mul #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalGauge Directions.LocalHasse.Gauge.ge_sum #[propext, Classical.choice, Quot.sound]
+Verified Directions.LocalGauge 36
+Checked Directions.ResidueDirections Directions.MarkedSlope.Residues.separate #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.cross_uniform #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.cross_two #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.fiber_price #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.cross_linear #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.Residues.eq_of_close #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.count_fibers #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.positive_degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueDirections Directions.MarkedSlope.Residues.close #[propext, Classical.choice, Quot.sound]
+Verified Directions.ResidueDirections 24
+Checked Directions.DirectionChart Directions.MarkedSlope.coordinates #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.chart #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.symm #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.uniform #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.direction.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.code_parallel #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.distinct #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.area.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.code.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.swap #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.decode #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.two #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.triple #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.tilted #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.separating #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.regular #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.mono #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.same #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.tilt.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.DirectionChart Directions.MarkedSlope.Drawing.convert #[propext, Classical.choice, Quot.sound]
+Verified Directions.DirectionChart 32
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.factor_all #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.lower_orders #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.all_coeff_of_orders #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.coeff_const_ge #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.shifted_factor #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.factor_low #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalOrder Directions.LocalHasse.Gauge.raise_all #[propext, Classical.choice, Quot.sound]
+Verified Directions.LocalOrder 16
+Checked Directions.LocalRoots Directions.LocalHasse.Gauge.quotient_high #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalRoots Directions.LocalHasse.Gauge.coeff_of_roots #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalRoots Directions.LocalHasse.Gauge.coeff_of_shifted_roots #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalRoots Directions.LocalHasse.Gauge.factor_order #[propext, Classical.choice, Quot.sound]
+Verified Directions.LocalRoots 11
+Checked Directions.LocalHasse Directions.LocalHasse.bound #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalHasse Directions.LocalHasse.shifted_coeff #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalHasse Directions.LocalHasse.Gauge.cardinal_small_degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalHasse Directions.LocalHasse.hasse_ne_zero #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalHasse Directions.LocalHasse.Gauge.low_hasse #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalHasse Directions.LocalHasse.Gauge.orders_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalHasse Directions.LocalHasse.Gauge.choose_high #[propext, Classical.choice, Quot.sound]
+Verified Directions.LocalHasse 18
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.swap #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.UnitAt.outside #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Drawing.across_disjoint #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.across_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.second #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.integralX #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.y_int #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.separated_sets #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Separated.disjoint #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.integralY #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Drawing.across_first #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.first #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Drawing.across_pair #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.local_of_binomial #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.x_int #[propext, Classical.choice, Quot.sound]
+Checked Directions.ClusterPair Directions.MarkedSlope.Cluster.occupied #[propext, Classical.choice, Quot.sound]
+Verified Directions.ClusterPair 32
+Checked Directions.LocalBinomial Directions.LocalHasse.Gauge.ord_coprime #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.binomial #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.loss_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.Gauge.ord_pow #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.Gauge.ord_natCast #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.Gauge.ge_intCast #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.log_difference_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalBinomial Directions.LocalHasse.choose_pow_le #[propext, Classical.choice, Quot.sound]
+Verified Directions.LocalBinomial 18
+Checked Directions.ResidueFan Directions.MarkedSlope.Place.loss_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Drawing.pair #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Place.bound #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Drawing.triangle #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Drawing.fan #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Place.value #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Place.positive #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Drawing.packing #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.triple_sum #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Place.small #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Drawing.cross #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Drawing.three_arms #[propext, Classical.choice, Quot.sound]
+Checked Directions.ResidueFan Directions.MarkedSlope.Place.prime #[propext, Classical.choice, Quot.sound]
+Verified Directions.ResidueFan 26
+Checked Directions.PlaceDegree Directions.MarkedSlope.dyadic_mono #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.power_order #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.ord_nat_dvd #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.cost_dyadic #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.ord_rat_dvd #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.ord_int_dvd #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.loss_dyadic #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.Place.independent #[propext, Classical.choice, Quot.sound]
+Checked Directions.PlaceDegree Directions.MarkedSlope.sum_ne_of_ord_injective #[propext, Classical.choice, Quot.sound]
+Verified Directions.PlaceDegree 19
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_zero #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.maximal_isMaximal #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_of_ge #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_zero_iff #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.unit_iff #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_eq #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_representative #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_one #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.unit_of_not_small #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.unit_sub_iff #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.ord_div #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_nat #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_mul #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.red_add #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.two #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.ord_inv #[propext, Classical.choice, Quot.sound]
+Checked Directions.GaugeResidue Directions.LocalHasse.Gauge.ge_one #[propext, Classical.choice, Quot.sound]
+Verified Directions.GaugeResidue 36
+Checked Directions.WeightedCap Directions.MarkedSlope.Proper.spoke_card #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.rigid #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.six_upper #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.double #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.max_except_pair #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.vertex #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Proper.symm #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.six_lower #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.toProper #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.spoke_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.used_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.distinct #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Proper.inj #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Proper.even #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Proper.full #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.price #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.spokes.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.extra #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.used.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.even_pairs #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.star #[propext, Classical.choice, Quot.sound]
+Checked Directions.WeightedCap Directions.MarkedSlope.Capacity.large #[propext, Classical.choice, Quot.sound]
+Verified Directions.WeightedCap 59
+Checked Directions.ShortColors Directions.MarkedSlope.Proper.opposite #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortColors Directions.MarkedSlope.Proper.complete_six #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortColors Directions.MarkedSlope.Proper.four_pair #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortColors Directions.MarkedSlope.Proper.six #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortColors Directions.MarkedSlope.Proper.neq #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortColors Directions.MarkedSlope.Proper.six_pair #[propext, Classical.choice, Quot.sound]
+Verified Directions.ShortColors 32
+Checked Directions.ShortArcs Directions.MarkedSlope.Drawing.rebased #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.rebasedX.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Frame.by' #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Frame.cy #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Drawing.short_characteristic #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Drawing.six_frame #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.rebase_area #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Frame.cx #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Frame.ax #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Frame.ay #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Drawing.proper #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Drawing.four_frame #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.rebasedY.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.ShortArcs Directions.MarkedSlope.Frame.bx #[propext, Classical.choice, Quot.sound]
+Verified Directions.ShortArcs 28
+Checked Directions.JetRoots Directions.LocalHasse.Gauge.jet_quotient #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetRoots Directions.LocalHasse.Gauge.jet_of_roots #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetRoots Directions.LocalHasse.Gauge.jet_gain #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetRoots Directions.LocalHasse.Gauge.jet_of_shifted_roots #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetRoots Directions.LocalHasse.Gauge.jet_factor #[propext, Classical.choice, Quot.sound]
+Verified Directions.JetRoots 18
+Checked Directions.JetPrimitive Directions.LocalHasse.Gauge.jet_factor_prod #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetPrimitive Directions.LocalHasse.Gauge.jet_monic #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetPrimitive Directions.LocalHasse.jetSeries_degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetPrimitive Directions.LocalHasse.jet_primitive #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetPrimitive Directions.LocalHasse.Gauge.jet_test #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetPrimitive Directions.LocalHasse.jetSeries_coeff #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetPrimitive Directions.LocalHasse.Gauge.jet_factor_power #[propext, Classical.choice, Quot.sound]
+Verified Directions.JetPrimitive 22
+Checked Directions.LocalMasked Directions.LocalHasse.multiple_binomial #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalMasked Directions.LocalHasse.choose_multiple_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalMasked Directions.LocalHasse.masked_two #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalMasked Directions.LocalHasse.not_low_degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalMasked Directions.LocalHasse.next_multiple #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalMasked Directions.LocalHasse.masked_degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.LocalMasked Directions.LocalHasse.masked_two_easy #[propext, Classical.choice, Quot.sound]
+Verified Directions.LocalMasked 21
+Checked Directions.JetResidue Directions.MarkedSlope.Drawing.cross_loss #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetResidue Directions.MarkedSlope.cross_jet #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetResidue Directions.MarkedSlope.interpolate_pieces #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetResidue Directions.MarkedSlope.jet_budget #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetResidue Directions.MarkedSlope.cross_loss #[propext, Classical.choice, Quot.sound]
+Verified Directions.JetResidue 18
+Checked Directions.ReducedPlane Directions.MarkedSlope.sum_mass #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Drawing.parallel_red #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.parallel #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Integral.x #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.cell_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.dir.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Drawing.over_sum #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Arc.drawing #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.over_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Drawing.over_disjoint #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Integral.y #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Integral.mono #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Integral.swap #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedPlane Directions.MarkedSlope.Integral.area_red #[propext, Classical.choice, Quot.sound]
+Verified Directions.ReducedPlane 27
+Checked Directions.CapBound Directions.MarkedSlope.Integral.cluster #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.Drawing.cap_rigid #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.Drawing.pair_price #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.Drawing.cap_degree #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.Drawing.cap_double #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.cells_across #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.Separated.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.CapBound Directions.MarkedSlope.Drawing.capacity #[propext, Classical.choice, Quot.sound]
+Verified Directions.CapBound 9
+Checked Directions.ReducedDegree Directions.MarkedSlope.cross_exact #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedDegree Directions.MarkedSlope.interpolate_reduced #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedDegree Directions.MarkedSlope.cross_first #[propext, Classical.choice, Quot.sound]
+Checked Directions.ReducedDegree Directions.MarkedSlope.cross_reduced #[propext, Classical.choice, Quot.sound]
+Verified Directions.ReducedDegree 15
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.degree_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.mon.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.term_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.term_top #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.size #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.ray_le #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.interpolate_indicators #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.indices #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.common_mask #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.ray.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.vanish #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.interpolate_almost #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.build #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.term_eval #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.term.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.MissingMask Directions.MarkedSlope.Mask.power_le #[propext, Classical.choice, Quot.sound]
+Verified Directions.MissingMask 28
+Checked Directions.AlmostPair Directions.MarkedSlope.hit.eq_1 #[propext, Classical.choice, Quot.sound]
+Checked Directions.AlmostPair Directions.MarkedSlope.Drawing.almost_pair #[propext, Classical.choice, Quot.sound]
+Checked Directions.AlmostPair Directions.MarkedSlope.Drawing.almost_first #[propext, Classical.choice, Quot.sound]
+Checked Directions.AlmostPair Directions.MarkedSlope.Drawing.on_pair #[propext, Classical.choice, Quot.sound]
+Verified Directions.AlmostPair 6
+Checked Directions.JetGap Directions.LocalHasse.Gauge.jet_gap_test #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetGap Directions.LocalHasse.jet_top_product #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetGap Directions.LocalHasse.Gauge.jet_monic_gap #[propext, Classical.choice, Quot.sound]
+Verified Directions.JetGap 21
+Checked Directions.JetEffective Directions.LocalHasse.Gauge.jet_peak #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetEffective Directions.LocalHasse.Gauge.jet_translate #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetEffective Directions.LocalHasse.Gauge.jet_effective #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetEffective Directions.LocalHasse.Gauge.jet_product #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetEffective Directions.LocalHasse.Gauge.jet_gain_at #[propext, Classical.choice, Quot.sound]
+Verified Directions.JetEffective 15
+Checked Directions.JetMasked Directions.MarkedSlope.jet_mask_budget #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetMasked Directions.MarkedSlope.mask_pieces #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetMasked Directions.MarkedSlope.jet_masked #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetMasked Directions.MarkedSlope.jet_mask_count #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetMasked Directions.MarkedSlope.jet_sum_sub #[propext, Classical.choice, Quot.sound]
+Checked Directions.JetMasked Directions.MarkedSlope.mask_fiber #[propext, Classical.choice, Quot.sound]
+Verified Directions.JetMasked 30
+Checked Directions.RobustCross Directions.MarkedSlope.Drawing.robust_cross #[propext, Classical.choice, Quot.sound]
+Checked Directions.RobustCross Directions.MarkedSlope.Drawing.mask_indicators #[propext, Classical.choice, Quot.sound]
+Verified Directions.RobustCross 3
+Verified Directions 0
+Constants 645, theorem constants 531, public theorem constants 274
+All local constants passed the axiom check.
+replaying Directions
+replaying Directions.WeightedCap
+replaying Directions.ShortColors
+replaying Directions.ShortArcs
+replaying Directions.RobustCross
+replaying Directions.ResidueFan
+replaying Directions.ResidueDirections
+replaying Directions.ReducedPlane
+replaying Directions.ReducedDegree
+replaying Directions.PlaceDegree
+replaying Directions.MissingMask
+replaying Directions.MarkedSlope
+replaying Directions.LocalRoots
+replaying Directions.LocalOrder
+replaying Directions.LocalMasked
+replaying Directions.LocalHasse
+replaying Directions.LocalGauge
+replaying Directions.LocalBinomial
+replaying Directions.JetRoots
+replaying Directions.JetResidue
+replaying Directions.JetPrimitive
+replaying Directions.JetMasked
+replaying Directions.JetGap
+replaying Directions.JetEffective
+replaying Directions.GaugeResidue
+replaying Directions.DirectionChart
+replaying Directions.ClusterPair
+replaying Directions.CapBound
+replaying Directions.AlmostPair
+Kernel replay of all 29 local modules passed.
+replaying Directions with --fresh
+Complete closure replayed from an empty environment.
+Total time in seconds 323

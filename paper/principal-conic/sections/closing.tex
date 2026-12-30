@@ -1,0 +1,95 @@
+\section{Questions and proof record}\label{sec:record}
+\subsection*{How few points can one guarantee on a conic?}
+The two extremes of the line hypothesis differ markedly.
+For any fixed $B$ we obtain all but a bounded number of points
+on a nondegenerate conic. Without that hypothesis we may take
+any fixed number on a possibly degenerate conic. The following
+stronger question remains.
+
+\begin{conjecture}\label{conj:power}
+For each $D\ge2$ there exists $\delta>0$ such that every
+sufficiently large $P$ with $m\le Dn$ has at least $n^\delta$
+points on a conic, possibly degenerate.
+\end{conjecture}
+
+The square grid bounds $\delta$ above by $1/2$. Failure of
+the conjecture at a fixed $D$ would give a sequence with
+$b(P)=n^{o(1)}$ and with every conic trace of size $n^{o(1)}$.
+On such a sequence the bound on $b(P)$ must tend to infinity
+by Theorem~\ref{th:principal}. In the proof above, a fixed line
+bound is used in several different ways. It keeps the length
+of the refinement of one physical column uniformly bounded.
+It also enters the five-direction estimate and the transfer of
+bounded collinearity to the limiting row. Allowing the bound
+to vary in a single one of these steps would leave the others
+to be addressed.
+
+\subsection*{Other regimes}
+The sharp exception count at nonintegral ratios follows
+from a fixed gap below the next integer. Estimate \eqref{eq:gap}
+extends it to within a bounded number of directions of that
+integer multiple. Determining exactly what happens in the
+remaining interval is a finer problem. The two-pole example
+shows that even the boundary below $2n$ has configurations
+not visible at any fixed ratio less than two.
+
+There is also a quantitative question within the hypotheses
+of Theorem~\ref{th:principal}. The proof by contradiction gives
+no explicit $N(D,B)$. It would be useful to have a finite
+argument with an effective size threshold, even for $D=B=2$.
+The large constants in the overlap argument apply only after
+one knows a positive fraction on a conic.
+\fresh
+
+\subsection*{Reading the formal statements}
+The development uses $\C$ as a real affine plane. The set
+\code{lines} counts unoriented real spans of differences of
+distinct points. In the literal slope convention a vertical
+line contributes the extra value \code{none}. The two counts
+agree. The formal hypotheses called \code{General} and
+\code{NoThreeCollinear} agree as well. The field condition
+\code{Over} allows directions to be defined in a different
+real affine frame. The theorem \code{Drop.sharp\_deletion}
+assumes $P\subset K^2$ in the given coordinates. Its nested
+subsets use those same coordinates. The common parametrization
+uses a real affine map.
+
+For the main result start at \code{Linear} and
+\code{CapLinear}. To follow the central contradiction from the
+other end, look at \code{DrawingAll}, \code{DrawingPlaces},
+\code{BelowTwo} and \code{RatioObstruction}. The two most useful
+intermediate assertions for the arithmetic application are
+\code{LinearChief.seven} and \code{Drop.full\_minimum}.
+The file \code{Guide.md} links to the proofs and to the repository's
+instructions for compilation, the axiom audit and kernel replay.
+
+\subsection*{Contributions and reuse}
+\noindent\term{Human direction.}
+\href{https://github.com/cahos7381}{\file{@cahos7381}} initiated
+the Few Directions Project with the one-interior-point question,
+proposed the sharp rigidity threshold as a goal, and asked for
+the dependence of field degree on direction budget. The present
+work continues this programme, including the problem of actual
+deletion at $5/3$.
+
+\noindent\term{AI research.}
+OpenAI Codex developed the proofs, searched the literature and
+public proof repositories, formalized the mathematics in Lean,
+and prepared this research draft, its figures and the verification
+material. Parallel Codex agents contributed proofs, formalizations
+and checks. Independent review is welcome.
+
+\noindent\term{Attribution.}
+Please cite the
+\href{https://github.com/cahos7381/few-directions}{Few Directions Project},
+the title and version used. The manuscript and figures are
+available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Project code is under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+The formalization uses Lean, Mathlib and contributions from
+\href{https://github.com/wispiANt/lean-proofs}{wispiANt/lean-proofs}
+and \href{https://github.com/google-deepmind/formal-papers}{Google
+DeepMind's PaperLib}. The distribution records the corresponding
+notices and revisions.
+\fresh

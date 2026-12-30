@@ -1,0 +1,26 @@
+degree 6, cap slack 0.00000306210075611788518912
+  69880/45961 = 1.52041948608602945976
+degree 30, cap slack 1.96864815938838997020E-15
+  17464090661565/11484818243323 = 1.52062403527528236536
+improvement 0.000204549189252905595707
+upper bound minus degree-30 witness 2.76346449313332863763E-14
+All exact rational checks passed.
+Checking Rotation29.lean
+'Directions.Volterra.poly_cap29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Volterra.interval_bound29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Kinetic.Setting.sharp_ac29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Kinetic.Setting.lower_bound29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Envelope29.lean
+'Directions.RotationEnvelope29.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.RotationEnvelope29.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.RotationEnvelope29.limit_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.RotationEnvelope29.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit29.lean
+'Directions.RotationEnvelope29.mem_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.RotationEnvelope29.mem_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.RotationEnvelope29.range_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.RotationEnvelope29.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Rotation29
+replaying Envelope29
+replaying Audit29
+Passed 12 axiom checks.

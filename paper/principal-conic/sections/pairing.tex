@@ -1,0 +1,302 @@
+\section{Two counts of the same meetings}\label{sec:pair}
+Continue with \eqref{eq:escape}. The mark $p_i=(v_i,V_i)$
+travels with its particle. Let $\eta$ be its joint spatial
+empirical probability limit. It has diffuse marginals. Almost
+surely every actual $p_i$ belongs to $\supp\eta$, by conditioning
+on the spatial invariant information and testing a countable
+base. This probability is unchanged by time shifts, which move
+particles a bounded number of ranks for each fixed shift.
+
+\begin{proposition}[Comparison of the two counts]\label{prop:compare}
+For almost every sample there are probability kernels $L_t$,
+$M_{r,s}$ on $\widehat E$ with
+\begin{equation}\label{eq:alive}
+            L_t(E^\times)>0\quad\text{on a set of positive length},
+\end{equation}
+such that for $\dd r\,\dd s\,\eta(\dd p)\eta(\dd q)$ almost every
+$(r,s,p,q)$ with $p=(v,V)$, $q=(w,W)$ and $v<w$,
+\begin{equation}\label{eq:compare}
+             M_{r,s}=(Z\mapsto (W-V)Z)_*
+                                  L_{(s-r)/(w-v)} .
+\end{equation}
+Here $W\ne V$ almost surely and multiplication fixes infinity.
+\end{proposition}
+
+The left side will count vertical differences between two
+initial ranks. On the right we look at the same particles when
+they swap. A density factor in the swap count cancels under
+the linear change of variables.
+
+\noindent\includegraphics[width=\linewidth]{passage.pdf}
+\cpt{Figure 6}{With $v,w$ fixed, a rectangle of sites maps to a
+parallelogram of initial rank pairs. The two side vectors per
+unit step are $(1,1)$ and $(v,w)$. The drawing uses
+$v=-0.45$ and $w=0.75$.}
+\fresh
+
+\subsection*{Rescaling in the local field}
+For every fixed $D,q,\delta>0$ there is a common deterministic
+subsequence of positive integers $N$ on which almost surely
+\begin{equation}\label{eq:jumps}
+ \#\{ |j|\le DN: |S_j|\le q\ \text{or}\
+              |S_{j+1}-S_j|>\delta |S_j|\}=o(N).
+\end{equation}
+For the second condition use \eqref{eq:recenter} at $t=j$.
+The two norms being compared have the same scale factor as
+$|S'_1|$ and $|S'_{-j}|$, respectively. Truncate $|S'_1|$
+at a large constant. The average probability tends to zero by
+\eqref{eq:escape} and then removal of the truncation. Take a
+subsequence with summable errors for a countable family of
+parameters.
+
+For each such sample there are fixed $D,C,c>0$ and nonzero
+$B_N\in E$ such that $|B_N|\to\infty$ and
+\begin{equation}\label{eq:ring}
+      \#\{|j|\le DN:1\le |S_j/B_N|\le C\}\ge cN .
+\end{equation}
+Choose three positive-mass open boxes of marks in which
+real velocity gaps are uniformly separated and all mutual
+$E$-distances of the horizontal marks are in $[\delta_0,M]$,
+with $\delta_0>0$. Such boxes exist by taking three independent
+marks from $\eta$. As in Lemma~\ref{lem:stable}, $\gg N^3$
+triples in $[-N,N]$ meet in $[-DN,DN]$. Removing triples with
+a meeting at $|S_j|\le1$ costs only $o(N^3)$, by the matching
+property and \eqref{eq:jumps}.
+
+Apply the triangle inequality to the three $Y$-distances. At
+their common endpoint the two largest give two clock moduli
+within a factor $2M/\delta_0$ by \eqref{eq:elink}.
+Each pair of labels accounts for at most $O(N)$ triples.
+Thus $\gg N^2$ label pairs have comparable moduli. Orient
+each from the smaller to the larger, resolving ties arbitrarily,
+and take a label with $\gg N$ outgoing pairs. Its clock value
+can serve as $B_N$. Equation \eqref{eq:jumps} forces divergence
+of its modulus. Using actual field elements permits this scaling
+also at a finite place.
+
+\lean{See \code{LocalEscape}, \code{LocalBallGrowth},
+\code{LocalClockPairs}, \code{LocalClockSpread} and
+\code{LocalFieldScale}.}
+\fresh
+
+\subsection*{Two limiting kernels}
+Write $Z_j=S_j/B_N$ and $D_{il}=(Y_l-Y_i)/B_N$. Passing to a
+further subsequence for each sample we have
+\begin{align}
+ \frac1N\sum_{j\in\Z}\delta_{(j/N,Z_j)}
+      &\longrightarrow \dd t\, L_t(\dd Z),\label{eq:k1}\\
+ \frac1{N^2}\sum_{i,l\in\Z}\delta_{(i/N,l/N,D_{il})}
+      &\longrightarrow \dd r\,\dd s\, M_{r,s}(\dd Z).
+                                                   \label{eq:k2}
+\end{align}
+We test against continuous functions compactly supported in
+the rank variables and continuous on the compact mark space
+$\widehat E$. For instance extend the marks to be constant
+on each grid cell. Weight the base by a strictly positive
+continuous probability density, or its product for the plane.
+The resulting laws are tight with fixed base marginal. Take
+a joint subsequence for the two limits, disintegrate and undo
+the weighting on compact tests. The replacement of a point
+by its cell costs $o(1)$ by uniform continuity. The compact
+annulus in \eqref{eq:ring} gives \eqref{eq:alive}.
+
+There are two useful kinds of slow variation. In any compatible
+metric on $\widehat E$,
+\[
+               \frac1N\sum_{|j|\le DN} d(Z_{j+1},Z_j)\to0 .
+\]
+In fact away from the exceptions of \eqref{eq:jumps} the
+increment is at most $\delta |Z_j|$. On a bounded ball this
+suffices as $\delta\downarrow0$, and outside a large ball both
+marks are uniformly close to infinity for $\delta<1/2$.
+
+Similarly changing either index of $D_{il}$ by one costs
+$o(1)$ in mean distance in each rescaled square. Indeed
+$Y_{i+1}-Y_i$ is stationary in the spatial coordinate, by
+\eqref{eq:elink}, the transported $V$ and the spatial invariance
+of $S$. Its large values have vanishing upper density as the
+threshold increases. For bounded increments use $|B_N|\to\infty$
+and uniform continuity of translation near zero on $\widehat E$.
+Both estimates extend to each fixed integer shift.
+
+\lean{See \code{LocalMoving}, \code{LocalQuotient},
+\code{LocalKernel} and \code{LocalEscapeResult}.}
+\fresh
+
+\subsection*{Weights chosen after seeing the sample}
+We give the averaging details since the normalizing factors in
+\eqref{eq:ring} may depend on the entire row. For a bounded
+stationary sequence $F_i$ with invariant mean $\bar F$, almost
+surely
+\begin{equation}\label{eq:slowweight}
+              \frac1N\sum_{|i|\le DN} w_{N,i}(F_i-\bar F)\to0
+\end{equation}
+for every uniformly bounded array of weights satisfying
+$N^{-1}\sum_{|i|\le DN}|w_{N,i+1}-w_{N,i}|\to0$ on all
+fixed windows. The assertion also holds along a subsequence
+where the weight condition holds. First replace $F_i$ by a
+forward average of fixed length $H$. Shifting the weights and
+allowing $O(H)$ boundary terms costs $o(1)$. The limsup of
+the absolute error remaining is bounded by
+\[
+   2D\sup|w_{N,i}|\,\EE\left(
+   \left|H^{-1}\sum_{j=0}^{H-1}F_j-\bar F\right|
+                        \,\middle|\,\mathcal I\right)
+\]
+by the ergodic theorem, with $\mathcal I$ the invariant
+information. This tends to zero as $H\to\infty$ by conditional
+dominated convergence. The full-measure set uses only the
+unweighted sequence.
+
+Apply this twice to \eqref{eq:k2}. For a test
+$\psi(i/N,l/N,D_{il})f(p_i)g(p_l)$, sum $\psi g$ over $l$
+and divide by $N$. The result is a slowly varying weight in $i$.
+Replace $f$ by $\eta(f)$, then reverse roles to replace $g$.
+Thus the limiting law with both marks attached is
+\begin{equation}\label{eq:rankpairs}
+             \dd r\,\dd s\, M_{r,s}(\dd Z)\,
+                       \eta(\dd p)\eta(\dd q).
+\end{equation}
+One may use countably many mark tests throughout. On a compact
+set use a partition of unity by small balls about a fixed dense
+sequence. Tightness of the empirical probabilities controls
+what was discarded. Equivalently use products of compactly
+supported continuous tests and exhaust the mark space. The
+diagonal $i=l$ has vanishing weight.
+
+This proves the first count without any independence assumption
+on the vertical increments or the two particle marks.
+\fresh
+
+\subsection*{The intensity of ordered swaps}
+At column $j$ and current rank $a$, record $f(p_i,p_l)$
+if the occupant $i$ swaps with $l$, and zero otherwise. Call
+the record $G_{a,j}$. Both participants are counted, each in
+its own order. For a bounded continuous $f$ let $H_j(f)$ be the
+spatial invariant mean of these records. We claim that its
+temporal invariant mean is
+\begin{equation}\label{eq:flux}
+        \int |v-w| f(p,q)\,\eta(\dd p)\eta(\dd q).
+\end{equation}
+The iterated mean is invariant under both shifts since they
+commute. It suffices to integrate against any event $A$ invariant
+under both.
+
+Follow the root particle for $N$ steps. The expected average
+of its records on $A$, with the indicator of $A$ included,
+equals $\EE[\mathbf1_A H_0(f)]$ by preservation of the measure
+and the event. The average along this particle tends almost
+surely to
+\[
+                   \int |v_0-w| f(p_0,q)\,\eta(\dd q).
+\]
+To see this, a particle initially at $l>0$ has crossed during
+these steps precisely when it lies to the left of the root
+at the end. Only $|l|\le 2N$ need be considered. Using
+$\rho_i(N)=i-Nv_i+o(N)$, the test on the positive side is
+$l/N<v_l-v_0$, and on the negative side $l/N>v_l-v_0$,
+up to a set of vanishing relative size.
+
+Indeed mark a particle bad if at any $n\ge M$ its drift error
+exceeds $\delta n$. Its spatial density tends to zero as
+$M\to\infty$ by conditional convergence. For the remaining
+particles the possible discrepancy lies in the strip
+$|l/N-(v_l-v_0)|\le2\delta$ for large $N$. The spatial
+empirical measure with rank attached tends to the product
+of length and $\eta$ on this window. This follows from the
+one-sided ergodic theorem by taking differences of partial
+sums. The strip has mass at most $4\delta$. The asserted
+integral follows by integrating the rank variable.
+
+Now average spatially, using invariance of $A$ and $\eta$.
+This gives \eqref{eq:flux}. There is no factor of one half.
+\fresh
+
+\subsection*{Adding the local clock mark}
+In the swap count record
+\[
+       (a/N,j/N,Z_j,p_i,p_l)
+\]
+at every participating site. Write $z=a/N$, $t=j/N$.
+With mass $N^{-2}$ per site its limit is
+\begin{equation}\label{eq:swapcount}
+   \dd z\,\dd t\,L_t(\dd Z)\,|v-w|\eta(\dd p)\eta(\dd q).
+\end{equation}
+Here and below we allow further subsequences. We give details
+on keeping a common one.
+
+Test by $\psi(a/N,j/N,Z_j)G_{a,j}$ in the sum over all sites,
+with a continuous weight supported in a fixed rank window.
+First we can replace $G_{a,j}$ by $H_j(f)$. For each rational
+bounded interval $I$ consider
+\[
+ D_{I,j,N}=\left|N^{-1}\sum_{a/N\in I}G_{a,j}
+                                      -|I|H_j(f)\right|.
+\]
+The expected value at $j=0$ tends to zero by the spatial
+ergodic theorem for differences of partial sums. It is the
+same at every $j$. Hence for each integer $D$ the expectation
+of $N^{-1}\sum_{|j|\le DN}D_{I,j,N}$ tends to zero. Choose a
+common deterministic subsequence with summable errors for a
+countable family of intervals, mark tests and $D$, before
+choosing the individual limits \eqref{eq:k1}--\eqref{eq:k2}.
+These absolute error estimates allow arbitrary bounded column
+weights. Approximate the dependence on $a/N$ uniformly by
+steps on rational intervals. This proves the first replacement.
+
+The remaining column weights
+$N^{-1}\sum_a\psi(a/N,j/N,Z_j)$ vary slowly by \eqref{eq:jumps}
+and uniform continuity. Apply \eqref{eq:slowweight} in time to
+replace $H_j(f)$ by \eqref{eq:flux}. The unmarked limit is
+the product of length in $z$ and \eqref{eq:k1}. This proves
+\eqref{eq:swapcount}, first for products and then for general
+compactly supported tests.
+
+\lean{See \code{PassageCount}, \code{PassageIntensity},
+\code{PassageMean}, \code{PassageBuild} and \code{PassagePairing}.
+The formal proof uses spatial block errors averaged over squares,
+which give the same replacements.}
+\fresh
+
+\subsection*{Matching the two counts}
+At a recorded site, the identities to use in the limit are
+\begin{equation}\label{eq:linear}
+       r=z+tv,\qquad s=z+tw,\qquad D_{il}=(W-V)Z_j .
+\end{equation}
+The last one holds exactly by \eqref{eq:elink}. For the other
+two the partner rank differs by one, and drift errors are
+negligible in mean. In detail, for fixed $D$ put
+\[
+   g_{D,N}(i)=\frac{1+\max_{|j|\le DN}
+                           |i-\rho_i(j)-jv_i|}{N}.
+\]
+The root value tends to zero almost surely and is bounded
+by $1+2D$. By spatial stationarity, the spatial sums of this
+quantity on $|i|\le (2D+2)N$, divided by $N$, tend to zero
+in expectation. Take the deterministic subsequence so they
+also tend to zero almost surely for all positive integer $D$.
+In $|a|,|j|\le DN$ both participants start in this enlarged
+interval and each occurs at most $2DN+1$ times in either
+position. Thus the total scaled rank errors divided by $N^2$
+vanish.
+
+For the reverse inclusion of the windows take a test with
+$r,s$ bounded, $w-v$ and $|W-V|$ bounded away from zero and
+$V,W$ in a compact ball. All actual pairs contributing to it
+meet in a bounded rescaled window by \eqref{eq:row} and linear
+growth. The same holds for the inverse linear map in
+\eqref{eq:linear}. Multiplication by $W-V$ is continuous on
+the indicated domain including the added point at infinity.
+Hence the counts can be compared in fixed compact windows,
+using the mean error estimate and uniform continuity.
+
+The determinant of $(z,t)\mapsto(r,s)$ is $w-v$. Thus
+\eqref{eq:swapcount} under \eqref{eq:linear} has exactly the
+base measure in \eqref{eq:rankpairs}. By uniqueness of conditional
+laws we obtain \eqref{eq:compare} on these tests. Exhaust the
+region $v<w$ using diffuseness of the two marginals. This proves
+Proposition~\ref{prop:compare}.
+
+\lean{See \code{LocalCompare}, \code{LocalWeakCompare},
+\code{LocalEscapeResult} and \code{LocalPlaces}.}
+\fresh

@@ -1,0 +1,51 @@
+\fresh
+\section{Descent and the gap at thirteen}\label{sec:gap}
+\begin{lemma}[Halving]\label{lem:half}
+Suppose $4\mid h$ and a list of at least nine pairs contains no pair
+with an antipode. Then the quotients of any two inputs belong to
+$\mu_{h/2}$, and so do the quotients of any two outputs.
+\end{lemma}
+\begin{proof}
+Put $k=h/2$. Apply $e=k+1$ to \eqref{eq:F}, using
+$\gcd(k+1,2k)=1$. The four choices of $(x^k,y^k)$ include a
+class $(s,t)$ with at least three pairs. On that class
+$G(sx)=tF(x)$, so this identity holds as an equality of projectivities.
+At any other recorded input the same formula holds with its own signs.
+A change of just one sign contradicts injectivity or $F(x)\ne0$.
+A change of both signs gives an antipode. All signs are therefore
+constant in each coordinate.
+\end{proof}
+
+\begin{proposition}\label{pr:gap}
+For a nonmonomial $F$ put $D_h=\{x\in\mu_h:F(x)\in\mu_h\}$. Then
+\[
+        |D_h|\le12\quad\hbox{or}\quad |D_h|=14.
+\]
+The same dichotomy holds for $\dom(F)$.
+\end{proposition}
+\begin{proof}
+First, any list of at least thirteen pairs contains a pair with an
+antipode. Otherwise, whenever $4\mid h$, divide each coordinate
+by its value at the first pair. Lemma~\ref{lem:half} halves the
+order. The new projectivity is still nonmonomial and the absence of
+antipodes is preserved. Odd order allows at most four pairs. At twice
+odd order at least one column has seven pairs by
+Lemma~\ref{lem:product}, contradicting Lemma~\ref{lem:seventh}.
+
+Now suppose $|D_h|\ge13$, so $h$ is even. Rotate the two
+coordinates separately by elements of $\mu_h$ to take one pair with
+its antipode to $(1,-1),(-1,1)$. Substituting in \eqref{eq:F}
+gives $d=-a$, $c=-b$ with $ab\ne0$. The graph becomes
+\begin{equation}\label{eq:real}
+              x+y=r(1+xy),\qquad r=-a/b\ne0,\quad r^2\ne1.
+\end{equation}
+At any third pair $1+xy\ne0$, since otherwise $x+y=0$ and
+$x^2=1$. Conjugating the quotient $(x+y)/(1+xy)$ shows $r$ is real.
+
+The only pairs with antipodes in \eqref{eq:real} have $x=\pm1$.
+Removing them leaves at most twelve pairs by the first paragraph.
+Moreover the normalized domain is closed under inversion, with
+both fixed points $1,-1$ present. Its size is even, hence fourteen.
+Finally, any finite list of torsion pairs lies in $\mu_h^2$ for
+some $h$. Fifteen are impossible, and thirteen always extend.
+\end{proof}

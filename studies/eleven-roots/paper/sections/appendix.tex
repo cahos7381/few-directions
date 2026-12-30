@@ -1,0 +1,536 @@
+\fresh
+\appendix
+\section{Large graphs without simultaneous antipodes}\label{app:unpaired}
+For this appendix it is convenient to use Greek letters in \eqref{eq:F}. Write
+\[
+ F(X)=\frac{\gamma X+\delta}{\alpha X+\beta},\qquad
+ \Delta=\alpha\delta-\beta\gamma\ne0.
+\]
+We exclude the two monomial forms $\lambda X$ and $\lambda/X$. Write
+\[
+ D_h(F)=\{x\in\mu_h:F(x)\in\mu_h\},\qquad
+ \Gamma_h(F)=\{(x,F(x)):x\in D_h(F)\}.
+\]
+The same definitions with $\infty$ in place of $h$ refer to all roots of unity.
+
+We call $F$ and $G$ equivalent at order $h$ if there exist $u,v\in\mu_h$ and $\varepsilon\in\{1,-1\}$ such that
+\[
+ G(uX)=vF(X)^\varepsilon
+\]
+as rational functions. This preserves the size of the graph and the presence of simultaneous antipodes at every order divisible by $h$.
+
+\subsection{Statement and sharp example}
+
+\begin{theorem}\label{th:unpaired} For a nonmonomial projectivity $F$ and a positive integer $h$, the following are equivalent.
+
+\begin{enumerate}
+\item The full graph $\Gamma_h(F)$ has at least eleven pairs and has no simultaneous antipodes.
+\item We have $30\mid h$, $60\nmid h$ and $F$ is equivalent at order $h$ to the map
+\[
+ R(Z)=\frac{(T+\omega)Z-\omega^2}{\omega Z+T-\omega^2},\qquad
+ \omega=x^5,\quad t=x^2,\quad T=t-t^{-1},
+ \tag{A.1}
+\]
+for some primitive fifteenth root $x$.
+\end{enumerate}
+
+In this case $|D_h(F)|=12$, neither coordinate set contains an antipodal pair, and
+\[
+ |\Gamma_{2h}(F)|=|\Gamma_\infty(F)|=14.
+\]
+In particular, $\Gamma_\infty(F)$ always has simultaneous antipodes if it has at least eleven pairs.
+
+\end{theorem}
+
+We use Proposition~\ref{pr:gap} for the upper bound. We first check the example and then give the proof of necessity.
+
+Choose a primitive sixtieth root $w$ with $w^4=x$. Such a root exists by lifting the exponent of $x$ modulo fifteen to an odd exponent modulo sixty. Then $T=w^8+w^{22}$ and $-\omega^2=w^{10}$. The complete torsion graph of $R$ consists of $(w^i,w^j)$ with exponents
+\[
+\begin{array}{c|rrrrrrrrrrrr|rr}
+ i&0&4&10&14&18&20&26&28&32&36&42&46&23&53\\
+ j&0&2&6&10&16&20&34&38&44&48&52&54&27&57.
+\end{array}
+\tag{A.2}
+\]
+For a direct verification, the polynomial
+\[
+ (W^{20+i}+W^8+W^{22}+W^{10})W^j
+ -(W^8+W^{22}+W^{20})W^i-W^{10}
+\]
+has zero remainder modulo $\Phi_{60}(W)=W^{16}+W^{14}-W^{10}-W^8-W^6+W^2+1$ in each column. The expression for $R$ is proper, since otherwise pairs with distinct outputs could occur only at the one common zero of the two linear forms and at points with a single constant output. The first three pairs alone exclude this and both monomial forms. The fourteen-point bound now gives completeness.
+
+At an arbitrary order $h$ a column of (A.2) contributes precisely when $60\mid ih$ and $60\mid jh$. At any multiple of thirty the first twelve columns contribute. Neither row of those twelve columns has two entries differing by thirty modulo sixty. The two remaining columns form a simultaneous antipodal pair, and their input exponents are coprime to sixty. This proves sufficiency as well as the asserted sizes once necessity is known. It also explains why completeness at a prescribed order matters in the statement.
+
+\subsection{Descent and the two sign classes}
+
+Use Section~\ref{sec:quartics} at odd order. A projectivity carrying five distinct elements of an odd-order group into that group must be monomial. Now suppose condition 1 holds and $4\mid h$. By Lemma~\ref{lem:half}, dividing each coordinate by its first entry puts the graph in $\mu_{h/2}^2$. The transformed graph at this order is complete, since every pair there comes from one at the original order. The equivalence lifts through the descent. We may thus work at twice an odd order.
+
+For the remainder of the proof take $m$ odd and put $K=\mathbb Q(\mu_m)=\mathbb Q(\mu_{2m})$. Use the automorphism $\sigma$ given by the exponent $m+2$ on $\mu_{2m}$. Write $G=\sigma F$. It acts on a pair of signs $s=x^m$ and $\epsilon=y^m$ by
+\[
+ G(sx^2)=\epsilon F(x)^2 .
+\]
+Regard input signs as rows and output signs as columns. For a fixed column the two quartics are
+\[
+ Q_s(X)=(\alpha X+\beta)^2(s\,\sigma\gamma\, X^2+\sigma\delta)
+       -\epsilon(\gamma X+\delta)^2(s\,\sigma\alpha\, X^2+\sigma\beta),
+ \qquad s=\pm1.
+ \tag{A.3}
+\]
+Each is nonzero by the odd-order argument. Each cell therefore contains at most four pairs. The quartics have opposite leading and cubic coefficients and equal linear and constant coefficients. They have no common unit root, since such a root would give $G(X^2)=G(-X^2)$. If one quartic contains $X$ and $-X$ as unit roots and one of them was sampled, then $F(X)^2=F(-X)^2$. Injectivity gives $F(-X)=-F(X)$, producing simultaneous antipodes.
+
+We use the seven-term identity of Lemma~\ref{lem:oddseven} below. By Lemma~\ref{lem:seventh} every column has size at most six under condition 1, and at least one has size six. The only splits are $3+3$ and $4+2$, allowing an input sign change.
+
+\subsection{A six-term criterion in odd order}
+
+\begin{lemma}\label{lem:6sum} Suppose $m$ is odd, $u_1,u_2,u_3,v_1,v_2,v_3\in\mu_m$, and
+\[
+ S=\sum_i(u_i+v_i),\qquad r=\frac{v_1v_2v_3}{u_1u_2u_3}\ne1,\qquad
+ S\overline S=2-r-r^{-1}.
+\]
+Then $w=S/(1-r)$ is a root of unity in $\mu_{2m}$.
+\end{lemma}
+
+Repetitions are allowed. Two qualifications are important. The ratio of the triple products is part of the hypothesis. All six terms carry positive signs.
+
+We use three elementary properties of cyclotomic fields. For $K=\mathbb Q(\mu_m)$, complex conjugation commutes with the automorphisms of $K$, and any power coprime to $m$ occurs as such an automorphism. The roots of unity of $K$ belong to $\mu_{2m}$. Indeed if a primitive root of order $d$ is in $K$, then $\mathbb Q(\mu_{\operatorname{lcm}(d,m)})=K$. Comparing the degrees via Euler's totient shows $\operatorname{lcm}(d,m)\mid 2m$. Finally, an algebraic integer all of whose conjugates have modulus one is a root of unity by Kronecker's argument. Its powers have bounded degree and their monic minimal polynomials have bounded integer coefficients by the elementary symmetric formulas. There are only finitely many possible powers. In particular an algebraic integer in $K$ of modulus one is a root of unity, since the identity $\alpha\overline\alpha=1$ passes to every embedding. An algebraic integer in $K$ all of whose conjugates have modulus strictly below one vanishes, by its norm.
+
+If $r$ has order divisible by at least two different primes, $1-r$ is a unit. For a quick proof, otherwise reduce modulo a prime ideal containing $1-r$. A nonidentity root in the kernel of reduction must have order a power of the residue characteristic, by applying the geometric sum to its component of order prime to that characteristic. Thus in this case $w$ is an algebraic integer of modulus one and the lemma follows. We now take $\operatorname{ord}(r)=p^k$ for an odd prime $p$, with $k\ge1$.
+
+\subsubsection{Removing excess prime powers}
+
+We give an argument which also works for any expression $S$ as a sum of at most three roots of odd order, with $S\overline S=2-r-r^{-1}$. The ratio hypothesis is needed only when there are six terms. Write $m=p^\ell n$ with $p\nmid n$ and $\ell\ge k$. Choose a primitive $p^\ell$th root $\theta$. Every term in $S$ is a product of a power of $\theta$ and a member of $\mu_n$.
+
+The following observation removes a possible integrality issue. Let $\sigma$ be an automorphism fixing $\mu_n$, preserving $E=(1-r)(1-r^{-1})$, and multiplying each term in $S$ by a member of $\mu_{p^k}$. Then
+\[
+ \sigma(S)/S\in\mu_{2m}.
+\]
+Indeed at any multiplicative nonarchimedean valuation on $K$ attached to a prime ideal, in the convention $v(a+b)\le\max(v(a),v(b))$, put $\alpha=v(1-r)$. Every $\xi\in\mu_{p^k}$ satisfies $v(1-\xi)\le\alpha$, by factoring $1-r^j$. Consequently
+\[
+ v(\sigma S-S)\le\alpha,\qquad
+ v(\overline{\sigma S}-\overline S)\le\alpha,\qquad
+ v(\sigma S)v(\overline{\sigma S})=v(S)v(\overline S)=\alpha^2.
+\]
+If either of $v(S),v(\overline S)$ exceeds $\alpha$, that value is preserved by the ultrametric inequality and the other value by the product identity. Otherwise both equal $\alpha$ and the displayed relations again give equality of the corresponding values. Thus $\sigma S/S$ is integral at every finite place and has complex modulus one. This proves the observation. It does not assume that the valuation is fixed by conjugation or by $\sigma$.
+
+Suppose $\ell>k$. Use $\sigma(\theta)=\theta^{1+p^{\ell-1}}$, acting trivially on $\mu_n$. Then $\sigma$ fixes $r$ and has order $p$. Write $\varepsilon=\sigma S/S$. The product of the first $p$ conjugates of $\varepsilon$ is one by telescoping. It is also $\varepsilon^p$, because
+\[
+ \sum_{j=0}^{p-1}(1+p^{\ell-1})^j\equiv p\pmod{p^\ell}
+\]
+and $\sigma$ fixes $\mu_{2n}$. Thus $\varepsilon\in\mu_p$. Multiply every term in $S$ by a suitable common power of $\theta$ to make $\sigma S=S$. This preserves the product ratio and changes $w$ only by a root of unity.
+
+Group the sum as
+\[
+ S=\sum_{i=0}^{p-1}\theta^i A_i,\qquad A_i\in\mathbb Q(\mu_{m/p}).
+\]
+Independence of these $p$ powers over the smaller field gives $A_i=0$ for $i\ne0$. This follows as well by applying the $p$ powers of $\sigma$ and using finite Fourier inversion. Any nonempty zero group consumes at least three terms, since an odd-order root and its negative cannot both have odd order. Removing all zero groups leaves either all six terms in the smaller group, still satisfying the product condition, or at most three terms with the norm identity. In the short case the same reduction keeps at most three terms. Iteration reduces to $\ell=k$. A proof that $w$ is torsion there suffices for the original lemma.
+
+\subsubsection{When both exponents are equal and at least two}
+
+Take $\theta=r$ and write $S=\sum_{i=0}^{p-1}\theta^i A_i$ as above. The constant coefficient of $S\overline S$ over $\mathbb Q(\mu_{m/p})$ gives
+\[
+ \sum_i |A_i|^2=2.
+\]
+Each $A_i$ is an algebraic integer. If three are nonzero, the squared modulus of their product is at most $(2/3)^3$ at every embedding by the arithmetic-geometric mean inequality, which is impossible by the norm. At least two must be nonzero because $2-r-r^{-1}$ has nonzero exponents $1,-1$ modulo $p$. With exactly two, their ordered differences give the distinct classes $1,-1$. The coefficient at exponent 1 therefore gives a product of modulus one, and both coefficients have modulus one. They are roots of unity. Writing the two nonzero terms as $T,U$, their ratio is $-r$ or $-r^{-1}$ by the same coefficient identity. Hence $S/(1-r)$ is a root of unity.
+
+\subsubsection{Inversion at a single prime}
+
+Suppose $\ell=k=1$, and write $\zeta=r$. Use the automorphism $\sigma$ that inverts $\zeta$ and fixes $\mu_n$. It satisfies the observation of Section~A.3.1, so $\varepsilon=\sigma S/S\in\mu_{2m}$ and $\varepsilon\,\sigma\varepsilon=1$. The component of $\varepsilon$ in $\mu_{2n}$ is therefore a sign. Multiplying the six terms or short sum by one common power of $\zeta$ gives $\sigma S=\pm S$. In the negative case
+\[
+ 2 S=S-\sigma S\in (1-\zeta)\,\mathcal O_K.
+\]
+Also $p\in(1-\zeta)\mathcal O_K$ by reducing the geometric sum. Since $p$ is odd, $S/(1-\zeta)$ is integral and the proof is complete in this case.
+
+In the remaining case $\sigma S=S$. Group the terms by their $\zeta$ exponent,
+\[
+ S=\sum_{j\bmod p}\zeta^j A_j,\qquad
+ A_j=\text{sum of the coefficients in }\mu_n\text{ at exponent }j .
+\]
+The only relation among the $p$ powers over $\mathbb Q(\mu_n)$ is the sum of all of them. This follows by applying the $p-1$ possible actions on $\zeta$. Comparing with $\sigma S$ at the constant coefficient gives $A_j=A_{-j}$.
+
+\subsubsection{Primes at least eleven}
+
+Let $s$ be the number of nonzero $A_j$. We have $s\le6$. Sum the norm identity $|S|^2=2-\zeta-\zeta^{-1}$ under the $p-1$ actions on $\zeta$. Direct orthogonality gives
+\[
+ 2p=\sum_{i<j}|A_i-A_j|^2\ge (p-s)\sum_{A_i\ne0}|A_i|^2 .
+\]
+If $3\le s\le6$ then $s(p-s)\ge3(p-3)>2p$. The product of the nonzero $A_i$ would have modulus less than one at every embedding, a contradiction. One nonzero coefficient would give a constant norm. Two nonzero coefficients must occur at a pair $j,-j$, with equal coefficients. The identity would read
+\[
+ |A_j|^2(2+\zeta^{2j}+\zeta^{-2j})=2-\zeta-\zeta^{-1}.
+\]
+Because at least one exponent is missing from both sides, comparison of all coefficients is valid. The positive and negative nonconstant coefficients cannot agree.
+
+\subsubsection{The prime five}
+
+Here $S=U+Vt$, where $t=\zeta+\zeta^{-1}$ and $U,V$ are algebraic integers in $\mathbb Q(\mu_n)$. Since $t^2=1-t$, the two coefficients of the norm identity give
+\[
+ |U|^2+|V|^2=2,\qquad
+ U\overline V+\overline U V-|V|^2=-1.
+\]
+Neither can vanish. The product $UV$ has modulus at most one at every embedding. Its absolute norm forces equality throughout, hence both entries have modulus one and are roots of unity. But $U/V$ would have real part zero, impossible for a root of order dividing $2n$ with $n$ odd.
+
+\subsubsection{The prime seven}
+
+Write $t_j=\zeta^j+\zeta^{-j}$ for $j=1,2,3$. Since $1+t_1+t_2+t_3=0$, put
+\[
+ S=U+V t_1+W t_2,\qquad
+ (U,V,W)=(A_0-A_3,A_1-A_3,A_2-A_3).
+\]
+Here $t_1^2=2+t_2$, $t_2^2=1-t_1-t_2$, $t_1t_2=-1-t_2$. Comparing the coefficients of $1,t_1,t_2$ in the norm identity gives
+\[
+ \begin{aligned}
+ |U|^2+|V|^2+|V-W|^2&=2,\\
+ 2\Re(U\overline V)-|W|^2&=-1,\\
+ 2\Re(U\overline W)+|V|^2-|W|^2-2\Re(V\overline W)&=0.
+ \end{aligned}
+\]
+As in Section~A.3.2 at most two of $U,V,V-W$ are nonzero. The last two equations exclude just one. With exactly two they have modulus one and are roots of unity as in Section~A.3.5.
+
+\begin{itemize}
+\item If $U=0$, the second equation gives $|W|=1$, so $|V-W|=1$ implies $2\Re(V\overline W)=1$. This contradicts the third equation.
+\item If $V=W$, the second equation gives $2\Re(U\overline V)=0$, impossible as at the prime five.
+\item If $V=0$, the third equation gives $2\Re(U\overline W)=1$. Hence $U=-\omega W$ for a primitive cube root $\omega\in\mu_n$.
+\end{itemize}
+
+In the last case put $C=A_3$. The seven coefficients are
+\[
+ A_0=C-\omega W,\qquad A_{\pm2}=C+W,\qquad
+ A_{\pm1}=A_{\pm3}=C.
+\]
+At least one group is empty because there are at most six summands. Hence $C=0,\omega W$ or $-W$.
+
+We will use three simple facts about roots of odd order. An odd-order root cannot be the sum of two odd-order roots, because two unit numbers whose sum has modulus one have ratio a primitive cube root, with sum equal to the negative of a third odd-order root. Four odd-order roots cannot sum to zero, since four unit numbers summing to zero occur in opposite pairs. Also three odd-order roots cannot sum to an odd-order root. Adding the negative of that last root gives four unit numbers with sum zero and would require a pair of opposite odd-order roots.
+
+\begin{itemize}
+\item If $C=\omega W$, there must be six singletons. Their values at the two kinds of nonzero groups have ratio $(1+\omega)/\omega=-\omega$, which has even order.
+\item If $C=-W$, the five nonzero coefficients are $W\omega^2$ at zero and $-W$ at each of $\pm1,\pm3$. Thus six terms are necessary. At least one of the four equal groups is a singleton, so $a=-W$ has odd order. The coefficient at zero, $-a\omega^2$, has even order and requires two terms. Their values must be $a,a\omega$, since a nonzero sum of two unit numbers determines the unordered pair. The six coefficients in $\mu_n$ consist of five copies of $a$ and one of $a\omega$. Their two triple products cannot agree in $\mu_n$, whereas $r$ has trivial $\mu_n$ component.
+\item Suppose $C=0$ and $W$ has odd order. Its two groups at $\pm2$ are singletons. Enlarging either would use at least four terms in that group and leave too few for the group at zero, of even-order value $-\omega W$. No nonempty zero group can occur, as it would cost three terms in addition to the four already required. Hence the only nonzero exponents in the six terms are $2,-2$, each once. The difference of the sums of exponents assigned to the two triples is $0$ or $\pm4$ modulo seven. It must be one, a contradiction.
+\item If $C=0$ and $W$ has even order, each group at $\pm2$ needs at least two terms. It cannot have exactly three since that would give four odd-order roots with sum zero. The group at zero has odd-order value and cannot have exactly two terms. The minimum of five terms cannot therefore be increased to six, and at most three terms do not suffice.
+\end{itemize}
+
+This finishes the case $p=7$.
+
+\subsubsection{The prime three}
+
+Write $\omega=\zeta$ and $S=A+\omega B+\omega^2 C$. The three coefficients are sums of elements of $\mu_n$ with $(n,6)=1$. Since $B=C$ we have $S=A-B$ and $|S|^2=3$.
+
+\term{Short sums and equal groups.}
+
+No sum of at most three elements of $\mu_n$ has squared modulus three. For two summands the ratio would have real part $1/2$, which requires order six. For three, the six ordered ratios of different labelled terms would sum to zero. Any six elements of $\mu_n$ summing to zero would have power sums of degrees one, two and four all zero by Galois squaring. Newton's identities give $e_1=e_2=e_4=0$, and $e_5=e_6\overline{e_1}=0$. Their polynomial would be $X^6-e_3 X^3+e_6$, forcing a ratio of order three. This is impossible.
+
+For a short sum in Section~A.3.1, if $B=C=0$ this argument applies to $A$. If $B=C\ne0$ there must be one term in each of the equal groups whenever $A$ is nonempty. The difference of the two singletons then has squared modulus three, requiring a ratio of order three. If $A$ is empty, apply the argument to the shorter of $B,C$. This excludes short sums in the inversion-invariant case.
+
+Now take six terms. The group $A$ is nonempty, by applying the short-sum argument to the shorter of $B,C$ if necessary. If $B=C=0$ and some group there is nonempty, that zero group needs at least five terms, since ratios of order two or three are unavailable and a four-term sum zero needs an opposite pair. This leaves too few for $A$. If both groups are empty, the product ratio cannot have order three.
+
+Consequently $B,C$ are nonempty equal sums of total length at most five. They must be identical multisets. Here are the checks for the uneven lengths.
+
+\begin{itemize}
+\item Two or three terms cannot equal one by the odd-order observations in Section~A.3.6.
+\item If four terms sum to one after dividing by the singleton, their first, second and fourth power sums equal one. Thus $e_1=1,e_2=0,e_4=e_3$ by Newton's identities. Their polynomial is $(X-1)(X^3-e_3)$, requiring a ratio of order three.
+\item If three terms sum to the same value as two, the sums of squares also agree. Therefore their second elementary symmetric functions agree. For the triple that function is the product times the conjugate of the sum. For the pair it has modulus one. Thus the sum of the pair has modulus one, again requiring a ratio of order three.
+\end{itemize}
+
+Two equal two-term sums have identical multisets since the sum is nonzero. We are left with one or two terms in each of $B,C$.
+
+\term{Distribution between the two triples.} Call two matching copies in $B,C$ a pair, and say it is split if one term belongs to each of the two triples determining $r$. Each pair has $\omega$-exponents $1,-1$. At least one pair must be split, since otherwise the product ratio has trivial $\omega$-component. Put $\tau(a)=a+a^{-1}$.
+
+If $B,C$ have two terms each, write $x,y$ for the entries of $A$. When both pairs are split, the product condition on $\mu_n$ gives $x=y$. Dividing all terms by $x$ gives
+\[
+ |2-a-b|^2=3,\qquad a,b\in\mu_n.
+ \tag{A.4}
+\]
+When exactly one pair is split, let $b$ be the common coefficient of the unsplit pair. Then $xy=b^2$ by the product condition. Division by $b$ gives
+\[
+ |\tau(a)-1-z|^2=3,\qquad a,z\in\mu_n.
+ \tag{A.5}
+\]
+
+If $B,C$ are singletons the unique pair is split. The four entries of $A$ can be partitioned into two pairs with the same product. Divide by its unique square root in $\mu_n$. The entries become $a,a^{-1},b,b^{-1}$ and we obtain
+\[
+ |\tau(a)+\tau(b)-z|^2=3,\qquad a,b,z\in\mu_n.
+ \tag{A.6}
+\]
+
+\term{Eliminating (A.4)--(A.6).} Let $\sigma$ now denote squaring on $\mu_n$. We use $\sigma\tau(a)=\tau(a)^2-2$ and $\tau(a)\ne-1$, since $3\nmid n$.
+
+In (A.4), write $A=\tau(a)+\tau(b)$, $B=\tau(a)\tau(b)$ and $C=\tau(a/b)$. Then $C=2A-3$ while
+\[
+ \sigma A=A^2-2B-4,\qquad \sigma B=B^2-2A^2+4B+4,\qquad \sigma C=C^2-2.
+\]
+Apply $\sigma$ to the first relation and substitute. This gives $2B=-(A-3)^2$. Applying $\sigma$ again and eliminating $B$ gives $3(A-1)^3(3A-11)=0$. The rational value $A=11/3$ would be fixed by $\sigma$, contrary to $\sigma A=A^2+(A-3)^2-4$. Hence $A=1$ and $B=-2$, forcing one trace to be $-1$.
+
+For $|T-z|^2=3$ with $T$ real and $Z=\tau(z)$ we have $T^2-TZ=2$. In (A.5), $T=X-1$ with $X=\tau(a)$. Squaring the trace variables gives $(X^2-3)^2-(X^2-3)(Z^2-2)=2$. Eliminating $Z$ gives $(X-2)(X+1)^2(X^2-X-1)=0$. The quadratic factor and its $\sigma$-image would give $X=1$, impossible. The values $-1,2$ are excluded by the absence of order three, the latter because it would imply $Z=-1$.
+
+For (A.6) take $T=\tau(a)+\tau(b)$. Write $B=T^2$, $U=\sigma T$, $H=\sigma Z=Z^2-2$ and
+\[
+ L(B,U)=BU^2-(B^2-6B+4)U-2B,\qquad
+ V=\frac{U^2+2BU-B^2+8B-8}{2}.
+\]
+Then $V=\sigma U$ by the trace recurrence. From $T^2-TZ=2$ we obtain
+\[
+ B^2-(H+6)B+4=0,\qquad L(B,U)=0,\qquad L(U^2,V)=0.
+\]
+The middle equation is $B(U^2-HU-2)=0$ after using the first, and the last is its $\sigma$-image.
+
+A short reproducible elimination now gives
+\[
+ (B-1)^3(B-4)^3 E(B)=0,
+\]
+where
+\[
+ E(B)=3B^7-47B^6+295B^5-839B^4+1239B^3-988B^2+400B-64.
+\]
+Indeed $B\ne0$. Divide $B^5 L(U^2,V)$ by $L(B,U)$ as polynomials in $U$, and write $a+bU$ for the remainder. Then $Ba^2+(B^2-6B+4)ab-2Bb^2=4B^5(B-1)^3(B-4)^3 E(B)$. For $B=1$ or $4$ the first equation gives $H=-1$, impossible. If $E(B)=0$, divide $E(B)$ by $B^2-(H+6)B+4$ to get $c+dB$. Then $c^2+(H+6)cd+4d^2=-64K(H)=0$, where
+\[
+ K(X)=3X^7+4X^6+3X^5-2X^4-96X^3-209X^2+54X+311.
+\]
+Thus $K(H)=K(H^2-2)=0$. The two polynomials are coprime. For a small check modulo eleven, their leading coefficients remain nonzero and a B\'ezout pair with sum of products one is
+\[
+ \begin{aligned}
+ &4X^{13}+8X^{12}+5X^{10}+3X^9+5X^8+X^7+6X^5+X^4+9X^3+6X^2+5X+4,\\
+ &7X^6+5X^5+8X^4+9X^3+6X^2+10 .
+ \end{aligned}
+\]
+The coefficient check modulo eleven suffices because the degrees are preserved. This rules out (A.6) and completes the proof of Lemma~\ref{lem:6sum}.
+
+\subsection{Three inputs of each sign}
+
+Return to (A.3). Suppose that a column has three positive inputs $u_i$ and three negative inputs $-v_i$, with $u_i,v_i\in\mu_m$. We first justify that each quartic has a fourth root of modulus one, including the possibility of repetition.
+
+For a polynomial $L$ of degree at most $d$ put $L^*(X)=X^d\overline{L(1/\overline X)}$. Write $F=N/D$ with linear $N,D$. Since $F$ preserves the circle, $NN^*=DD^*$ with degree parameter one for the stars. Coprimality, or the corresponding homogeneous identity, gives $N^*=\lambda D$ and $D^*=\lambda N$ for one scalar of modulus one. Apply this also to $G(sX^2)$ with degree parameter two. Reversing (A.3) with parameter four interchanges the two terms up to one common scalar of modulus one and the real sign. Thus the leading and constant coefficients of each $Q_s$ have the same modulus. If both were zero, the three sampled nonzero roots together with zero would contradict the degree bound of three. Both quartics therefore have degree four, and their fourth roots have modulus one by the root product formula.
+
+Let these fourth roots be $z$ for $Q_+$ and $w$ for $Q_-$. Comparing the first and last coefficients gives
+\[
+ \sum_i u_i+z=-\sum_i v_i+w,\qquad
+ z\prod_i u_i=w\prod_i v_i .
+\]
+We have $z\ne w$ by the absence of a common unit root. Therefore
+\[
+ r=\frac{\prod v_i}{\prod u_i}=\frac zw\ne1,\qquad
+ \sum_i(u_i+v_i)=w(1-r).
+\]
+Lemma~\ref{lem:6sum} gives $w,z\in\mu_{2m}$ and these roots have the same $m$th power.
+
+\begin{itemize}
+\item If $w^m=1$, the seven odd-order roots $u_i,v_i,z$ sum to $w$. The seven-term identity of Section~A.2 gives one of them equal to $w$. We know $z\ne w$, and an equality $u_i=w$ would give a common unit root. Thus $v_i=w$ and $Q_-$ contains $w,-w$, with $-w$ sampled.
+\item If $w^m=-1$, the seven odd-order roots $u_i,v_i,-w$ sum to $-z$. The same reasoning excludes $-w$ and all $v_i$. Thus $u_i=-z$ and $Q_+$ contains $z,-z$, with $-z$ sampled.
+\end{itemize}
+
+Both cases give simultaneous antipodes. This rules out the split $3+3$. The argument applies to a row as well by interchanging the two coordinates.
+
+\subsection{Four positive and two negative inputs}
+
+After multiplying the input and output coordinates by signs, the full cell has both signs positive and the other two inputs in its column have negative sign. Write the four inputs as $U=\{a,b,c,d\}$ and the two others as $-e,-f$ with $V=\{e,f\}$. All six letters belong to $\mu_m$. Distinctness holds inside $U$ and in the pair $e,f$. Coincidences between $U$ and $\{e,f\}$ are possible. Rotate all inputs by $u\in\mu_m$ with $u^2=ef/(abcd)$. Such a $u$ exists since $m$ is odd. After relabelling, we have
+\[
+ K_0=abcd=ef,\qquad A=a+b+c+d,\qquad S=A+e+f .
+ \tag{A.7}
+\]
+In this section $K_0$ is a product of roots and $K$ remains the cyclotomic field.
+
+The quartics (A.3) have leading coefficients $L,-L$ with $L=\alpha^2\sigma\gamma-(\sigma\alpha)\gamma^2\ne0$ because the positive one has four distinct roots. Divide them by their leading coefficients and denote the results by $q_\pm$. The coefficient signs in (A.3) give
+\[
+ \begin{aligned}
+ q_+(X)&=X^4-AX^3+(b_0+c_0)X^2-CX+K_0,\\
+ q_-(X)&=X^4-AX^3+(b_0-c_0)X^2+CX-K_0.
+ \end{aligned}
+ \tag{A.8}
+\]
+The known roots of $q_+$ give $C=K_0\overline A$ and $2(b_0+c_0)=A^2-\sigma A$. The constant and cubic coefficients of $q_-$ give the full factorization
+\[
+ q_-(X)=(X+e)(X+f)(X^2-SX-1).
+\]
+Consequently
+\[
+ b_0-c_0=K_0-1-(e+f)S,\qquad C=-(e+f)-K_0S .
+ \tag{A.9}
+\]
+Since $K_0\overline{(e+f)}=e+f$, we conclude $S+\overline S=0$. This step requires no assumption on the moduli of the two remaining roots of $q_-$.
+
+\subsubsection{A trace polynomial of degree six}
+
+Write $H$ for the multiset $U\sqcup\{e,f\}$ and set $\tau(u)=u+u^{-1}$. The six numbers $\tau(u)$ for $u\in H$ sum to zero. Their polynomial $g(Y)=\prod_{u\in H}(Y-\tau(u))$ satisfies
+\[
+ g(Y)g(-Y)=(\sigma g)(Y^2-2)
+ \tag{A.10}
+\]
+because $\sigma\tau(u)=\tau(u)^2-2$. If $g=Y^6+pY^4+qY^3+rY^2+sY+v$, comparison at degrees ten and eight gives $2p=-12$ and $p^2+2r=60+\sigma p$. Thus $p=-6$ and $r=9$. Put $T_3(Y)=Y^3-3Y$. We can write
+\[
+ g(Y)=T_3(Y)^2-A' T_3(Y)-C'Y+B'.
+\]
+Using $T_3(Y^2-2)=T_3(Y)^2-2$ in (A.10) and comparing coefficients gives
+\[
+ \begin{aligned}
+ \sigma A'&=(A')^2-2B'-4, &A'C'&=0,\\
+ \sigma C'&=(C')^2, &(B')^2&=4+2\sigma A'+2\sigma C'+\sigma B'.
+ \end{aligned}
+\]
+If $C'\ne0$, these equations force $A'=0$, $B'=-2$, $C'=1$. Then
+\[
+ g(Y)=(Y-2)(Y^2+Y-1)(Y^3+Y^2-2Y-1).
+\]
+The first and third factors give elements of $\mu_7$ in $H$, and the middle factor gives two nonidentity elements of $\mu_5$ with distinct traces. These assertions follow by substituting $Y=u+u^{-1}$ and clearing powers of $u$. For example $u^3(Y^3+Y^2-2Y-1)=1+u+\cdots+u^6$. Raising $abcd=ef$ to the seventh power cancels the $\mu_7$ entries and forces the two fifth roots to be equal or inverse. Either contradicts the distinct traces.
+
+It follows that $g$ is a polynomial in $T_3(Y)$. Choose $z\in U$ with $z^3\ne1$, which is possible since $|U|=4$. For a primitive cube root $\omega$, the three traces
+\[
+ \tau(z),\qquad \tau(\omega z),\qquad \tau(\omega^2z)
+\]
+are roots of $g$, since $T_3(\tau(u))=\tau(u^3)$. They are distinct. Indeed two units with the same trace are equal or inverse, and equality of two traces here would imply $z^6=1$, hence $z^3=1$ by odd order. Pick one entry of $H$ for each trace. This also shows $\omega\in\mu_m$ since $\omega z$ or its inverse lies in $\mu_m$.
+
+The other three traces have sum zero. Applying $\sigma$ shows that their squares sum to six. If the first trace is $\tau(u)$, the remaining two have sum $-\tau(u)$ and product $\tau(u)^2-3$, so they are $\tau(\omega u),\tau(\omega^2u)$ with multiplicities. Each triple of entries is therefore obtained from an equilateral triple $u\mu_3$ by inverting some entries. Inverting the description of the whole coset if necessary, we get either an equilateral triple of sum zero or a triple of the form
+\[
+ H(x)=\{x,\omega/x,\omega^2/x\},\qquad
+ \sum H(x)=x-x^{-1},\qquad \prod H(x)=x^{-1}.
+ \tag{A.11}
+\]
+
+\subsubsection{Excluding a triple of sum zero}
+
+If $S=0$, the two extra roots of $q_-$ are $1,-1$. They give $F(1)=-F(-1)$. In this case we still need to know that the values are torsion. From (A.3) with $\epsilon=1$ we have
+\[
+ \sigma(F(-1))=G(-1)=F(-1)^2 .
+\]
+The nonzero value $F(-1)$ belongs to $K$ by interpolation in three sampled pairs. Iterating the finite-order automorphism $\sigma$ shows that it has odd order, hence lies in $\mu_m$. This produces the forbidden antipodes in the full graph at order $2m$.
+
+If one triple has sum zero and the other is $H(x)$, then $q_-$ has extra roots $x,-1/x$. Since $x\in H$, it belongs to $U$ or equals $e$ or $f$. The first option would give a common unit root of $q_+$ and $q_-$. The other options put the sampled input $-x$ in $q_-$ together with $x$, again forcing antipodes. Thus
+\[
+ H=H(x)\sqcup H(y),\qquad (ef)^2xy=1,\qquad xy\ne1.
+ \tag{A.12}
+\]
+The last inequality follows from $S\ne0$.
+
+\subsection{The projective constraints on the two triples}
+
+\subsubsection{Three candidate shapes}
+
+Up to exchanging the triples, exchanging $e,f$ and replacing $\omega$ by $\omega^2$, the choices in (A.12) are as follows.
+
+\[
+\begin{array}{llll}
+\toprule
+Type & y & e,f & U\\
+\midrule
+I & \omega/x & x,\omega/x & x,\omega/x,\omega x,\omega^2/x\\
+II & x^3 & \omega/x,\omega^2/x & x,x^3,\omega/x^3,\omega^2/x^3\\
+III & \omega^2 x^3 & x,\omega^2/x^3 & \omega/x,\omega^2/x,\omega^2 x^3,1/x^3\\
+\bottomrule
+\end{array}
+\]
+
+To check this, first take $e,f$ from one triple. The pair $\omega/x,\omega^2/x$ gives Type II. The pair $x,\omega/x$ gives Type I. If $e,f$ lie in different triples, taking $x,y$ gives $(xy)^3=1$. The case $xy=1$ has $S=0$ and the others give Type I. Taking $\omega^i/x,\omega^j/y$ gives $xy=\omega^{2(i+j)}$ for $i,j=\pm1$. Again either $S=0$ or Type I results. Taking $x,\omega/y$ gives Type III. In Type I the two repeated values $x,y$ must each occur in both $U$ and $V$ by distinctness. If they coincide, distinctness already fails.
+
+\subsubsection{A coefficient identity}
+
+The coefficients in (A.8) obey a necessary identity beyond the relations imposed by the roots. Namely,
+\[
+ (C^2-4c_0 K_0)\,\sigma(Ac_0-C)
+ =(A^2-4b_0)\,\sigma(b_0 C-K_0 A).
+ \tag{A.13}
+\]
+For a verification using only the coefficients, expand (A.3) with $\epsilon=1$ to get
+\[
+ \begin{aligned}
+ LA&=-2(\alpha\beta\,\sigma\gamma-\gamma\delta\,\sigma\alpha),&
+ Lb_0&=\beta^2\sigma\gamma-\delta^2\sigma\alpha,\\
+ LC&=-2(\alpha\beta\,\sigma\delta-\gamma\delta\,\sigma\beta),&
+ Lc_0&=\alpha^2\sigma\delta-\gamma^2\sigma\beta,\\
+ LK_0&=\beta^2\sigma\delta-\delta^2\sigma\beta .
+ \end{aligned}
+\]
+Together with $L=\alpha^2\sigma\gamma-\gamma^2\sigma\alpha$ these formulas give
+\[
+ \begin{aligned}
+ L^2(Ac_0-C)&=2\alpha\gamma\,\Delta\,\sigma\Delta,&
+ L^2(b_0 C-K_0 A)&=2\beta\delta\,\Delta\,\sigma\Delta,\\
+ L^2(A^2-4b_0)&=4(\sigma\alpha)(\sigma\gamma)\Delta^2,&
+ L^2(C^2-4c_0K_0)&=4(\sigma\beta)(\sigma\delta)\Delta^2.
+ \end{aligned}
+\]
+Taking the cross product of the second row with the $\sigma$-image of the first proves (A.13) even if an individual component vanishes. Equivalently, the two rows describe the extreme coefficients of the Wronskian of the quadratic map $G^{-1}(F(X)^2)$ and the discriminant of its fibers.
+
+For Types I and II we evaluate the left side of (A.13) minus the right side. Substitution gives the following factorizations, with $\sigma x=x^2$ and $\sigma\omega=\omega^2$.
+\[
+\begin{array}{ll}
+ \mathrm{I}:&
+ \displaystyle\frac{\omega-1}{x^8}(x^6-1)(x^2-\omega)(x^4+\omega^2)
+ (x^4+3\omega x^2+\omega^2),\\[3pt]
+ \mathrm{II}:&
+ \displaystyle x^{-26}(x^{40}-x^{32}+x^{24}-x^{16}+x^8-1).
+\end{array}
+\]
+For a short check, in Type I
+\[
+ \begin{aligned}
+ A&=(1+\omega)x-x^{-1},&
+ C&=-\omega x+(1+\omega)x^{-1},\\
+ b_0&=-x^2-\omega+(1+\omega)x^{-2},&
+ c_0&=(1+\omega)x^2-1-\omega x^{-2}.
+ \end{aligned}
+\]
+In Type II
+\[
+ \begin{aligned}
+ A&=x^3+x-x^{-3},& C&=-x+x^{-3}+x^{-5},\\
+ 2b_0&=x^4+x^2-1-x^{-2}-x^{-4}+x^{-6},&
+ 2c_0&=x^4-x^2-1-x^{-2}+x^{-4}+x^{-6}.
+ \end{aligned}
+\]
+In Type I the last factor cannot vanish by comparing the middle term of modulus three with the two unit terms. Also $x^4=-\omega^2$ is impossible for odd order. Every other possibility gives $x^6=1$. In Type II multiplication by $x^8+1$ gives $x^{48}=1$. Both types therefore require $x^3=1$. But then the four members of $U$ cannot be distinct.
+
+\subsection{The remaining family and its parameter}
+
+\subsubsection{Recovering an involution}
+
+In Type III let $t=x^2$, $T=t-t^{-1}$. We have $x^3\ne1$, since otherwise $U$ would have four distinct members in $\mu_3$. Thus $t^3\ne1$ as well. Rotate the inputs by $x/\omega$ and keep the name $F$ for the transformed map. Consider
+\[
+ p=\omega-\omega^2 T,\qquad \overline p=\omega^2+\omega T,\qquad
+ P(Z)=\frac{p-Z}{1-\overline p Z}.
+ \tag{A.14}
+\]
+We have $\omega p+\omega^2\overline p=-1$, so $p\ne0$. Moreover
+\[
+ |p|^2-1=T(\omega^2-\omega-T).
+\]
+The first factor can vanish only at $t=\pm1$, and the second only at $t=\omega^2,-\omega$. All are excluded by odd order and $t^3\ne1$. Thus $P$ is a proper nonmonomial projectivity. Its defining equation $p-Z-Y+\overline p ZY=0$ is symmetric, so it is an involution.
+
+The six inputs have the following values under $P$, as follows by cross multiplication in (A.14).
+\[
+ \begin{array}{c|rrrrrr}
+ Z&1&\omega&\omega t^2&\omega^2/t&-\omega^2 t&-\omega/t\\
+ P(Z)&\omega&1&\omega^2/t&\omega t^2&\omega/t^2&\omega t
+ \end{array}
+ \tag{A.15}
+\]
+For these six distinct inputs, both $F$ and $P$ take values in $\mu_m$. Consequently $P\circ F^{-1}$ carries six distinct elements of $\mu_m$ into $\mu_m$. By the odd-order bound in Section~A.2 it is $\lambda Z$ or $\lambda/Z$. Evaluation at one pair gives $\lambda\in\mu_m$. We can therefore replace $F$ by $P$ in the full graph. Notice that the argument through (A.15) used only one column of six and the lack of simultaneous antipodes.
+
+\subsubsection{The opposite diagonal cell}
+
+By symmetry the sign array of $P$ is symmetric. The positive diagonal contains four pairs and each off-diagonal cell contains at least two. Since each column has at most six pairs, both off-diagonal cells have size exactly two. The negative diagonal therefore contains at least three pairs and at most four.
+
+If it has three pairs, one is fixed under exchange of coordinates. At a fixed input $z$ the corresponding quartic has a double root. In fact $P'(z)=-1$ at a fixed point of this nonidentity involution, as one sees by differentiating (A.14). Its conjugate involution $\sigma P$ fixes $-z^2$ with derivative $-1$. Thus the derivatives of the two sides in
+\[
+ (\sigma P)(-Z^2)=-P(Z)^2
+\]
+agree at $Z=z$. Neither denominator vanishes there. The quartic is nonzero of degree at most four, so in either case all four roots with multiplicity are accounted for by the negative diagonal. Each has $m$th power $-1$. Their product therefore belongs to $\mu_m$.
+
+Computing the leading and constant terms in (A.3) for $P$ with $s=\epsilon=-1$ gives this product as
+\[
+ \frac{a}{\overline a},\qquad
+ a=\frac{\sigma p+p^2}{2}=-t-2\omega-1+t^{-1}+\omega t^{-2}.
+\]
+In particular $\overline a\ne0$. Put
+\[
+ N=t^2a=-t^3-(2\omega+1)t^2+t+\omega,\qquad
+ D=t^2\overline a=-t+(2\omega+1)t^2+t^3-(\omega+1)t^4.
+\]
+Since $\sigma$ acts on $\mu_m$ by squaring, $(\sigma N)D^2-(\sigma D)N^2=0$. Substitution of $\sigma t=t^2$, $\sigma\omega=\omega^2$ and $1+\omega+\omega^2=0$ gives the factorization
+\[
+ \begin{aligned}
+ &(t-\omega)\big((\sigma N)D^2-(\sigma D)N^2\big)\\
+ &\hspace{1cm}=-2\omega t^2(t-1)^2(t-\omega^2)^2(t+1)(t^3-\omega^2)(t^5-\omega^2).
+ \end{aligned}
+ \tag{A.16}
+\]
+The factors through $t+1$ are nonzero by our restrictions on $t$. If $t^3=\omega^2$, direct substitution yields $p=\overline p(t^4)^2$, so $P(t^4)=-t^4$ and $P(-t^4)=t^4$. These are simultaneous antipodes in $\mu_{2m}^2$. We conclude that $t^5=\omega^2$. Since $t=x^2$ and $m$ is odd, this forces $x^5=\omega$. We already know $x^3\ne1$, so $x$ is primitive of order fifteen.
+
+\subsubsection{Returning to the original graph}
+
+It follows that $30\mid 2m$. Also $P(Z)=\omega/R(Z)$ with $R$ given by (A.1), so the accumulated transformations are precisely of the allowed form. Every equivalence lifts through the steps of descent, hence $30\mid h$ and the original projectivity is equivalent at order $h$ to $R$. If $60\mid h$, the last two columns of (A.2) produce simultaneous antipodes in the original graph. Thus $60\nmid h$. In particular there was no proper descent in this case. This completes the proof of Theorem~\ref{th:unpaired}.

@@ -1,0 +1,67 @@
+\section{Local holomorphic corrections of the principal value}
+\label{traces:local-section}
+
+Let \(\mu\) be a finite positive Borel measure on \(\mathbb C\).
+Write \(X_\mu\) for the set of points where the principal value
+\(F(p)=\lim_{r\downarrow0} T_r(p)\) exists in \(\mathbb C\), so that
+\(P_\mu=\{p\in X_\mu:D^*\mu(p)=0\}\).  Statements of nullity below
+hold for outer measure.
+
+\begin{theorem}\label{traces:local}
+If \(g\) is holomorphic on an open set \(U\subseteq\mathbb C\)
+and \(T\subseteq\mathbb C\) is a Borel polar set, then
+\[
+ \mu\{p\in P_\mu\cap U:F(p)-g(p)\in T\}=0.
+\]
+Up to a \(\mu\)-null set the points of \(X_\mu\cap U\) where
+\(F(p)-g(p)\in T\) lie in a countable union of Borel sets of finite
+length.  In particular, this applies to the equation \(F(p)=g(p)\).
+\end{theorem}
+
+\begin{proof}
+First suppose \(Q_4\subseteq U\) and \(g\) is uniformly approximable
+by polynomials on \(Q_4\).  Consider only points in the open unit disk.
+If the exceptional set had positive measure, it would contain a
+compact subset \(E\) of positive measure with both uniform convergences
+used in Theorem~\ref{traces:main}.  Indeed, the exceptional set in this
+disk is Borel and the selection argument uses only finiteness of
+\(\mu\).  Take \(R=2\) in \eqref{traces:weak}.  For a polynomial \(P\)
+with \(\sup_{Q_4}|P-g|\le1\), the argument of
+Corollary~\ref{traces:field} applied to \(-P\) gives
+\[
+  \sup_{c\in\mathbb C}\int_E\log^-|F(p)-P(p)-c|\,d\mu(p)\le C
+\]
+with a constant independent of \(P\).  Indeed, \(E\) and the
+smoothed gradient bound \(M_0\) are fixed, and
+\(\sup_{Q_4}|P|\le1+\sup_{Q_4}|g|\) controls both the external
+gradient and the needed range of \(c\).  Taking \(P\to g\), Fatou's
+lemma gives the same bound for \(g\).  The map \(F-g\) is continuous
+on \(E\).  As in Theorem~\ref{traces:main}, the normalized image
+measure has finite logarithmic energy, contradicting
+\((F-g)(E)\subseteq T\).
+
+For \(a\in U\) choose \(s>0\) so small that the Taylor expansion
+of \(g\) at \(a\) converges uniformly on \(\overline B(a,8s)\),
+which we take inside \(U\).  Put
+\[
+       L(p)=(p-a)/s,\qquad \nu=s^{-1}L_*\mu.
+\]
+For every \(r>0\) we have
+\[
+ \frac{\nu(\overline B(Lp,r))}{r}
+    =\frac{\mu(\overline B(p,sr))}{sr},
+ \qquad T_r^\nu(Lp)=T_{sr}^\mu(p).
+\]
+Thus principal values and upper linear densities are unchanged.
+The function \(z\mapsto g(a+sz)\) is uniformly approximable by
+polynomials on \(Q_4\subseteq\overline B(0,8)\).
+The first part applied to \(\nu\) gives the desired nullity in
+\(B(a,s)\).  A countable subcover of \(U\) proves the first assertion.
+
+For the length conclusion apply Lemma~\ref{minima:cover} to the
+points of positive upper density.  For an unbounded support, run
+its selection argument on \(H_j\cap\overline B(0,n)\) for each
+positive integer \(n\).  These are bounded Borel sets of length at
+most \(2j\mu(\mathbb C)\), and their union over \(j,n\) contains
+all points of positive upper density.
+\end{proof}

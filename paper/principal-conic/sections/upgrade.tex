@@ -1,0 +1,195 @@
+\section{From a fixed fraction to a sharp bound}\label{sec:upgrade}
+Suppose first that $P$ contains $a_0\ge n/J$ points in general
+position on a conic, where $J$ is fixed. Let $A$ be its full
+trace on $P$, $a=|A|$ and $z=m(A)$. For $n$ large there are five
+points in general position, so we can normalize the conic by an
+invertible real affine map. We use one of the models
+\[
+  |x|=1,\qquad (t,t^2),\qquad (t,1/t).
+\]
+We identify the plane with $\C$ when convenient. For $p\notin A$
+write $F_p$ for the set of directions from $p$ to $A$, and write
+$Z=\mathcal D(A)$. The following finite estimate is useful
+independently of the compactness argument.
+
+\begin{lemma}[Overlap of directions]\label{lem:fans}
+Let $K\ge2$ be an integer. Suppose $a\ge6\cdot10^6K^7$ and
+$a/2\le z\le2Ka$. For nonzero $p,q$ off the normalized conic,
+\begin{align}
+ |F_p\cap Z|&\le z/(8K),\label{eq:old}\\
+ |F_p\cap F_q|&\le z/(8K^2)\qquad (p\ne q,\ p\ne-q).\label{eq:two}
+\end{align}
+\end{lemma}
+
+Here and below a set of directions may be represented by any
+injective chart of the real projective line. The omission of
+opposite pairs in \eqref{eq:two} is essential for a centrally
+symmetric trace. For the parabola distinctness suffices.
+
+We first give the deduction. Each direction in $F_p$ occurs at most
+twice among the $a$ lines from $p$, and each repetition gives a
+direction in $Z$. Hence $|F_p|\ge a-|F_p\cap Z|$. Choose $s$
+nonzero observers off the conic from $P$, with no two opposite.
+Counting their new directions by subtracting all pair intersections
+gives
+\begin{equation}\label{eq:gain}
+ m\ \ge\ z+sa-\frac{s z}{4K}-\binom{s}{2}\frac{z}{8K^2}.
+\end{equation}
+If $s\le2K$ the right side is at least $sa+z/4$. Observe that
+the conic is in general position regardless of the number of
+collinearities elsewhere.
+
+\lean{\code{Directions.NearMinimum.LinearLocus} gives the normalization
+and \code{Standard.intersections}. The deduction is
+\code{Intersections.gain} in \code{Directions.NearMinimum.LinearUnion}.}
+\fresh
+
+\subsection*{Two applications of the estimate}
+For an integer direction budget $m\le Dn$, set $K=DJ$.
+We have $z\ge a-1$ by viewing the trace from any one of its
+points, and $z\le m\le Ka$. If $K$ nonzero classes modulo
+$p\sim-p$ were present off the conic, \eqref{eq:gain} with $s=K$
+would give $m>Ka$. Consequently
+\[
+                    n-a\le2(K-1)+1.
+\]
+Now $a=n-O_{D,J}(1)$, and Lemma~\ref{lem:fans} applies with
+$K=D$. If $D$ classes were present, then
+\[
+                  Dn\ge m\ge Da+(a-1)/4 ,
+\]
+which is impossible for large $n$. We have at most $D-1$ nonzero
+classes and possibly the origin. In general position, if the origin
+is present each such class has at most one member. This gives at
+most $D\le2D-2$ exceptions in this case. If the origin is absent the
+same bound follows by counting both signs. In arbitrary position
+the bound is $2D-1$.
+
+Suppose a conic subset $Y$ has more than four points after all
+exceptions have been removed. Any five of these points determine
+the conic, by uniqueness of the quadratic equation up to scale.
+Thus $Y\subseteq A$. Taking $J=256$ proves
+Theorem~\ref{th:principal} from Proposition~\ref{prop:concentration}.
+
+\subsection*{Nonintegral budgets}
+For $D\le C<D+1$, the integer theorem with $D+1$ still gives
+$a=n-O_D(1)$. If there were $D$ distinct classes, we could
+apply \eqref{eq:gain} for any fixed sufficiently large $K$.
+Taking $K$ so large that
+\[
+                 D+1-\frac{D}{4K}-\frac{D(D-1)}{16K^2}>C
+\]
+and using $z\ge a-1$ gives a contradiction for all large $n$.
+This proves the upper bound of Theorem~\ref{th:real}.
+In fact, the formal argument gives the same conclusion throughout
+the range
+\begin{equation}\label{eq:gap}
+                m+30D^2+1<(D+1)n+7D.
+\end{equation}
+It uses the one-layer argument below after bounding the number of
+classes by $D$.
+
+\lean{\code{FanFraction} gives the first reduction directly.
+\code{ArbitraryOrbit} and \code{FanFloor} give the quantitative
+and real versions. The main assembly also offers a route through
+a large convex subset.}
+\fresh
+
+\subsection*{Proof of the overlap estimate}
+We give details of the counting device and specify the algebraic
+checks used with it. For an ordered finite grid $U\times V$, group
+the coordinates into consecutive blocks of $L$ and $M$ elements.
+Suppose each index $i$ of a family specifies a set $W_i$ of grid
+points and any two distinct grid points occur together for at most
+$\lambda$ indices. Write $b_i$ for the number of occupied boxes.
+The elementary inequality
+\begin{equation}\label{eq:pack}
+ 2\sum_i (|W_i|-b_i)\le\lambda |U||V|LM
+\end{equation}
+holds because in a box of occupancy $j\ge1$ there are at least
+$2(j-1)$ ordered pairs of distinct points. A fixed first point has
+at most $LM-1$ partners in its box.
+
+Use the group parameter on the conic. The operation $\star$ is
+addition on the parabola and multiplication in the other two cases.
+Parameters of chords are $x\star y$ in the charts indicated below.
+For $p=(a_1,a_2)$ or $p\in\C$, write $g_p$ for the parameter of
+the line from $p$ to parameter $x$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Conic & Direction chart & $g_p(x)$\\
+\midrule
+Circle & $-v/\bar v$ & $x(p-x)/(1-\bar p x)$\\
+Parabola & slope & $(x^2-a_2)/(x-a_1)$\\
+Hyperbola & negative reciprocal slope & $x(x-a_1)/(a_2x-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the circle we order the chart by a stereographic coordinate.
+Exceptional chart values can be discarded at a bounded cost.
+
+For \eqref{eq:two} choose one pair $(x_d,y_d)$ with
+$g_p(x_d)=g_q(y_d)=d$ for each of the $t$ common directions.
+For each of the $a^2$ choices of $(u,v)$ in the parameter set take
+the points
+\[
+                  (u\star x_d,\ v\star y_d).
+\]
+Except for at most five values of $d$ they belong to a grid
+$U^2$, $|U|\le z$, of chord parameters. The choices in one row
+have distinct first coordinates. Cutting the two rational maps
+into monotone pieces with the common parameter $d$ bounds the
+number of boxes touched by $8(\lfloor |U|/L\rfloor+1)$ for $L=M$.
+The finite version uses a common ordered coordinate even across
+poles.
+\fresh
+
+Two grid points determine at most twelve indices. To see the
+elimination involved, the two coordinates of the first point
+determine $u,v$ once $x,y$ are known. Thus the parameters of the
+second point are $x+r,y+s$ or $rx,sy$ with $r,s$ prescribed.
+One imposes both parallelisms, for instance
+\[
+ \begin{split}
+  (x^2-a_2)(y-b_1)&=(y^2-b_2)(x-a_1),\\
+  ((x+r)^2-a_2)(y+s-b_1)&=((y+s)^2-b_2)(x+r-a_1)
+ \end{split}
+\]
+on the parabola, where $q=(b_1,b_2)$. Here $r,s$ are nonzero
+by the choice of witnesses. The difference variable $y-x$
+gives two quadratics in $x$. Eliminating $x$ gives degree at
+most six, and each remaining root allows at most two choices.
+The multiplicative calculation uses a ratio. The proofs of
+nonvanishing, including axis cases and the exclusions
+$p=\pm q$, are in the modules below. With $L=96K^2$,
+\eqref{eq:pack} gives
+\[
+ 2a^2\big(t-8(\lfloor |U|/L\rfloor+1)-5\big)
+ \le 12 |U|^2 L^2.
+\]
+The bounds on $a,z$ give $8K^2t\le z$.
+
+For \eqref{eq:old}, write $S$ for the parameters and
+$E=S\star S$, so $|E|\le z+a\le3Ka$. Choose a nonempty
+$V_0\subseteq S$ with
+$|V_0\star E|\le9K^2|V_0|$ by the small-doubling lemma \cite{Petridis}.
+Translate the graph $(x,g_p(x))$ by
+$(u,v)\in S\times V_0$. Keep the old-direction witnesses with
+distinct $g_p(x)$. In the chord grid times $V_0\star E$ the
+graphs lose at most three witnesses apiece. Two grid points
+determine at most two translates. Put $b=|V_0|$ and
+$L=32K$, $M=1024K^3$. If $r$ is the retained count and
+$t=|F_p\cap Z|$, the box estimate gives
+\[
+ ab\big(r-|U|/L-3-2(|V|/M+1)\big)\le |U||V|LM .
+\]
+Now $t\le r+3$, $|U|\le z$ and $|V|\le9K^2 b$ imply
+$8Kt\le z$, as required.
+
+\lean{In \code{Directions}, see \code{LinearGrid},
+\code{LinearChords}, \code{LinearPairs}, \code{LinearCircle},
+\code{LinearParaEq}, \code{LinearHyperEq} and
+\code{LinearUnbounded}. The box estimate is \code{Strips.pack}
+in \code{Directions.Occupancy.GridPack}.}
+\fresh

@@ -1,6 +1,6 @@
 # Results and citations
 
-[Paper I](paper/rigidity.pdf) · [Paper II](paper/field-degree/field-degree.pdf) · [BibTeX](citation.bib) · [How to cite](#how-to-cite-a-result)
+[Paper I](paper/rigidity.pdf) · [Paper II](paper/field-degree/field-degree.pdf) · [Paper III](#paper-iii) · [Papers IV and V](#papers-iv-and-v) · [Companions](#companion-results) · [BibTeX](citation.bib) · [How to cite](#how-to-cite-a-result)
 
 ## Paper I. Sharp rigidity
 
@@ -28,13 +28,57 @@ Here $M$ is an upper bound on the number of directions. The field varies in F1�
 | [F4. The first jump in general position](#f4-the-first-jump-in-general-position) | Theorem 7.1, p. 9 |
 | [F5. Fixed fields and lattice points](#f5-fixed-fields-and-lattice-points) | Theorem 8.1 and Corollary 8.2, p. 11, and Corollary 8.4, p. 14 |
 
+## Paper III
+
+[Linear Bounds on Directions and the Principal Conic](paper/principal-conic/README.md) proves the full staircase conjectured in Paper II. It also replaces the regular polygon of R1 by a conic when the budget grows. Unless otherwise stated, the structural results hold for sufficiently large $n$. The [guide](paper/principal-conic/Guide.md) follows all 21 sections.
+
+| Result | Cite | Lean entry point |
+| --- | --- | --- |
+| Principal conic and optimal exceptions | [Theorems 1.1–1.3, pp. 1–2](paper/principal-conic/linear.pdf#page=1) | [Bounded collinearity](Lift30/CapLinear.lean) · [Real budgets](Lift30/FanFloor.lean) · [Examples](Lift30/FanStrip.lean) |
+| Any fixed number of points on a possibly degenerate conic | [Corollary 1.4, p. 2](paper/principal-conic/linear.pdf#page=2) | [`elekes_any`](Lift30/CapLinear.lean) · [Six points](scripts/CheckPrincipal.lean) |
+| Ellipse with its centre allowed | [Theorem 2.1, p. 3](paper/principal-conic/linear.pdf#page=3) | [`seven_directions`](Lift30/Linear.lean) |
+| General-position staircase | [Theorem 2.2, p. 3](paper/principal-conic/linear.pdf#page=3) | [Limits](Lift30/StairLimits.lean) with [`exclude`](Lift30/BelowCorollary.lean) |
+| Simultaneous sharp deletion | [Theorem 2.3, p. 4](paper/principal-conic/linear.pdf#page=4) | [`Drop.sharp_deletion`](Lift30/PaperChain.lean) |
+| Uniform finite minimum | [Theorem 19.1, p. 76](paper/principal-conic/linear.pdf#page=76) | [`Drop.finite_minimum`](Lift30/PaperFinite.lean) |
+
+**Line bound.** Fix $C\ge2$ and put $D=\lfloor C\rfloor$. For $m\le Cn$ the sharp exception count is $2D-2$ in general position and $2D-1$ with any fixed bound $B\ge3$ on collinearity. The explicit values $4D+3$ for integer budgets and $8D+4$ for real budgets are size bounds for the examples. The threshold for the structural upper bound may depend on $C$ and $B$.
+
+**No line bound.** For every fixed $C>0$ and $k\ge1$, a sufficiently large set with $m\le Cn$ contains $k$ collinear points or $k$ points in general position on a nondegenerate conic. The size threshold depends on $k$. See [the original question and its extensions](THIRD_PARTY.md#the-conic-question). The power version remains [open in this project](Frontier/README.md).
+
+**Relation to F1–F4.** For sufficiently large $n$ the finite formula in F3 holds simultaneously for $n\le M\le2n-7$ in general position. Hence the intervals and limits in F1 and F2 hold for every fixed $1<\alpha<2$. At $5/3$ the unrestricted interval is $[e^{-\gamma}/6,e^{-\gamma}/4]$ in the original normalization.
+
+**The original configuration.** Fix $q\ge2$ and $\varepsilon>0$. Suppose that $P\subset K^2$ is in general position, $K$ is a real number field of degree $d$, $m\le(2-1/q)n$ and $d\log\log n/(An)\le1/(q-1)-\varepsilon$, with $A=e^{-\gamma}/2$. Then $n=qh$ for even $h$, and the first $p$ layers of a common chain give $ph$ original points with $(2p-1)h$ directions for $1\le p\le q$. The prefixes realize the minimum degree. The [theorem](Lift30/PaperChain.lean) uses a single real affine chart and retains the original coordinates in $K$.
+
+## Papers IV and V
+
+| Result | Where to cite it | Lean entry point |
+| --- | --- | --- |
+| Torsion gap for nonmonomial projectivities | [Paper IV, Theorem 1.1, p. 1](studies/eleven-roots/paper/eleven.pdf#page=1) | [`Fourteen.projective_eleven`](studies/eleven-roots/Fourteen/Eleven.lean) |
+| Two prescribed polygons | [Paper IV, Theorem 2.1, p. 2](studies/eleven-roots/paper/eleven.pdf#page=2) | [`Fourteen.coset_eleven`](studies/eleven-roots/Fourteen/Cosets.lean) |
+| Unique extremal completion and class counts | [Paper IV, classification and count table](studies/eleven-roots/README.md) | [Completion](studies/eleven-roots/Fourteen/Eleven.lean) · [Counts and the ten-point contrast](studies/eleven-roots/Fourteen/ClassCounts.lean) |
+| Four representations of a nonzero cotangent sum | [Paper V, Theorem 1, p. 1](studies/cotangent-sums/paper/cotangent.pdf#page=1) | [`Cotangent.classification`](studies/cotangent-sums/Cotangent/CotTheorem.lean) |
+| All 22 values with three representations | [Paper V, Theorem 2, p. 1](studies/cotangent-sums/paper/cotangent.pdf#page=1) | [`three_iff`, `count_three` and the three rows](studies/cotangent-sums/CotTrio/Classification.lean) |
+
+In Paper IV the inputs are unordered sets of roots of unity. A nonmonomial Möbius map sending at least eleven of them to roots of unity has exactly fourteen torsion inputs overall. The eleven inputs determine the full set uniquely. Several maps may realize it. At ten, the finite count in the [table](studies/eleven-roots/README.md) concerns only subsets of extremal sets. All admissible ten-point sets give infinitely many classes. See [earlier work](studies/eleven-roots/README.md#earlier-work) on Fu's upper bound and extremal solutions.
+
+In Paper V the pairs are rational and sorted, $0<r\le t<1$. For $c=\cot(\pi r)+\cot(\pi t)$, the only four-representation values are $2$ and $-2$. The [three rows](studies/cotangent-sums/README.md) account for the 22 triple values. At zero the pairs are exactly those with $r+t=1$.
+
+## Companion results
+
+* [Direction spectra over real fields](paper/principal-conic/companions/Spectra-en.md) includes [the three-direction deficit](Lift30/Thresholds/FringeGlobal.lean) and [the rational and lattice spectra](Lift30/Thresholds/Spectrum.lean). For large $n$, the latter contain every integer from $2n-3$ through $\binom n2$, together with $2n-4$ precisely when $2\mid n$ or $6\mid(n+1)$, and $2n-6$ precisely when $6\mid n$.
+* [Wheels](paper/principal-conic/companions/Wheels-en.md), [tangent pencils](paper/principal-conic/companions/TangentPencils-en.md) and [expansion in a valuation](paper/principal-conic/companions/Places-en.md) record the exceptional families, deletion bounds and arithmetic restrictions.
+* [Critical square roots and prescribed directions](paper/ambiguity/README.md) counts realizations up to affine equivalence, with size and rotational symmetry hypotheses. [Gradient entropy](paper/entropy/README.md) develops the analytic argument of Paper I and identifies external inputs in its final applications.
+* [Additional results](Addenda/README.md) include the one-interior-point minimum, additive growth of ordinary slopes and a limitation of the continuous model. The [residue-class note](studies/residue-directions/README.md) gives a finite bound with missing pairs.
+* [Partial results](Frontier/README.md) concern the power version without a line bound and the unresolved branches of the nine- and ten-input classification without simultaneous antipodes.
+
 ## How to cite a result
 
-The [BibTeX file](citation.bib) separates the two papers from their respective formalizations. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e). The second pair points to the [version 0.3.0 source snapshot](https://github.com/cahos7381/few-directions/tree/1827eb848effe62845a12e52180a7d4f057c8fdc).
+The [BibTeX file](citation.bib) includes the manuscripts, companion notes and their Lean sources. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e). The second pair points to the [version 0.3.0 source snapshot](https://github.com/cahos7381/few-directions/tree/1827eb848effe62845a12e52180a7d4f057c8fdc).
 
 * For R1–R4, use `FewDirections2026Rigidity` with the theorem or corollary number. For example, use `\cite[Theorem~16.5]{FewDirections2026Rigidity}` for the minimum in R4.
 * For R5 or a proof checked in Lean, use `FewDirections2026Lean` and name the declaration. If you used a different revision, give its commit.
 * For F1–F5, use `FewDirections2026FieldDegree` with the result number. For instance, use `\cite[Theorem~1.2]{FewDirections2026FieldDegree}` for the progression law. For the Lean proof, use `FewDirections2026FieldDegreeLean` and identify the declaration. Cite R5 as well if you invoke its geometric classification directly.
+* For Paper III use `FewDirections2026Conic` and the result number below. For its formalization or the additional modules cite `FewDirections2026IntegratedLean` with the declaration name. Papers IV and V have separate keys `FewDirectionsEleven2026` and `FewDirectionsCotangent2026`.
 * For the whole project, use [Cite this repository](README.md#academic-citation). The [contribution statement](README.md#contributions) describes the human and AI roles and the review status.
 
 ## R1. Sharp rigidity
@@ -71,6 +115,8 @@ The minimum has no upper cutoff on $m$. Within the range of R2, a failure with e
 [Theorem 16.5](paper/end-failure.tex#L172-L187) · [`Conclusions.counts` and `Conclusions.least`](Directions/Conic/RimSpectrumLimit.lean#L86-L90) · [`Directions.jamison_lossless_counts`](Directions/JamisonEscapeClassification.lean#L41-L46)
 
 ## R5. An explicit classification range
+
+The statement below records the range in the original publication. The [later specialization](CLASSIFICATION.md#what-paper-iii-adds) uses Paper III to reach $m\le8n/5$ for all five clauses. It gives the two original families for $3m<5n$ and a larger list of shapes for $4m<7(n-1)$. Cite `FewDirections2026IntegratedLean` with `PrincipalAudit.classification` or `PrincipalAudit.failure_windows` for these extensions.
 
 Fix any real number $c$ with
 
@@ -111,7 +157,7 @@ The minimum degree equals half the smallest $\varphi(h)$ over positive integers 
 
 ## F4. The first jump in general position
 
-For each fixed $1<c<69880/45961$ and all sufficiently large $n$ depending on $c$, the same finite minimum holds for arbitrary general position when $n\le M\le cn$. Thus the first jump at $3/2$, its progression law and part of the following plateau hold without convexity. The full staircase in arbitrary general position is [Conjecture 9.1](paper/field-degree/field-degree.tex#L946).
+For each fixed $1<c<69880/45961$ and all sufficiently large $n$ depending on $c$, the same finite minimum holds for arbitrary general position when $n\le M\le cn$. Thus the first jump at $3/2$, its progression law and part of the following plateau hold without convexity. Paper II states the full general-position staircase as [Conjecture 9.1](paper/field-degree/field-degree.tex#L946). [Paper III, Theorem 2.2](paper/principal-conic/linear.pdf#page=3) proves it, including $5/3$.
 
 [Theorem 7.1](paper/field-degree/field-degree.tex#L552) · [Finite reduction](Directions/Staircase/JamisonEscapeWindow.lean#L26) · [Limit formula](Directions/FieldDegree.lean#L114) · [First jump and progressions](Directions/Staircase/JamisonStaircase.lean#L77) · [Geometric input R5](#r5-an-explicit-classification-range)
 

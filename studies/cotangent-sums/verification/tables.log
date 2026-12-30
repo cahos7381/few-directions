@@ -1,0 +1,7 @@
+Table A order 18 values 6
+Table B order 30 values 8
+Table C order 30 values 8
+All 64620 sorted pairs at denominator 360 checked exactly.
+Nonzero sums of multiplicities three and four: 22 and 2.
+Solutions for zero: 180
+Figure 1, all 300 possible contacts tested: [(0, 0), (2, 20), (3, 15), (4, 10), (6, 6)]

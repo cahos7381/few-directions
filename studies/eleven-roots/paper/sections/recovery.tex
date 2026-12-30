@@ -1,0 +1,112 @@
+\fresh
+\section{Recovery in arbitrary projective coordinates}\label{sec:recov}
+It remains to prove the upper bound on overlaps in
+Theorem~\ref{th:ten} after arbitrary projective changes of coordinates.
+Conjugating the problem by the two coordinate changes, we must show
+that a projectivity carrying ten elements of $M_i$ into $M_j$ carries
+all of $M_i$ onto $M_j$.
+
+The symmetries of each $M_i$ act on the labels by negation and
+the involution $f_i$ given by the pairing table in
+Section~\ref{sec:models}. They have one orbit $\{0,30\}$ and
+three orbits of size four. Representatives of the latter are
+\[
+ P_0=\{2,4,6\},\qquad P_i=q\{1,3,5\}\quad
+   (i=1,2,3,4,\quad q=1,7,11,13\text{ respectively}).
+\]
+At least one four-element orbit has three or more matched vertices.
+By precomposing with a symmetry, we can make its matched vertices
+include the ordered triple $T=(a,-a,f_i(a))$ for some $a\in P_i$.
+Indeed the group can send the fourth vertex to any prescribed
+omission. Write $U$ for the ordered triple of images in $L_j$.
+
+For a triple $T=(a,b,c)$ of distinct labels in $L$, define
+\[
+ S(L,T)=\left\{
+   \frac{(6^a-6^c)(6^b-6^t)}{(6^a-6^t)(6^b-6^c)}
+                 :t\in L\right\}\subset \PP^1(\Fp_{181}),
+\]
+with the value $\infty$ at $t=a$. Here $6$ has order $60$ modulo
+$181$, as seen from the powers $60,30,20,12$. This formula is a
+projectivity of the reduced point set, so its fourteen values are
+distinct. Cross-ratio invariance implies
+\begin{equation}\label{eq:overlap}
+                     |S(L_i,T)\cap S(L_j,U)|\ge10.
+\end{equation}
+Indeed a matched pair gives an equality of cross ratios over
+$\C$ with $\omega$ in place of $6$. Clearing denominators gives
+an integer polynomial vanishing at $\omega$. It is divisible by
+$\Phi_{60}$, hence vanishes at $6$ modulo $181$.
+This argument imposes no integrality assumption on the coefficients
+of the projectivity itself.
+
+\begin{lemma}[Finite check]\label{lem:mod}
+Condition \eqref{eq:overlap} holds exactly for $i=j$ and
+$U=(b,-b,f_i(b))$ with
+$b\in\{a,-a,f_i(a),-f_i(a)\}$.
+\end{lemma}
+\begin{proof}
+For each $i,j$ and $a\in P_i$, form the first set in
+\eqref{eq:overlap} once. For each ordered triple $U$ of distinct
+elements of $L_j$, count how many entries of $S(L_j,U)$ are
+in it. The $25\cdot3\cdot14\cdot13\cdot12=163800$ comparisons
+give exactly $60$ counts of at least ten, all equal to fourteen.
+The listed triples already account for the $60$ by symmetry.
+The complete calculation is specified on the next page.
+\end{proof}
+
+\fresh
+\noindent\term{Reproducing the finite check.}
+The following loop uses modular arithmetic in $S$ and reduces
+labels modulo $60$. The supplied script \file{certificates.py}
+uses ordinary sets. The Lean proof uses a separate integer encoding.
+\begin{quote}
+\small\ttfamily
+for i,j in \{0,1,2,3,4\} squared\\
+\hspace*{1em}for a in P[i]\\
+\hspace*{2em}X = S(L[i], (a, -a, f[i](a)))\\
+\hspace*{2em}for (x,y,z) in ordered distinct triples from L[j]\\
+\hspace*{3em}m = size of intersection of X and S(L[j], (x,y,z))\\
+\hspace*{3em}if m >= 10\\
+\hspace*{4em}check i = j and y = -x and z = f[i](x)\\
+\hspace*{4em}check x in \{a, -a, f[i](a), -f[i](a)\}
+\end{quote}
+For the integer encoding, identify $\infty$ with $181$ and store a
+set $S$ as $\sum_{x\in S}16^x$. Bitwise intersection represents
+set intersection. Reduction modulo $15$ gives its cardinality since
+$16\equiv1\bmod 15$ and the count is at most fourteen.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:ten}]
+By Lemma~\ref{lem:mod} the three matched vertices have exactly the
+images of a symmetry. Projectivities agreeing on three distinct
+points agree everywhere. Undoing the coordinate changes proves
+the theorem. The example in Figure~2 shows that nine matches do not
+force this conclusion.
+\end{proof}
+
+\section{The missing vertex}\label{sec:fill}
+\begin{proof}[Proof of Theorem~\ref{th:complete}]
+Proposition~\ref{pr:gap} gives existence of an extremal set containing
+$U$. Theorem~\ref{th:ten}, or just the difference table in torsion
+coordinates, gives uniqueness. To find the missing vertex it suffices
+to verify two congruences for the lists $A$ and $B$. The table gives
+witnesses $(a,b,c)$ for the missing exponent $a$, up to negation.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|rrrrrrrr}
+ A\quad a &0&2&4&6&12&16&22&30\\
+ b     &4&6&0&2&0&0&2&2\\
+ c     &2&4&2&4&6&38&12&16\\
+\midrule
+ B\quad a &0&1&3&5&7&11&21&30\\
+ b     &30&5&7&1&3&3&1&0\\
+ c     &5&3&5&3&5&7&11&5
+\end{array}
+\]
+We have $a+b=2c$ modulo $60$, except for $a=0,30$ in $B$, where
+$a+5b=6c$. Both relations persist under multiplying labels by a
+unit. The corresponding multiplicative identities are homogeneous,
+so they persist under rotation. Apply this also to $F^{-1}$ to
+obtain the output assertion. Both formulas preserve membership in
+any specified coset of a group of roots of unity.
+\end{proof}

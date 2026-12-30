@@ -1,0 +1,144 @@
+\section{The distance law at an escaping place}\label{sec:power}
+We complete the proof of Theorem~\ref{th:local}. The two
+kernels in Proposition~\ref{prop:compare} are almost arbitrary,
+but their common translation symmetries in logarithmic coordinates
+determine a metric on the support of $\eta$.
+
+\begin{lemma}\label{lem:power}
+There are constants $c>0$ and $\gamma>0$ such that
+\begin{equation}\label{eq:power}
+                 |W-V|=c\,|w-v|^\gamma
+\end{equation}
+for any two $(v,V),(w,W)\in\supp\eta$ with $v\ne w$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:alive} choose $\epsilon\in\{-1,1\}$ so that
+$L_{\epsilon t}(E^\times)>0$ for a positive-measure
+subset of $t>0$. Fix $r$ in a full-measure set given by Fubini.
+Take the images under $Z\mapsto\log |Z|$ of
+\[
+    L_{\epsilon e^x}\!\restriction_{E^\times},\qquad
+    M_{r,r+\epsilon e^x}\!\restriction_{E^\times}
+\]
+and call the resulting subprobabilities $A_x,B_x$ on $\R$.
+For almost every mark pair with $v<w$ put
+$a=\log(w-v)$ and $b=\log|W-V|$. Then
+\begin{equation}\label{eq:translated}
+            B_x(I)=A_{x-a}(I-b)
+\end{equation}
+as measures, for almost every $x$, by \eqref{eq:compare}.
+The logarithmic changes of variable preserve null sets in
+both directions on their domains.
+
+Take $R$ sufficiently large that $f(0,0)>0$ for
+\[
+ f(x,y)=\int_{x-R}^{x+R} A_t([y-R,y+R])\,\dd t ,
+ \qquad
+ g(x,y)=\int_{x-R}^{x+R} B_t([y-R,y+R])\,\dd t .
+\]
+Such $R$ exists by the choice of sign. Integration gives for
+each qualifying pair
+\[
+                       f(x-a,y-b)=g(x,y)
+                            \qquad(x,y\in\R).
+\]
+The quantifier here is pointwise in both variables. In
+particular all differences between qualifying $(a,b)$ are
+periods of the same function $f$.
+\fresh
+
+For every $H<\infty$ we have
+\[
+   \sup_{|x|\le H} f(x,y)
+   \le \int_{-H-R}^{H+R}A_t\{|z|\ge |y|-R\}\,\dd t
+                           \longrightarrow0 \quad (|y|\to\infty).
+\]
+As $f(0,0)>0$, periods with bounded horizontal component have
+bounded vertical component. All periods are therefore on a
+common nonvertical line. Indeed a purely vertical period must
+be zero by taking multiples. Given periods $(u,z),(u',z')$
+with $u\ne0$, let $m_n=\lfloor nu'/u\rfloor$. The periods
+$(nu'-m_nu,nz'-m_nz)$ have bounded first component, hence
+bounded second component. Division by $n$ gives $uz'=u'z$.
+
+Thus $b=\log c+\gamma a$ on the qualifying pairs for real
+constants $\log c,\gamma$, including the case of a trivial
+period group. Exponentiate, use symmetry, and pass by continuity
+to all pairs of support points with distinct real coordinates.
+Take infinitely many such points in a compact set with pairwise
+distinct real coordinates and pass to a convergent subsequence.
+This is possible by diffuseness of the first marginal. Since
+both distances between consecutive terms tend to zero we get
+$\gamma>0$.
+\end{proof}
+
+At a finite place the largest of the three distances between
+points with strictly ordered real coordinates would be strictly
+larger than the other two, contradicting the ultrametric
+inequality. This resolves all finite places.
+
+\subsection*{The Euclidean exponent}
+Suppose $E=\C$. Three ordered real coordinates rule out
+$\gamma>1$ by the ordinary triangle inequality. To rule out
+$0<\gamma<1$, take the convergent subsequence in the proof,
+now written $(v_i^*,V_i^*)\to(u,U)$. Discard a possible term
+with $v_i^*=u$. The limit belongs to the support. The unit vectors
+\[
+                       \frac{V_i^*-U}{|V_i^*-U|}
+\]
+have a convergent subsequence. For sufficiently late terms any
+two have real inner product at least $1/2$.
+
+\lean{See \code{LocalWindow}, \code{LocalPeriods},
+\code{LocalScale}, \code{LocalIdentity}, \code{LocalSupport}
+and \code{LocalPower}.}
+\fresh
+
+Fix a sufficiently late $j$ and send $i\to\infty$. With
+$r=|v_i^*-u|/|v_j^*-u|\to0$, \eqref{eq:power} and the cosine
+rule give
+\[
+ (1-r)^2\le (1-r)^{2\gamma}
+     \le\frac{|V_i^*-V_j^*|^2}{|V_j^*-U|^2}
+     \le 1+r^{2\gamma}-r^\gamma .
+\]
+Consequently $1\le r^\gamma+2r^{1-\gamma}$, impossible.
+We have $\gamma=1$. Equality in the triangle inequality for
+ordered triples gives
+\begin{equation}\label{eq:isometry}
+                     V_i=A v_i+B,\qquad A\ne0 .
+\end{equation}
+Indeed all the actual particle marks belong to the support and
+have distinct real coordinates. Fixing two of them determines
+the same affine isometry up to scale for every third one.
+
+\subsection*{The exceptional embedding}
+Divide $Y_i$ by $A$ in \eqref{eq:elink}. The resulting differences
+are $(v_i-v_l)S_{h_{il}}$. Taking the horizontal motion to be
+zero in Theorem~\ref{th:motion}, separately for real and imaginary
+parts, gives
+\[
+                      S_j=c_0+c_1\tau_j+c_2\tau_j^2
+\]
+on all active labels. There is no boundedness hypothesis on
+the vertical motion in that theorem.
+
+Orient the edges of a noncollinear particle triangle cyclically.
+Let $h_d$ be the oriented real horizontal differences and $s_d$
+the three distinct slopes. By telescoping,
+\[
+ \sum_d h_d=\sum_d h_d s_d
+             =\sum_d h_d(c_0+c_1 s_d+c_2s_d^2)=0 .
+\]
+If $c_2\ne0$ the Vandermonde determinant forces every $h_d$ to
+vanish. Hence $c_2=0$, and $c_1\ne0$ since different directions
+remain different under the embedding. The new times are an
+affine transform of the original ones. Their cross-ratios are
+unchanged and also are the $\phi$-images of the old ones. By
+Proposition~\ref{prop:field} this forces $\phi=\iota$. This is
+the excluded embedding and proves Theorem~\ref{th:local}.
+
+\lean{See \code{LocalEuclidean}, \code{LocalArch},
+\code{LocalRigidity}, \code{RatioPlaces} and \code{LocalPlaceLimits}.}
+\fresh

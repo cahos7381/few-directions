@@ -1,0 +1,139 @@
+\section{Exact finite data and the field of definition}\label{sec:exact}
+There are two uses of Theorem~\ref{th:motion}. Taking differences
+forces exact equalities of a finite list of calibrated directions.
+Applying a field derivation gives a number field.
+
+\begin{proposition}\label{prop:exact}
+Choose three active labels with distinct times. Calibrate their
+three slopes in the finite readings to have the limiting values.
+Then every fixed finite list of active labels has exactly its
+limiting slopes in all sufficiently late readings. In particular
+the row $(v_i,u_i)$ has a uniform bound on points per line.
+\end{proposition}
+
+\begin{proof}
+Write $r,s,z$ for the chosen labels. Their existence follows,
+for example, from $|u_i|\to\infty$ and $|v_i|\le1$. To perform
+the calibration let $T_j$ denote the current slopes and set
+\[
+ R_j=\frac{\tau_j-\tau_r}{T_j-T_r}\quad(j=s,z),\qquad
+ b=\frac{R_s-R_z}{\tau_z-\tau_s},\quad d=R_s+\tau_s b .
+\]
+The matrix $\left(\begin{smallmatrix}1-bT_r&b\\
+\tau_r-dT_r&d\end{smallmatrix}\right)$ tends to the identity
+and acts on direction vectors $(1,T_j)$ as required. All
+subsequent convergence assertions are pointwise. Each fixed
+denominator stays nonzero eventually.
+
+Let $V_i^n,U_i^n,T_j^n$ now denote the calibrated quantities.
+They converge to $v_i,u_i,\tau_j$. Suppose some $j_0$ has
+nonzero error along a subsequence. Take $M$ large enough for
+the shortening in Section~\ref{sec:anchors} and put
+\[
+        S=\{j_0\}\cup\{j\in W:|\tau_j|\le M\}.
+\]
+Pass to a further subsequence on which the greatest absolute
+error in $S$ always occurs at $j_*$. Divide the three respective
+differences from the limits by the same signed error
+$e_n=T_{j_*}^n-\tau_{j_*}\ne0$. Call the results $A_i^n,B_i^n,d_j^n$.
+For each fixed meeting $h_{il}=j$, eventually
+\begin{equation}\label{eq:before}
+ B_i^n-B_l^n-\tau_j(A_i^n-A_l^n)=(V_i^n-V_l^n)d_j^n .
+\end{equation}
+The left side uses the limiting slopes. Only the coefficient
+on the right depends on the approximating points.
+\fresh
+
+Pass to a common subsequence on which $d_j^n$ converges for
+$j\in S$, using $|d_j^n|\le1$ there. We claim that convergence
+propagates to every label in $W$ along this same subsequence.
+
+For a fixed frame whose direction errors already converge,
+subtract a translation and a multiple of $(v_i,u_i)$ from the
+particle errors. This leaves \eqref{eq:before} unchanged.
+Normalize to zero both coordinates at the first anchor and
+the first coordinate at the second anchor. The other coordinate
+at the second anchor converges by \eqref{eq:before}. So do
+both coordinates at each remaining anchor and then at each
+target, by solving two equations with different limiting slopes.
+The error $d_j^n$ for a meeting of two targets therefore converges,
+since the velocity gap has nonzero limit.
+
+Apply this procedure to each heavy label outside $S$, by induction
+on the number of heavy labels of smaller time modulus. This proves
+the claim. Next, fix two reference particles and take the frame
+for them and any third particle. Change its normalization to one
+based on the two references. The change coefficients converge
+by what was just proved for the targets. In this common
+normalization all the particle errors converge, and
+\eqref{eq:before} gives convergence for every remaining label.
+
+The limit solves \eqref{eq:tangent}. Its time component vanishes
+at $\tau_r,\tau_s,\tau_z$, hence vanishes identically by
+Theorem~\ref{th:motion}. This contradicts $d_{j_*}^n=1$.
+
+Two active labels at index distance at least $2B+1$ had different
+physical slopes and hence have different limiting times. On a
+line of the row, fix one point. Its meetings with the other
+points on that line must have different labels, by the matching
+property, and equal times. Thus at most $2B+2$ points lie on
+the line.
+\end{proof}
+
+The bound just obtained need not be optimal. Already it lets us
+choose a noncollinear triangle. After the calibration, translate
+and dilate to fix two of its vertices. The third and any given
+finite family of points are recovered exactly by intersections
+with the triangle.
+
+\lean{See \code{VariationFrame}, \code{VariationSeeds},
+\code{VariationLimit}, \code{VariationExact},
+\code{VariationCalibrate} and \code{RealRow}.}
+\fresh
+
+\begin{proposition}\label{prop:field}
+Let $K\subset\R$ be generated over $\Q$ by the cross-ratios of
+the active times $D_0$. Then $K$ is a number field. There are
+points $P_i\in K^2$, $b\in\R^2$ and $C\in\GL_2(\R)$ such that
+\begin{equation}\label{eq:repr}
+                         (v_i,u_i)^t=b+CP_i .
+\end{equation}
+The cross-ratios of the directions of the $P_i$ generate $K$.
+\end{proposition}
+\begin{proof}
+Put $L=\Q(D_0)$ and work with the normalized coordinates of
+Proposition~\ref{prop:finite}. Every $\Q$-derivation $\partial$
+of $L$ into itself gives, by differentiation of the meeting
+equations, a solution of \eqref{eq:tangent} after multiplying
+the two particle derivatives by the reference velocity gap.
+Thus $\partial t=q_0+q_1t+q_2t^2$ on $D_0$. For $t\ne s$
+we have $\partial(t-s)/(t-s)=q_1+q_2(t+s)$. The four terms
+cancel in the logarithmic derivative of
+\[
+                  [a,b;c,d]=\frac{(a-c)(b-d)}{(a-d)(b-c)} .
+\]
+Every such cross-ratio is algebraic. Otherwise include it in a
+transcendence basis and extend its partial derivative from the
+rational function field to $L$ by separability. This derivation
+takes value one on the cross-ratio.
+
+As $L$ is finitely generated, its relative algebraic closure
+of $\Q$ is finite over $\Q$. Indeed for a transcendence basis
+$\mathbf t$, every finite number field $E\subset L$ has
+$[E:\Q]=[E(\mathbf t):\Q(\mathbf t)]\le[L:\Q(\mathbf t)]$.
+Take one of maximal degree. This proves finiteness of $K$.
+
+Use a noncollinear triangle of the row as the affine frame,
+sending its vertices to $(0,0),(1,0),(0,1)$. Its three directions
+have slopes $0,\infty,-1$. Every other direction is defined over
+$K$ by its cross-ratio with these three. Every further point
+is the intersection of two nonparallel lines from vertices in
+these directions. This gives \eqref{eq:repr}. Invariance of the
+cross-ratio proves the generation assertion.
+\end{proof}
+
+\lean{See \code{ClockAlgebra}, \code{RatioField},
+\code{RatioCoordinates} and \code{RatioChart}. For repeated
+arguments Lean uses division by zero equal to zero. This does
+not affect the generated field.}
+\fresh

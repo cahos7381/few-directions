@@ -11,6 +11,18 @@
 
 [Paper II](paper/field-degree/field-degree.pdf) lists its sources on page 16. Its [literature notes](paper/field-degree/LITERATURE.md) distinguish the geometric inputs, the cyclotomic criterion, the two addition theorems and the estimates for Euler's totient. The [proof guide](paper/field-degree/README.md#geometric-inputs) identifies the inputs from Paper I and the public Lean library.
 
+## The conic question
+
+Elekes formulated the six-point question in work on linear combinatorics. See [Elekes, 1999](https://doi.org/10.1007/s004930050044) and [his survey, Conjecture 3.31 and the following paragraph](https://people.math.sc.edu/laszlo/Elekessurvey.pdf#page=39). The survey also considers larger fixed sizes and a power bound. [Solymosi, Conjecture 14 and Theorem 15](https://arxiv.org/pdf/2206.00889#page=11) gives further context. [Paper III, Corollary 1.4](paper/principal-conic/linear.pdf#page=2) covers every fixed size, allowing a degenerate conic. The question of a power bound without a line hypothesis remains open in this project.
+
+## Roots of unity and cotangents
+
+[Fu, Theorem 3](https://arxiv.org/pdf/1905.01510#page=1) gives the upper bound of fourteen and the extremal solutions. The use of eleven in [one branch of Fu's computation](https://arxiv.org/pdf/1905.01510#page=22) has restrictions on the denominators. [Paper IV](studies/eleven-roots/README.md#earlier-work) treats the full torsion domain, completion and class counts. The ten-point example uses a family in [Poonen and Rubinstein, Table 6](https://arxiv.org/pdf/math/9508209#page=16). For related intersection counts and Lean results, see [regular-polygon-line-arrangements](https://github.com/roiban1344/regular-polygon-line-arrangements#multiplicity-inside-and-outside-the-circle).
+
+[Paper V](studies/cotangent-sums/README.md#tangents-and-earlier-work) relates the sum representation problem to the polygon arguments. [Okada's linear independence theorem](https://doi.org/10.4064/aa-38-4-341-345) deals with a fixed reduced denominator. The classification here allows the two denominators to vary.
+
+The [reconstruction note](paper/ambiguity/README.md) and [potential theory note](paper/entropy/README.md) identify their own literature and the extent of the formalization.
+
 These references describe the background. No claim of priority depends on the absence of a search result. If you know of an earlier proof or overlapping work, please [open an issue](https://github.com/cahos7381/few-directions/issues) with a citation and the relevant statement.
 
 ## Lean sources
