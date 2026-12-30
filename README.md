@@ -146,7 +146,7 @@ You are welcome to study, use, adapt and share this work, including commercially
 
 If your research builds on our results, constructions, proof techniques or formalization, please cite this repository in your publication or project. Identify the version and, where possible, the commit you used. This scholarly request adds no conditions to either licence.
 
-The [results index](RESULTS.md) maps the main results to manuscript pages and Lean entry points. The [BibTeX file](citation.bib) lists the papers, the accompanying proofs and the two earlier versions.
+The [results index](RESULTS.md) maps the main results to manuscript pages and Lean entry points. The [BibTeX file](citation.bib) links to the [verified source revision for 0.4.0](https://github.com/cahos7381/few-directions/tree/cad13c74c09315b51aaf369e73af644d99c88528) and the two earlier versions.
 
 * **Paper I** · Few Directions Project (2026). *[The Sharp Rigidity Theorem for Planar Point Sets with Few Directions](paper/rigidity.pdf)*, version 0.2.0. For the explicit interval above $3/2$, cite [the formal classification](RESULTS.md#r5-an-explicit-classification-range).
 * **Paper II** · Few Directions Project (2026). *[A Staircase Law for the Least Field Degree of Planar Point Sets with Few Directions](paper/field-degree/field-degree.pdf)*, version 0.3.0. For the dependence on Paper I, see the [proof guide](paper/field-degree/README.md#geometric-inputs).

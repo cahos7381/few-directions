@@ -14,6 +14,7 @@ authors:
 repository-code: "https://github.com/cahos7381/few-directions"
 url: "https://github.com/cahos7381/few-directions"
 version: "0.4.0"
+commit: "cad13c74c09315b51aaf369e73af644d99c88528"
 date-released: "2026-12-30"
 abstract: >-
   Five research manuscripts and supporting Lean 4 proofs on planar directions,
