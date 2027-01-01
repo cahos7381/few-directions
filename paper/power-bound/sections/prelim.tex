@@ -1,0 +1,47 @@
+\unit{B1}{Boards}
+
+Identify the plane with $\mathbb C$. For a finite set $P$ with pairwise distinct real parts, list the distinct slopes of the unordered pairs that lie in $[-1,1]$ as
+\[
+s_0<s_1<\cdots<s_{m-1}.
+\]
+Write $N=|P|$. Immediately before slope $s_j$ the ranks $0,\ldots,N-1$ are in increasing order of $\Im z-s_j\Re z$, breaking ties by increasing $\Re z$. From rank column $j$ to rank column $j+1$ reverse each maximal tie block. A \textbf{physical column} is this entire step. Thus one label may be used by many disjoint blocks, each with many pairs. A given pair reverses at most once. Extend the permutations by the identity outside the rank interval and freeze them beyond the first and last steps.
+
+For a sequence $P_n$, write $N_n=|P_n|$ and $m_n=m(P_n)$. In the notation of \pointer{B3}{Section~B3}, the hypothesis \leanname{Boards P B} means that the real parts in each set are distinct, the norms are at most $B$, $N_n\ge2$, $m_n>0$, both sizes tend to infinity, and $N_n\le |B|m_n$. The additional hypothesis \leanname{SlowLines P D} means that the total number of directions of $P_n$ is at most $DN_n$ and there are bounds $b_n$ for the number of points on any line such that
+\[
+(b_n+1)^k<N_n
+\qquad\text{eventually for every fixed integer } k\ge1.
+\]
+
+\unit{B2}{Rooted law}
+
+Choose a uniform root $(j,i)$ in the $m_n\times N_n$ rectangle. Label the particles by their ranks relative to $i$ immediately before column $j$. Write $r_t(k)$ for the relative rank at column $j+t$ of the particle initially at relative rank $k$. Then $r_0(k)=k$. The state space records at every translated root and every integer time the displacement of its central particle by a countable string of equality bits. It also records the indicator of being inside the rectangle, the real coordinate of the particle, and the comparison of the current gap between consecutive slopes with every translated gap. For positive gaps $d,e$ the comparison is $d/(d+e)$. For the extension used in \leanname{Sheet.\allowbreak{}sensor} the slope sequence is held at $-1$ to the left and $1$ to the right, and a zero denominator gives zero.
+
+The ambient space is a countable product of compact metrizable spaces. The state laws admit weakly convergent subsequences. Given boards $h$, the notation $\mathrm{Weak}\ h\ \phi\ \nu$ means that $\phi$ is strictly increasing and the states of $P_{\phi(n)}$ converge in law to $\nu$. The following conclusions hold.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}\textbf{Stationarity and totality.} Integer translation of the root preserves $\nu$. Almost surely each displacement has one finite value, each $r_t$ is a bijection of $\mathbb Z$, and after rerooting by $(a,b)$ we have
+\[
+   r'_t(r_a(k)-b)=r_{a+t}(k)-b.
+\]
+All the equality bits satisfy the trajectory composition law. At a valid limit, every fixed finite list of ranks is eventually exact along any convergent sequence of valid states.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}\textbf{Speeds and exchanges.} The one-step displacement is integrable. Following the central particle also preserves the measure. There are measurable, particle-invariant speeds $\sigma_k$ satisfying
+\[
+   r_t(k)=k+t\sigma_k+o_k(|t|)
+   \qquad (|t|\to\infty).
+\]
+A pair exchanges order in exactly one column if its two speeds differ, and in none if the speeds agree. For each particle and each fixed column the set of its simultaneous partners is finite.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}\textbf{Selection of finite drawings.} Call a family $G_{\ell,n}$ of allowed roots large if, for every fixed $\ell$, its complement occupies $o(m_nN_n)$ sites. Almost every state is the limit of genuine rooted drawings with indices $p(\ell)\to\infty$ and roots in $G_{\ell,p(\ell)}$. The sequence may be chosen separately for each state. The conclusion for a countable collection of such requirements follows by taking finite intersections at level $\ell$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 4.}\textbf{Recovery when at least three speeds occur.} At almost every such state there is a nondecreasing clock $s(t)$ escaping at both ends, with $s(0)=0$, and coordinates $(z_k,U_k)$. The first coordinates are ordered oppositely to the speeds, with precisely the same equalities. The sequence $U_k$ is nondecreasing and unbounded at both ends. The values $U_k-s(t)z_k$ are nondecreasing in the order $r_t$. For a physical exchange at $t$ the two values agree. The clock is read from the gap ratios with one gap chosen as unit. A time translation subtracts the new origin and changes the positive unit. The coordinates and clock have simultaneous pointwise approximations by suitably normalized genuine drawings. If the boards also satisfy \leanname{SlowLines} the selection in part 3 can also ensure that, for every fixed distinct pair with equal speeds, the absolute difference between its true slope index in the full slope list and the central slope index tends to infinity and is $N_{p(\ell)}^{o(1)}$.
+
+For part 1, a fixed change of root costs a vanishing boundary proportion. The one-step sum of absolute displacements over the finite rectangle is at most twice the number of reversed pairs, hence at most $N_n(N_n-1)$. At fixed time $t$ the average absolute displacement is at most $|t|\,|B|$. Testing with its truncations, including the truncation value when no bit in range is set, prevents escape of mass at any fixed time. Take a countable intersection over shifts and times. The finite composition and inversion rules then give the stated bijections. In part 2, following a particle is a piecewise translation with measurable inverse because the ranks form bijections. Apply the two-sided ergodic theorem along this action. Unequal speeds force a crossing by comparing the orders at the two ends. The exclusion of a crossing for an equal-speed pair uses the stationary separation lemma. Finite partner sets follow from integrability and spatial stationarity. In part 3 the allowed states at each fixed level and on every tail have closures of full limiting measure. Approximate a common support point successively in these closures. Part 4 uses the recovery and location theorems listed below. The construction of the law and the stationarity arguments appear in \pointer{F2}{Sections~F2--F3}. The finite estimates in \pointer{F4}{Section~F4} enter the atomicity result of \pointer{F5}{Section~F5} on the event that a speed repeats. The additional hypothesis of at least three distinct speeds enters the recovery and location results of \pointer{F6}{Sections~F6--F8}.
+
+\clearpage
+\unit{B3}{Results used from the project}
+
+In the following references, \leanname{Wild} abbreviates \leanname{Directions.\allowbreak{}BandGap.\allowbreak{}Lift.\allowbreak{}Rank.\allowbreak{}Wild}, and \leanname{Rich} abbreviates \leanname{Directions.\allowbreak{}BandGap.\allowbreak{}Lift.\allowbreak{}Rich}. The board and law declarations are in \leanname{Wild.\allowbreak{}Drawing}. A module name below denotes the corresponding source file in \leanname{Frontier/\allowbreak{}Flows} unless a different directory is given.
+
+\formal{\textbf{Physical order and roots.} \leanname{WildRanks}, \leanname{WildFlips}, \leanname{WildBox} and \leanname{WildFrame} give the finite permutations, the uniform sample space and \leanname{Sheet.\allowbreak{}sensor}.}
+\formal{\textbf{Boards and subsequences.} \leanname{WildWeak} defines \leanname{Boards} and proves \leanname{weak\_\allowbreak{}subsequence}. The additional hypothesis \leanname{SlowLines} is defined in \leanname{WildSubpower}.}
+\formal{\textbf{Stationarity and ranks.} See \leanname{Weak.\allowbreak{}stationary} in \leanname{WildWeak}, \leanname{Weak.\allowbreak{}valid} and \leanname{Weak.\allowbreak{}integrable\_\allowbreak{}step} in \leanname{WildMoment}, and \leanname{Paths.\allowbreak{}read\_\allowbreak{}rank} in \leanname{WildEncode}.}
+\formal{\textbf{Motion and exchanges.} The results \leanname{follow}, \leanname{drifts}, \leanname{separated} and \leanname{finite\_\allowbreak{}swaps} of \leanname{Wild.\allowbreak{}Flow.\allowbreak{}Stationary} occur in \leanname{WildOrigin}, \leanname{WildDrift}, \leanname{WildSeparate} and \leanname{WildLocal}, respectively. See also \leanname{Weak.\allowbreak{}single} and \leanname{Weak.\allowbreak{}typical} in \leanname{WildTypical}.}
+\formal{\textbf{Selection and recovery.} See \leanname{Weak.\allowbreak{}select} in \leanname{WildSelect}, \leanname{Weak.\allowbreak{}regular} in \leanname{WildAxes}, \leanname{Reads.\allowbreak{}recover} in \leanname{WildRecovered} and \leanname{Weak.\allowbreak{}readback} in \leanname{WildReduction}.}
+\formal{\textbf{Algebraic tests.} Under \leanname{SlowLines}, \leanname{Weak.\allowbreak{}ray\_\allowbreak{}plots} is proved in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}DiffuseWeak.\allowbreak{}lean}. On an injective law use \leanname{Wild.\allowbreak{}Flow.\allowbreak{}Stationary.\allowbreak{}physical} in \leanname{InjectPhysical} and \leanname{Rich.\allowbreak{}PhysicalLaw.\allowbreak{}plots} in \leanname{RichLaw}.}

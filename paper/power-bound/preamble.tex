@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=24pt,headsep=13pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,booktabs}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{22,44,58}
+\definecolor{teal}{RGB}{0,92,92}
+\definecolor{ash}{RGB}{68,88,100}
+\definecolor{line}{RGB}{165,190,193}
+\definecolor{rust}{RGB}{158,62,31}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\hypersetup{pdftitle={A Power Bound for Planar Sets with Few Directions},
+pdfauthor={Few Directions Project},
+pdfsubject={Research draft. CC BY 4.0},
+pdfkeywords={slopes, planar directions, Elekes, conics, collinearity, stationary processes, projection, Lean}}
+\ifdefined\XeTeXversion
+\DeclareFontShape{TU}{lmr}{m}{n}{<->"[lmroman10-regular]:mapping=tex-text;"}{}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\itshape\color{ash}A power bound for planar sets with few directions}
+\fancyhead[R]{\small\sffamily\color{teal}\nouppercase{\rightmark}\quad\textcolor{ink}{\thepage}}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\sffamily\color{ash}Few Directions Project\enspace\textperiodcentered\enspace
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfill Formal proofs in Lean 4}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2.8em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\raggedbottom
+\clubpenalty=9600
+\widowpenalty=9600
+\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{0}
+\renewcommand{\contentsname}{Contents}
+\newcommand{\topic}{Overview}
+\newcommand{\topiccode}{M}
+\newcommand{\grouphead}[3]{%
+ \clearpage\renewcommand{\topiccode}{#1}\renewcommand{\topic}{#2}%
+ \markboth{}{#2}\phantomsection\label{part:#1}\addcontentsline{toc}{section}{#2}%
+ \noindent{\color{teal}\small\sffamily\bfseries FEW DIRECTIONS\enspace\textperiodcentered\enspace #1}\par
+ \vspace{2pt}\noindent{\color{line}\rule{\linewidth}{.55pt}}\par
+ \vspace{4pt}\noindent{\fontsize{21}{24}\selectfont\bfseries\color{ink}#2\par}
+ \vspace{4pt}\noindent#3\par\medskip}
+\newcommand{\unit}[2]{%
+ \section*{\color{teal}\sffamily\large#1\quad\color{ink}\rmfamily\Large #2}%
+ \markboth{}{#1}\label{sec:#1}\addcontentsline{toc}{subsection}{#1\space #2}}
+\newcommand{\subunit}[1]{\subsection*{\color{ink}\large #1}}
+\newcommand{\minor}[1]{\subsubsection*{\color{teal}\normalsize #1}}
+\newcommand{\term}[1]{\textbf{\color{teal}#1}}
+\newcommand{\leanname}[1]{{\color{ash}\small\ttfamily #1}}
+\newcommand{\formal}[1]{\par\smallskip\noindent{\small\raggedright\color{ash}\textsf{\textbf{Lean.}} #1\par}\smallskip}
+\newcommand{\captionline}[2]{\par\vspace{2pt}{\small\color{ash}\noindent\term{Figure #1.} #2\par}\vspace{5pt}}
+\newcommand{\pointer}[2]{\hyperref[sec:#1]{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\dom}{\mathcal D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ind}{\mathbf{1}}

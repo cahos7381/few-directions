@@ -1,0 +1,362 @@
+\unit{17}{A positive family of genuine mixed observations}
+
+\subunit{17.1. Statement}
+
+Take boards as in \pointer{B1}{Section B1}, with the rooted law of \pointer{B2}{Section B2}. Use the notation of \S{}13 and the pre-exchange rank $p_i$ of \S{}15.1. Write $B_{\rm draw}$ for the fixed bound in Section B1 and $m_{\rm vis}$ for the number of slopes in $[-1,1]$. Thus $n\le |B_{\rm draw}|m_{\rm vis}$, while $m$ counts all slopes and $B$ bounds line occupancy on the current board. Work along any weakly convergent subsequence of rooted drawings, with limiting probability $\nu$. Write $\lambda_a$ for the speed of the particle of initial rank $a\in\mathbb Z$. All ranks and times in the limit are relative to the root. On a finite board we will keep the actual slope labels and actual ranks.
+
+\par\smallskip\noindent \textbf{Theorem 17.1.} Suppose the direction budget is $Dn$, the line cap is subpower, and the general-position conic traces are uniformly $o(n)$. Assume the conclusion of Theorem 16.1 with the selection of \S{}13 for every eventually dense sequence of observation families and every divergent subpower cutoff. Then
+\[
+       \nu\bigl\{\,|\{\lambda_a:a\in\mathbb Z\}|=2\,\bigr\}=0.
+\]
+
+This is \leanname{Drawing.\allowbreak{}Weak.\allowbreak{}two\_\allowbreak{}impossible} in \leanname{TwoFinish.\allowbreak{}lean}, with the selection and test assumption expressed as \leanname{TwoObserver.\allowbreak{}Supply}. It is enough to obtain that selection on a further subsequence for each input family and cutoff. In applications \leanname{TwoObserver.\allowbreak{}Selection.\allowbreak{}supply} discharges it from the two angular bounds of \S{}16.1.
+
+Here is the strategy. Under the contrary hypothesis we find a dense family $E$ of ordered physical crossings. Every observation in it controls the true labels and ranks in a fixed box around that crossing, with bounds uniform over the origins in $E$. After applying \S{}13 to $E$, we will retain many edges in one small box. By \S{}15.2 there is a strong constraint on the targets of the transposed edges. It will force one of the two sparse tests of \S{}16.2 for a surviving edge. We keep the sets $X,Y$ of \S{}13 fixed through all the subsequent deletions.
+
+\subunit{17.2. Moving an exchange to the origin}
+
+We recall the properties of the rooted limit used here. Almost surely the state is deep and valid, has travelling trajectories, and satisfies uniqueness of a swap for a fixed pair of particles. Different speeds imply a swap at a finite integer time, denoted by $f(a,d)$ for particles of initial ranks $a,d$. Equal speeds imply no swap, so such particles keep their relative order. The particle of higher speed is lower in rank just before a mixed swap. These are the typicality and single-crossing assertions of \leanname{Drawing.\allowbreak{}Weak} and the order assertions of \leanname{Flow.\allowbreak{}Travelling}.
+
+Suppose exactly two speeds occur with positive probability. Reroot a typical state at the time of a mixed exchange and the rank of one of its particles immediately before that exchange. Rerooting reindexes the speeds by a bijection, preserving the number of values. The two particles now have initial ranks $0,z$ and exchange at time $0$, for some integer $z\ne0$. There are countably many choices of the time, the rank and $z$. By stationarity, for some fixed $z$ the event
+\[
+ \{\text{at most two speeds and a swap at time }0\text{ between }0,z\}
+ \tag{17.1}
+\]
+has positive probability. Indeed, otherwise all its translates for every $z$ would form a null union covering the typical two-speed event. Intersect with a measurable full-measure subset on which the stated limit properties hold, then take a compact subset $\mathcal K$ of positive measure by inner regularity. This proves \leanname{Weak.\allowbreak{}compact\_\allowbreak{}origin} in \leanname{TwoCompact.\allowbreak{}lean}. We need no uniform rate of convergence of the trajectories on $\mathcal K$.
+
+\subunit{17.3. Selecting finite sites}
+
+A finite root consists of a sampled column and rank in the drawing rectangle. The area is $nm_{\rm vis}\ge n^2/c_0$ for a fixed $c_0\ge\max(1,|B_{\rm draw}|)$ by \leanname{Drawing.\allowbreak{}Boards.\allowbreak{}area}. For each fixed integer $l\ge1$, keep roots whose state is at distance less than $1/(l+1)$ from $\mathcal K$. By the open-set bound in weak convergence, their fraction eventually exceeds any fixed positive number smaller than $\nu(\mathcal K)$.
+
+The formal proof uses \leanname{SlowLines.\allowbreak{}rare\_\allowbreak{}tests} at parameter $0$ to supply the exclusion condition for \leanname{Flow.\allowbreak{}RayPlot}. At this parameter the excluded set is empty. Indeed \leanname{Rich.\allowbreak{}doubling} at $0$ is zero, so \leanname{Rich.\allowbreak{}tests} at $0$ uses \leanname{Rich.\allowbreak{}ratios} at $1$. The sole index triple $(0,0,0)$ gives zero under Lean's convention for division by zero. The definition then removes $0$ and $1$. Thus \leanname{Drawing.\allowbreak{}testPairs} at this parameter contains no pairs. For each fixed $l$ we retain at least $n^2/q_*$ sites eventually for one $q_*$ independent of $l$. The nontrivial ratio tests of \S{}20.3 are imposed later.
+
+Take $l$ tending to infinity sufficiently slowly to retain this density and denote the resulting sets of sites by $\mathcal W_n$. For any choices of these sites along indices tending to infinity, compactness gives a further sequence converging to a state of $\mathcal K$. This convergence gives a \leanname{Drawing.\allowbreak{}Reads} sequence. The exclusion condition \leanname{Drawing.\allowbreak{}Table} holds at every offset range by the preceding observation. In particular all fixed initial rank offsets are eventually present, and the ranks and swap decisions in any fixed finite list are eventually exact. Near the root every fixed time offset is a genuine slope-label offset. We refer to this extraction property as the pool property, proved in \leanname{TwoPool.\allowbreak{}lean}.
+
+A useful uniformity principle follows. If a property holds eventually on every such extracted sequence, it holds at all selected sites on all sufficiently large boards. Otherwise choose a violating sequence and extract again. If a property depending on an integer bound holds eventually on each extraction for every choice of bounds tending to infinity, some single finite bound works at all the selected sites eventually. To see this choose a violating site on a board of index at least $j$ at bound $j$, then extract. This is \leanname{Pool.\allowbreak{}uniform} in \leanname{TwoOrigins.\allowbreak{}lean}.
+
+Let $i_0$ be the index of the first visible slope in the full list. At each selected site with sampled column $j$ take the actual pair of points with initial rank offsets $0,z$. Eventually they are distinct, their true label is $i=i_0+j$ and the rank of the first at that cut is the sampled rank. This follows by applying the uniformity principle to (17.1). Consequently this ordered pair recovers the site, and the family $E$ of these pairs satisfies
+\[
+                  n^2\le q_*|E|.
+ \tag{17.2}
+\]
+See \leanname{Pool.\allowbreak{}crossings} and \leanname{Weak.\allowbreak{}observations} in \leanname{TwoOrigins.\allowbreak{}lean}. Section 18 gives the additional uniform information about $E$ used after selection. Under simultaneous transposition the sampled rank is unchanged and now belongs to the second endpoint.
+
+\unit{18}{What a fixed window of a selected site sees}
+
+\subunit{18.1. The finite assertions and their quantifiers}
+
+Write $i=t(e)$ for the true label of an edge $e\in E$. Let $r$ denote a distinguished rank at cut $i$, equal to the rank of one of the two endpoints. An ordered pair $(x,y)$ of distinct board points is \textbf{nearby} for $(i,r,N)$ if
+\[
+    |p_i(x)-r|,\ |p_i(y)-r|,\ |t(x,y)-i|\le N.
+ \tag{18.1}
+\]
+Two nearby pairs are aligned if the signs of their oriented horizontal differences agree. For each edge one can choose $r$ so that all the following properties hold simultaneously. For the original crossings take the sampled rank.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For aligned pairs $(x,y),(u,v)$ with $x\ne u$ one has $|t(x,u)-i|>b+N$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For any two such aligned pairs, including coinciding first endpoints, one has $|t(x,v)-i|\le L$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}If $(x,y),(u,v),(x',y')$ are mutually aligned nearby pairs, then $t(x,y')<t(u,y')$ implies\par
+\[
+ \begin{cases}
+      p_i(u)<p_i(x) &\text{if }v_{x'}<v_{y'},\\
+      p_i(x)<p_i(u) &\text{if }v_{x'}>v_{y'}.
+ \end{cases}
+ \tag{18.2}
+\]
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}In \textbf{any} set $\mathcal F$ of nearby ordered pairs we can keep $\mathcal U\subset\mathcal F$ with\par
+\[
+   q(|\mathcal F|-|\mathcal U|)<N^2,
+   \qquad
+   \mathcal U\ \text{has a sample as in \S{}15.2 with at most }HN\text{ words}.
+ \tag{18.3}
+\]
+
+The first three properties are \leanname{TwoObserver.\allowbreak{}Palette}. The last is \leanname{TwoObserver.\allowbreak{}Recorded}. Together at one edge they give \textbf{View}, and for all edges in $E$ they give \textbf{Windows}. Their quantifiers are
+\[
+ \begin{gathered}
+ \forall q\ge1\quad\exists H\ge1\quad
+ \forall N\ \text{sufficiently large}\quad\exists L\\
+ \forall b\quad\forall n\ \text{sufficiently large}\quad
+       \mathrm{Windows}(P,E,N,q,H,L,b).
+ \end{gathered}
+ \tag{18.4}
+\]
+The order $L$ before $b$ is needed when selecting the ratio cutoff. The order $H$ before $N$ is needed when applying the inverse theorem. This is \leanname{Pool.\allowbreak{}observed} in \leanname{TwoFinish.\allowbreak{}lean}. Both restricting $E$ and transposing it preserve the assertion by \leanname{Windows.\allowbreak{}restrict} in \leanname{TwoWindow.\allowbreak{}lean}. The family $\mathcal F$ tested in (18.3) can itself be transposed, since (18.1) is symmetric.
+
+\subunit{18.2. Finite order and label comparisons}
+
+Consider an extracted sequence reading a state in $\mathcal K$. At a fixed $N$, write $Q(a)$ for the point read at offset $a\in[-N,N]$ on a board in this sequence. Eventually all these points exist and $p_i(Q(a))=r+a$. Every mixed pair has
+\[
+ t(Q(a),Q(d))-i=f(a,d),\qquad
+ v_{Q(a)}<v_{Q(d)}\quad\Longleftrightarrow\quad \lambda_d<\lambda_a .
+ \tag{18.5}
+\]
+Indeed its swap is read at the fixed time $f(a,d)$. Immediately before it the higher-speed particle has lower rank. At that true slope the levels of the two physical points agree, so their order then is the order of increasing abscissae. Every distinct equal-speed pair has its mutual label at distance greater than $b+N$ from $i$ eventually, for each fixed $b$. Otherwise after extraction a fixed offset would give a swap in the limit. Simultaneity for all the pairs considered here follows from finiteness of the rank interval.
+
+A nearby pair therefore comes from a mixed pair. In a state with at most two speeds, alignment in (18.5) forces equality of the two first speeds and equality of the two second speeds respectively. In particular each first point differs from every aligned second point. This proves the first comparison, and the second holds along the extraction with any bound tending to infinity since the finitely many mixed contact times are fixed. For (18.2), if the first speed is higher, the particle initially farther ahead in its common-speed class must meet the second-speed particle first, allowing equality of the two times. Indeed the common-speed particles never exchange order, while each mixed pair reverses order exactly once. With the first speed lower the order of contact times is reversed. This proves the strict implications (18.2). See \leanname{Reads.\allowbreak{}atlas} in \leanname{TwoRead.\allowbreak{}lean} and \leanname{Atlas.\allowbreak{}palette} in \leanname{TwoView.\allowbreak{}lean}.
+
+By \leanname{Pool.\allowbreak{}uniform}, with $b=0$ we can choose a single finite $L$ for the mixed comparison and order property. For any later fixed $b$ we reapply the extraction argument and keep only the equal-speed comparison at $b$, which does not involve $L$. Both applications use the sampled rank. This proves the first three assertions in (18.4) with precisely the indicated dependence.
+
+\subunit{18.3. Uniformly few three-direction words}
+
+We prove (18.3) with constants independent of the two speeds and of their separation. Work first in a single typical limit with at most two speeds. Only mixed pairs $a,d\in[-N,N]$ with $|f(a,d)|\le N$ need be considered. Fix $q\ge1$ and take
+\[
+ \begin{aligned}
+  R_0&=2q\cdot3\cdot2\cdot7\cdot3+1,\\
+  c(R_0)&=(2R_0+2)\,2(2R_0+1),\\
+  H_0&=7\cdot(2q)\cdot4\cdot c(R_0)\cdot3+1.
+ \end{aligned}
+\]
+Suppose $N\ge\max(R_0,H_0)$. We discard pairs failing either of the following conditions.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}There are at least three particles of speed $\lambda_a$ in $[-N,N]$ within $R_0$ initial ranks of $a$, counting $a$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}For all $u,z\in\mathbb Z$ of speeds $\lambda_a,\lambda_d$ respectively and within $R_0$ initial ranks of $a,d$ respectively, even outside $[-N,N]$, we have $|f(u,z)-f(a,d)|\le H_0$.
+
+For the first condition group the initial ranks by speed and by the integer quotient $\lfloor a/R_0\rfloor$. Any group contributing a failure has at most two members. There are at most $2(2\lfloor N/R_0\rfloor+3)$ groups. Allowing three members and $2N+1$ choices of $d$, we lose fewer than $N^2/(2q)$ pairs. Here $2\lfloor N/h\rfloor+3\le7N/h$ for $1\le h\le N$.
+
+For the second condition group the pairs in the rank square by the two speeds and by $\lfloor f(a,d)/H_0\rfloor$, including all contact times in each relevant quotient class. For a fixed $d$, the permissible $a$ form an interval in the ordered list of particles of their speed, by the noncrossing argument of \S{}18.2. The same holds with the coordinates interchanged. For a single group, a change of just the first rank within $R_0$ and the same speed can exit the group only within $R_0$ of an endpoint in the corresponding section. There are at most $2(2R_0+1)(2N+1)$ such original pairs, including exits from the square. For a change in both coordinates, change the first coordinate first. If still in the group, the intermediate pair must lie within the analogous boundary in the second coordinate. Each intermediate pair can come from at most $2R_0+1$ originals. Thus there are at most $c(R_0)(2N+1)$ pairs per group admitting an exit. A failure of condition 2 entails an exit, and there are at most $4\cdot7N/H_0$ relevant groups. The loss is again less than $N^2/(2q)$. This proves \leanname{Flow.\allowbreak{}uniform\_\allowbreak{}screen} in \leanname{TwoScreen.\allowbreak{}lean}, using the elementary band counts of \leanname{Flow.\allowbreak{}Bands}.
+
+For each surviving first rank $a$, choose once and for all two other distinct particles of its speed in the interval in condition 1. This choice is independent of the second endpoint. In a finite board reading this fixed window, use their actual points as the two auxiliary points in \S{}15.2. The target is different from all three source points. The line from the first source point to the target cannot contain the first auxiliary point. Indeed that would give the same physical label to a mixed and an equal-speed pair, contradicting the exact readings in \S{}18.2. Thus we have a sample. All three directions to a given target are read from the true central label offset $f(a,d)$ and two further offsets at distance at most $H_0$ from $f(a,d)$. The number of words is at most
+\[
+      (2N+1)(2H_0+1)^2\le HN,\qquad H=3(2H_0+1)^2 .
+\]
+Every set of nearby pairs is represented by pairs from the rank square under $Q$. Intersecting it with the survivors loses fewer than $N^2/q$ pairs. The two auxiliary points need not be marked by the later selection.
+
+This argument works eventually on each extracted sequence for the same $R_0,H_0$ and every fixed admissible $N$. The finite samples in the formal proof come from \leanname{Reads.\allowbreak{}plot\_\allowbreak{}eventually} and \leanname{Flow.\allowbreak{}RayPlot.\allowbreak{}screened}. Applying the uniformity principle of \S{}17.3 gives \leanname{Pool.\allowbreak{}records}, and combining with the order and label comparisons gives \leanname{Pool.\allowbreak{}windows} in \leanname{TwoWindow.\allowbreak{}lean}. This completes (18.4).
+
+\unit{19}{A local inverse theorem with prescribed targets}
+
+The words in (18.3) can be counted on an arbitrary retained family. We use this freedom to keep the targets among the actual endpoints of surviving observations.
+
+\par\smallskip\noindent \textbf{Lemma 19.1.} Fix integers $D_0,q_0,H_1\ge1$. There are positive integers $I,J,W_1$ with the following property. For each fixed integer $m_0\ge1$ and all sufficiently large integers $T$, let $U\subset P$ be contained in $D_0T$ consecutive rank positions at one cut. Let $X_0,Y_0\subset U$ and
+\[
+ \mathcal E\subset Y_0\times X_0,\qquad
+ \mathcal E\cap\Gamma(J,m_0)=\varnothing,\qquad
+ T^2\le q_0|\mathcal E|.
+\]
+Suppose that $\mathcal E$ admits a sample as in \S{}15.2 with at most $H_1T$ words. Then at least one of the following holds.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}A line contains more than $\lfloor T/(2I)\rfloor$ points of $X_0$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}A collinear set $V\subset X_0$ of at least six points contains distinct $x,u$ with $x+\alpha(u-x)\in X_0$ for some
+\[
+  \alpha\in\mathcal A(W_1)
+   =\{j/i:1\le |i|,|j|\le W_1,\ i,j\in\mathbb Z,\ i\ne j\}.
+ \tag{19.1}
+\]
+
+\par\smallskip\noindent \textbf{Proof.} Take $K_0=2q_0+D_0+H_1$ and let $I$ be the inverse constant of \S{}15.2 for $K_0$. Choose $J$ by the local estimate (15.6) with $C=I$, $D_0,q_0$ as here. For the stated $m_0$, take $T$ sufficiently large for (15.6). Delete every edge with both endpoints on a full general-position trace $V'$ satisfying $T\le I|V'\cap U|$. The remaining family $\mathcal E'$ still has $T^2\le2q_0|\mathcal E'|$, and restriction preserves the given sample and its word bound.
+
+If the first conclusion fails, the target line bound $B_0=\lfloor T/(2I)\rfloor$ satisfies $IB_0<T$. Apply \S{}15.2 to $\mathcal E'$. The conic conclusion there would put a source and a set $A$ of at least $T/I$ of its actual targets on a conic with $A$ in general position. For $T>11I$ the full trace is in general position, and it has at least $T/I$ points of $U$. All the indicated edges were therefore deleted, a contradiction. We are left with a vector $p$ and a set $A$ for which
+\[
+ (z,z+p)\in\mathcal E'\ (z\in A),\qquad
+ T\le I|A|,\qquad |A|^3\le I\,\mathrm E(A).
+ \tag{19.2}
+\]
+
+We recall why the last inequality gives six points in an arithmetic progression of bounded length for all sufficiently large $T$. The additive extraction theorem \leanname{Progressions.\allowbreak{}extract} gives $A'\subset A$ with $|A'|\ge |A|/(8I)$ and $|A'-A'|\le K'|A'|$, where $K'=4096(2I)^{10}$. Put $W_1=24(K')^3$. By the Plünnecke--Ruzsa estimate in \pointer{F4}{Section F4}, any sum of $h$ copies of $A'$ minus $l$ copies of $A'$ has size at most $(K')^{h+l}|A'|$. Fix $z_*\in A'$ and consider the vectors
+\[
+   \bigl(jz+(W_1-j)z_*+a_j\bigr)_{0\le j<W_1},
+         \qquad z,a_j\in A'.
+\]
+There are $|A'|^{W_1+1}$ inputs and at most $\bigl((K')^{W_1+1}|A'|\bigr)^{W_1}$ possible vectors. Thus for $|A'|>((K')^{W_1+1})^{W_1}$ two inputs give the same vector. In a collision the two $z$ values must differ, giving a vector $d\ne0$ with $jd\in A'-A'$ for every $0\le j<W_1$. Now all $W_1|A'|$ representations $w=a+jd$ lie in $A'+A'-A'$. Some $w$ has at least six such representations. The corresponding distinct points $w-jd$ lie in $A'$ on a line and their differences are integer multiples of $d$ with coefficients of absolute value at most $W_1$.
+
+Translate these points by $p$. By (19.2) all are in $X_0$. Choosing any three distinct translated points $x,u,v$ gives $v=x+(j/i)(u-x)$ with $j/i\in\mathcal A(W_1)$, proving the second conclusion. In particular the finite ratio list is fixed before $m_0$ and $T$. $\square$
+
+The formal proof uses the stronger \leanname{Rich.\allowbreak{}energy\_\allowbreak{}packets} at packet parameter $5$ and \leanname{Rich.\allowbreak{}Packet.\allowbreak{}line} in \leanname{PacketNeighbors.\allowbreak{}lean}, giving the same $W_1=6\,\mathrm{Rich.width}(I)$. The translation and the ratio choice are \leanname{Shelves.\allowbreak{}fiber\_\allowbreak{}ratio} in \leanname{TwoFiber.\allowbreak{}lean}. The conic deletion and the complete alternative are \leanname{Shelves.\allowbreak{}local\_\allowbreak{}inverse} in \leanname{TwoInverse.\allowbreak{}lean}. Its formal conclusion under the target line bound is \textbf{SixRatio}.
+
+\unit{20}{Keeping many neighbors in two nested blocks}
+
+Use the sequences $l_n,R_n$ of (15.12) and apply the selection in Theorem 17.1 with cutoff $R_n$ to (17.2). Along the resulting subsequence let $G\subset X\times Y$ be the selected family, with $|G|\ge n^2/d$ and all edges $K$-short. It is contained in $E$ or in its transpose. We have (13.1) and a common horizontal sign. The windows in (18.4) hold on $G$ by restriction. All the following work is on a single board once the indicated estimates hold. We check the order of choosing the parameters in \S{}23.
+
+\subunit{20.1. Rank motion and cells}
+
+Set
+\[
+                C=8Kd,\qquad w=6C+1.
+\]
+For a positive integer $S$, use the blocks of labels $[aS,(a+1)S)$, retaining the final partial block. At scale $S$ require that each endpoint of an edge have at most $CS$ contacts with all other points of $P$ in the block of this edge. By \S{}15.7 the loss among $K$-short edges for either specified endpoint is at most $Kn^2/C$. Impose the requirement at the two scales $Mk,T$ with
+\[
+                  Ak\mid Mk,\qquad Mk\mid T,\qquad T\le n,
+ \tag{20.1}
+\]
+where all scales are positive integers. We obtain a family $G_0\subset G$ with $|G_0|\ge n^2/(2d)$. All later conditions on the number of neighboring observations count edges \textbf{in $G_0$}.
+
+For an edge $(x,y)$ at scale $S$ use the cell index
+\[
+       \left(a,\left\lfloor p_{aS}(y)/S\right\rfloor\right),
+       \qquad a=\lfloor t(x,y)/S\rfloor.
+ \tag{20.2}
+\]
+At either of our two scales and for a cell $(a,h)$, the ranks at cut $aS$ of the endpoints of any edge of $G_0$ in this cell differ by at most $2CS$, by the two-endpoint estimate of \S{}15.7. Either endpoint moves by at most $CS$ to any cut in this block, since each change of relative order requires a contact. Thus the ranks of all endpoints of the cell at any common cut in the block belong to
+\[
+       [hS-3CS,(h+1)S+3CS).
+\]
+In particular their pairwise distances are at most $wS$. These are \leanname{Calm.\allowbreak{}motion} and \leanname{Calm.\allowbreak{}distance} in \leanname{TwoMotion.\allowbreak{}lean}. At $S=T$, all edges of this cell are nearby for the label and either endpoint rank of any one edge of the cell, with $N=wT$.
+
+\subunit{20.2. Counting neighbors on each side}
+
+For an edge $e=(x,y)\in G_0$ and a scale $S\le n$, count the edges $(p,y)\in G_0$ in its $S$-block strictly before its label and those strictly after, separately. At each fixed second endpoint and block, at most $m'+K$ edges have at most $m'$ such neighbors on one specified side. For instance, take the last label among the edges failing the preceding-neighbor requirement. At most $m'$ precede it, and the number of ties is at most $K$ by shortness. For the other side take the first failing label. Consequently at most
+\[
+      2(m'+K)n(Dn/S+1)\le 2(m'+K)(D+1)n^2/S
+ \tag{20.3}
+\]
+edges fail one of the two requirements. See \leanname{plentiful\_\allowbreak{}bound} in \leanname{TwoPortion.\allowbreak{}lean}.
+
+For a given positive integer $R$ choose
+\[
+ \begin{aligned}
+ A&=16d(2R+1+K)(D+1)+1,\\
+ M&=A\bigl(16d(K(2A+1)+K)(D+1)+1\bigr).
+ \end{aligned}
+ \tag{20.4}
+\]
+Here $R$ is a constant controlling a rank distance, distinct from the growing cutoff $R_n$. By (20.3) we can keep $G_1\subset G_0$ with $|G_1|\ge n^2/(4d)$ such that for each $e=(x,y)\in G_1$ there are on \textbf{each} strict side of $t(x,y)$
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}more than $2Rk+1$ edges of $G_0$ with second endpoint $y$ in the same $Ak$-block,\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}more than $K(2Ak+1)$ such edges in the same $Mk$-block.\par
+
+Indeed the loss at each scale is at most $n^2/(8d)$ for every $k\ge1$, as follows by multiplying (20.4) by $k$. These counts constitute \textbf{Stock} in \leanname{TwoPrune.\allowbreak{}lean}. Divisibility in (20.1) puts all counted edges in the same $T$-block as $e$, and equality of the second endpoint puts them in its very same $T$-cell. This is \leanname{Stock.\allowbreak{}cell} in \leanname{TwoCell.\allowbreak{}lean}. Also, for either side one of the edges in the second count has label distance greater than $Ak$ from $t(x,y)$, since at most $K(2Ak+1)$ short observations with that second endpoint can be within this distance.
+
+\subunit{20.3. Further deletions}
+
+For the remaining parameters write
+\[
+       N=wT,\qquad c(S)=2wS+1+K .
+\]
+The constants $J,m_0,W_1$ refer to Lemma 19.1 and $L,b$ to (18.4). Require $k\ge6$, $b\ge k^2$, $R_n>0$, and $l_n\ge 2N+L$. Starting with $G_1$ apply the following deletions.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Remove $e$ if $e^{\mathrm{op}}\in\Gamma(J,m_0)$ or $e\in\mathcal P(l_n,l_n,R_n-1)$. We will have a bound of $n^2/(16d)$ for each of the two losses. This leaves at least $n^2/(8d)$ edges.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Remove every supported line observation of \S{}16.2 at parameters $A,c(M),k$ with cutoff $R_n$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Remove every supported ratio observation at parameters $A',c(T),b,\alpha$ with the same cutoff, for \textbf{any} of the finitely many choices\par
+\[
+                  1\le A'\le N+L,\qquad \alpha\in\mathcal A(W_1).
+ \tag{20.5}
+\]
+
+Each of the last two losses will be at most $n^2/(32d)$, including the entire union in (20.5). This leaves a family $Z$ with
+\[
+                        |Z|\ge n^2/(16d).
+ \tag{20.6}
+\]
+The tests always refer to the original set $X$. The two neighbor counts remain available for all members of $Z$ because their witnesses are taken in $G_0$. The formal bookkeeping uses \leanname{Dense.\allowbreak{}calm}, \leanname{Dense.\allowbreak{}stock} and \leanname{Dense.\allowbreak{}select} in \leanname{TwoPrune.\allowbreak{}lean}, \textbf{Guard} in \leanname{TwoBlock.\allowbreak{}lean} and \textbf{exclude} in \leanname{TwoExclude.\allowbreak{}lean}.
+
+\unit{21}{How a collinear set forces a supported observation}
+
+Fix a $T$-cell and let $G_c$ be the edges of $G_0$ in it. Take any reference edge of $G_c$ and use its window from (18.4), with central label $i$ and distinguished rank $r_0$. By \S{}20.1 every edge of $G_c$ satisfies (18.1). Their common orientation ensures alignment. Let $X_c$ be their set of first endpoints. These hypotheses are collected in \leanname{TwoObserver.\allowbreak{}Scope} in \leanname{TwoScope.\allowbreak{}lean}.
+
+\subunit{21.1. Using all six points to bound the same-side label}
+
+Take $e=(x,y)\in Z\cap G_c$, put $t=t(x,y)$ and suppose $u\in X_c\setminus\{x\}$. From \S{}18 we have
+\[
+       |t(x,u)-i|>b+N,\qquad |t(u,y)-i|\le L,\qquad |t-i|\le N.
+\]
+Hence
+\[
+ \begin{aligned}
+    h_e(u)&=1+|t(x,u)-t|>b,\\
+    1&\le |t(u,y)-t|\le N+L .
+ \end{aligned}
+ \tag{21.1}
+\]
+The lower bound in the second line holds because $t(u,y)=t$ would place $u$ on the line $xy$, giving $t(x,u)=t$. Here $u$ is only required to occur as a first endpoint in the cell. The pair $(u,y)$ need not be a selected observation.
+
+Suppose now that $x,u$ belong to a collinear set $V\subset X_c$ with $|V|\ge6$. We claim
+\[
+                           h_e(u)\le R_n .
+ \tag{21.2}
+\]
+Every $v\in V$ is distinct from $y$ and sees $y$ within $N+L$ labels of $t$, by the mixed comparison. At cut $i$ every pair in $V$ is within $2N$ ranks, and $|i-t|\le N$. All mutual labels in $V$ equal $t(x,u)$. If (21.2) failed, they would all be at distance greater than $R_n-1$ from $t$, putting $e$ in $\mathcal P(l_n,l_n,R_n-1)$ since $l_n\ge2N+L$. This contradicts the first deletion in \S{}20.3. This is \leanname{Scope.\allowbreak{}horizon}. The use of six points is essential to this invocation of (15.12).
+
+\subunit{21.2. The projection strip}
+
+For $a$ a true label put $\delta_t(a)=|\sigma_a-\sigma_t|$. Write $\rho=r(x,y)$ and $s=r(x,u)$. Since $\pi_t(x)=\pi_t(y)$, we have the exact identity
+\[
+     s\,\delta_t(t(x,u))
+       =|\pi_t(u)-\pi_t(x)|
+       =r(u,y)\,\delta_t(t(u,y)).
+ \tag{21.3}
+\]
+By (13.1), $s\le\rho/4$ and $3\rho/4\le r(p,y)\le5\rho/4$ for every $p\in X$. Suppose we find a true label $j\ne t$ and a point $p\in X$ such that
+\[
+  \delta_t(t(u,y))\le\delta_t(j)\le\delta_t(t(p,y)),
+       \qquad |p_t(p)-p_t(x)|\le Q.
+ \tag{21.4}
+\]
+Put $\Delta_t=\delta_t(j)/4$. Equations (21.3) and (21.4) give
+\[
+ s\,\delta_t(t(x,u))\le2\rho\,\delta_t(j)=8\Delta_t\rho,
+       \qquad |\pi_t(p)-\pi_t(x)|>\Delta_t\rho.
+\]
+In the one-sided closed strip of width $\Delta_t\rho$ from $\pi_t(x)$ toward $\pi_t(p)$, every point with level different from $\pi_t(x)$ lies strictly between $x$ and $p$ in the rank order at $t$. Points on the initial level lie on $xy$, which is $K$-short. There are at most $2Q+1+K$ points in the strip. This controls the full board in (16.4). Together with (21.1) and (21.2), it suffices for support in (16.3)--(16.4) once $|j-t|$ and $2Q+1+K$ match the test parameters. See \leanname{short\_\allowbreak{}strip} in \leanname{TwoStrip.\allowbreak{}lean} and \leanname{support\_\allowbreak{}by} in \leanname{TwoSupport.\allowbreak{}lean}.
+
+\subunit{21.3. The bounded-ratio case}
+
+If $x,u$ are as in (21.2) and $x+\alpha(u-x)\in X$ for $\alpha\in\mathcal A(W_1)$, take $p=u$ and $j=t(u,y)$. Both comparisons in (21.4) are equalities. At cut $t$ the cell motion estimate at scale $T$ gives $Q=wT$. By (21.1), $A'=|j-t|$ belongs to the range in (20.5). The strip count is at most $c(T)$. Thus the supported ratio test with $k=1$, parameters $A',c(T),b,\alpha$ holds for $e$, contradicting its retention. This is \leanname{Scope.\allowbreak{}ratio} in \leanname{TwoTrigger.\allowbreak{}lean}.
+
+\subunit{21.4. The many-point case}
+
+Suppose that a collinear set $V\subset X_c$ contains $x$, has at least $k+1$ points, and satisfies
+\[
+              |p_i(v)-p_i(x)|\le Rk\qquad(v\in V).
+ \tag{21.5}
+\]
+Choose $u\in V\setminus\{x\}$ maximizing $r(x,u)$. Then the row in the line test of \S{}16.2 contains at least $k$ points. By (21.1)--(21.2) we already have $k^2\le b<h_e(u)\le R_n$.
+
+First we prove
+\[
+                    |t(u,y)-t|\le Ak .
+ \tag{21.6}
+\]
+Otherwise take the side of $t$ toward $t(u,y)$. By \S{}20.2 there are more than $2Rk+1$ neighbors $(p,y)$ on this side in the $Ak$-block. Their labels are strictly between $t$ and $t(u,y)$. They belong to $G_c$ by nesting. By (18.2) their ranks $p_i(p)$ lie between $p_i(x)$ and $p_i(u)$, irrespective of the common orientation. The ranks are distinct since $y$ is fixed. This is impossible in the interval of radius $Rk$ in (21.5). The precise rank argument is \leanname{Scope.\allowbreak{}between} and \leanname{Scope.\allowbreak{}filled} in \leanname{TwoScope.\allowbreak{}lean}.
+
+Since $t(u,y)\ne t$ by (21.1), we can now take the side of $t$ toward $t(u,y)$. On that side choose a neighbor $(p,y)$ from the $Mk$-block at label distance greater than $Ak$, as guaranteed at the end of \S{}20.2. Let $j$ be the label exactly $Ak$ steps from $t$ on that side. It exists because $t(p,y)$ is farther out. The true slope order and (21.6) give the two comparisons in (21.4). Since $e,(p,y)$ share the same second endpoint and the same $Mk$-block, they have identical cell indices at scale $Mk$. The motion estimate at that scale gives $Q=wMk$. Hence
+\[
+                       2Q+1+K\le (2wM+1+K)k=c(M)k.
+\]
+The supported line test at $A,c(M),k$ holds, again contradicting retention. This is \leanname{Scope.\allowbreak{}line} in \leanname{TwoTrigger.\allowbreak{}lean}. In particular the coefficient of $k$ in the strip bound depends on $M$ and is independent of the later choice of $T$.
+
+\unit{22}{The contradiction in a single cell}
+
+Given (20.6), set
+\[
+ P_0=2(D+1)\cdot16d,\quad q=2P_0w^2,\quad
+ q_0=2P_0,\quad D_0=2w+1,\quad H_1=Hw,
+ \tag{22.1}
+\]
+where $H\ge1$ is the constant in (18.4) for $q$. Let $I,J,W_1$ be the constants of Lemma 19.1 at $D_0,q_0,H_1$, and set $R=4ID_0$. Suppose $T\ge4Ik$ is large enough for that lemma at $m_0$ and for (18.4) at $N=wT$.
+
+The number of occupied $T$-cells in (20.2) is at most
+\[
+          (Dn/T+1)(n/T+1)\le 2(D+1)n^2/T^2
+\]
+because $T\le n$. Some cell therefore contains at least $T^2/P_0$ edges of $Z$. Denote its edges of $Z$ by $Z_c$ and those of $G_0$ by $G_c$. As in \S{}21 use an edge of $Z_c$ as the reference for the whole cell. Take for $\mathcal F$ in (18.3) the transpose of $Z_c$. The loss is less than
+\[
+                      N^2/q=T^2/(2P_0).
+\]
+Let $\mathcal E$ be the retained family in this transposed orientation. Then $T^2\le q_0|\mathcal E|$ and $\mathcal E$ has at most $HN=H_1T$ words in a sample. This use of (18.3) is \leanname{Scope.\allowbreak{}screen} in \leanname{TwoCell.\allowbreak{}lean}.
+
+Write $Y_0$ and $X_0$ for the sets of sources and targets of $\mathcal E$, respectively. They belong to the rank interval of radius $N$ around the distinguished rank at cut $i$, of size at most $2N+1\le D_0T$. Each $x\in X_0$ is the first endpoint of an actual edge $e=(x,y)\in Z_c$. Also $\mathcal E$ avoids $\Gamma(J,m_0)$ because we tested the \textbf{transpose} in \S{}20.3.
+
+Apply Lemma 19.1 with these endpoint sets. In its first alternative, divide the containing rank interval into consecutive blocks of $Rk$ ranks. If each block contained at most $k$ points of the line in $X_0$, their total would be at most
+\[
+    k\left(\left\lfloor\frac{D_0T}{Rk}\right\rfloor+1\right)
+       \le \frac{T}{4I}+k
+       \le \frac{T}{2I}.
+\]
+Thus some block contains at least $k+1$ points. Choose any such $x$ and an edge $(x,y)\in Z_c$. These collinear points satisfy (21.5), contradicting \S{}21.4. In the second alternative choose the specified $x,u,\alpha$ and an edge $(x,y)\in Z_c$. The six points are in $X_0\subset X_c$ and the affine combination is in $X_0\subset X$, contradicting \S{}21.3.
+
+This proves that (20.6) is impossible once the indicated finite requirements hold. The rank subdivision is \textbf{clump} in \leanname{TwoClump.\allowbreak{}lean}. The contradiction and the selection of the cell are \leanname{Scope.\allowbreak{}blocked} and \leanname{no\_\allowbreak{}dense} in \leanname{TwoBlock.\allowbreak{}lean}. A point used only as an auxiliary point of a three-direction sample never has to be an endpoint of a retained observation.
+
+\clearpage
+\unit{23}{Order of the constants and conclusion}
+
+We close the argument by verifying all choices independently of the board on which the contradiction is taken.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}Choose $l_n,R_n$ by (15.12). Under the contrary assumption of \S{}17, obtain $E$ satisfying (17.2) and (18.4). Use the selection of \S{}16.2 at the cutoff $R_n$ to obtain $X,Y,G,K,d$ on the allowed subsequence. The family $G$ inherits the windows regardless of its orientation. All eventual assertions and the convergences $l_n,R_n\to\infty$ persist on this subsequence.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}Fix $C=8Kd$, $w=6C+1$ and $P_0,q,q_0,D_0$ from (22.1). Choose $H$ in (18.4) at this $q$. With $H_1=Hw$ choose $I,J,W_1$ by Lemma 19.1 at $D_0,q_0,H_1$. Set $R=4ID_0$ and choose $A,M$ by (20.4). In particular $A\mid M$, and $c(M)$ is fixed.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}Use (15.4) with $J$ and $V_0=16d$ to choose $m_0$ such that $16d|\Gamma(J,m_0)|\le n^2$ eventually. The required ambient conic bound holds eventually by \S{}13.1, even with the multiplier depending on $J$. This is \leanname{Drawing.\allowbreak{}ThinTraces.\allowbreak{}dim} in \leanname{TwoFinish.\allowbreak{}lean}.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 4.}By Theorem 16.1 with parameters $A,c(M)$ and density multiplier $32d$, choose a fixed sufficiently large $k\ge6$ for the line test. The line loss in \S{}20.3 is now at most $n^2/(32d)$ eventually.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 5.}Choose a fixed positive multiple $T$ of $Mk$, with $T\ge4Ik$, large enough for Lemma 19.1 at $m_0$ and for the window threshold in (18.4) at $N=wT$. Now choose the finite bound $L$ provided there for this $N$. This choice precedes $b$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 6.}Form the finite parameter set $\mathcal B=\{1,\ldots,N+L\}\times\mathcal A(W_1)$. At the fixed $c(T)$ apply the ratio part of Theorem 16.1 to each member with density multiplier $(|\mathcal B|+1)32d$. Choose a single sufficiently large $b\ge k^2$ for them all. For this fixed $b$ the whole ratio deletion in \S{}20.3 costs at most $n^2/(32d)$ eventually, by summation. This is \leanname{Colors.\allowbreak{}catches} in \leanname{TwoExclude.\allowbreak{}lean}.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 7.}Take a board sufficiently far along the sequence to satisfy all these estimates, the windows at $b$, the bound $16d|\mathcal P(l_n,l_n,R_n-1)|\le n^2$ of (15.12), and $n\ge T$, $R_n>0$, $l_n\ge2wT+L$. Apply Sections 20--22 on this board.
+
+We have obtained a contradiction to the assumed positive mass. This proves Theorem 17.1. The finite argument up to the contradiction on one board is \leanname{TwoObserver.\allowbreak{}exclude} in \leanname{TwoExclude.\allowbreak{}lean}. The quantified sequence argument is \leanname{TwoObserver.\allowbreak{}Colors.\allowbreak{}impossible} in \leanname{TwoFinish.\allowbreak{}lean}, followed there by \leanname{Drawing.\allowbreak{}Weak.\allowbreak{}two\_\allowbreak{}impossible}. In particular there is no requirement to make the reading of the limit uniform on windows growing with board size. The largest window used to read a mixed contact has fixed radius before the board is taken sufficiently large.

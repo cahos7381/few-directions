@@ -13,16 +13,16 @@ authors:
     website: "https://github.com/cahos7381/few-directions"
 repository-code: "https://github.com/cahos7381/few-directions"
 url: "https://github.com/cahos7381/few-directions"
-version: "0.4.0"
-commit: "cad13c74c09315b51aaf369e73af644d99c88528"
-date-released: "2026-12-30"
+version: "0.5.0"
+date-released: "2027-01-01"
 abstract: >-
-  Five research manuscripts and supporting Lean 4 proofs on planar directions,
-  affine rigidity, least field degrees, principal conics at linear direction
-  budgets, torsion domains of projectivities and sums of cotangents at rational
-  angles. Companion studies cover prescribed direction sets, gradient entropy,
-  exceptional configurations and local estimates. The repository includes
-  source files, reproducible verification instructions and recorded checks.
+  Research manuscripts, guides and Lean 4 proofs on planar directions,
+  affine rigidity, least field degrees and principal conics. The collection
+  includes a power bound without a collinearity restriction, a classification
+  of odd critical configurations, grid conics, and direction excess near
+  a prescribed line. It also covers torsion domains of projectivities and
+  sums of cotangents at rational angles. Verification scripts and proof
+  records accompany the sources.
 keywords:
   - combinatorial geometry
   - planar point sets
@@ -30,6 +30,9 @@ keywords:
   - affine regularity
   - conics
   - number fields
+  - Mahler measure
+  - order types
+  - lattice points
   - Euler totient function
   - roots of unity
   - cotangent sums

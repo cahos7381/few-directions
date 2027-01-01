@@ -1,0 +1,253 @@
+\unit{1}{Two orders on the slopes of a product}
+Let $P$ be a finite set of points with distinct horizontal coordinates.
+Write $\theta_0<\cdots<\theta_{m_P-1}$ for the slopes of \emph{all} pairs
+in $P$. For $x\ne y$ let $\iota(x,y)$ be the unique index of the slope of
+$xy$. The direction label of a pair will always mean this zero-based index.
+
+\subunit{Geometry of the product}
+Consider nonempty $X_0,Y_0\subseteq P$ with
+\[
+ N=\max(|X_0|,|Y_0|),\quad N_*=\min(|X_0|,|Y_0|),\quad
+ M=|X_0||Y_0|=NN_* .
+\]
+For an integer $C\ge1$ impose the following conditions.
+\begin{enumerate}
+\item There is a nonzero real $r$ with
+$1\le (y_1-x_1)/r\le4$ for all $x\in X_0$, $y\in Y_0$.
+Here subscripts 1 and 2 denote horizontal and vertical coordinates.
+\item We have $N\le CN_*$ and $|P|\le C N_*^2$.
+\item The labels of the pairs of $X_0\times Y_0$ lie in an interval of
+index diameter at most $C N_*$. This counts the intervening directions
+even if they do not occur in the product.
+\end{enumerate}
+A pair of sets with these properties is called a patch. We also assume
+that no line contains more than $B$ points of $P$, with $B^2\le N_*$.
+Part L proves the existence of enough patches. The local geometry below
+only uses the table properties, which we specify separately so that we
+can change the vertical coordinate during the proof.
+
+Enumerate the $M$ individual pairs $(x_i,y_i)$ in nondecreasing order of
+label $t_i=\iota(x_i,y_i)$, resolving ties arbitrarily. Put
+$f_i=f(i)=\theta_{t_i}$. The index $i$ is called the \emph{rank} in this
+part of the paper. A plateau of $f$ contributes its full number of ranks.
+Extend the list to $i\ge M$ by repeating its last pair.
+Put $u=\min_{x\in X_0} x_1/r$, $v(z)=(z_1/r-u)/8$, $p(z)=z_2/(8r)$.
+The resulting table has the following properties, where $x,y$ are
+arbitrary members of their respective sets.
+\[
+ \begin{gathered}
+  0\le v(x),v(y)<1,\quad 1/8\le v(y)-v(x)\le1,\\
+  (v(y_i)-v(x_i))f_i=p(y_i)-p(x_i).
+ \end{gathered}                                                   \tag{1.1}
+\]
+For example, compare each $y$ to the minimizing $x$ and then any $x$ to
+this $y$. This also works for $r<0$. We call $v$ the horizontal coordinate
+or velocity. It is unrelated to the limiting speeds in Part B. If $f$ is
+replaced by $\alpha f+\beta$, $\alpha>0$, use $\alpha p+\beta v$ for $p$.
+This preserves (1.1), the ordering of the edges and all the integer counts.
+
+\subunit{What must be controlled}
+Write $I=[a,a+n)$ for a rank window with $a,n$ integers, $n>0$,
+$0\le a$ and $a+n\le M$. It contains exactly $n$ ranks. Its chord joins
+the two values $f_a,f_{a+n}$. Define the relative error of this chord by
+\[
+ \omega(a,n)=\max_{0\le j\le n}
+    \left|\frac{f_{a+j}-f_a}{f_{a+n}-f_a}-\frac jn\right|.         \tag{1.2}
+\]
+All maxima over ranks are discrete. We define a quotient with zero
+denominator in (1.2) to be zero. Thus $\omega=1$ when the chord is flat
+and $0\le\omega\le1$ always. Write $I_i(w)=[iw,(i+1)w)$ for the
+ordinary cells. An odd multiple of a cell denotes the interval with
+the same center and the indicated multiple of its length.
+
+For most ranks we need conversion in both directions between rank
+differences and differences of $t$ at every scale. We also need a block
+of scales on which differences of $f$ are comparable to rank differences
+times one common positive factor. The factor can depend on the rank.
+The first requirement follows directly from a maximal estimate below.
+For the second, Sections 2--9 prove summable control of failures. One
+can then choose a common block for many different products in Section 10.
+
+\subunit{A charge on the full table}
+Set $Q=X_0\cup Y_0$ and let $w_i$ be the number of points of $Q$ on the
+line $x_i y_i$. Define
+\[
+     \gamma_i=1+\log w_i+N(t_{i+1}-t_i),\qquad
+     \Gamma=\sum_{i=0}^{M-1}\gamma_i .
+\]
+For the natural logarithm we have
+\[
+                         \Gamma\le(10000C+1)M.                  \tag{1.3}
+\]
+Indeed, (F1) gives a form of the Szemer\'edi--Trotter incidence
+estimate \cite{ST} with explicit constants. The count of ordered pairs
+of distinct points in $Q$ on lines of multiplicity at least $j$ is at most
+$9B|Q|+1152|Q|^2/j$. Sum this with weights $1/j$, $1\le j\le B$,
+using $\log w\le\sum_{j\le w}1/j$, $B^2\le |Q|$ and
+$\sum_{j\ge1}j^{-2}\le2$. It gives a bound $2313|Q|^2$ on the sum of
+logarithms, even over all ordered pairs. Now $|Q|^2\le4CM$ and
+$N(t_M-t_0)\le CM$, proving (1.3). Also every single slope in the
+product has at most $BN$ ranks, by fixing the first endpoint.
+
+For $U\ge0$ retain the set $G$ of ranks such that every window containing
+the rank has mean charge at most $U$. Then
+\[
+                       U|[0,M)\setminus G|\le2\Gamma .          \tag{1.4}
+\]
+Indeed take an inclusion-minimal subcover by intervals of mean greater
+than $U$ of the union of all such intervals. Their overlap is at most two.
+Among any three through one point the outer two cover the third, after
+removing containments and ordering by left endpoints.
+
+\subunit{A local entropy inequality}
+A mark $z_i$ takes values in a finite nonempty set $\mathcal Z$. We use
+marks satisfying
+\[
+       |\{j<M:z_j=z_i,\ t_j=t_i\}|\le w_i .                     \tag{1.5}
+\]
+The row $x_i$ and the column $y_i$ each satisfy this, as do all their
+refinements. For a window $I$ let $n_z$ be its count of mark $z$, and
+write $d_I=t_{a+n-1}-t_a+1$. With $0\log0=0$, the entropy relative to
+the uniform distribution is bounded by
+\[
+ 0\le\Phi(I):=\sum_{z\in\mathcal Z} n_z\log\frac{n_z|\mathcal Z|}n
+       \le \sum_{i\in I}\log w_i+n\log\frac{d_I|\mathcal Z|}n .
+                                                                    \tag{1.6}
+\]
+The lower bound follows by convexity. For the upper bound fix a present
+mark. For each of the at most $d_I$ labels, (1.5) implies that the sum of
+$1/w_i$ over its ranks with that mark is at most one. Hence
+\[
+       \sum_{i\in I:z_i=z}\log\frac{n_z}{d_I w_i}
+       \le \frac{n_z}{d_I}\sum_{i\in I:z_i=z}\frac1{w_i}-n_z\le0 .
+\]
+Summing gives (1.6).
+
+If $I$ meets $G$, use the row mark and (1.6) to get $n\le e^U N d_I$.
+By the definition of $G$ we also have $N(d_I-1)\le Un$. Thus for
+$0\le i\le x\le j<M$, $x\in G$, $A\ge e^U$,
+\[
+ j-i+1\le AN(t_j-t_i+1),\qquad N(t_j-t_i)\le A(j-i+1).            \tag{1.7}
+\]
+This comparison allows both plateaus and unused labels.
+If $\ell$ is a nonnegative integer, $|\mathcal Z|\le N2^\ell$ and
+$n\ge N$, then on any window
+\[
+                     \Phi(I)\le\sum_{i\in I}\gamma_i+\ell n.      \tag{1.8}
+\]
+Indeed $n\log(d_I N2^\ell/n)\le d_IN+\ell n$,
+and $d_I N\le N(t_{a+n}-t_a)+n$.
+
+\subunit{Rows of typical degree}
+An $H$-sample, $H\ge1$, is a valid window of positive length on which
+rows of degree outside $[n/(1000|X_0|),Hn/|X_0|]$ account for at most
+$n/100$ ranks. If $n\ge N$ and $I$ meets $G$, it is an $H$-sample for
+\[
+                          H=\exp(1000(U+1)).                    \tag{1.9}
+\]
+Low degrees cost at most $n/1000$. For the other end use (1.8) with
+the row mark. Writing $\mathcal L(x,y)=x\log(x/y)-x+y$, $y>0$,
+we have $\Phi(I)=\sum_z\mathcal L(n_z,n/|\mathcal Z|)$. Each term is
+nonnegative and a high degree contributes at least
+$n_z(\log H-1)$. This proves (1.9). We call a window $\delta$-fine if
+each slope has at most $\delta n$ ranks in it. The atom bound above
+implies this whenever $BN\le\delta n$.
+
+\formal{See \leanname{Patch}, \leanname{patch\_table}, \leanname{Table.On},
+\leanname{log\_occupancy}, \leanname{Table.On.bound}, \leanname{maximal\_rank},
+\leanname{Marks.potential\_bound}, \leanname{Marks.charge},
+\leanname{RegularAt.comparable} and \leanname{RegularAt.balanced}.}
+
+\unit{2}{Square summability of the discrepancies}
+For $z\in\mathcal Z$ put
+\[
+  e_z(I)=\max_{0\le j\le n}
+ \left|\#\{a\le i<a+j:z_i=z\}-\frac jn n_z\right|,
+ \qquad D_{\mathcal Z}(I)=\frac1n\sum_z e_z(I).
+\]
+If $n_z=0$ set $e_z^2/n_z=0$. The discrepancy of the mark at all
+scales will be bounded through the quantity
+$V(I)=\sum_z e_z(I)^2/n_z$. Cauchy--Schwarz gives
+$nD_{\mathcal Z}(I)^2\le V(I)\le n$.
+
+\subunit{A single bisection}
+Let $I_0,I_1$ be the equal halves of an even-length window. For one mark,
+let $l,r$ be their counts and $a_0,a_1$ the two errors. Looking at a
+prefix ending in each of the two halves gives
+\[
+ e_z(I)\le\max(a_0,a_1)+|l-r|/2,\qquad e_z(I)\le l+r .
+\]
+Consequently
+\[
+ \frac{e_z(I)^2}{l+r}
+ \le \frac34\left(\frac{a_0^2}l+\frac{a_1^2}r\right)
+                       +16\,\frac{(l-r)^2}{l+r}.
+\]
+For $l+r\le4|l-r|$ the last term suffices. Otherwise both $l,r$ are
+at most $5(l+r)/8$. Use $(a+b)^2\le(6/5)a^2+6b^2$ and the larger
+of $a_0,a_1$. For $l+r>0$ the entropy gain for this mark equals
+\[
+ \mathcal L(l,(l+r)/2)+\mathcal L(r,(l+r)/2)
+             \ \ge\ \frac{(l-r)^2}{12(l+r)}.
+\]
+For example, $\mathcal L(x,y)\ge(\sqrt x-\sqrt y)^2$ by the logarithm
+inequality. Apply this to $l$ and $(l+r)/2$ and use
+$(\sqrt l+\sqrt{(l+r)/2})^2\le3(l+r)$. Subtracting the parent cost
+from the sum of the two child costs gives precisely this entropy gain.
+The zero-total case contributes nothing. Summation yields
+\[
+ V(I)+192\Phi(I)\le\tfrac34\big(V(I_0)+V(I_1)\big)
+                    +192\big(\Phi(I_0)+\Phi(I_1)\big).            \tag{2.1}
+\]
+
+\subunit{Odd enlargements}
+Fix an odd positive integer $h$ and a base width $b\ge N$. At width
+$w=2^t b$ sum over all windows $[iw,(i+h)w)\subseteq[0,M)$,
+$i\ge0$. Denote the sums of $V,\Phi$ by $V_t,\Phi_t$. The two children
+of a window at width $2w$ start at indices $2i$ and $2i+h$ at width
+$w$. They are all distinct by parity. The extra windows at width $w$
+have nonnegative costs. Hence by (2.1)
+\[
+ V_{t+1}+192\Phi_{t+1}\le\tfrac34 V_t+192\Phi_t,\qquad
+ \sum_{t<d}V_t\le4(V_0+192\Phi_0).
+\]
+Each rank is in at most $h$ windows at one width. For a mark satisfying
+(1.5) with $|\mathcal Z|\le N2^\ell$, (1.8) gives
+\[
+ \sum_{t<d}\ \sum_{I\text{ at width }2^tb} |I|D_{\mathcal Z}(I)^2
+                \le 772(\ell+1)h\Gamma .                        \tag{2.2}
+\]
+There is no need for either side of the original product to have
+cardinality a power of two.
+
+\subunit{Marks recording the other horizontal coordinate}
+At resolution $\ell\ge0$ let $\alpha_\ell=2^{-\ell}$,
+$\operatorname{bin}_\ell(v)=\lfloor 2^\ell v\rfloor$. Use the two marks
+\[
+     (x_i,\operatorname{bin}_\ell(v(y_i))),\qquad
+     (y_i,\operatorname{bin}_\ell(v(x_i))).
+\]
+Let $D_\ell^X,D_\ell^Y$ be their discrepancies on $I$ and put
+\[
+            E(I)=\sum_{\ell\ge0}\alpha_\ell
+                           \big(D_\ell^X(I)+D_\ell^Y(I)\big).
+\]
+All terms are nonnegative and each discrepancy is at most one.
+Apply Cauchy--Schwarz with the geometric weights on each side, then
+$(a+b)^2\le2(a^2+b^2)$. Since $\sum_\ell\alpha_\ell=2$ and
+$\sum_\ell(\ell+1)\alpha_\ell=4$, (2.2) gives the estimate
+\[
+ \sum_{t<d}\ \sum_{I\text{ at width }2^tb}|I|\,E(I)^2
+        \le 24704h\Gamma\le 24704h(10000C+1)M.                   \tag{2.3}
+\]
+For each row $x$, define its defect to be
+$\mathcal E_x=\sum_{\ell\ge0}\alpha_\ell\sum_j e_{(x,j)}^{(\ell)}(I)$,
+using the first mark at that level. Then $\sum_x\mathcal E_x\le nE(I)$.
+The corresponding assertion holds for the columns. These estimates
+will let us transfer a test between two rows even when it depends on
+the column coordinate.
+
+\formal{See \leanname{paid\_split} in \leanname{EntropySplit},
+\leanname{bank\_le} in \leanname{EntropyForest}, \leanname{Marks.bank\_charge},
+\leanname{mix\_budget}, \leanname{Side.defect\_sum} and
+\leanname{Table.On.budget}.}

@@ -227,6 +227,7 @@ def alphabetical(paths, names):
         "",
         "[Papers I and II](#directions) · [Paper III and companions](Lift30/MODULES.md) · "
         "[Additional results](Addenda/MODULES.md) · [Partial results](Frontier/MODULES.md) · "
+        "[Research guides](research/README.md) · [New module index](research/Modules.md) · "
         "[Independent studies](studies/README.md)",
         "",
         "## Directions",

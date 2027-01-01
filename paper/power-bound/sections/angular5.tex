@@ -1,0 +1,82 @@
+\unit{5}{A fixed fraction of the ranks has positive relative span}
+Here is the first regularity statement that involves the actual
+distances between slopes. Fix $H\ge1$ and $\eta>0$. There are
+$\sigma,\delta>0$ and $N_0$ depending only on these parameters such
+that on a $\delta$-fine $H$-sample with $n\ge N_0$ and $E\le\delta$,
+\[
+ \begin{gathered}
+  a\le i\le j\le a+n,\qquad j-i\ge\eta n\\
+  \Longrightarrow\qquad f_j-f_i>\sigma S,\quad
+  S=f_{a+\lfloor7n/8\rfloor}-f_{a+\lfloor n/8\rfloor}.
+ \end{gathered}                                                 \tag{5.1}
+\]
+In fact the proof can use $f_{a+n}-f_a$ in place of $S$. We give the
+argument with $S$ as used in Section 6. It has two steps. First we find
+two intervals of positive mass separated by a gap comparable to their
+size inside the given range. Then (4.3) propagates mass away from that
+gap until there is no room for another step.
+
+\subunit{Obtaining the gap}
+Take $K$ from Section 4, put $\gamma=\eta/8$, and choose an integer
+$J>K/\gamma$. Set $R=2J+1$ and $\beta=\gamma/R$. We use (4.3) at
+a positive threshold $\theta\le\beta$ to be fixed below. Require
+$\delta<\gamma$, $K\delta\le\theta$ and $\beta n\ge1$.
+Let $m=\lfloor\beta n\rfloor+1$ and $w=Rm$. Then
+$\gamma n\le w\le2\gamma n$. Fit four consecutive blocks of length
+$w$ starting at $i$ and ending at or before $j$, using the slopes at
+both endpoints to measure each span. Both middle spans are positive,
+since an atom has mass at most $\delta$.
+
+Call the smaller middle span $r$ and let $z=f_{i+2w}$. Orient
+$g=\pm(f-z)$ so the smaller block lies in $[-r,0]$ and the other
+middle block lies in $[0,d_0]$, $d_0\ge r$. On that positive side
+subdivide the adjacent outer block into $R$ pieces of length $m$.
+In order away from the center their endpoint heights are
+\[
+               r\le d_0\le d_1\le\cdots\le d_R\le W=f_j-f_i.
+\]
+Each $[d_t,d_{t+1}]$ has mass at least $\beta$ and $[-r,0]$ has
+mass at least $\gamma$. This works also for the reversed order, since
+each block contains its half-open rank interval and the slope intervals
+are closed.
+
+If $d_{t+1}>512d_t$ for all $t<R$, use
+$[d_{2k+1},d_{2k+2}]$, $0\le k<J$. They are separated as required
+at the end of Section 4, and $d_R$ provides room above the last output.
+This gives $J\le K/\gamma$, a contradiction. Thus for some $d=d_t$
+with $0<d\le W$ we have
+\[
+                  \nu([-d,0]),\ \nu([d,512d])\ge\beta.          \tag{5.2}
+\]
+
+\subunit{Moving outwards}
+Put $D=d/2$, subtract $D$ from $g$, and if necessary reverse its sign.
+Under either choice both $[-1024D,0]$ and $[D,1024D]$ have mass at
+least $\beta$ by (5.2). Choose the sign so that at one of the two
+ranks defining $S$ the new value is at least $S/2$. We continue to
+denote the new coordinate and its law by $g,\nu$.
+
+Choose an integer $J'>K/\beta$, let $t_0=128$,
+$t_{i+1}=128(t_i+1)$ and $T=t_{J'}$. This fixes
+\[
+ \theta=\beta K^{-T},\qquad
+ \delta=\min(\theta/K,\gamma/2),\qquad
+ \sigma=(64\cdot32^T\cdot1024)^{-1}.
+\]
+These constants do not depend on the table. If $W\le\sigma S$,
+then $D\le W$ and $S/2>16\cdot32^T\cdot1024D$. We may apply the
+second estimate of (4.3) repeatedly with $r=1024D$ to give
+\[
+ B_t=[(9/8)^tD,\ 32^t\cdot1024D],\qquad
+ \nu(B_t)\ge\beta K^{-t}\ge\theta\qquad(0\le t\le T).
+\]
+Indeed the room for each step is provided by the chosen rank.
+Since $(9/8)^{128}\ge512\cdot1024$, the first $J'$ intervals
+$B_{t_0},\ldots,B_{t_{J'-1}}$ satisfy the separation conditions of
+Section 4 relative to $[-1024D,0]$. There is room for their outputs
+as well. Thus $J'\le K/\beta$, a contradiction proving (5.1).
+Only the initial atom bound used the fineness assumption.
+
+\formal{See \leanname{Transfers.mesh}, \leanname{Transfers.seed},
+\leanname{Seed.orient}, \leanname{share\_growth}, \leanname{no\_room},
+\leanname{Seed.noncollapse} and \leanname{no\_collapse}.}

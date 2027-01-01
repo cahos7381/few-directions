@@ -11,7 +11,7 @@ run_elab do
   let mut theorems := 0
   let mut names := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if [`Directions, `Lift30, `Addenda, `Frontier, `FewDirections].contains mod.getRoot then
+    if [`Directions, `Lift30, `Addenda, `Frontier, `Power31, `Critical31, `Atlas31, `Lehmer31, `Odd31, `Profile31, `Facets31, `Toric31, `Mixed31, `Grid31, `FewDirections].contains mod.getRoot then
       let mut count := 0
       for decl in data.constants do
         let n := decl.name

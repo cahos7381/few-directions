@@ -13,7 +13,13 @@
 
 ## The conic question
 
-Elekes formulated the six-point question in work on linear combinatorics. See [Elekes, 1999](https://doi.org/10.1007/s004930050044) and [his survey, Conjecture 3.31 and the following paragraph](https://people.math.sc.edu/laszlo/Elekessurvey.pdf#page=39). The survey also considers larger fixed sizes and a power bound. [Solymosi, Conjecture 14 and Theorem 15](https://arxiv.org/pdf/2206.00889#page=11) gives further context. [Paper III, Corollary 1.4](paper/principal-conic/linear.pdf#page=2) covers every fixed size, allowing a degenerate conic. The question of a power bound without a line hypothesis remains open in this project.
+Elekes formulated the six-point question in work on linear combinatorics. See [Elekes, 1999](https://doi.org/10.1007/s004930050044) and [his survey, Conjecture 3.31 and the following paragraph](https://people.math.sc.edu/laszlo/Elekessurvey.pdf#page=39). The survey also considers larger fixed sizes and a power bound. [Solymosi, Conjecture 14 and Theorem 15](https://arxiv.org/pdf/2206.00889#page=11) gives further context. [Paper III, Corollary 1.4](paper/principal-conic/linear.pdf#page=2) covers every fixed size, allowing a degenerate conic. The [power theorem](Power31/PowerMain.lean) proves the subsequent strengthening without a line hypothesis. The [proof guide](research/Power.md) discusses the assumptions of the earlier results.
+
+## Critical configurations, excess and lattice geometry
+
+* The [critical-configuration guide](research/Critical.md#earlier-work-and-scope) compares earlier lists and their conventions with the [117 affine classes](research/CriticalCatalogue.md). Historical totals alone do not identify which models coincide.
+* The [uniform bounds](research/Excess.md#prior-work-and-scope) and [fixed-set guide](research/Profiles.md#mathematical-context) describe the roles of Mahler measure, growth estimates and earlier isoperimetric results. The real and complex affine statements use different hypotheses.
+* The [grid paper](paper/grid-conics/grid.pdf#page=2) and [source notes](research/Grid.md#relation-to-earlier-work) discuss previous arithmetic results on squares in progressions, including the optimal translates. The geometric proof classifies the bivariate equations and their complete traces on the square. [Five-point interpolation](Grid31/Model/ModelUnique.lean) adapts [the earlier project argument](Directions/Occupancy/HullFive.lean) to integer pairs.
 
 ## Roots of unity and cotangents
 

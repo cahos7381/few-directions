@@ -26,7 +26,23 @@ args = p.parse_args()
 if args.jobs < 1:
     p.error("at least one job is required")
 sources = {}
-prefixes = ("Directions", "Lift30", "Addenda", "Frontier", "FewDirections")
+prefixes = (
+    "Directions",
+    "Lift30",
+    "Addenda",
+    "Frontier",
+    "Power31",
+    "Critical31",
+    "Atlas31",
+    "Lehmer31",
+    "Odd31",
+    "Profile31",
+    "Facets31",
+    "Toric31",
+    "Mixed31",
+    "Grid31",
+    "FewDirections",
+)
 for prefix in prefixes:
     sources[prefix] = BASE/(prefix + ".lean")
     for src in sorted((BASE/prefix).rglob("*.lean")):

@@ -1,0 +1,300 @@
+\unit{11}{Counting a local test over many observers}
+
+In our applications each observation $(x,y)$ has a witness $u\ne x$
+that specifies a line through $x$. The comparison at the end of
+\pointer{10}{Section 10} places certain points of that line in a sector
+of bounded index width as seen from $p$, for every selected $(x,p)$
+whose slope index is sufficiently close to that of $xy$. How many
+pairs $(x,y)$ can pass such a test? We recall the finite counting
+argument of \cite{Frontier}. Its key feature is that the range of
+observers can depend on the witness.
+
+\subunit{Sectors and observations}
+Let $P$ have $n\ge1$ points with distinct abscissae, at most $B$ points
+on any line, and $m\le Dn$ directions. Here $B,D$ are positive integers.
+Write $t(x,y)=\iota(x,y)$ for the zero-based index of the slope of $xy$
+in the full increasing list of distinct slopes of $P$. For convenience
+set $t(x,x)$ equal to the number of slopes in that list below zero.
+This convention assigns a bin to the observer itself. It adds no
+direction to the list.
+
+Take positive integers $S,T$. For $p\in P$ put
+\[
+ b_p(z)=\left\lfloor\frac{t(p,z)}{S}\right\rfloor,\qquad
+ Q_{p,j}=\{z\in P: |b_p(z)-j|\le1\},\qquad
+ Q(p,x)=Q_{p,b_p(x)} .
+ \tag{11.1}
+\]
+We use $0\le j\le\lfloor m/S\rfloor$, allowing a last empty central bin.
+The sector $Q(p,x)$ includes $x$ and every $z$ whose index from $p$
+differs from that of $x$ by at most $S$. Each point of $P$ belongs to
+at most three sectors $Q_{p,j}$ for fixed $p$.
+
+A local test $g$ assigns to each $Q\subseteq P$ a finite set $g(Q)$ of
+ordered pairs. Let $E$ be a set of ordered pairs of distinct points of
+$P$. For $e=(x,y)\in E$ put
+\[
+ h_e(u)=1+|t(x,u)-t(x,y)|.
+\]
+We say that $E$ passes the test at $S,T$, written
+$\mathrm{Pass}(g,P,S,T,E)$, if for each $e=(x,y)\in E$ there exists
+$u\in P$ such that, with $h=h_e(u)$,
+\[
+ \begin{gathered}
+ hT\le m,\\
+ (x,p)\in E,\quad |t(x,p)-t(x,y)|\le hT
+ \quad\Longrightarrow\quad (x,u)\in g(Q(p,x)).
+ \end{gathered}
+ \tag{11.2}
+\]
+The same $u$ must work for all these observers $p$. Every subfamily
+of $E$ passes with the same witnesses, since the sectors are still
+computed in $P$.
+
+\subunit{A finite transfer estimate}
+\noindent\textbf{Transfer lemma.}
+For positive integers $q,D$ there are positive integers $C,W$ depending
+only on $q,D$ with the following property. In the setting above suppose
+that $E$ passes and that, for some positive integer $J$,
+\[
+ 72(q+1)B\le n,\qquad S\le n,\qquad S\le JT .
+\]
+If
+\[
+ JW\,|g(Q)|\le S^2
+ \qquad\text{for every } Q\subseteq P \text{ with } |Q|\le CS,
+ \tag{11.3}
+\]
+then $q|E|<n^2$. In particular the constants $C,W$ are independent
+of $J$.
+
+\begin{proof}
+For this counting argument put
+\[
+ a=4(q+1),\qquad K=2304a,\qquad C=3Ka,\qquad
+ \beta=(2D+1)a,\qquad W=2K\beta a(D+1).
+ \tag{11.4}
+\]
+We divide $E$ into four parts of size at most $n^2/a$ each.
+
+\smallskip\noindent\textbf{Lines and large sectors.}
+First remove pairs whose line contains at least $K$ points of $P$.
+By (F1) in \pointer{F1}{Section F1} their number is at most
+\[
+ 9Bn+1152n^2/K\le n^2/a ,
+\]
+since $18aB\le n$. Call the remaining pairs short. For a fixed endpoint
+and a fixed slope index there are at most $K$ choices for the other
+endpoint of a short pair.
+
+Next remove short pairs $(x,p)$ with $|Q(p,x)|>CS$. Summing the
+sector sizes over all $p,j$ gives at most $3n^2$. Thus at most
+$3n^2/(CS)$ choices of $(p,j)$ have $|Q_{p,j}|>CS$. Each accounts
+for at most $KS$ short pairs, since $x$ must be in the central bin
+$j=b_p(x)$, which has at most $S$ genuine slope indices. This costs
+at most $3Kn^2/C=n^2/a$ pairs. Denote the family left by $E_0$.
+
+\smallskip\noindent\textbf{A density estimate at variable radii.}
+For each $x$, consider the observations $(x,y)\in E_0$, retaining
+multiplicities when their indices agree. Call such an observation
+exceptional if some integer $1\le R\le m$ has
+\[
+ \beta\,\#\{p:(x,p)\in E_0,\ |t(x,p)-t(x,y)|\le R\}<R .
+ \tag{11.5}
+\]
+Assign one such radius to each exceptional observation at $x$. Choose
+a remaining exceptional observation of largest radius $R$, with
+index $t$, and remove all remaining exceptional observations at
+distance at most $R$ from $t$. Continue until none remain. The intervals
+\[
+ [2t+m-R,\,2t+m+R)
+\]
+for the chosen centers are disjoint in $[0,4m)$. Indeed, a later center
+has distance greater than $R$ from $t$ before doubling and radius at
+most $R$. Hence the chosen radii sum to at most $2m$. By (11.5) at
+most $2m/\beta$ observations are removed at $x$. Over all $x$ this
+costs at most $2nm/\beta\le n^2/a$. Write $E_1$ for the nonexceptional
+observations in $E_0$.
+
+\smallskip\noindent\textbf{Counting witnesses.}
+Let $V(x,u)$ count the points $p\in P$ for which some $j$ satisfies
+\[
+ |Q_{p,j}|\le CS,\qquad (x,u)\in g(Q_{p,j}).
+\]
+A given $p$ counts at most once for $(x,u)$. By (11.3),
+\[
+ JW\sum_{(x,u)\in P^2}V(x,u)
+ \le n\bigl(\lfloor m/S\rfloor+1\bigr)S^2
+ \le (D+1)n^2S .
+ \tag{11.6}
+\]
+For $e=(x,y)\in E_1$ use its witness $u$ in (11.2) and take
+$R=h_e(u)T$ in the density estimate. The observers are counted in
+$E_0$, where (11.2) still holds and every required sector has size
+at most $CS$. Distinct observations at $x$ give distinct points $p$.
+Consequently
+\[
+ \bigl(1+|t(x,u)-t(x,y)|\bigr)T\le\beta V(x,u).
+ \tag{11.7}
+\]
+For fixed $(x,u)$ this leaves at most $2\lfloor\beta V(x,u)/T\rfloor$
+possible indices of $xy$. Indeed, if $r$ is the floor in this bound,
+the distance from $t(x,u)$ is less than $r$. Each index gives at most $K$
+choices of $y$ by shortness. Summing and using (11.6) yields
+\[
+ T|E_1|\le 2K\beta\sum_{(x,u)\in P^2}V(x,u)
+ \le \frac{2K\beta(D+1)n^2 S}{JW}
+ \le \frac{n^2T}{a}.
+\]
+This bounds the fourth part. Thus $|E|\le4n^2/a=n^2/(q+1)$,
+as required.
+\end{proof}
+
+\formal{In the namespace \leanname{Angles}, see \leanname{sector},
+\leanname{sector\_mem} and \leanname{crowded\_observer} in
+\leanname{AnglePencil}, and \leanname{Test.Bound.eyes} in
+\leanname{AngleEyes}. The variable-radius count is
+\leanname{cover\_density} and \leanname{rare\_bound} in
+\leanname{AngleDensity}. See \leanname{Pass.mono} and
+\leanname{Pass.many} in \leanname{AngleWarp}, \leanname{fiber\_size}
+and \leanname{Pass.charge} in \leanname{AngleLedger}, and
+\leanname{transfer\_flex} in \leanname{AngleTransfer}.}
+
+\unit{12}{A prescribed ratio and a line with many points}
+
+Keep the notation of \pointer{11}{Section 11}, in particular the
+hypotheses on $P$, the positive integers $S,T$ and the observation
+family $E$. Fix positive integers $q,D,J$. Use $C,W$ from (11.4).
+The two tests differ in how large $S/T$ may be. For a prescribed
+ratio a fixed bound $J$ suffices. A line with $k$ other points allows
+the larger bound $Jk$.
+
+\subunit{The ratio test}
+For a real $\alpha\ne0,1$ put
+\[
+ \mathcal R_\alpha(Q)=
+ \{(x,u)\in Q^2:(1-\alpha)x+\alpha u\in Q\}.
+\]
+This is \leanname{ratioTest}. The local count includes the diagonal.
+
+\smallskip\noindent\textbf{Ratio transfer.}
+There is a positive integer $M=M(q,D,J)$ such that for every such
+$\alpha$,
+\[
+ \begin{gathered}
+ (B+1)^M<S\le n,\qquad S\le JT,\qquad
+ \mathrm{Pass}(\mathcal R_\alpha,P,S,T,E)\\
+ \Longrightarrow\qquad q|E|<n^2 .
+ \end{gathered}
+ \tag{12.1}
+\]
+
+\begin{proof}
+We use the finite fixed-ratio estimate of \pointer{F4}{Section F4}.
+For each positive integer $U$ there is an integer $r=r(U)\ge0$ such
+that for every $Q\subseteq P$,
+\[
+ |Q|>(B+1)^r\quad\Longrightarrow\quad
+ U|\mathcal R_\alpha(Q)|<|Q|^2 .
+ \tag{12.2}
+\]
+Indeed, for nonempty $Q$ the reverse weak inequality on the right
+would give $|Q|^3\le U^2 E_{\mathrm{add}}(Q)$ by the Cauchy--Schwarz
+estimate following (F9), where $E_{\mathrm{add}}$ denotes additive energy.
+The energy bound there applies with the inherited line bound $B$.
+The exponent is uniform in $\alpha$ because the two multipliers
+$1-\alpha,\alpha$ need only be nonzero. This is the input
+\leanname{Rich.sparse\_triples}.
+
+Set $A=JW$, take $U=C^2A$ in (12.2) and put
+\[
+ H_0=72(q+1),\qquad M=A+H_0+r+1 .
+\]
+Since $B\ge1$, we have $(B+1)^{A+H_0}\ge A+H_0$. The size assumption
+$S>(B+1)^M$ therefore gives $H_0 B\le n$ and $A(B+1)^r<S$.
+
+Take $Q\subseteq P$ with $|Q|\le CS$. If
+$A|\mathcal R_\alpha(Q)|>S^2$, the trivial bound
+$|\mathcal R_\alpha(Q)|\le |Q|^2$ gives $S<A|Q|$. Hence
+$|Q|>(B+1)^r$ and (12.2) gives
+\[
+ C^2 A|\mathcal R_\alpha(Q)|<|Q|^2\le C^2 S^2 ,
+\]
+a contradiction. This proves (11.3) for the ratio test, so the
+transfer lemma applies.
+\end{proof}
+
+\subunit{The line test}
+For positive integers $k,\ell$ let $\mathcal L_{k,\ell}(Q)$ consist
+of the ordered pairs of distinct points $x,u\in Q$ satisfying both
+of the following conditions.
+\begin{enumerate}
+\item The line $xu$ contains at least $k$ points of $Q$ other than $x$,
+counting $u$ and allowing points on both sides of $x$.
+\item On the side of $x$ containing $u$, the point $u$ is among the
+first $\ell$ points of $Q$ on that line, in order of increasing
+horizontal distance from $x$.
+\end{enumerate}
+This is \leanname{lineTest}. Distinct abscissae make the order on
+each side unambiguous.
+
+\smallskip\noindent\textbf{Line transfer.}
+For each positive integer $\ell$ there is $k_0=k_0(q,D,J,\ell)$ such
+that for every integer $k\ge k_0$,
+\[
+ \begin{gathered}
+ kB\le S\le n,\qquad S\le JkT,\qquad
+ \mathrm{Pass}(\mathcal L_{k,\ell},P,S,T,E)\\
+ \Longrightarrow\qquad q|E|<n^2 .
+ \end{gathered}
+ \tag{12.3}
+\]
+
+\begin{proof}
+Each pair $(x,u)$ in the test extends to at least $k$ triples
+$(x,u,z)$ by choosing a point $z\ne x$ of $Q$ on $xu$. The choice
+$z=u$ is allowed. Projecting the triples to $(x,z)$ gives pairs on
+lines containing at least $k$ points of $Q$. For fixed $(x,z)$
+there are at most $2\ell$ choices of $u$, since its line is fixed.
+Applying (F1) to $Q$ gives
+\[
+ k^2|\mathcal L_{k,\ell}(Q)|
+ \le 2\ell\bigl(9kB|Q|+1152|Q|^2\bigr).
+ \tag{12.4}
+\]
+If $|Q|\le CS$ and $kB\le S$, the right side is at most $F_\ell S^2$,
+where $F_\ell=2\ell(9C+1152C^2)$. Take
+\[
+ k_0=72(q+1)+JWF_\ell+1 .
+\]
+Now $72(q+1)B\le kB\le n$ and
+\[
+ (Jk)W|\mathcal L_{k,\ell}(Q)|\le (JWF_\ell/k)S^2\le S^2 .
+\]
+This is (11.3) with $Jk$ in place of $J$. The same $C,W$ work for
+this choice, so $S\le JkT$ suffices for the transfer lemma.
+\end{proof}
+
+\subunit{Use with the selected scale}
+Fix the density threshold, horizontal factor and upper cutoff of
+\pointer{16}{Section 16.1}. Once Sections 13--15 supply (10.4),
+Section 10 gives $d_0,J_0$ independent of the packet size and the
+requested exponent. The retained family $E'$ has $d_0|E'|\ge n^2$.
+We will use (12.1) and (12.3) with $q=d_0$ and $J=J_0$.
+
+For (12.1) the scale choice uses packet size one and the exponent $M$
+above. For (12.3) take $\ell=1$, choose $k$ sufficiently large and then
+request exponent $k+1$, which ensures $kB\le S$. In each application
+$h\le H$ gives $hT\le HT\le m$. The geometric step in Section 16.1
+verifies the sector condition in (11.2) on $E'$. Either transfer then
+contradicts the retained density.
+
+\formal{The input (12.2) is \leanname{Rich.sparse\_triples} in
+\leanname{RichRatio}. See \leanname{ratio\_bound} in
+\leanname{AngleEyes}. The line count uses \leanname{neighbors\_size},
+\leanname{paths\_many} and \leanname{paths\_few} in
+\leanname{AngleStrings} and \leanname{Rich.richPairs\_size} in
+\leanname{RichPairs}. In \leanname{AngleLong}, the statements are
+\leanname{Angles.ratio\_flex} for (12.1),
+\leanname{Angles.line\_transfer} for (12.3) and
+\leanname{Angles.line\_test\_size} for (12.4).}

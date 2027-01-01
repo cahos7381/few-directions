@@ -1,0 +1,572 @@
+\unit{13}{Selecting products with comparable horizontal lengths}
+
+\subunit{13.1. The localization theorem}
+
+Write $n=|P|$ for the size of a finite board, $v_x=\operatorname{Re}x$ and $w_x=\operatorname{Im}x$. The abscissae are distinct. The true slopes of $P$ are
+\[
+ \sigma_0<\cdots<\sigma_{m-1},\qquad
+ \sigma_{t(x,y)}=\frac{w_y-w_x}{v_y-v_x}\quad(x\ne y).
+\]
+All label distances in these sections refer to this list, including labels of directions which do not occur in the selected family. Write $r(x,y)=|v_y-v_x|$. A family of observations is a set of ordered pairs of distinct points. A $K$-short observation lies on a line containing fewer than $K$ points of $P$.
+
+We consider a sequence of boards with $n\to\infty$ and $m\le Dn$ for a fixed positive integer $D$. Here $m$ counts all slopes and $B$ denotes the integer line cap on this board, written $b_n$ in \pointer{B1}{Section B1}. We assume $(B+1)^a<n$ eventually for every fixed positive integer $a$. The formal budget is on the cardinality of the full direction set \leanname{lines} of the board. Since all abscissae are distinct, the map taking a direction to its slope is bijective here. The other hypothesis is that every full conic trace in general position has $o(n)$ points, uniformly over the conics. A full trace is the intersection of the board with the zero locus of a nonzero real polynomial in the two coordinates of degree at most two. General position means that no three points are collinear. We can use the equivalent bound for arbitrary general-position subsets on conics. Indeed a conic containing eleven points in general position has no line component and its full trace is in general position. The formal extension step uses \leanname{Observers.\allowbreak{}extend} and \leanname{Duo.\allowbreak{}full\_\allowbreak{}general}, and is recorded in \leanname{Drawing.\allowbreak{}ThinTraces.\allowbreak{}subsets}.
+
+\par\smallskip\noindent \textbf{Theorem 13.1.} Given an integer $q\ge1$ there are constants $C_*,d,K$ depending only on $q,D$ such that on every sufficiently large board the following holds for every family $E$ with $n^2\le q|E|$. There is a subfamily $G\subset E$ of at least $n^2/d$ observations, all $K$-short, and a family of products $X_i\times Y_i\subset P^2$ of total size at most $n^2$. Put $W=\lceil n^{1/4}\rceil$. With $s_i=\min(|X_i|,|Y_i|)$, each product satisfies
+\[
+ \begin{gathered}
+ s_i>0,\qquad \max(|X_i|,|Y_i|)\le C_*s_i,\qquad n\le C_*s_i^2,\\
+ \max_{x\in X_i,\ y\in Y_i}t(x,y)
+ -\min_{x\in X_i,\ y\in Y_i}t(x,y)\le C_*s_i,\\
+ 1\le (v_y-v_x)/\rho_i\le4
+ \qquad(x\in X_i,\ y\in Y_i)
+ \end{gathered}
+\]
+for some nonzero signed $\rho_i$. Every $(x,y)\in G$ belongs to one of these products which also contains every $(x,p)\in G$ with $|t(x,p)-t(x,y)|\le W$. The analogous assertion holds with the second endpoint fixed.
+
+This implies \leanname{Angles.\allowbreak{}Localization} by taking a single constant at least $1,d,C_*$. On each board the proof may transpose the whole input family before making the selection. In Sections 16--23 we use $G$ in this chosen orientation. We obtain sets $X,Y$ on the board with $G\subset X\times Y$, all differences $v_y-v_x$ of the same sign, and
+\[
+ 4r(x,u)\le r(x,y)\qquad(x,u\in X,\ y\in Y).
+ \tag{13.1}
+\]
+There is also a partition $Y=\bigsqcup_b Y_b$ and a positive number $\rho_b$ for each piece such that
+\[
+ \rho_b\le r(x,y)\le4\rho_b\qquad(x\in X,\ y\in Y_b).
+ \tag{13.2}
+\]
+If $(x,y),(x,p)\in G$ are within $W$ labels of one another, then $y,p$ lie in the same $Y_b$. The sets $X,Y$ can include points which occur in no edge after the last deletions. This freedom is useful in \S{}16.
+
+\par\begingroup\small\raggedright In the sequence setting of \leanname{Drawing.\allowbreak{}Boards} from \pointer{B1}{Section B1}, the Lean statements are \leanname{TwoObserver.\allowbreak{}Selection.\allowbreak{}select\_\allowbreak{}uniform} and \leanname{TwoObserver.\allowbreak{}Selection.\allowbreak{}localization} in \leanname{SeatLocalization.\allowbreak{}lean}. The retained geometry before restoring the original orientation is \textbf{SelectionAt}, with its projection to \leanname{TwoObserver.\allowbreak{}Block} given by \leanname{SelectionAt.\allowbreak{}block}. The proof occupies Sections 13--15. We give the independent six-point estimate, including its conic input, in \S{}15.\par\endgroup
+
+\subunit{13.2. Choosing the short observations and the horizontal center}
+
+We use the rich-pair bound in \leanname{Angles.\allowbreak{}rich\_\allowbreak{}charge}. For positive integral $a$ with $18aB\le n$, the ordered pairs on lines of occupancy at least $2304a$ number at most $n^2/a$. This is the rich-line estimate summed over occupancies with the term from the largest lines controlled by $18aB\le n$. For fixed $a$ the required inequality holds eventually. Take $a=4(q+1)$ and $K=2304a$. Keep the short observations. At a fixed endpoint a single label now accounts for at most $K$ observations in a specified orientation, since they lie on the same line. We repeatedly use the following convention. If the current family has size at least $n^2/d_0$, two deletions of size at most $n^2/(4d_0)$ each leave size at least $n^2/(2d_0)$.
+
+For an observation $xy$ of horizontal length $d_{xy}$, call an endpoint thin if fewer than $s$ board points have abscissa in the closed interval of radius $d_{xy}/16$ about it. Here $s$ is the integer part of a sufficiently small fixed multiple of $n$, chosen in terms of the current density. For a fixed $x$ consider the $y$ for which both endpoints are thin. If this set is nonempty, let $d_*$ be the largest $d_{xy}$ among them. Fewer than $s$ of these $y$ are within $d_*/16$ of $x$, by thinness at the maximizing pair. Each remaining $y$ is thin at radius $d_*/256$. The interval $[v_x-d_*,v_x+d_*]$ can be split into at most $513$ pieces of diameter at most $d_*/256$. A piece containing any such remaining $y$ contains fewer than $s$ board points. Thus at most $514s$ observations per $x$ have both endpoints thin. Discarding these costs at most $514sn$. We can now designate the first endpoint as nonthin on at least half the remaining observations, interchanging the two roles globally if needed.
+
+Each observation admits at least $s$ choices of $z\in P$ with $16|v_x-v_z|\le r(x,y)$. Counting these choices and fixing one common $z$ loses a factor of at most $n/s$. Put
+\[
+ a_x=|v_x-v_z|,\qquad q_y=|v_y-v_z|.
+\]
+We have $q_y\ge15a_x$ on the current observations. To get a common cutoff choose $s'$ equal to the integer part of another sufficiently small fixed multiple of $n$. At each $y$ discard as centers the $x$ for which fewer than $s'$ observed $x'$ at $y$ have $a_{x'}\ge a_x$. There are fewer than $s'$ such failures, as is seen by taking the least failing $a_x$. Each surviving center has at least $s'$ witnesses in the family before this deletion. Average over $x'$ and fix one witness for a positive density of observations. With $r_0=a_{x'}$ these observations satisfy
+\[
+                  a_x\le r_0,\qquad q_y\ge15r_0 .
+\]
+Keep the more frequent sign of $v_y-v_z$. The value $q_y=0$ is impossible, since it would force $a_x=0$ and $x=y$. The resulting density also rules out $r_0=0$ for large $n$, since that would leave only one possible first endpoint.
+
+On passing to the two sets of endpoints of the selected observations the inequalities now hold on their entire Cartesian product. They persist under all subsequent restrictions. In particular
+\[
+ \tfrac34 q_y\le r(x,y)\le\tfrac54 q_y,\qquad
+ r(x,u)\le2r_0\le\tfrac14 r(x,y)
+ \tag{13.3}
+\]
+whenever $x,u$ are first endpoints and $y$ is a second endpoint. The sign of $v_y-v_x$ is fixed. These are the conclusions of \leanname{SeatGrid.\allowbreak{}lean}, \leanname{SeatNarrow.\allowbreak{}lean} and \leanname{SeatOrient.\allowbreak{}lean}.
+
+\subunit{13.3. A common shear, allowing ties}
+
+Let the current density be at least $1/d_0$. Put $s=\lfloor n/(16d_0)\rfloor$ and assume $s\ge K$. For each $y$ designate as central those observations having more than $2s$ observations at $y$ of strictly smaller label and more than $2s$ of strictly larger label. On the lower side there are at most $2s+K$ failures. Take the largest failing label and count all observations strictly below it together with its tie group. The upper side is identical with the order reversed. The central observations still have positive density. Among at most $Dn$ labels, one label $t_0$ therefore occurs at a positive multiple of $n$ distinct second endpoints, using the multiplicity bound $K$ again.
+
+Write $p^1_x=w_x-\sigma_{t_0}v_x$. At each of these $y$, at least $2s$ observed $x$ satisfy $p^1_x<p^1_y$, and at least $2s$ satisfy $p^1_x>p^1_y$. These witnesses are taken before the centrality restriction. This follows from the fixed horizontal sign and
+\[
+       p^1_y-p^1_x=(\sigma_{t(x,y)}-\sigma_{t_0})(v_y-v_x).
+\]
+Among the lower witnesses at least $s$ are valid lower cuts, meaning that at least $s$ lower witnesses have height at most the chosen height. The largest invalid height accounts for fewer than $s$ invalid choices, including all ties. Averaging over cut points of $P$ gives a fixed height $a$ and a positive multiple of $n$ second endpoints with this property. Repeat on the upper side among these endpoints, obtaining a common $b$. Thus $a<p^1_y<b$, and there are at least $s$ observed first endpoints at or below $a$ and at least $s$ at or above $b$.
+
+Keep one half of $[a,b]$ containing at least half these $y$. For the lower half use $p_x=p^1_x-a$ and the observations with $p^1_x\ge b$. For the upper half use $p_x=b-p^1_x$ and the observations with $p^1_x\le a$. This retains a positive density. With $w_0=(b-a)/2>0$ the entire product of the new endpoint sets satisfies
+\[
+ p_x\ge 2w_0,\qquad 0\le p_y\le w_0 .
+ \tag{13.4}
+\]
+In particular all product slopes are strictly on the same side of $\sigma_{t_0}$ and their distances from it are $(p_x-p_y)/r(x,y)$. The shear is used only in estimates. It does not change the true labels or the original ranks. The formal construction is \textbf{balanced}, \textbf{hub}, \leanname{choose\_\allowbreak{}cut} and \leanname{height\_\allowbreak{}selection} in \leanname{SeatBalance.\allowbreak{}lean}, \leanname{SeatArms.\allowbreak{}lean} and \leanname{SeatShear.\allowbreak{}lean}.
+
+\unit{14}{Disjoint true-label intervals}
+
+\subunit{14.1. Two dyadic partitions}
+
+Partition the first endpoints by $2^a\le p_x<2^{a+1}$ and the second endpoints by $2^b\le q_y<2^{b+1}$, with $a,b\in\mathbb Z$. Keep one pair of residues modulo $8$ retaining at least $1/64$ of the observations. Write $F$ for the resulting family, $X,Y$ for its sets of endpoints and $X_a,Y_b$ for the induced partitions of $X,Y$. The sets $X,Y$ will remain fixed. Write $\xi(x),\eta(y)$ for the corresponding indices. For different nonempty bins in either partition the ratio of the larger lower endpoint to the smaller one is at least $256$. Between any two values in such bins the larger is more than $128$ times the smaller.
+
+On $X_a\times Y_b$, (13.3) gives (13.2) with $\rho_b=3\cdot 2^b/4$. By (13.3) and (13.4),
+\[
+ \frac{2^a}{6\cdot 2^b}\le |\sigma_{t(x,y)}-\sigma_{t_0}|
+              \le \frac{4\cdot 2^a}{2^b}.
+ \tag{14.1}
+\]
+Indeed $p_x/2\le p_x-p_y\le p_x$ and $3\cdot2^b/4\le r(x,y)\le 3\cdot2^b$. Let $I_{ab}$ be the entire integer interval between the least and greatest true labels in this \textbf{full product}, and $m_{ab}=|I_{ab}|$. The slopes are on the same side of $\sigma_{t_0}$, so (14.1) holds at every label in $I_{ab}$. For fixed $a$ these intervals are disjoint as $b$ varies. For fixed $b$ they are disjoint as $a$ varies. Both conclusions follow from $256>6\cdot4$.
+
+\subunit{14.2. A weighted label count}
+
+Write $n_a=|X_a|$, $n'_b=|Y_b|$, $s_{ab}=\min(n_a,n'_b)$ and $\ell_{ab}=\max(n_a,n'_b)$. We have
+\[
+ \begin{split}
+ \sum_b m_{ab}&\le Dn,\qquad \sum_a m_{ab}\le Dn,\\
+ \sum_{a,b}m_{ab}(n_a+n'_b)&\le 2Dn^2,\qquad
+ \sum_{a,b}n_a n'_b\le n^2 .
+ \end{split}
+ \tag{14.2}
+\]
+There is no factor from the number of scales in these bounds.
+
+Suppose $n^2\le d_0|F|$ and put $q_0=4d_0$, $C_1=(2D+1)q_0$, $C_2=q_0KC_1$. Discard all observations in products with $m_{ab}>C_1s_{ab}$. Their number is at most $2Dn^2/C_1$ by (14.2), since $C_1n_an'_b<m_{ab}\ell_{ab}$ there. In every other product, the shortness bound at either endpoint yields
+\[
+ |F\cap (X_a\times Y_b)|\le K m_{ab}s_{ab}\le KC_1s_{ab}^2 .
+\]
+If $\ell_{ab}>C_2s_{ab}$, this is at most $n_an'_b/q_0$. Discarding these observations also costs at most $n^2/q_0$. Thus a family $F_1\subset F$ of density at least $1/(2d_0)$ remains. Every product represented in $F_1$ satisfies
+\[
+            m_{ab}\le C s_{ab},\qquad \ell_{ab}\le C s_{ab}
+ \tag{14.3}
+\]
+with $C=C_1+C_2+1$. The steps up to (14.3) correspond to \textbf{prepare}, \leanname{Geometry.\allowbreak{}label\_\allowbreak{}units}, \leanname{Geometry.\allowbreak{}cost\_\allowbreak{}bound}, \leanname{Geometry.\allowbreak{}collect} and \leanname{Geometry.\allowbreak{}regular} in \leanname{SeatGeometry.\allowbreak{}lean}, \leanname{SeatBins.\allowbreak{}lean}, \leanname{SeatBudget.\allowbreak{}lean}, \leanname{SeatCollect.\allowbreak{}lean} and \leanname{SeatRegular.\allowbreak{}lean}, respectively.
+
+\subunit{14.3. A local comparison using two row extremes}
+
+Fix $x\in X$. If $u\in X\setminus\{x\}$ and $t(x,u)$ lies between $t(x,y_1)$ and $t(x,y_2)$ for some $y_1,y_2\in Y$, then
+\[
+                            \xi(u)=\xi(x).
+ \tag{14.4}
+\]
+Indeed $r(x,y)\ge q_y-a_x\ge14r_0$. The distance to $\sigma_{t_0}$ of either bracketing slope is at most $p_x/(14r_0)$. Hence
+\[
+ |p_u-p_x|=r(x,u)|\sigma_{t(x,u)}-\sigma_{t_0}|
+        \le \frac{2r_0p_x}{14r_0}=\frac{p_x}{7}.
+\]
+The separation between retained bins proves (14.4). The formal inequality \leanname{Geometry.\allowbreak{}pin} uses the slightly weaker bound $15|p_u-p_x|\le4p_x$.
+
+For a family $A$ and an integer $w\ge0$ say that an observation $(x,y)$ is bracketed at radius $w$ in $A$ if there are observations $(x,y_-),(x,y_+)\in A$ with
+\[
+ t(x,y_-)+w\le t(x,y),\qquad t(x,y)+w\le t(x,y_+).
+\]
+Among short observations in $A$ at each first endpoint there are at most $2K(2w+1)$ failures, even if shortness is imposed only on the observations being counted. Indeed a failure on the lower side is within $w$ labels of the minimum in its row of $A$, and the same argument with the maximum applies on the upper side. In particular if $A=F$, (14.4) applies to every $u\in X\setminus\{x\}$ whose label with $x$ is within $w$ of a bracketed center. We will use the estimate once with $A=F$ and once with $A=X_a\times Y_b$. See \leanname{fringe\_\allowbreak{}cost}, \leanname{Geometry.\allowbreak{}pin\_\allowbreak{}row} and \leanname{Geometry.\allowbreak{}in\_\allowbreak{}interval} in \leanname{SeatFringe.\allowbreak{}lean}.
+
+\unit{15}{Six points, the conic estimate and the lower bound on product size}
+
+\subunit{15.1. A finite statement about six points}
+
+We first prove the auxiliary result needed both here and in the two-speed argument. Let $p_i(x)$ be the rank of $x$ in the allowable sequence just before the exchange of label $i$, starting at rank zero. Equivalently order by $w_x-\sigma_i v_x$ and break ties by increasing $v_x$. At a cut after the final exchange use the final order. For $i\le j$, the ranks of two distinct points reverse their relative order from $i$ to $j$ if and only if their true label belongs to $[i,j)$. Every rank order is induced by a projection with a generic slope, taking a sufficiently close slope on the correct side of an exchange. Simultaneous reversals on one or several lines are allowed.
+
+Let $L,H,R$ be nonnegative integers. For an ordered pair $e=(x_0,y)\in P^2$ with $x_0\ne y$ put $t=t(x_0,y)$. Say $e$ belongs to $\mathcal P(L,H,R)$ if there is a set $U\subset P$ of at least six points with the following properties.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Every $x\in U$ is distinct from $y$ and $|t(x,y)-t|\le H$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For each distinct $x,u\in U$ there is a cut $i$ with $|i-t|\le H$ and $|p_i(x)-p_i(u)|\le L$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For each such pair, $|t(x,u)-t|>R$.\par
+
+The cut $i$ may depend on the pair and $x_0$ need not belong to $U$.
+
+\par\smallskip\noindent \textbf{Lemma 15.1 (finite six-point estimate).} Given integers $q,D,k\ge1$ and $H\ge0$, there are positive integers $J_*,C_*$ with the following property. Let $P$ have $n$ points, distinct abscissae, at most $Dn$ directions, line occupancy at most $B$ and $C_*|V|<n$ for every general-position subset $V$ on a conic. Suppose
+\[
+ n\le R^k,\qquad (L+1)^{8k}\le n,\qquad (B+1)^{J_*}<n.
+ \tag{15.1}
+\]
+Then $q|\mathcal P(L,H,R)|<n^2$.
+
+This is \leanname{Shelves.\allowbreak{}remote} in \leanname{ShadePower.\allowbreak{}lean}. We give the proof since using a bound on conic traces only at the ambient scale is important. The true slope gaps can be arbitrarily irregular.
+
+\subunit{15.2. An inverse statement retaining all the incidences in one row}
+
+The following form of the three-direction inverse theorem will be used twice. Let $\mathcal E\subset X_0\times Y_0$ for finite planar sets $X_0,Y_0$. For every source $x$ occurring in $\mathcal E$ assign two auxiliary points $f(x),g(x)$, independent of the target. The three points $x,f(x),g(x)$ are distinct, a target $y$ in the row is distinct from each, and $x,f(x),y$ are noncollinear. These are the conditions of \leanname{Duo.\allowbreak{}Sample}. Record the ordered triple of line directions from the three points to $y$, called its word. The auxiliary points need not belong to either endpoint set.
+
+Given an integer $K_0\ge1$, there is an integer $C=C(K_0)\ge1$ such that for every positive integer $T$ the bounds
+\[
+ |X_0|,|Y_0|\le K_0T,\qquad
+ T^2\le K_0|\mathcal E|,\qquad
+ \#\{\text{words}\}\le K_0T
+ \tag{15.2}
+\]
+and a line bound $B_0$ on $Y_0$ with $CB_0<T$ imply one of the following conclusions.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}For some vector $d$ there is a set $A$ with $(x,x+d)\in\mathcal E$ for every $x\in A$, $T\le C|A|$ and $|A|^3\le C\,\mathrm E(A)$, where $\mathrm E(A)$ counts ordered quadruples of equal pair sums in $A$. Reordering the four variables gives the equal-difference count of \pointer{F4}{Section F4}.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}For some $x\in X_0$ and some $A\subset Y_0$ in general position, $T\le C|A|$, the set $\{x\}\cup A$ lies on a conic and \textbf{every} $(x,y)$ with $y\in A$ belongs to $\mathcal E$.
+
+To check the incidence assertion, the first two directions determine the target uniquely in any fixed row. Let $d_0$ be the maximum number of edges with a given base direction $xf(x)$. For each ordered pair of rows of different base directions, count the targets of the first whose words occur in the second. Let $c_0$ be the maximum such count, or zero if there are no such rows. Cauchy--Schwarz on words gives
+\[
+ |\mathcal E|^2\le \#\{\text{words}\}
+                  \bigl(d_0|X_0|+c_0|X_0|^2\bigr).
+\]
+For equal base directions, fix the first source and the second edge. For unequal directions, fix the two sources and the first target. Thus with $p=2K_0^3(K_0+K_0^2)+1$ we have $T^2\le p\,d_0$ or $T\le p\,c_0$.
+
+In the first case keep the $d_0$ edges of a most frequent base direction and restrict the sources to the rows still present. Write $f(x)-x=s_x a$ for a fixed nonzero $a$ and a nonzero real scalar $s_x$ on these rows. The first two directions determine $(y-x)/s_x$ by intersecting the corresponding lines from $0$ and $a$. Thus the number of these normalized differences is at most $K_0T$. Also $T\le pK_0|Y_0|$ by the edge count. The parallel-fiber inverse estimate \leanname{Rich.\allowbreak{}packet\_\allowbreak{}inverse}, with parameter $pK_0^2$, applies. Its hypotheses are a source set of size at most $pK_0^2|Y_0|$, at least $|Y_0|^2/(pK_0^2)$ edges, and at most $pK_0^2|Y_0|$ normalized differences with one nonzero scalar per source. It gives either $|Y_0|\le C'B_0$ or a translate fiber of size at least $|Y_0|/C'$ with $|A|^3\le C'\mathrm E(A)$. Taking $C\ge pK_0 C'$ rules out the first outcome.
+
+In the unequal-base case write $a=f(x)-x$, $b=g(x)-x$ and $c=f(z)-z$, $d=g(z)-z$ for the two sources $x,z$. Write $[u,v]$ for the planar determinant. We have $[a,c]\ne0$. For a shared word write the two targets as $x+Y$ and $z+\lambda Y$. The other two directions imply
+\[
+ \lambda[Y,a]=[Y-a,c],\qquad
+ \lambda[Y,b]=[Y-b,d].
+\]
+Eliminating $\lambda$ yields
+\[
+ [Y,b][Y-a,c]-[Y,a][Y-b,d]=0 .
+\]
+This includes $Y=0$. If $[a,b]\ne0$, the quadratic part evaluated at $a$ is $[a,b][a,c]\ne0$. If $b=\tau a$, then $\tau\ne0,1$ and we may divide by $[Y,a]\ne0$. The resulting affine equation is nonzero. Vanishing of its linear part would give $d=\tau c$, in which case its constant term is $\tau(\tau-1)[a,c]\ne0$. Consequently the collinear-anchor case gives at most $B_0$ targets. In the conic case more than $2B_0$ targets imply general position, since a conic containing three points of a line contains that line and has at most one further line as a component. Choose $C\ge 2p$ as well. Each target counted in the first row is incident to its original source in the given family, as required.
+
+The formal statement is \leanname{Duo.\allowbreak{}row\_\allowbreak{}inverse} in \leanname{ShadeInverse.\allowbreak{}lean}. It uses \leanname{Duo.\allowbreak{}Sample.\allowbreak{}branch}, \leanname{Duo.\allowbreak{}Sample.\allowbreak{}skew}, \leanname{Duo.\allowbreak{}Sample.\allowbreak{}dictionary} and the cited parallel-fiber estimate. We will also use the established additive estimate \leanname{Rich.\allowbreak{}energy\_\allowbreak{}power}. A set $A$ with line bound $B$ and $|A|^3\le C\,\mathrm E(A)$ has size at most $(B+1)^{\mathrm p(C)}$ for a fixed integer $\mathrm p(C)$. This will only be applied at a scale larger than a sufficiently large fixed power of $B+1$.
+
+\subunit{15.3. A single sparse set controlling all projections}
+
+A small conic trace in $P$ can occupy a positive fraction of a much smaller rank interval. We need a single exceptional set $\Gamma\subset P^2$ which controls all such intervals simultaneously. Constructing this set before selecting any interval permits us to use it again for the observations of \S{}19.
+
+We recall precisely the two marking estimates from the conic incidence theory used here. For a board $Q$ with distinct abscissae, a full trace $V$ of $Q$, and an integer $\kappa\ge1$, there are marked points $M(Q,V,\kappa)\subset V$ and a number $p(Q,V,\kappa)$ of chosen representatives satisfying
+\[
+ |M(Q,V,\kappa)|\le 2\kappa\,p(Q,V,\kappa),
+ \qquad p(Q,V,\kappa)\le |V|.
+\]
+In the notation of \leanname{Wiring.\allowbreak{}Sectors}, $M$ is \textbf{marks} and $p$ is the cardinality of \textbf{picked}. The construction groups each of the two ordered conic tracks into consecutive sectors of size $\kappa$. Marks are starting points of the permitted pairs within a sector. On a track maximizing the number of sectors containing a permitted pair, one representative pair per such sector is counted. The permitted pairs and the two tracks are those defining \textbf{stroke} in \leanname{LoomTint.\allowbreak{}lean}. We need only the inequalities above and the following inputs.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For an integer $J\ge1$ and a consecutive set $A$ in an injective order of $Q$ by a linear projection $w-\sigma v$, \leanname{CapMarks.\allowbreak{}unmarked\_\allowbreak{}span\_\allowbreak{}of\_\allowbreak{}sep} gives\par
+\[
+ J\,|A\setminus M(Q,V,5024J)|
+ \le |A|+10051J\,|A\setminus V|+10050J .
+\]
+In particular, in a consecutive set of at most $J$ points lying entirely in $V$, at most $10051$ points are unmarked.
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For a family $\mathcal V$ of distinct full general-position traces with $p(Q,V,\kappa)\ge u$ on each, and $1\le u$, $u^2\le36|Q|$, the incidence estimate \leanname{CapMarks.\allowbreak{}counted} gives\par
+\[
+               u^3|\mathcal V|\le127000000\,|Q|^2 .
+\]
+
+Here the ambient board need not be in general position. These are inputs from \leanname{CapMarksSpan.\allowbreak{}lean} and \leanname{CapMarksTraffic.\allowbreak{}lean}. We include the calculation of the tail used below. Fix integers $A_0,b\ge1$. Put $N=|Q|$ and let $\mathcal V_b$ be the traces as in the second input with $p\ge b$. Let $\mathcal T(Q,\kappa,b)$ be the union of $M(Q,V,\kappa)^2$ over $V\in\mathcal V_b$. Suppose every full general-position trace has $A_0|V|\le N$. If $N=0$, the union $\mathcal T$ is empty. Assume $N>0$. For $u^2\ge36N$ the total $I=\sum_{V\in\mathcal V_u}|V|$ is at most $9N/8$. Indeed distinct such traces meet in at most four points by uniqueness of the conic through five points in general position. Cauchy--Schwarz on point multiplicities gives
+\[
+ I^2\le N\bigl(I+4|\mathcal V_u|^2\bigr),\qquad u|\mathcal V_u|\le I,
+\]
+which proves the claim. Thus the sum of squared mark counts over these large traces is at most $2N^2/A_0$. In a dyadic group $u\le p<2u$ with $u^2<36N$ the sum is at most $16\kappa^2 u^2\cdot127000000\,N^2/u^3$. Summing for $u=b,2b,\ldots$ up to the first large group proves
+\[
+ |\mathcal T(Q,\kappa,b)|
+ \le \left(\frac{2}{A_0}+\frac{\operatorname{toll}(\kappa)}{b}\right)N^2,
+ \qquad \operatorname{toll}(\kappa)=32\cdot127000000\,\kappa^2 .
+ \tag{15.3}
+\]
+In particular $A_0=4C_0$ and $b>4C_0\operatorname{toll}(\kappa)$ give $C_0|\mathcal T|\le N^2$. See \leanname{CapMarks.\allowbreak{}gp\_\allowbreak{}score\_\allowbreak{}tail} and \leanname{CapMarks.\allowbreak{}gp\_\allowbreak{}small} in \leanname{CapMarksBound.\allowbreak{}lean}.
+
+\par\smallskip\noindent \textbf{Random restriction.} Fix $J\ge1$, put $\kappa=5024J$ and $a_J=2\cdot2^{2J}$. Choose $Q$ uniformly from all subsets of $P$, and define
+\[
+ \Gamma(J,b)=\{e\in P^2:\Pr(e\in\mathcal T(Q,\kappa,b))\ge 1/a_J\}.
+\]
+For any desired density multiplier $V_0\ge1$, put $C_0=V_0a_J$ and take $b>4C_0\operatorname{toll}(\kappa)$. If $4C_0^2|V|<n$ for all general-position subsets $V$ on conics of $P$, then
+\[
+                         V_0|\Gamma(J,b)|\le n^2.
+ \tag{15.4}
+\]
+In fact if $C_0|Q|\le n$, we have $C_0|\mathcal T|\le C_0|Q|^2\le n^2$. Otherwise every full general-position trace of $Q$ has $4C_0|V|\le |Q|$ by the hypothesis on $P$, and (15.3) applies. Average this bound and use the probability threshold. This proves \leanname{Shelves.\allowbreak{}lit\_\allowbreak{}small} in \leanname{ShadeTags.\allowbreak{}lean}.
+
+\par\smallskip\noindent \textbf{The local estimate.} Suppose $U$ is contained in an interval of $m_0$ ranks at any fixed cut of the original board. Fix a full general-position trace $V$ of $P$ and any $\mathcal E\subset (U\cap V)^2$ disjoint from $\Gamma(J,b)$. We claim
+\[
+ |\mathcal E|\le
+ 2\cdot20102\,J\bigl(\lfloor m_0/J\rfloor+1\bigr)^2
+                 +a_J(2\kappa b)^2 .
+ \tag{15.5}
+\]
+
+Partition the containing rank interval into segments of length $J$, allowing a shorter final segment. Use all board points in each segment, at most $J$ in number, including points outside $U$. For a pair of segments $S_1,S_2$, force the random subset $Q$ on $S_1\cup S_2$ to agree with $V$ there, leaving the other membership bits untouched. Call the new set $Q'$. Since at most $2J$ bits have been prescribed, the expectation of a nonnegative function of $Q'$ is at most $2^{2J}$ times its expectation for $Q$.
+
+The trace $Q'\cap V$ is full in $Q'$. The segments $S_i\cap Q'=S_i\cap V$ are consecutive in the corresponding generic projection of $Q'$ and each is contained in this trace. Consequently in each segment at most $10051$ points of $V$ fail to be marked. For $\mathcal E_{12}=\mathcal E\cap(S_1\times S_2)$ this gives
+\[
+ |\mathcal E_{12}|\le 20102J+
+ 2^{2J}\,\mathbb E\bigl|\mathcal E_{12}\cap M(Q,Q\cap V,\kappa)^2\bigr|.
+\]
+The expectation on the right is now with respect to the original uniform law, the same for every pair of segments. Sum over the segment pairs. If $p(Q,Q\cap V,\kappa)<b$, the \textbf{whole} squared mark count is at most $(2\kappa b)^2$. Otherwise the marked pairs are contained in $\mathcal T(Q,\kappa,b)$. Since the edges of $\mathcal E$ avoid $\Gamma(J,b)$, their expected number in this latter set is at most $|\mathcal E|/a_J$. Move this contribution, multiplied by $2^{2J}$, to the left to obtain (15.5). The finite proof uses \leanname{segment\_\allowbreak{}ink} in \leanname{ShadeSlots.\allowbreak{}lean}, \leanname{force\_\allowbreak{}bound} in \leanname{ShadeSample.\allowbreak{}lean}, \leanname{seen\_\allowbreak{}piece} in \leanname{ShadePiece.\allowbreak{}lean}, \leanname{seen\_\allowbreak{}total} in \leanname{ShadeWeight.\allowbreak{}lean} and \textbf{dark} in \leanname{ShadeDark.\allowbreak{}lean}.
+
+\textbf{Removing all large traces in a rank interval.} Suppose $m_0=D_0T$ with $D_0\ge1$ fixed. Given $C\ge1$ let $\mathcal M$ be the union of $(U\cap V)^2$ over full general-position traces with $T\le C|U\cap V|$. For
+\[
+                   T>8C(2CD_0+1)
+\]
+there are at most $W_0=2CD_0$ such traces. Otherwise take $W_0+1$ of them. Each has at least $T/C-4(W_0+1)>T/(2C)$ points of $U$ which it shares with none of the others, contradicting $|U|\le D_0T$.
+
+Fix $q_0\ge1$ and set $a=4q_0W_0$. Choose
+\[
+  J\ge a\cdot 2(D_0+1)^2\cdot20102 .
+\]
+For any $b\ge1$ and all $T$ satisfying $T>8C(2CD_0+1)$, $J\le T$ and $a\,a_J(2\kappa b)^2\le T^2$, (15.5) gives at most $2T^2/a$ edges per trace outside $\Gamma(J,b)$. Hence, for \textbf{every} family $\mathcal E$ disjoint from $\Gamma(J,b)$,
+\[
+                |\mathcal E\cap\mathcal M|\le T^2/(2q_0).
+ \tag{15.6}
+\]
+This is \leanname{thick\_\allowbreak{}bound} and \leanname{masked\_\allowbreak{}words} in \leanname{ShadeIncidence.\allowbreak{}lean} and \leanname{ShadeRows.\allowbreak{}lean}. The choice of $J$ precedes the global density multiplier $V_0$ and $b$. Only the lower bound for $T$ uses $b$. The exceptional set of (15.4) is common to all projection cuts and rank intervals.
+
+\subunit{15.4. A local bound for short direction words}
+
+Here is the consequence of Sections 15.2--15.3 used in the six-point estimate. Fix $q_0,D_0\ge1$, a label tolerance $h\ge0$ and a global multiplier $V_0\ge1$. There are constants $F_0,G_0,N_0,J,b$ such that if
+\[
+ F_0(B+1)^{G_0}<S,\qquad
+ N_0|V|<n\quad\text{for every general-position conic subset }V,
+\]
+then $V_0|\Gamma(J,b)|\le n^2$ and the following holds in every interval of $D_0S$ ranks. If $\mathcal E$ consists of ordered pairs from this rank interval avoiding $\Gamma(J,b)$ and satisfying the sample conditions of \S{}15.2, with first labels $t(x,y)$ in a common block $[aS,(a+1)S)$ of integer labels and the two auxiliary labels within $h$ of $t(x,y)$, then
+\[
+                              q_0|\mathcal E|<S^2 .
+ \tag{15.7}
+\]
+All auxiliary points are board points but they may lie outside the rank interval.
+
+Indeed the number of words is at most $(2h+1)^3 S$, since a true label determines a direction. Let $U$ be the points in the rank interval. Take $K_0=2q_0+D_0+(2h+1)^3$ and the corresponding $C$ from \S{}15.2. Choose $J$ from (15.6), then $b$ and $N_0$ from (15.4). Delete the pairs of $\mathcal E$ in $\mathcal M$, costing at most $S^2/(2q_0)$. If (15.7) failed, the remainder would satisfy (15.2) with $T=S$ and $X_0=Y_0=U$. Choose $G_0=\mathrm p(C)+1$ and $F_0$ sufficiently large in terms of all fixed constants, so that the thresholds in (15.6), $11C<S$, $CB<S$ and $C(B+1)^{\mathrm p(C)}<S$ all hold. The additive alternative of \S{}15.2 is impossible by \leanname{Rich.\allowbreak{}energy\_\allowbreak{}power}. In the conic alternative complete the conic through $x$ and $A$ to its full trace $V$ in $P$. Since $|A|>11$, $V$ is in general position. Its intersection with $U$ has size at least $S/C$, hence all these row edges belong to the deleted $\mathcal M$. This contradiction proves (15.7). See \leanname{Shelves.\allowbreak{}shade\_\allowbreak{}words} in \leanname{ShadeWords.\allowbreak{}lean}.
+
+\subunit{15.5. Short lists from two endpoint orders}
+
+Fix a parent interval of cuts $[i,j]$. We construct a list $\mathcal L(x)$ for each point $x$, depending only on the parent interval, the board and $L$. Its size is bounded by
+\[
+ U_L=25(4L+2)(1+\lfloor\log_2 n\rfloor)^2 .
+ \tag{15.8}
+\]
+If two distinct points keep their relative order at the endpoints and come within $L$ ranks of one another at some cut in the parent interval, one belongs to the other's list. In particular the same lists serve every possible cut witnessing proximity.
+
+For each pair of dyadic scales $2^a,2^b$ with $0\le a,b\le\lfloor\log_2 n\rfloor$, group points into cells according to
+\[
+             (\lfloor p_i(x)/2^a\rfloor,\lfloor p_j(x)/2^b\rfloor).
+\]
+At a given cut, the upper $L$ layers of a set $A$ consist of the points of $A$ with at most $L$ members of $A$ above them. These layers contain at most $L+1$ points. Define the lower layers analogously. If a point belongs to the upper $L$ layers at two cuts, then at every cut between them it belongs to the upper $2L$ layers. Indeed any point above it at the intermediate cut must be above it at one of the endpoint cuts, since relative order changes at most once. The lower version is identical.
+
+For $x$ in a cell $A$, use the first cut in the whole allowable sequence at which it enters the upper $L$ layers of $A$, if any. For each of the at most $25$ cells whose two indices differ from those of $A$ by at most two, include its lower $2L$ layers at this cut in $\mathcal L(x)$. Do the same with upper and lower interchanged. The two layer sets each have size at most $2L+1$, giving (15.8) after union over scales. Empty choices need no special treatment.
+
+Suppose $x$ is below $u$ at both parent cuts, and the rank difference at an intermediate cut is at most $L$. Take $a,b$ to be the integer parts of the binary logarithms of the two positive endpoint rank differences. At both cuts the cell indices of $u$ exceed those of $x$ by one or two. Their cells are completely ordered at both cuts, hence throughout the parent interval. At the intermediate cut $x$ lies in the upper $L$ layers of its cell and $u$ in the lower $L$ layers of its cell. At the later of their two first entry times the earlier entrant is still within the corresponding $2L$ layers by the preceding observation. This proves the claimed list property. It is \leanname{point\_\allowbreak{}to\_\allowbreak{}one\_\allowbreak{}global} in \leanname{ShelfList.\allowbreak{}lean}, using the elementary order lemmas of \leanname{ShelfOrder.\allowbreak{}lean} and the two-scale decomposition of \leanname{ShelfDyadic.\allowbreak{}lean}.
+
+\subunit{15.6. From a packet to fixed auxiliary points}
+
+Partition the true labels into consecutive blocks of $S$ and group these into parent blocks of $S^2$ labels, starting at label zero. Allow the final blocks to extend past the last label using the final rank order. Assume $S^2\le R$ and $S^2\le n$. Temporarily exclude the packet centers $e=(x_0,y)$ whose label is among the first or last $H$ labels of its $S$-block. For each remaining center, every witnessing cut and every contact $t(x,y)$ for $x\in U$ lies in the block containing $t(x_0,y)$. Since all mutual labels on $U$ are farther than $R$ from the central label, no pair in $U$ exchanges in the parent block.
+
+Apply \S{}15.5 using the endpoint cuts of this parent block. For each unordered pair in $U$, direct an arrow from a point whose list contains the other to that other point, making either choice when both are available. Mark the arrow by which side of its source the other point occupies in rank order throughout the central block. A set of $s\ge6$ points gives $\binom{s}{2}>2s$ arrows, so some $x$ has two outgoing arrows on the same side. Write $u,v$ for their distinct endpoints. Thus the new pair $(x,y)$ has two companions in the list on one fixed side and their contact labels with $y$ are within $2H$ of $t(x,y)$. The original center and this new pair have the same $y$ and are within $H$ labels of one another.
+
+For a fixed side let $\mathcal D_h$ consist of ordered pairs of distinct board points $(x,y)$ with two distinct such companions at tolerance $h$ in the block of $t(x,y)$. Here all that is required of a companion is to be on that side at the two cuts bounding this block, to belong to the parent list, and to meet $y$ within $h$ labels of $t(x,y)$. We will apply the estimate below at $h=2H$. This definition is \leanname{Shelves.\allowbreak{}Double} in \leanname{ShelfRecord.\allowbreak{}lean}. The preceding reduction is \leanname{Packet.\allowbreak{}record} in \leanname{ShelfPacket.\allowbreak{}lean}. For a fixed new pair, at most $K(2H+1)$ short original centers can have produced it, by the common second endpoint and the true-label bound.
+
+We now make the two companions \textbf{independent of the target} in a fixed block. For a fixed source $x$ in a parent block, delete the child blocks in which two members of $\mathcal L(x)$ exchange. At most $U_L^2$ children are deleted for this source and parent, since each pair has only one label. The formal proof can even charge the diagonal pairs. For any remaining child and the specified side, restrict $\mathcal L(x)$ to points staying strictly on this side of $x$ at its endpoint cuts. Whenever two companions exist, choose in this restricted list the nearest and the second nearest to $x$ at the starting cut. Their order is constant throughout the child. If some two companions meet $y$ within $h$ of $t=t(x,y)$ and $[t-h,t+h]$ lies in the child, these chosen two do so too.
+
+Indeed both chosen points lie between $x$ and the farther of the two witnessing companions, inclusively at the far end. This holds at the two cuts $t-h,t+h+1$. The target $y$ reverses order with both extremes between those cuts. As the extremes do not reverse order with one another, $y$ must start outside them and finish beyond the other extreme. It therefore reverses order with every intervening point. The same reasoning shows the chosen points differ from $y$. The source and first chosen point cannot be collinear with $y$, since their mutual label would be $t$, contradicting their fixed order in the child. This proves the sample conditions of \S{}15.2. The details allowing simultaneous exchanges are \textbf{trapped}, \leanname{hits\_\allowbreak{}pair}, \leanname{Aside.\allowbreak{}turn\_\allowbreak{}ne} and \leanname{to\_\allowbreak{}word} in \leanname{ShelfBetween.\allowbreak{}lean}, \leanname{ShelfPick.\allowbreak{}lean} and \leanname{ShelfRecord.\allowbreak{}lean}.
+
+\subunit{15.7. Counting the exceptional pairs}
+
+Here and in \S{}20 we use the following elementary load bound. In a block of $S$ labels the load of a point is the number of all other board points it meets in the block. Include every point on a simultaneous exchange line. For a given point this load bounds the absolute rank change from the starting cut to any cut of the block, since relative order changes only on a meeting. Summed over points and blocks the load is $n(n-1)$. For a shortness cutoff $K_1$ and a positive constant $C_1$, call an endpoint heavy in that block if its load exceeds $C_1S$. There are at most $n^2/(C_1S)$ heavy point-block pairs. Each supports at most $K_1 S$ short observations in a fixed role, so the cost for each role is at most $K_1n^2/C_1$.
+
+If neither endpoint of a meeting is heavy, the difference of their ranks at the start of the block is at most $2C_1S$. Indeed their order has reversed by the end and each moves by at most $C_1S$. Group the observations by label block and by the consecutive length-$S$ rank interval containing the source at that block's starting cut. In each group both endpoints lie at that cut in a rank interval of length $(4C_1+1)S$. There are at most
+\[
+       (Dn/S+1)(n/S+1)\le 2(D+1)n^2/S^2
+ \tag{15.9}
+\]
+groups. These are \leanname{Angles.\allowbreak{}heavy\_\allowbreak{}charge}, \leanname{Angles.\allowbreak{}reverse\_\allowbreak{}charge}, \leanname{Angles.\allowbreak{}boxed} and \leanname{Shelves.\allowbreak{}box\_\allowbreak{}within}.
+
+We claim that for every fixed $q_1,D,h$ there are $F,G,N$ such that for either side
+\[
+                   q_1|\mathcal D_h|<n^2
+ \tag{15.10}
+\]
+provided
+\[
+ \begin{gathered}
+ S^2\le n,\qquad F(B+1)^G<S,\qquad F(U_L^2+2h)<S,\\
+ N|V|<n\quad\text{for all general-position conic subsets }V.
+ \end{gathered}
+ \tag{15.11}
+\]
+To prove this take $a=6(q_1+1)$, $K_1=2304a$ and $C_1=aK_1$. We count six contributions, each at most $n^2/a$, with the two endpoint costs grouped in item 4.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}Nonshort pairs cost at most $n^2/a$ by the rich-pair bound once $18aB\le n$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}The first and last $h$ labels of each child block cost at most $K_1n(2h)(Dn/S+1)\le K_1(D+1)2h\,n^2/S$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}Source lists changing order in the child block cost at most
+\[
+ K_1 S\,U_L^2 n(Dn/S^2+1)
+       \le K_1(D+1)U_L^2 n^2/S.
+\]
+The count uses a single list per source per parent, as in \leanname{spill\_\allowbreak{}charge} in \leanname{ShelfWaste.\allowbreak{}lean}.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 4.}Heavy first endpoints and heavy second endpoints contribute two more terms, each at most $K_1n^2/C_1$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 5.}In the remaining family the two choices of \S{}15.6 are functions of source and child block alone, so (15.7) applies in every group of (15.9). Use $D_0=4C_1+1$ and $q_0=V_0=a(2(D+1)+1)$ in \S{}15.4. Deleting $\Gamma(J,b)$ once globally and counting the rest over the groups gives at most $(1+2(D+1))n^2/q_0=n^2/a$.
+
+Take $F,G,N$ large enough to meet the hypotheses of \S{}15.4 and to have $F\ge aK_1(D+1)+18a$, $G\ge1$. The first five costs are then as stated. Their sum with the last cost proves (15.10), in the form \leanname{shade\_\allowbreak{}grid}, \textbf{costs}, \leanname{low\_\allowbreak{}doubles}.
+
+For the original packet family fix $q,D,H$. Take $a_0=3(q+1)$, $K_0=2304a_0$ and
+\[
+                     q_1=2a_0K_0(2H+1).
+\]
+Apply (15.10) with this $q_1$ and $h=2H$. For the original centers discard nonshort pairs at cutoff $K_0$ and the two ends of each child block at width $H$. Enlarge $F$ in (15.11) so that each of these two costs is at most $n^2/a_0$. Every other center gives a new pair in one of the two families of (15.10), with multiplicity at most $K_0(2H+1)$. This accounts for at most a further $n^2/a_0$ centers. Thus, as soon as $S^2\le R$ and (15.11) holds with $h=2H$, we have $q|\mathcal P(L,H,R)|<n^2$. This is \leanname{low\_\allowbreak{}packets}.
+
+It remains to choose $S$ under (15.1). We may take
+\[
+ S=\max\bigl((B+1)^{F+G},\, F(U_L^2+4H)+1\bigr).
+\]
+The first entry is greater than $F(B+1)^G$ for $B\ge1$. For fixed $F,H$ the second is bounded by a constant times $(L+1)^2(1+\log n)^4$. Its $2k$-th power is at most a constant times $n^{1/2}(1+\log n)^{8k}$ by (15.1), hence is at most $n$ for large enough $n$. Choose $J_*\ge 2k(F+G)$ large enough that $(B+1)^{J_*}<n$ also ensures this size threshold. We may take $B\ge1$ since the board is nonempty. Then $S^{2k}\le n\le R^k$, giving both $S^2\le n$ and $S^2\le R$. Take $C_*=N$. This proves Lemma 15.1. The growth comparison is \leanname{reserve\_\allowbreak{}growth} in \leanname{ShelfGrowth.\allowbreak{}lean}.
+
+\subunit{15.8. Choosing one subpower cutoff}
+
+We record exactly the diagonal consequence of Lemma 15.1. Under the hypotheses of \S{}13.1 there are integers $l_n,R_n\to\infty$, with $R_n^a<n$ eventually for every fixed positive integer $a$, such that
+\[
+                |\mathcal P(l_n,l_n,R_n-1)|=o(n^2).
+ \tag{15.12}
+\]
+Here and below the subscript $n$ refers to the sequence of boards, even if their cardinalities repeat.
+
+For a fixed integer $j\ge1$ put $k=j+1$, $L=H=q=j$ and $r_j(n)=\lceil n^{1/(j+1)}\rceil$. For all large boards $j<r_j(n)$ and the conditions of Lemma 15.1 hold with $R=r_j(n)$. The constants $J_*,C_*$ are allowed to depend on $j$. Choose $j=l_n$ tending to infinity sufficiently slowly that these assertions hold at the chosen index. Set $R_n=r_{l_n}(n)+1$. Then $(R_n-2)^{l_n+1}<n$. For any fixed $a$ this gives $R_n^a<n$ eventually, for instance by first bounding $(R_n-2)^{2a}$ and using $R_n\le(R_n-2)^2$ when $R_n$ is large. The packet bound with $q=l_n$ gives (15.12). These choices are made \textbf{before} the observation family, any product, or any test parameter is specified. See \leanname{Drawing.\allowbreak{}SlowLines.\allowbreak{}remote} in \leanname{TwoRare.\allowbreak{}lean}.
+
+\subunit{15.9. Removing small height bins}
+
+Return to $F_1$ from \S{}14.2. Discard the observations which are not bracketed in $F$ at radius $2R_n$. By \S{}14.3 this costs at most $2K(4R_n+1)n=o(n^2)$. Let $F_2$ be the remaining family. For every $(x,y)\in F_2$,
+\[
+ u\in X,\quad x\ne u,\quad |t(x,u)-t(x,y)|\le2R_n
+            \quad\Longrightarrow\quad u\in X_{\xi(x)}.
+ \tag{15.13}
+\]
+
+Call the first bin small when $|X_{\xi(x)}|^2<n$. Among observations of $F_2$ in small bins first count those admitting any $u$ as in (15.13). There are at most $n\sqrt n$ choices of $(x,u)$ by that implication, and at most $K(4R_n+1)$ choices of $y$ per pair by shortness. The total is $o(n^2)$, uniformly in $F_2$. The formal estimate \leanname{Geometry.\allowbreak{}lonely\_\allowbreak{}trim} squares the inequality to avoid rounding $\sqrt n$.
+
+Suppose that the remaining observations in small first bins have cardinality at least $n^2/q_2$ for some fixed $q_2\ge1$ on arbitrarily large boards, and work only with these observations. By construction none admits a different $u\in X$ as in (15.13). Fix $C_2=8Kq_2$ and then a large integer $S_0$, independent of $n$. Delete observations heavy in either role in their block of $S_0$ consecutive labels. By \S{}15.7 their total number is at most $2Kn^2/C_2$. Group the remaining observations by their second endpoint $y$ and their label block. Groups with at most five observations together account for at most
+\[
+               5n(Dn/S_0+1).
+\]
+Choose $S_0$ sufficiently large to make this at most $n^2/(4q_2)$ for all large $n$. Thus some surviving center $(x_0,y)$ in a group of at least six observations avoids $\mathcal P(l_n,l_n,R_n-1)$, by (15.12).
+
+Take six first endpoints of this group. They see $y$ within $S_0$ labels of the central label $t$. At the starting cut of the block they lie within $2C_2S_0$ ranks of $y$ by the two-endpoint load bound. Each moves by at most $C_2S_0$ to cut $t$, so their pairwise rank distances there are at most $(6C_2+1)S_0$. Both bounds are at most $l_n$ for large $n$. Since the center avoids the packet exception, two distinct members $x,u$ satisfy $|t(x,u)-t|\le R_n-1$. Consequently
+\[
+             |t(x,u)-t(x,y)|\le R_n-1+S_0\le2R_n ,
+\]
+contradicting the property of the surviving observations. This proves that all small first bins together cost $o(n^2)$.
+
+In the finite Lean implementation one can use $S_0=2\cdot4(2q_2)(5+K)(D+1)+1$. It discards a center if at least one of the two strict sides of its label contains at most five observations of its group, using \leanname{plentiful\_\allowbreak{}bound} of \leanname{TwoPortion.\allowbreak{}lean}. A fixed side then supplies six members for \leanname{Geometry.\allowbreak{}lonely\_\allowbreak{}packet} in \leanname{SeatPacket.\allowbreak{}lean}. The simultaneous numerical hypotheses, including the small-bin count and the packet bound, form \textbf{Ready}. The results \leanname{Geometry.\allowbreak{}small\_\allowbreak{}bins}, \leanname{Geometry.\allowbreak{}large\_\allowbreak{}bins} and \leanname{ready\_\allowbreak{}eventually} in \leanname{SeatLarge.\allowbreak{}lean} and \leanname{SeatScale.\allowbreak{}lean} make the preceding contradiction uniform over all observation families.
+
+\subunit{15.10. Finishing the cover}
+
+Retain the family $F_3$ with the small first bins removed. Every product represented in it satisfies (14.3) and
+\[
+                    n\le n_a^2\le C^2s_{ab}^2 .
+\]
+Put $W=\lceil n^{1/4}\rceil$. Within each such product retain only observations bracketed at radius $W$ in the full product. This costs at most $2K(2W+1)n_a$ per product. As a fraction of $n_a n'_b$ it is at most
+\[
+                     \frac{2K(2W+1)C}{\sqrt n}=o(1).
+\]
+Summing over products by (14.2) costs $o(n^2)$ in total. Let $G$ be the resulting family. Its density has a positive lower bound independent of the initial observations. The bounds hold uniformly because $R_n^4<n$ eventually, $l_n\to\infty$, and the entries of (15.12) are independent of all products and observation families.
+
+For $(x,y)\in G\cap (X_a\times Y_b)$ the entire valid label interval of radius $W$ about $t(x,y)$ lies in $I_{ab}$. Any other observation $(x,p)\in G$ in this label interval is in a product $X_a\times Y_{b'}$ with $I_{ab'}\cap I_{ab}\ne\varnothing$, so $b'=b$. The argument at a shared second endpoint gives the same conclusion for the other index. This proves the two covers and (13.2). Only products represented in $G$ are used. Their total size is bounded by (14.2) and their label diameters by (14.3). If the selection had reversed the original orientation, transpose the products and observations back, replacing each signed $\rho_i$ by $-\rho_i$. The label does not change under transposition. This completes Theorem 13.1.
+
+See \leanname{Geometry.\allowbreak{}shared}, \leanname{Geometry.\allowbreak{}refit}, \leanname{Geometry.\allowbreak{}patch}, \leanname{Geometry.\allowbreak{}atlas}, \leanname{Geometry.\allowbreak{}atlas\_\allowbreak{}rev} and \leanname{Geometry.\allowbreak{}hasAtlas} in \leanname{SeatCover.\allowbreak{}lean}, \leanname{SeatPatch.\allowbreak{}lean} and \leanname{SeatAtlas.\allowbreak{}lean}. The finite lower bounds on $n$ combine with \S{}15.8 in \leanname{SeatScale.\allowbreak{}lean} and \leanname{SeatLocalization.\allowbreak{}lean}. Thus localization is established using only the hypotheses of \S{}13.1. In particular the angular estimates to which we turn next have not been used in proving it.
+
+\unit{16}{From the angular estimates to the two-speed observation bounds}
+
+\subunit{16.1. The scale choices for the two global tests}
+
+Let $H=H_n$ be \textbf{any} nonnegative integer cutoff with $H_n^a<n$ eventually for each fixed $a\ge1$. This includes the $R_n$ of (15.12). We apply the scale choice of \pointer{10}{Section 10} with Theorem 13.1 and the finite transfer estimates of \pointer{12}{Section 12}. We specify its input and the order of all further choices, since the common scale multiplier must be independent of the line multiplicity.
+
+For an observation $e=(x,y)$ and $u\ne x$ put
+\[
+ t=t(x,y),\qquad d=t(x,u),\qquad h=h_e(u)=1+|t-d|.
+\]
+For real $L\ge1$ consider the following tests on the whole board.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{LineAt} with parameters $k,H,L$ requires $u\in P\setminus\{x\}$, $k^2\le h\le H$ and $Z\subset P\setminus\{x\}$ containing $u$, with $|Z|\ge k$, such that for each $z\in Z$\par
+\[
+              t(x,z)=d,\qquad h\,r(x,z)\le Lk\,r(x,y).
+\]
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{RatioAt} with parameters $b,H,L,\alpha$ requires $u\in P\setminus\{x\}$, $b\le h\le H$, $z=x+\alpha(u-x)\in P$ and\par
+\[
+          h\,r(x,u)\le L\,r(x,y),\qquad h\,r(x,z)\le L\,r(x,y).
+\]
+Here $\alpha\in\mathbb R\setminus\{0,1\}$, so $z\ne x$ and $t(x,z)=d$.
+
+The needed conclusions, \textbf{LineSmall} and \textbf{RatioSmall}, are as follows. For fixed $L,q,H_\bullet$, for every sufficiently large \textbf{fixed} $k$, on every sufficiently large board the number of LineAt observations multiplied by $q$ is strictly less than $n^2$. For fixed $L,\alpha,q,H_\bullet$ the analogous assertion holds for RatioAt with $b$ in place of $k$. The board threshold may depend on $k$ or $b$.
+
+For clarity we give the deduction from the angular statement \textbf{ScaleChoice}. For fixed $L,q,H_\bullet$ it supplies $d_0,J_0$ \textbf{before} $k,M$ are chosen. Given any fixed integers $k\ge1$, $M\ge0$, on all sufficiently large boards every family $E$ of size at least $n^2/q$ has a subfamily $E'$ of size at least $n^2/d_0$ with positive integers $T,S$ satisfying
+\[
+ (B+1)^M<S\le n,\qquad S\le J_0 kT,\qquad HT\le m.
+ \tag{16.1}
+\]
+The comparison holds for $(x,y),(x,p)\in E'$ with $|t-t(x,p)|\le hT$, any $1\le h\le H$ and true label $d$ within $h$ of $t$. Writing $s=t(x,p)$, it gives $r(x,y)\le4r(x,p)$ and, for every true label $i$,
+\[
+ h|\sigma_i-\sigma_s|\le64\,(4Lk)|\sigma_d-\sigma_s|
+                    \quad\Longrightarrow\quad |i-s|\le S .
+ \tag{16.2}
+\]
+This is \textbf{Gate} with horizontal multiplier $4$. Here $m$ is the ambient direction count, equal to the number of true slopes since the abscissae are distinct.
+
+Suppose $h=h_e(u)\ge64(4Lk)$, $t(x,z)=d$ and $h\,r(x,z)\le Lk\,r(x,y)$. Then $r(x,z)\le(4Lk/h)r(x,p)\le r(x,p)/64$, so $p\ne z$. Subtraction of the two chord equations gives
+\[
+ |\sigma_{t(p,z)}-\sigma_s|
+       =\frac{r(x,z)}{r(p,z)}|\sigma_d-\sigma_s|
+       \le\frac{64\,(4Lk)}{h}|\sigma_d-\sigma_s|.
+\]
+The bound (16.2) places $z$ in the union of the label block of length $S$ at $s$ and the two adjacent blocks, as viewed from $p$. This sector also contains $x$. The same holds for every selected $p$ in the prescribed $hT$ window.
+
+For the ratio test take $k=1$ in the scale choice. Obtain the required fixed exponent $M=M(d_0,D,J_0)$ from the finite ratio transfer theorem (12.1), \leanname{Angles.\allowbreak{}ratio\_\allowbreak{}flex}. Take $b\ge64(4L)$, then the board sufficiently large for (16.1). If the tested observations formed a family of size at least $n^2/q$, the comparison just proved would put both $u,z$ in every required sector. Since $hT\le HT\le m$, this is \textbf{Pass} in (11.2) for \textbf{ratioTest} on $E'$. The ratio transfer theorem gives $d_0|E'|<n^2$, a contradiction.
+
+For the line test take the threshold $k_0=k_0(d_0,D,J_0,1)$ supplied by the finite transfer theorem (12.3), \leanname{Angles.\allowbreak{}line\_\allowbreak{}transfer}. Fix any $k\ge\max(k_0,64(4L),1)$ and then set $M=k+1$. The large-board conclusion (16.1) gives $kB\le S$. Indeed $(B+1)^{k+1}\ge kB$ for integral $B\ge1$. Also $h\ge k^2\ge64(4Lk)$. For each root take the point of $P\setminus\{x\}$ of least horizontal distance on its line of label $d$. It has the same $h$ as $u$, and its horizontal distance is no greater than that of $u$. The comparison puts this point and all of $Z$ in every required sector. The nearest point is still nearest there on its side of the line. This is \textbf{Pass} for \textbf{lineTest} with nearest-point parameter $1$, so the line transfer theorem contradicts $d_0|E'|\ge n^2$. This is where choosing $J_0$ independently of $k$ matters.
+
+The formal proofs are \leanname{Gate.\allowbreak{}sector} in \leanname{AngularGate.\allowbreak{}lean}, \leanname{Gate.\allowbreak{}ratios} and \leanname{Gate.\allowbreak{}lines} in \leanname{GatePass.\allowbreak{}lean} and \leanname{ScaleChoice.\allowbreak{}ratio}, \leanname{ScaleChoice.\allowbreak{}line} in \leanname{ScaleChoice.\allowbreak{}lean}. Restricting the tests to the families in \pointer{R1}{Section R1} gives \leanname{Angles.\allowbreak{}ObserverBounds} by \leanname{Angles.\allowbreak{}of\_\allowbreak{}small}. For the two-speed case we use \textbf{LineSmall} and \textbf{RatioSmall} directly.
+
+\subunit{16.2. The supported observations}
+
+Fix a sequence of observation families $E$ with $n^2\le q'|E|$ eventually for a fixed integer $q'\ge1$. Keep the orientation, family $G$, sets $X,Y$ and bins $Y_\beta$ of Sections 13--15 on each sufficiently large board. The selection is common to all fixed test parameters. For $e=(x,y)\in G$ use $H=H_n$, $t=t(x,y)$ and $d=t(x,u)$ as in \S{}16.1. Put $\pi_t(z)=w_z-\sigma_t v_z$. Given positive integers $A,c,k$ and an integer $b\ge0$, say that $u$ supports $e$ when
+\[
+ \begin{gathered}
+ u\in X\setminus\{x\},\quad s=r(x,u)\le r=r(x,y),\quad b\le h_e(u)\le H,\\
+ \exists j\in\{0,\ldots,m-1\},\qquad |j-t|=Ak,\qquad
+ \Delta_t=|\sigma_j-\sigma_t|/4,\qquad
+ s|\sigma_d-\sigma_t|\le8\Delta_t r,
+ \end{gathered}
+ \tag{16.3}
+\]
+and, for this same $j$ and one sign $\epsilon\in\{-1,1\}$
+\[
+       \#\{z\in P:0\le\epsilon(\pi_t(z)-\pi_t(x))\le\Delta_t r\}\le ck .
+ \tag{16.4}
+\]
+The label and the sign can depend on the witness. These are the conditions of \leanname{TwoObserver.\allowbreak{}Support} in \leanname{TwoObserver.\allowbreak{}lean}.
+
+A supported line observation, \textbf{onLine}, has such a witness with $b=k^2$ and at least $k$ points $z\in X\setminus\{x\}$ with $t(x,z)=d$ and $r(x,z)\le r(x,u)$. For $\alpha\in\mathbb R\setminus\{0,1\}$ a supported ratio observation, \textbf{inRatio}, has a witness with $k=1$ and $x+\alpha(u-x)\in X$.
+
+\par\smallskip\noindent \textbf{Theorem 16.1.} For any cutoff sequence $H_\bullet$ as in \S{}16.1 and any positive integers $A,c,q$, one can choose $k_*$ so that for each fixed $k\ge k_*$ and all sufficiently large boards, $q$ times the number of supported line observations in $G$ is at most $n^2$. For each such $A,c,q$ and $\alpha\in\mathbb R\setminus\{0,1\}$ one can choose $b_*$ giving the analogous assertion for ratios for every fixed $b\ge b_*$. Neither $G,X,Y$ nor the density or shortness constants depend on any of these choices. This is the assertion used in Sections 17--23.
+
+\subunit{16.3. Spacing on one side of a projection}
+
+Fix $A,c,k$ and write $M=ck$. We prove that for any desired multiplier $p\ge1$ we may discard at most $n^2/p$ observations so that \textbf{every} remaining supported witness satisfies
+\[
+                         h_e(u)\,r(x,u)\le C_3 k\,r(x,y),
+ \tag{16.5}
+\]
+where $C_3$ depends on $D,K,c,p$ only. The lower cutoff $b$ can be arbitrary. The discarded family can depend on the test. There is no need to intersect the good families for infinitely many tests.
+
+Set $P_0=((32\cdot16)^2)^3\ge4$ and take $Q=4p(5K+2)D+1$. We count observations admitting a witness with
+\[
+                   16P_0Q^2 M\,r\le h s.
+ \tag{16.6}
+\]
+Sort them into four classes, making a single witness choice per observation. The two choices are the side of $j=t\pm Ak$ and the sign in (16.4). In a fixed class $E$ the value
+\[
+                    \omega(t)=|\sigma_{t\pm Ak}-\sigma_t|/8
+\]
+depends only on the true central label, and is positive at every observed label. At unavailable indices define it arbitrarily. Then (16.3)--(16.4) give
+\[
+ \sigma s\le16\omega(t)r,\qquad
+ \#\{z\in P:0\le\epsilon(\pi_t(z)-\pi_t(x))\le2\omega(t)r\}\le M,
+ \qquad \sigma=|\sigma_d-\sigma_t|.
+ \tag{16.7}
+\]
+
+For a fixed $x$, arrange all observations of $E$ at $x$ by true label, retaining multiplicities. Discard as centers those with some integer label interval in the true list having one endpoint at their label and containing fewer than its length divided by $Q$ observations of this row. Length counts integer positions including both endpoints. The number discarded is at most $2mn/Q$. Indeed for rightward intervals choose the leftmost remaining failed center and one witnessing interval, remove all failed centers it covers and repeat. The resulting intervals are disjoint and cover all rightward failures counted with multiplicity. Reverse the order for the other side and sum over $x$. This is \leanname{Angles.\allowbreak{}blind\_\allowbreak{}bound}. Use the whole class for this step, before separating its observations by horizontal length.
+
+For each remaining center, the closed label interval joining $t$ to $d$ contains at least $h/Q$ observations $(x,p)$ of the original class. Since $h\le H$ and $H^4<n$ eventually, all these $p$ lie in the same bin $Y_\beta$ as $y$, by \S{}15.10. In particular (13.2) gives $\rho_\beta\le r(x,p)\le4\rho_\beta$. They satisfy
+\[
+ |\pi_t(p)-\pi_t(x)|=r(x,p)|\sigma_{t(x,p)}-\sigma_t|
+                     \le P_0\rho_\beta\sigma .
+\]
+The points $p$ are distinct since the first endpoint is fixed. From (16.6) and (16.7), using $s\le r$, we have
+\[
+              Q^2 M\le h,\qquad P_0\sigma\le\frac{\omega(t)h}{Q^2 M}.
+\]
+Consequently with $\delta=\omega(t)\rho_\beta>0$ and $r_e=\delta h/(Q^2M)$,
+\[
+ r_e\ge\delta,\qquad
+ QM r_e\le
+  \delta\,\#\{p\in Y_\beta:|\pi_t(p)-\pi_t(x)|\le r_e\}.
+ \tag{16.8}
+\]
+This is the restricted-target version of the one-sided spacing argument. The bound counts points of $Y_\beta$ even though the interval test was made in the whole class. This distinction will remove any dependence on the number of length bins.
+
+Fix $t,\beta$ and consider the remaining centers of this label and bin, counted as edges, at positions $\epsilon\pi_t(x)$ on the real line. Every interval of radius $\delta$ about a center contains at most $KM$ centers. Indeed take a center of minimal signed projection among those in the interval. The others in the interval have signed projections between that minimum and the minimum plus $2\delta$. Equation (16.7) at the minimizing center counts at most $M$ possible first points, since $r\ge\rho_\beta$. Each accounts for at most $K$ observations of label $t$.
+
+For completeness, choose a center of largest radius $r_e$ from (16.8) and remove all centers within $2r_e$ of it. At most $5KM r_e/\delta$ centers are removed. To see this, greedily take the leftmost remaining position in the interval of length $4r_e$ and remove through distance $\delta$ to its right. There are at most $1+4r_e/\delta\le5r_e/\delta$ such steps. The targets used in (16.8) at the chosen center are disjoint from those available to any center left for later choices, by maximality of $r_e$. Thus, writing $U_{t\beta}$ for the set of centers under consideration, (16.8) gives
+\[
+                Q|U_{t\beta}|\le5K|Y_\beta|.
+\]
+This argument counts points as distinct even when their projections tie. Summing over the disjoint bins and the true labels and restoring the discarded centers gives
+\[
+                       Q|E|\le (5K+2)D\,n^2.
+\]
+The four classes therefore have union of size at most $n^2/p$. Outside it, (16.5) holds with $C_3=\max(1,16P_0Q^2c)$, uniformly in $k$. This proves the claimed spacing bound.
+
+The row bound and the spacing calculation are \leanname{Angles.\allowbreak{}OneSide.\allowbreak{}row\_\allowbreak{}bound} and \leanname{Angles.\allowbreak{}OneSide.\allowbreak{}spacing\_\allowbreak{}algebra} in \leanname{OneSide.\allowbreak{}lean}. The variable-radius estimate is \leanname{Angles.\allowbreak{}maximal} in \leanname{AngleMaximal.\allowbreak{}lean}. The new restriction to one bin is \leanname{Geometry.\allowbreak{}train\_\allowbreak{}bin} and \leanname{Geometry.\allowbreak{}train\_\allowbreak{}size} in \leanname{SeatTrain.\allowbreak{}lean}. Equations (16.8) and the sum are \leanname{Geometry.\allowbreak{}bin\_\allowbreak{}density}, \leanname{Geometry.\allowbreak{}bin\_\allowbreak{}column}, \leanname{Geometry.\allowbreak{}all\_\allowbreak{}bins} and \leanname{Geometry.\allowbreak{}spacing\_\allowbreak{}sum} in \leanname{SeatSpacing.\allowbreak{}lean} and \leanname{SeatSum.\allowbreak{}lean}. The conversion of the signed strip and the simultaneous witness count are \leanname{fault\_\allowbreak{}test} and \leanname{Geometry.\allowbreak{}faults} in \leanname{SeatTests.\allowbreak{}lean} and \leanname{SeatTariff.\allowbreak{}lean}.
+
+\subunit{16.4. Applying the angular bounds}
+
+Given $q\ge1$, take $p=2q$ above. For the line observations outside the spacing exception, take $Z=\{z\in X\setminus\{x\}: t(x,z)=d,\ r(x,z)\le r(x,u)\}$. It includes the supporting witness $u$, and (16.5) bounds $h_e(u)r(x,z)$ for every $z\in Z$ by $C_3 k r(x,y)$. These are \textbf{LineAt} observations with $L=C_3$. For the ratio test use $k=1$ and
+\[
+       r(x,x+\alpha(u-x))=|\alpha|r(x,u).
+\]
+Here $L=\max(1,|\alpha|)C_3$ works in \textbf{RatioAt}. With these values of $L$ fixed, invoke \S{}16.1 at density multiplier $2q$, then take $k$ or $b$ sufficiently large and fixed, and finally the board sufficiently large. Adding the two losses gives Theorem 16.1.
+
+In the formal notation \leanname{TwoObserver.\allowbreak{}Selection.\allowbreak{}supply} in \leanname{SeatSupply.\allowbreak{}lean} takes \leanname{Drawing.\allowbreak{}Boards}, \leanname{Drawing.\allowbreak{}SlowLines}, \leanname{Drawing.\allowbreak{}ThinTraces}, \leanname{Angles.\allowbreak{}LineSmall}, \leanname{Angles.\allowbreak{}RatioSmall} and the subpower hypothesis on the cutoff. It proves \leanname{TwoObserver.\allowbreak{}Supply}. For any eventually dense oriented input family it supplies one common choice of $X,Y,G,K,d$ as in \leanname{TwoObserver.\allowbreak{}Colors}. The allowed subsequence map can be taken to be the identity. While the names of $X,Y$ refer to the two roles on each finite board, none of the choices of these sets depend on $A,c,k,b,\alpha$ or on the requested test losses.

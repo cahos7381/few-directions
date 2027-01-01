@@ -1,0 +1,74 @@
+Exporting 52 declarations and their dependencies
+Target Directions.Critical.ComplexGap.GrowthTypes.Law.card_minimum
+Target Directions.Critical.ComplexGap.GrowthTypes.real_example_iff
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.example_iff
+Target Directions.Critical.ComplexGap.Levels.Strip.cyclic_limits
+Target Directions.Critical.ComplexGap.Levels.Strip.ChartData.algebraic
+Target Directions.Critical.ComplexGap.Levels.Strip.ChartData.transcendental
+Target Directions.Critical.ComplexGap.Levels.Strip.trichotomy
+Target Directions.Critical.ComplexGap.Levels.Strip.rigidity
+Target Directions.Critical.ComplexGap.Levels.Strip.positive_examples
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.complete_limits
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.realizes
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.realizes_infinity
+Target Directions.Critical.ComplexGap.LocalSize.sum_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.worst_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.worst_implicit
+Target Directions.Critical.ComplexGap.LocalSize.pair_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.outer_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.triangle_transcendental
+Target Directions.Critical.ComplexGap.Simplex.weighted_int
+Target Directions.Critical.ComplexGap.Simplex.sharp_int
+Target Directions.Critical.ComplexGap.Simplex.Covers.rigid_int
+Target Directions.Critical.ComplexGap.Simplex.equality_iff
+Target Directions.Critical.ComplexGap.SharpD.escape_estimate
+Target Directions.Critical.ComplexGap.SharpD.joint_estimate
+Target Directions.Critical.ComplexGap.SharpD.direction_estimate
+Target Directions.Critical.ComplexGap.SharpD.estimate.moving
+Target Directions.Critical.ComplexGap.SharpD.Reals.escape_limit
+Target Directions.Critical.ComplexGap.SharpD.Reals.joint_limit
+Target Directions.Critical.ComplexGap.SharpD.Reals.direction_limit
+Target Directions.Critical.ComplexGap.SharpD.Reals.direction_estimate
+Target Directions.Critical.ComplexGap.wulff_upper
+Target Directions.Critical.ComplexGap.Wulff.uniform
+Target Directions.Critical.ComplexGap.Label.lower
+Target Directions.Critical.ComplexGap.Levels.Free.uniform_lower
+Target Directions.Critical.ComplexGap.Levels.Free.Full.limit
+Target Directions.Critical.ComplexGap.Levels.Free.Full.intrinsic
+Target Directions.Critical.ComplexGap.Levels.Free.Full.real_limit
+Target Directions.Critical.ComplexGap.Levels.Free.moving_triangle
+Target Directions.Critical.ComplexGap.Levels.Free.spectrum
+Target Directions.Critical.ComplexGap.Levels.Free.positive_iff
+Target Directions.Critical.ComplexGap.Levels.Free.realize_distinct
+Target Directions.Critical.ComplexGap.Levels.Free.realize_cartesian
+Target Directions.Critical.ComplexGap.Levels.Free.realize_profile
+Target Directions.Critical.ComplexGap.Levels.Free.all_upper
+Target Directions.Critical.ComplexGap.Levels.Free.height_spectrum
+Target Directions.Critical.ComplexGap.Levels.Free.height_positive_iff
+Target Directions.Critical.ComplexGap.Levels.Free.height_zero_iff
+Target Directions.Critical.ComplexGap.Levels.Free.coefficients
+Target Directions.Critical.ComplexGap.Levels.Free.raised_spectrum
+Target Directions.Critical.ComplexGap.Levels.Free.minimax
+Target Directions.Critical.ComplexGap.Levels.Free.minimax_real
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.independent_triangle
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 526,533,319 bytes, SHA-256 9f17ecbd39bdaa3e5a8930bec44cc1b9c55a7c26382a8c967b071a7400e6477d
+Running leanchecker
+Passed leanchecker (139.4s)
+Running leanchecker-paranoid
+Passed leanchecker-paranoid (151.6s)
+Running lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 79704
+checked 64725 declarations
+Passed lean4lean (248.6s)
+Running nanoda_bin
+Passed nanoda_bin (22.9s)
+Running con-leche
+con-leche: stats: phases: parse 0.7s (index 0.0s), check 2.0s
+con-leche: stats: check pool: 2.062s wall, 32 workers, 64728 records, busy 64.745s (98.0%); tail 0.037s after the last start, 32 busy then, 0.121s worker-time in it (10.0%)
+con-leche: accepted 64728 declarations (--verified)
+Passed con-leche (2.9s)
+Running con-ron
+con-ron: accepted 64728 declarations (--verified)
+Passed con-ron (5.9s)
+All 6 requested kernel checks passed.

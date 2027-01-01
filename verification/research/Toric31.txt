@@ -1,0 +1,87 @@
+Exporting 65 declarations and their dependencies
+Target Directions.Critical.ComplexGap.Toric.coordinates
+Target Directions.Critical.ComplexGap.Toric.Coordinates.growth
+Target Directions.Critical.ComplexGap.Toric.Coordinates.isomorphism
+Target Directions.Critical.ComplexGap.Toric.Coordinates.dimension
+Target Directions.Critical.ComplexGap.Toric.Coordinates.sum_card
+Target Directions.Critical.ComplexGap.Toric.integral_limit
+Target Directions.Critical.ComplexGap.Toric.calibrated
+Target Directions.Critical.ComplexGap.Toric.geometry
+Target Directions.Critical.ComplexGap.Toric.anchored
+Target Directions.Critical.ComplexGap.Toric.upper
+Target Directions.Critical.ComplexGap.Toric.lower
+Target Directions.Critical.ComplexGap.Toric.exact_limit
+Target Directions.Critical.ComplexGap.Toric.pure_profile
+Target Directions.Critical.ComplexGap.Toric.pure_integer
+Target Directions.Critical.ComplexGap.Toric.trichotomy
+Target Directions.Critical.ComplexGap.Toric.all_limits
+Target Directions.Critical.ComplexGap.Toric.rigidity
+Target Directions.Critical.ComplexGap.Toric.positive_order
+Target Directions.Critical.ComplexGap.Toric.divergence_iff
+Target Directions.Critical.ComplexGap.Toric.spectrum
+Target Directions.Critical.ComplexGap.Toric.infinity_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.support_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.phase_iff_data
+Target Directions.Critical.ComplexGap.Toric.Volume.multiplier_count_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.height_bound
+Target Directions.Critical.ComplexGap.Toric.Volume.freiman
+Target Directions.Critical.ComplexGap.Toric.Volume.positive_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.signed_iff
+Target Directions.Critical.ComplexGap.Toric.Joint.complex_heights
+Target Directions.Critical.ComplexGap.Toric.Joint.complex_infinity
+Target Directions.Critical.ComplexGap.Toric.Joint.cap_eq_signed_iff
+Target Directions.Critical.ComplexGap.Toric.Joint.cap_two
+Target Directions.Critical.ComplexGap.Toric.Joint.even_hole
+Target Directions.Critical.ComplexGap.Toric.Joint.isolated
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_spectrum
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_infinity
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_heights
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_heights_infinity
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.signed_heights
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.signed_heights_infinity
+Target Directions.Critical.ComplexGap.Label.General.lower_twisted_growth
+Target Directions.Critical.ComplexGap.Label.General.lower
+Target Directions.Critical.ComplexGap.shape_intrinsic
+Target Directions.Critical.ComplexGap.Levels.Free.profile_all_iff
+Target Directions.Critical.ComplexGap.Levels.Free.profile_zero_iff
+Target Directions.Critical.ComplexGap.Transfer.equal_spectra
+Target Directions.Critical.ComplexGap.Transfer.equal_prices_through
+Target Directions.Critical.ComplexGap.Transfer.prices_of_kernel
+Target Directions.Critical.ComplexGap.Transfer.field_minimum
+Target Directions.Critical.ComplexGap.Transfer.rational_minimum
+Target Directions.Critical.ComplexGap.Transfer.power_over
+Target Directions.Critical.ComplexGap.Transfer.affine_over
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.eventually_equal
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.moving_real
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.fixed_real
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.all_tables
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.Grid.attainable_eq
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.Grid.minimum
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.maximum
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.maximum_rational
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.normalized
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.normalized_rational
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.extremizers
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.escape
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 510,343,236 bytes, SHA-256 82f4069edfc1752296d6004f6df35321ec343081330eeb55d70be9345f8df1b6
+Running leanchecker
+Passed leanchecker (63.3s)
+Running leanchecker-paranoid
+Passed leanchecker-paranoid (76.3s)
+Running lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 40612
+checked 65084 declarations
+Passed lean4lean (123.9s)
+Running nanoda_bin
+Passed nanoda_bin (14.5s)
+Running con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 1.7s
+con-leche: stats: check pool: 1.733s wall, 32 workers, 65087 records, busy 54.676s (98.5%); tail 0.019s after the last start, 32 busy then, 0.103s worker-time in it (16.2%)
+con-leche: accepted 65087 declarations (--verified)
+Passed con-leche (2.5s)
+Running con-ron
+con-ron: accepted 65087 declarations (--verified)
+Passed con-ron (4.0s)
+All 6 requested kernel checks passed.

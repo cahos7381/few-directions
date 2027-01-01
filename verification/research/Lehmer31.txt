@@ -1,0 +1,46 @@
+Exporting 24 declarations and their dependencies
+Target Directions.Critical.ComplexGap.direction_iff_mahler_measure
+Target Directions.Critical.ComplexGap.triangle_iff_mahler_measure
+Target Directions.Critical.ComplexGap.affine_iff_lehmer
+Target Directions.Critical.ComplexGap.growth_iff_lehmer
+Target Directions.Critical.ComplexGap.template_iff
+Target Directions.Critical.ComplexGap.inactive
+Target Directions.Critical.ComplexGap.largest_atom
+Target Directions.Critical.ComplexGap.fixed_estimate
+Target Directions.Critical.ComplexGap.growth_test
+Target Directions.Critical.ComplexGap.reciprocal_constant
+Target Directions.Critical.ComplexGap.digits_upper
+Target Directions.Critical.ComplexGap.scene_card
+Target Directions.Critical.ComplexGap.triangle_card
+Target Directions.Critical.ComplexGap.witness
+Target Directions.Critical.ComplexGap.lehmer_iff_no_approximation
+Target Directions.Critical.ComplexGap.similarity_iff_lehmer
+Target Directions.Critical.ComplexGap.pair_iff_lehmer
+Target Directions.Critical.ComplexGap.pair_constant
+Target Directions.Critical.ComplexGap.dobrowolski_explicit
+Target Directions.Critical.ComplexGap.unconditional_affine
+Target Directions.Critical.ComplexGap.unconditional_directions
+Target Directions.Critical.ComplexGap.Effective.word_count
+Target Directions.Critical.MeasureGrowth.digits_rate
+Target Directions.Critical.MeasureGrowth.digits_sandwich
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 451,825,976 bytes, SHA-256 b0fca03b73e728dcd49000920dc5aa7e90d70830f95f745b37474943a42ae887
+Running leanchecker
+Passed leanchecker (74.7s)
+Running leanchecker-paranoid
+Passed leanchecker-paranoid (87.6s)
+Running lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 56430
+checked 60446 declarations
+Passed lean4lean (142.9s)
+Running nanoda_bin
+Passed nanoda_bin (14.5s)
+Running con-leche
+con-leche: stats: phases: parse 0.4s (index 0.0s), check 1.3s
+con-leche: stats: check pool: 1.351s wall, 32 workers, 60449 records, busy 42.246s (97.7%); tail 0.031s after the last start, 32 busy then, 0.144s worker-time in it (14.2%)
+con-leche: accepted 60449 declarations (--verified)
+Passed con-leche (2.1s)
+Running con-ron
+con-ron: accepted 60449 declarations (--verified)
+Passed con-ron (3.3s)
+All 6 requested kernel checks passed.

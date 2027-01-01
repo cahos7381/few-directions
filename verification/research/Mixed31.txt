@@ -1,0 +1,50 @@
+Exporting 28 declarations and their dependencies
+Target Directions.Critical.ComplexGap.Mixed.limit_formula
+Target Directions.Critical.ComplexGap.Mixed.doubling
+Target Directions.Critical.ComplexGap.Mixed.algebraic_limit
+Target Directions.Critical.ComplexGap.Mixed.Configuration.algebraic_limit
+Target Directions.Critical.ComplexGap.Mixed.real_algebraic
+Target Directions.Critical.ComplexGap.Mixed.real_integer
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.growth
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.normalized_growth
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.transfer_iff
+Target Directions.Critical.ComplexGap.Mixed.phase_independent
+Target Directions.Critical.ComplexGap.Mixed.phase_span
+Target Directions.Critical.ComplexGap.Mixed.lower_profile
+Target Directions.Critical.ComplexGap.Mixed.upper_profile
+Target Directions.Critical.ComplexGap.Mixed.profile
+Target Directions.Critical.ComplexGap.Mixed.calibrated
+Target Directions.Critical.ComplexGap.Mixed.normalized_profile
+Target Directions.Critical.ComplexGap.Mixed.admits_iff
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.dimension
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.sum_card
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.volume
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.axis_unique
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.invariants
+Target Directions.Critical.ComplexGap.Mixed.phase_attain
+Target Directions.Critical.ComplexGap.Mixed.phase_iff_data
+Target Directions.Critical.ComplexGap.Mixed.multiplier_count_iff
+Target Directions.Critical.ComplexGap.Mixed.unanchored_iff
+Target Directions.Critical.ComplexGap.Mixed.intrinsic_profile
+Target Directions.Critical.ComplexGap.Mixed.real_intrinsic_profile
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 485,991,763 bytes, SHA-256 07c4b15dc73f4e6c42835163078890cc3da0e71464672db0cb998656a4522fa6
+Running leanchecker
+Passed leanchecker (80.8s)
+Running leanchecker-paranoid
+Passed leanchecker-paranoid (98.2s)
+Running lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 51561
+checked 62821 declarations
+Passed lean4lean (153.7s)
+Running nanoda_bin
+Passed nanoda_bin (18.4s)
+Running con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 2.0s
+con-leche: stats: check pool: 2.028s wall, 32 workers, 62824 records, busy 64.179s (98.8%); tail 0.023s after the last start, 32 busy then, 0.176s worker-time in it (23.9%)
+con-leche: accepted 62824 declarations (--verified)
+Passed con-leche (2.8s)
+Running con-ron
+con-ron: accepted 62824 declarations (--verified)
+Passed con-ron (5.2s)
+All 6 requested kernel checks passed.

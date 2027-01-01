@@ -1,0 +1,35 @@
+Exporting 13 declarations and their dependencies
+Target Directions.BandGap.Lift.Power.elekes_power
+Target Directions.BandGap.Lift.Power.principal_dichotomy
+Target Directions.BandGap.Lift.Power.dense_alternative
+Target Directions.BandGap.Lift.Power.density
+Target Directions.BandGap.Lift.Power.small_spectrum
+Target Directions.BandGap.Lift.Power.fixed_cost
+Target Directions.BandGap.Lift.Power.below_one
+Target Directions.BandGap.Lift.Power.simultaneous_sharpness
+Target Directions.BandGap.Lift.Box.exponent_obstruction_zeta
+Target Directions.BandGap.Lift.Box.no_uniform_exponent
+Target Directions.BandGap.Lift.AffineConic.universal_iff
+Target Directions.BandGap.Lift.AffineConic.criterion
+Target Directions.BandGap.Lift.AffineConic.all_views
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 791,082,634 bytes, SHA-256 2c3db5510e4eef251227c7c6b418be0abe19efdfb7a2ec82f02a531d9d1b9fa4
+Running leanchecker
+Passed leanchecker (101.9s)
+Running leanchecker-paranoid
+Passed leanchecker-paranoid (101.2s)
+Running lean4lean
+[anonymous]:thmDecl FractionalIdeal.eq_one_div_of_mul_eq_one_right: lean4lean took 1875
+checked 80870 declarations
+Passed lean4lean (128.1s)
+Running nanoda_bin
+Passed nanoda_bin (25.5s)
+Running con-leche
+con-leche: stats: phases: parse 0.7s (index 0.0s), check 2.6s
+con-leche: stats: check pool: 2.635s wall, 32 workers, 80873 records, busy 82.722s (98.0%); tail 0.054s after the last start, 32 busy then, 0.275s worker-time in it (15.7%)
+con-leche: accepted 80873 declarations (--verified)
+Passed con-leche (3.6s)
+Running con-ron
+con-ron: accepted 80873 declarations (--verified)
+Passed con-ron (5.9s)
+All 6 requested kernel checks passed.

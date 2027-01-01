@@ -1,0 +1,90 @@
+\unit{U2}{A strict direction bound at the zeta threshold}
+
+Let $d\ge2$ be an integer and put
+\[
+       \zeta(d)=\sum_{j=1}^{\infty}\frac1{j^d},
+       \qquad C_d=\frac{2^{d-1}}{\zeta(d)} .
+\]
+We use only this positive real series. The strict inequality below holds even for $d=2$, where $C_2=12/\pi^2$.
+
+\par\smallskip\noindent \textbf{Proposition.} For arbitrarily large integers $q$ there is a planar set $P$ of $n=q^d$ points with fewer than $C_dn$ unoriented directions, at most $q$ points on a line, and at most $2q$ points on the zero set of any nonzero real polynomial in two coordinates of degree at most two. In particular the same $2q$ bound holds for reducible quadratics.
+
+Consequently, if $C\ge C_d$ and $\delta>1/d$, for every $K>0$ and every $N$ there is such a $P$ with $n\ge N$ and fewer than $Cn$ directions on which every quadratic trace has size less than $Kn^\delta$. A uniform exponent for large quadratic traces under this linear direction budget can therefore be at most $1/d$.
+
+We prove the strict direction bound for any affine projection of the integer box at suitable side lengths. The generic projection result then gives the line and quadratic bounds while preserving cardinality.
+
+\subunit{Visible integer vectors}
+
+For an integer $m\ge0$ write $B_m=[-m,m]^d\cap\mathbb Z^d$. Call $v\in\mathbb Z^d$ visible if
+\[
+     aw\ne bv\qquad
+     (w\in\mathbb Z^d,\quad a,b\in\mathbb N,\quad 0<b<a).
+\]
+This excludes $0$ and means that there is no shorter integer vector on the same positive ray. Write $F(m)$ for the number of visible vectors in $B_m$. Both signs are counted.
+
+Take any affine projection of $\{0,\dots,m\}^d$ into the plane with linear part $U$. Every unoriented direction of its image has a representative $Uv\ne0$ with $v\in B_m$. Choose one minimizing $\|Uv\|$ among the nonzero representatives of this direction in the finite box. If $aw=bv$ as above, then $w\in B_m$ and $Uw=(b/a)Uv$ is a shorter nonzero representative, a contradiction. Consequently both $v$ and $-v$ are visible distinct representatives. Different directions use disjoint representatives. Thus the number of directions is at most $F(m)/2$. This argument allows the projection to identify integer points.
+
+For each $j\ge1$, the multiples $jv$ with $v$ visible in $B_{\lfloor m/j\rfloor}$ lie in $B_m$. These sets of multiples are pairwise disjoint, since an equality $jv=kw$ with $j<k$ contradicts visibility of $v$. Each multiplication is injective, so for every positive integer $r$,
+\[
+                 \sum_{j=1}^{r}F(\lfloor m/j\rfloor)\le(2m+1)^d .
+                 \tag{S1}
+\]
+This is \leanname{Box.\allowbreak{}visible\_\allowbreak{}sum} in \leanname{SieveCount.\allowbreak{}lean}. The direction estimate is \leanname{Box.\allowbreak{}count\_\allowbreak{}visible} in \leanname{SieveRay.\allowbreak{}lean}.
+
+\subunit{Strict gain on a sequence of scales}
+
+We show that for each integer $M\ge1$ there exists $s\ge M$ such that
+\[
+                 \zeta(d)F(s)<2^d(s+1)^d .
+                 \tag{S2}
+\]
+An asymptotic density estimate alone would leave open whether these strict inequalities occur arbitrarily far out.
+
+Let $Z=\zeta(d)$. For $j\ge2$,
+\[
+ \frac1{j^d}+\frac1{j^{d-1}}
+ \le \frac1{(j-1)j^{d-2}}
+ \le \frac1{(j-1)^{d-1}}.
+\]
+Telescoping gives
+\[
+           0< Z \le \sum_{j=1}^{r}\frac1{j^d}+\frac1{r^{d-1}},
+           \qquad Z\le2 .
+           \tag{S3}
+\]
+Choose an integer $L\ge1$ so large that $\sum_{j=1}^L1/j>M^{d-1}+1$, then take
+\[
+                     r=L!,\qquad m=Mr.
+\]
+For $1\le j\le r$ put $s_j=\lfloor m/j\rfloor$. Every $s_j$ is at least $M$. Put $G=(m+1)^d-m^d$. At $j=1$ the gain of $(s_j+1)^d$ over $(m/j)^d$ is exactly $G$. For $2\le j\le L$ we have $j\mid m$. The gain here is at least $m/j$ since $(x+1)^d\ge x^d+x$ for $x\ge1$, $d\ge2$. For every other $j$ the gain is nonnegative. Therefore
+\[
+ \begin{aligned}
+ \sum_{j=1}^{r}(s_j+1)^d
+ &\ge m^d\sum_{j=1}^r\frac1{j^d}
+      +G+m\left(\sum_{j=1}^L\frac1j-1\right)\\
+ &>m^d Z+G .
+ \end{aligned}
+ \tag{S4}
+\]
+Indeed (S3) loses at most $m^d/r^{d-1}=mM^{d-1}$ in the first term, which is strictly less than the last term. This is the reason for choosing the multiple $m=ML!$.
+
+By convexity of the power function on the nonnegative reals and $Z\le2$,
+\[
+    Z(2m+1)^d
+    \le Z\,2^{d-1}\bigl(m^d+(m+1)^d\bigr)
+    =2^d\bigl(m^d Z+ZG/2\bigr)
+    \le2^d\bigl(m^d Z+G\bigr).
+\]
+Combining this with (S1) and (S4) gives
+\[
+      Z\sum_{j=1}^{r}F(s_j)<2^d\sum_{j=1}^{r}(s_j+1)^d .
+\]
+At least one $s=s_j$ satisfies (S2). The favorable side length is $s_j+1$ for such an index, with no need for $j=1$ itself to work.
+
+In Lean, \leanname{Box.\allowbreak{}boxZeta} is the series in (S3) with index shifted by one. The tail estimate is \leanname{Box.\allowbreak{}box\_\allowbreak{}tail} in \leanname{SieveTail.\allowbreak{}lean}. The integer-quotient calculation and the two strict comparisons are \leanname{Box.\allowbreak{}divisor\_\allowbreak{}total}, \leanname{Box.\allowbreak{}gain\_\allowbreak{}for\_\allowbreak{}multiples} and \leanname{Box.\allowbreak{}gain} in \leanname{SieveFloor.\allowbreak{}lean} and \leanname{SieveGain.\allowbreak{}lean}. The deduction of (S2) and the strict direction estimate are \leanname{Box.\allowbreak{}small\_\allowbreak{}visible} and \leanname{Box.\allowbreak{}small\_\allowbreak{}directions} in \leanname{SieveThreshold.\allowbreak{}lean}.
+
+\subunit{Projection and the exponent obstruction}
+
+Choose $s$ as in (S2) with $q=s+1\ge5$. By \leanname{Box.\allowbreak{}exists\_\allowbreak{}generic}, \leanname{Box.\allowbreak{}Generic.\allowbreak{}lines} and \leanname{Box.\allowbreak{}Generic.\allowbreak{}all\_\allowbreak{}conics}, the $q^d$ points of $\{0,\dots,q-1\}^d$ admit an injective affine projection satisfying the asserted line and quadratic bounds. Its direction count is at most $F(s)/2<C_dq^d$. This proves the proposition. For the exponent claim take $q$ sufficiently large that $q^d\ge N$ and $q^{d\delta-1}>2/K$, possible since $d\delta>1$. Then every quadratic trace has size at most $2q<K(q^d)^\delta$.
+
+The formal statements \leanname{Box.\allowbreak{}projected\_\allowbreak{}box\_\allowbreak{}zeta} and \leanname{Box.\allowbreak{}exponent\_\allowbreak{}obstruction\_\allowbreak{}zeta} are in \leanname{SieveExponent.\allowbreak{}lean}. They count directions using \leanname{Literal.\allowbreak{}slopes}, including the vertical direction where applicable. The strict inequality applies with the exact threshold $C=C_d$.

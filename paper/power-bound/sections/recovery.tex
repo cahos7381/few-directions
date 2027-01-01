@@ -1,0 +1,593 @@
+We use the boards and rooted laws of \pointer{B1}{Sections~B1--B2}. The two-speed, repeated-speed and injective arguments share this law. Their geometric inputs differ. In particular, \pointer{F6}{Sections~F6--F8} require at least three speeds. Throughout, $I_H=\{-H,\ldots,H\}$. We use $\sigma_i$ for the drift in \textbf{increasing rank}. In arguments using $v_i=-\sigma_i$ reverse the velocity order.
+
+Sections~8 and~9 of Paper III~\cite{III} give the compactness strategy, the moving-interval argument and some of the geometry of reading a drawing. There one can subdivide an event into bounded steps at bounded cost, and the recovery argument can use four different speeds. Here a column is a whole physical direction. Large blocks can have unbounded length along the sequence. There can be exactly three distinct drifts, and several particles of a single drift can occur. We give the arguments for these changes below. In particular we make no appeal to an exclusion of repeated speeds, a positive density of ordinary triangles, or a four-speed hypothesis from Paper III.
+
+\unit{F1}{A source of active boards}
+
+Here is the application of the finite results. Suppose that for some fixed integer $D\ge 2$ there is no exponent and threshold for the line-or-principal assertion. For each $n$ take a counterexample to exponent $n+2$ with $N_n$ as large as necessary. Every general-position subset $X$ has $(n+1)|X|\le N_n$. To see this, fix $J=n+1$ before choosing the size threshold. If $|X|\ge N_n/J$, the general-position theorem of Paper III~\cite{III} at budget $DJ$ puts all but at most $2DJ-2$ points of $X$ on one nondegenerate conic. For sufficiently large $N_n$ this gives a general-position trace of at least $N_n/(2J)$ points on that conic. The fixed-fraction upgrade of Paper III, Section~4, works in arbitrary position on the rest of the set and gives the principal conclusion on the whole set, contrary to the choice of example. This implies in particular \leanname{ThinTraces}, the uniform $o(N_n)$ bound for full conic traces in general position. Writing $b_n$ for the maximum collinearity, we have $b_n^{n+2}<N_n$. Thus $(b_n+1)^k<N_n$ eventually for each fixed positive integer $k$, since $b_n\ge2$ and $b_n+1\le b_n^2$. Choose $N_n\ge n+2$ and $N_n\ge144^2$, so $144b_n\le N_n$.
+
+Rescale into the unit disk and rotate so there are no vertical pairs and at least $N_n(N_n-1)/2$ ordered pairs with slope in $[-1,1]$. A generic rotation and its quarter turn suffice. These operations preserve collinearity, general position and the direction count. Call the displayed proportion of visible ordered pairs the width condition.
+
+For a single board write $N,m,b$ for its size, number of visible columns and line bound. Call a site awake if its particle changes rank in that step. Let $A$ be the number of awake sites. The incidence estimate for ordered pairs on lines of multiplicity at least $K$, for any positive integer $K$, is
+\[
+\#\{(p,q)\in P^2:p\ne q,\ |P\cap pq|\ge K\}
+  \le 9bN+1152N^2/K. \tag{F1}
+\]
+We give the crossing argument for this form of the Szemerédi--Trotter estimate~\cite{ST} to specify the constants. A family of $M$ secants of multiplicity at least $h$ has incidence count $I\le 2N+288N^2/h^2$. For $h\ge6$, dualize to $M$ points and $N$ lines after a generic rotation. Joining consecutive dual points along each dual line gives a simple graph with at least $I-N$ edges. There are at most $N^2$ crossing edge pairs, each with four distinct endpoints. Sampling vertices independently with probability $p=6/h$ and deleting an edge for each surviving crossing gives
+\[
+p^2(I-N)\le 3pM+p^4 N^2.
+\]
+Use $hM\le I$ and absorb $3M/p$ to obtain even $I\le 2N+72N^2/h^2$. For smaller $h$ use $I\le N(N-1)$ by counting ordered pairs on distinct secants. In multiplicities $h\le |P\cap L|<2h$ the sum of squared multiplicities is therefore at most $4hN+576N^2/h$. Sum over $h=K,2K,4K,\ldots$ up to $b$. Any absolute constants in this estimate would work with adjusted numerical choices below.
+
+\formal{For nonvertical secants see \leanname{Directions/\allowbreak{}Occupancy/\allowbreak{}STRich.\allowbreak{}lean} and \leanname{Lift30/\allowbreak{}Flows/\allowbreak{}LiftRich.\allowbreak{}lean}. The result \leanname{Rich.\allowbreak{}richPairs\_\allowbreak{}size} in \leanname{Frontier/\allowbreak{}Flows/\allowbreak{}RichPairs.\allowbreak{}lean} adds the possible $bN$ vertical contribution.}
+
+For a visible pair at least one endpoint moves, since order reverses. For pairs on lines with fewer than $K$ points, charge such an endpoint at its column. The site specifies the point and direction, so it is charged at most $2K$ times, counting both orders. Thus
+\[
+N(N-1)/2\le 9bN+1152N^2/K+2KA.
+\]
+With $K=32768$, $N\ge2$ and $144b\le N$, this gives $N^2\le524288 A$. As $A\le mN$ and $m\le DN$, we have
+\[
+N\le524288m,\qquad
+\frac{A}{mN}\ge\frac{1}{524288D}. \tag{F2}
+\]
+This supplies \leanname{Boards} with $B=524288$ and \leanname{SlowLines}. The event of a nonzero step is the complement of one equality bit and hence clopen in the record space. Its limiting probability is bounded below by (F2). We shall see that it is null on the one-speed event.
+
+The arguments in \pointer{F2}{Sections~F2 and F3} apply to any \leanname{Boards} and any weak limit along a strictly increasing subsequence, independently of the contradiction assumption.
+
+\formal{The construction is given by \leanname{counter\_\allowbreak{}sheet} and \leanname{counter\_\allowbreak{}boards} in \leanname{Power31/\allowbreak{}Limit/\allowbreak{}PowerBoards.\allowbreak{}lean}. See \leanname{PowerActivity} and \leanname{PowerLimit} in the same directory for the activity estimate and its passage to the limit. The predicate \leanname{ThinTraces} is defined in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}BudgetTypical.\allowbreak{}lean}.}
+
+\unit{F2}{Compact records, truncation and readings}
+
+\subunit{No trajectory is lost}
+
+Let $T_{a,b}$ denote translation to the site with time offset $a$ and rank offset $b$. Write $H(w,t,k)$ for the bit asserting that the particle at $w$ has displacement $k$ after time $t$. Three rules are closed in the compact product of records. At time zero the displacement is zero, at most one displacement bit can be true, and
+\[
+H(w,t,k),\ H(w+(t,k),u,l)\ \Longrightarrow\
+ H(w,t+u,k+l). \tag{F3}
+\]
+Each individual violation is open. The rules pass to every weak limit $\nu$. For each fixed translation the symmetric difference between the two sampling rectangles is of relative size $O(|a|/m_n+|b|/N_n)$. Test against bounded continuous functions to get invariance of $\nu$ under $T_{a,b}$. The flag at each fixed site is true almost surely, and the countably many flags can all be required simultaneously.
+
+The missing assertion is existence of a true bit at every $(w,t)$. In a finite sweep each particle changes its set of predecessors only through reversed pairs. Summing the absolute rank displacements over particles and steps thus costs at most $N(N-1)$. For an interval of $|t|$ steps use the triangle inequality. On summing over starting columns each step is charged at most $|t|$ times, including for $t<0$ by the frozen extension. At each starting column the current ranks enumerate all particles. Consequently for the uniform root
+\[
+\mathbb E_n |r_t(0)|\le |t|N_n/m_n\le |t|\,|B|.
+\]
+For $R\ge1$ test the limit with the continuous function
+\[
+C_R(w,t)=\sum_{l=0}^{R-1}
+  {\bf1}\{\text{no }H(w,t,k)\text{ is true for } k\in I_l\}.
+\]
+This is $\min(R,|k|)$ if the recorded displacement is $k$, and is $R$ if none exists. For each fixed $R$ the integral at $w=0$ converges and is at most $|t|\,|B|$. Monotone convergence in the limiting law gives both existence and the same first-moment bound for the limiting displacement. Stationarity and a countable intersection give existence for every site and time. This argument uses no uniform integrability of the finite jumps and entails no assertion of convergence of their untruncated means.
+
+On this invariant conull set, let $r_t(i)$ be $i$ plus the displacement at $(0,i)$. Taking $u=-t$ in (F3) gives the inverse by following the particle backwards. Thus the maps $r_t$ are permutations of $\mathbb Z$, and (F3) gives
+\[
+r_u^{T_{a,b}x}(r_a^x(i)-b)=r_{a+u}^x(i)-b. \tag{F4}
+\]
+The maps are measurable by the bit description. One may set all displacements to zero on the invariant invalid set. At any valid limiting record each prescribed finite list of trajectory values is eventually exact along every convergent sequence of valid records, by the finitely many true bits. There is no bound required on the size of that list's displacements.
+
+\formal{For these constructions see \leanname{WildGraphs}, \leanname{WildTranslation}, \leanname{WildEncode}, \leanname{WildWeak}, \leanname{WildProbability}, \leanname{WildCost}, \leanname{WildBox}, \leanname{WildFare}, \leanname{WildBudget} and \leanname{WildMoment}.}
+
+\subunit{Choosing genuine finite drawings}
+
+Fix the weakly convergent sequence with indices $\phi(n)$. Let $G_{L,n}$ be an allowed set of roots at level $L$ in board $P_n$. Assume for each \textbf{fixed} $L$ that the omitted fraction tends to zero. At a support point $x$ of $\nu$, every open ball about $x$ has positive lower limiting probability along $\phi$ by the open-set inequality. Thus for each $L$ it contains an allowed record on arbitrarily late boards of that subsequence. Choose indices $p(L)$ strictly increasing along $\phi$ and roots $w_L$ in $G_{L,p(L)}$ approaching $x$ to within $1/(L+1)$. The support has full measure by second countability. One can impose the first $L$ members of any fixed countable family of requirements at level $L$, provided each fixed-level intersection still omits a vanishing fraction. These choices are pointwise and may depend on $x$. Later pointwise arguments need no measurable selection of the readings.
+
+Write $(X_i^{(L)},Y_i^{(L)})$ for the actual point initially at offset $i$ and $t_j^{(L)}$ for the true slope at column offset $j$. At fixed offsets these are eventually genuine entries by the flags. Let $\ell_L(j)$ be that column's index in the \textbf{whole} increasing slope list and $\kappa_L(i,k)$ the index of the actual pair direction. Then $\ell_L(j)=\ell_L(0)+j$ eventually for fixed $j$. Say $i,k$ exchange at $j$ if their strict rank order changes from $r_j$ to $r_{j+1}$. For each fixed exchange we have eventually
+\[
+\kappa_L(i,k)=\ell_L(j),\qquad
+Y_k^{(L)}-Y_i^{(L)}
+    =t_j^{(L)}(X_k^{(L)}-X_i^{(L)}). \tag{F5}
+\]
+The converse at a fixed column follows from the same finite reversal rule and exact rank reading. In particular any pair in the limit exchanges at most once. The order at each $r_j$ is the weak order of $Y_i^{(L)}-t_j^{(L)}X_i^{(L)}$ on each fixed finite list for all sufficiently large $L$, with ties broken by increasing $X_i^{(L)}$.
+
+A useful special choice starts with exceptional ordered pairs $E_{L,n}\subset P_n^2$ of size $o(N_n^2)$ at every fixed $L$. Delete a root if some such pair has slope index within $L$ of the central slope index and its \textbf{first} endpoint has rank at the central column within $L$ of the root rank. Each pair forbids at most $(2L+1)^2$ roots, since the two offsets determine the root. As $N_n^2\le |B|m_nN_n$, this is allowed. Each fixed exchanging pair is then eventually outside $E_{L,p(L)}$ by (F5). The deletion runs on a pair with a known bounded exchange offset. It can be used to control other pairs with unbounded offsets by a separate implication, as in \pointer{F8}{Section~F8}.
+
+\formal{See \leanname{WildLimit}, \leanname{WildSelect}, \leanname{WildRead}, \leanname{WildMarks}, \leanname{WildColumns} and \leanname{WildRare}.}
+
+\unit{F3}{Following, separation and recurrence}
+
+\subunit{The particle action and both tails of the drift}
+
+Define $F_t x=T_{t,r_t^x(0)}x$. Equation (F4) gives $F_u F_t=F_{t+u}$ and inverse $F_{-t}$. On each measurable piece $r_t(0)=k$ the map is $T_{t,k}$. Its images of these pieces partition the valid set by the inverse identity. Countable additivity and stationarity therefore give invariance under $F_t$. No factor proportional to displacement or block size occurs.
+
+Let $J(x)=r_1^x(0)$. It is integrable by Section~F2. For clarity, one can reduce the two-sided ergodic theorem here to its bounded version. Put $J_M=J{\bf1}_{|J|\le M}$. For either $F_1$ or $F_{-1}$ let $A_n$ denote the $n$-term forward average for that transformation. The maximal ergodic inequality gives
+\[
+\nu\{\sup_{M\ge L,\ n\ge1}|A_n(J-J_M)|>\varepsilon\}
+ \le \frac{\mathbb E_\nu(|J|{\bf1}_{|J|>L})}{\varepsilon}. \tag{F6}
+\]
+Indeed all the errors are bounded by averages of the same nonnegative tail. The right side tends to zero. The events decrease in $L$, so for countably many positive rational $\varepsilon$ the truncation errors tend to zero uniformly in $n$ almost surely. The bounded averages in the two directions have common limits for each integer $M$, as both transformations have the same invariant sigma-field. The backward sum starts at $F_{-1}x$, which preserves the law and the bounded limiting averages. Passing through the truncations now yields a common two-sided drift for $J$ by the Cauchy criterion. Telescoping (F4), then shifting the initial rank, gives simultaneously for all $i$
+\[
+r_t(i)=i+\sigma_i t+o_i(|t|),\qquad |t|\longrightarrow\infty. \tag{F7}
+\]
+The drift is measurable, for example using the forward limit wherever it exists. The same formula after a fixed reroot identifies the speed of each transported particle with its old speed. All these assertions may be imposed at every translated root by countability. The drift has no prescribed uniform bound.
+
+\subunit{Exchanges and equal-speed separation}
+
+Different speeds give opposite strict orders at the two ends of (F7), hence exactly one exchange. We write $g(i,k)$ for its integer column. For $\sigma_i>\sigma_k$ particle $i$ is below $k$ through column $g(i,k)$ and above afterwards. In any finite reading the tie-break in (F5) gives $X_i^{(L)}<X_k^{(L)}$ eventually.
+
+For the converse fix $d\in\mathbb Z$ and positive integers $q,M$. Consider the event $E(d,q,M)$ that $0,d$ exchange at column zero and
+\[
+q\,|r_{-n}(d)-r_{-n}(0)|\le n\qquad(n\ge M).
+\]
+Count visits of $F_t x$ to this event for $0\le t<q(M+1)$. Ignore the first $M$ times. At any other visit put $n=t$ in the displayed test at $F_t x$. The partner at rank offset $d$ then had initial rank in $I_M$ at $x$. Two visits cannot use the same partner since that would give two exchanges of the same pair. Thus there are at most $M+(2M+1)$ visits altogether. Invariance gives $\nu(E(d,q,M))\le3/q$. The events increase in $M$. If the two speeds are equal and there is an exchange at zero, (F7) puts the sample in their union for each $q$. Letting $q\to\infty$ excludes that event. Take all $d$ and all translated roots to exclude every equal-speed exchange almost surely. This proof permits many simultaneous partners and uses only one fixed offset at a time.
+
+Order within one speed class therefore remains unchanged. In particular the next higher particle of the same speed, if it exists, is a canonical successor transported by rerooting. If a speed repeats then some such successor pair exists, by discreteness of the initial ranks.
+
+\subunit{Finite partner sets and movement}
+
+For any fixed $t$, $r_t(i)-i$ has the distribution of $r_t(0)$. For any $\varepsilon>0$, integrability gives
+\[
+\sum_{i\ne0}\nu\{|r_t(i)-i|>\varepsilon |i|\}<\infty.
+\]
+By the first Borel--Cantelli lemma and countability, $r_t(i)-i=o(|i|)$ at both spatial ends, for all fixed $t$. In particular the order between any fixed particle and all sufficiently distant particles is unchanged in a given step. Each particle consequently has finitely many partners in that column. This is pointwise finiteness with no common bound over particles or columns.
+
+The finite block rule also passes to the limit locally. At a given translated root a particle moving from rank $a$ to $b\ne a$ crosses the particle initially at $b$, since in the finite reversal that particle goes to $a$. This uses a finite rank test once $a,b$ are fixed. If two particles exchange, all particles between their ranks before the step belong to their reversal block, so every pair among those particles exchanges. Transitivity of belonging to a common block follows by testing triples. The finite partner assertion thus gives actual finite reversal blocks at every step. In particular no one-speed sample in this conull set can be awake. In the application, (F2) supplies positive probability of at least two speeds.
+
+\formal{For the preceding facts see \leanname{WildOrigin}, \leanname{WildSpeed}, \leanname{WildCut}, \leanname{WildMaximal}, \leanname{WildTransfer}, \leanname{WildDrift}, \leanname{WildHits}, \leanname{WildNarrow}, \leanname{WildSeparate}, \leanname{WildFollowers}, \leanname{WildSpatial} and \leanname{WildLocal}.}
+
+\subunit{Moving intervals}
+
+We will repeatedly use the following consequence of spatial stationarity, in the form of the moving intervals in Paper III, Section~9. For each actual particle $q$, each $\varepsilon>0$, and any additional open neighbourhood of its stationary marks, there is an $M$ such that the sites $i$ satisfying the mark restriction and
+\[
+|r_t(i)-i-t\sigma_q|\le\varepsilon |t|\qquad(|t|\ge M) \tag{F8}
+\]
+occur in $(\alpha H,\beta H)$ for all sufficiently large integers $H$, for every fixed $\alpha<\beta$. In particular $|\sigma_i-\sigma_q|\le\varepsilon$. Marks here can include the original bounded abscissa, or any specified measurable spatially stationary family in a second-countable space.
+
+For a fixed measurable site test its one-sided frequencies along both spatial directions have the same limit by the bounded ergodic theorem. The event that this limit is zero is invariant and intersects the test in a null set, by integrating the limiting frequency on that event. Translating shows that almost surely occurrence anywhere implies positive frequency on both sides. Subtract counts at proportional endpoints, taking a smaller interval on one side of zero if necessary. Apply this argument simultaneously to a countable base of mark restrictions, rational centres and tolerances in (F8), and integer cutoffs. At $q$ use (F7) with error $\varepsilon/4$, approximate $\sigma_q$ within $\varepsilon/4$ by a rational centre, and take a rational tolerance strictly between $\varepsilon/2$ and $3\varepsilon/4$. This gives a test containing $q$ and implying (F8). In particular, the particle used in the large window may depend on $H$, while the cutoff in (F8) was fixed before $H$.
+
+\formal{See \leanname{WildSiteLaw}, \leanname{WildSites}, \leanname{WildShots} and \leanname{WildTypical}. The same spatial frequency argument applies to any fixed countable collection of measurable site predicates used below.}
+
+\unit{F4}{Finite inverse estimates for a moving target set}
+
+We need two upgrades to the finite arguments of Paper III, Section~6. On the original sets the line bound can grow subpolynomially. On a small window the bound may only be sublinear in the window length, and it may only be available on a specified set of targets. We prove the estimates separately so as to keep these different quantifiers visible.
+
+\subunit{Additive energy and fixed-ratio triples on the original sets}
+
+For a finite planar set $P$ put
+\[
+E(P)=\#\{(x,y,z,w)\in P^4:x-y=z-w\}.
+\]
+We use the additive extraction argument of Paper III, Section~6, up to its last small-difference-set step. If $N^3\le C E(P)$ for $N=|P|>0$, it supplies a subset $A$ with $|A|\gg_C N$ and $|A-A|\le K|A|$ with $K$ an integer depending only on $C$. This extraction has no collinearity hypothesis. We use also the Plünnecke--Ruzsa estimate
+\[
+|hA-lA|\le K^{h+l}|A|
+\]
+for nonnegative integers $h,l$, with $0A=\{0\}$. For $h+l>1$ apply \cite[Theorem~1.2]{Petridis} to the ordered pair $(-A,A)$. The cases $h+l\le1$ are immediate. Denote scalar dilation of a set by $t\cdot A$ to distinguish it from repeated addition.
+
+Suppose the line bound of $A$ is $b$. Write $D_A=A-A$ and $r=2K^4$. For each integer $0\le t\le r$, one can choose at most $K^{2r+1}$ vectors $v$ such that their translates $v+D_A$ cover $t\cdot D_A$. Indeed, take a maximal disjoint family of translates $v+A$ for $v\in t\cdot D_A$. Their union lies in $(t+1)A-tA$, giving the bound, and maximality gives the covering. Choose one resulting code $v_t(x)$ for each $x\in D_A$, so that $tx-v_t(x)\in D_A$.
+
+Starting at $x_0=x\in D_A$, put $x_{j+1}=rx_j-v_r(x_j)$. Record the $r+1$ codes of each $x_j$ for $0\le j<s$. There are at most $M^s$ words with $M=(K^{2r+1})^{r+1}$. If $|D_A|>M^s$, two different inputs $x,y$ agree throughout the record. With $d=x-y$ their iterates differ by $r^j d$, and equality of the digit codes gives
+\[
+t r^j d\in D_A-D_A\qquad(0\le t\le r,\ 0\le j<s).
+\]
+Expanding in base $r$ shows that $u d\in (2s)A-(2s)A$ for $0\le u<r^s$. The $r^s|A|$ expressions $a+ud$ lie in $(2s+1)A-(2s)A$. Each value has at most $b$ representations because $d\ne0$ and its possible $a$ lie on one line. Hence $r^s\le bK^{4s+1}$, or $2^s\le bK$. Taking $s$ least with $2^s>bK$ proves
+\[
+|A|\le |D_A|\le M^s\le (b+1)^{O_K(1)}. \tag{F9}
+\]
+Here and below the exponent may absorb a constant depending on $K$ since $b\ge1$. The resulting implication $N^3\le C E(P)\Rightarrow N\le (b+1)^{O_C(1)}$ gives $E(P_n)=o(N_n^3)$ under \leanname{SlowLines}.
+
+For any fixed real $\alpha\ne0,1$ the number of ordered pairs $p,q\in P$ for which $(1-\alpha)p+\alpha q\in P$ is at most $\sqrt{N E(P)}$. Indeed, Cauchy--Schwarz first costs $N$ times the number of equal values of this linear form. Such equalities match scaled differences with nonzero multipliers, so another Cauchy--Schwarz bounds their number by $E(P)$. Thus each fixed finite list of ratios removes $o(N_n^2)$ pairs on the original sets. For any prescribed countable list, Section~F2 gives almost every limiting record a single sequence of readings in which each fixed ratio is eventually avoided on each fixed \textbf{exchanging} pair. This applies both to rational lists and to the real algebraic list used in the injective case. A test at level $L$ consists of finitely many ratios fixed before the board size is sent to infinity.
+
+\formal{See \leanname{RichDigits}, \leanname{RichString}, \leanname{RichPower} and \leanname{RichRatio}. For the extraction use \leanname{Progressions.\allowbreak{}extract} in \leanname{Directions/\allowbreak{}NearMinimum/\allowbreak{}ProgressionEnergy.\allowbreak{}lean}. For iterated sumsets use \leanname{LineBound.\allowbreak{}iterated} in \leanname{Lift30/\allowbreak{}Incidence/\allowbreak{}CapDifference.\allowbreak{}lean}.}
+
+\subunit{A normalized displacement conclusion involving only targets}
+
+Suppose $P$ is a set of $n$ targets, $X$ a set of $O(n)$ sources, and $\lambda_x$ an arbitrary nonzero real number at each source. Suppose a set of $\gg n^2$ distinct pairs $(x,p)\in X\times P$ has only $O(n)$ distinct vectors
+\[
+(p-x)/\lambda_x.
+\]
+Then
+\[
+\text{some line contains }\gg n\text{ targets}
+\quad\text{or}\quad E(P)\gg n^3. \tag{F10}
+\]
+All constants depend only on the assumed size and density constants. We give the proof for large $n$, which suffices, since a bounded range of positive $n$ is covered by the line alternative with adjusted constants.
+
+Write $U$ for the set of vectors. Discard low-degree sources to keep $\gg n$ distinct real homotheties and translations $g_x(z)=\lambda_x z+x$, each sending $\gg n$ inputs in $U$ into $P$. Denote the family by $\mathcal G$. Products below mean composition and $A/B=AB^{-1}$ in this group.
+
+\par\smallskip\noindent \textbf{Rich maps.} For a planar set $V$ with $m$ points and a finite family $\mathcal L$ of such maps, if the average number of points of $V$ sent back into $V$ is at least $cm$, then $|\mathcal L|=O_c(m)$ for $m$ sufficiently large in terms of $c$. Choose a real linear projection $\pi$ injective on $V$ and on the translation vectors of the family. A visit $z\mapsto \lambda z+a$ gives an incidence of $(\pi z,\pi(\lambda z+a))$ with the line $Y=\lambda X+\pi a$. The lines are distinct. Apply Szemerédi--Trotter~\cite{ST} to at most $m^2$ points and $|\mathcal L|$ lines, giving
+\[
+cm|\mathcal L|\ll m^{4/3}|\mathcal L|^{2/3}+m^2+|\mathcal L|.
+\]
+Absorb the last term. This proves the assertion even with only the average incidence bound.
+
+\par\smallskip\noindent \textbf{Extracting a family with few quotients.} Put $D_g=\{u\in U:g(u)\in P\}$. Cauchy--Schwarz gives $\sum_{g,h}|D_g\cap D_h|\gg n^3$. Hence for $\gg n^2$ pairs $(g,h)$ the map $gh^{-1}$ sends $\gg n$ points of $P$ back into $P$, by using $h(D_g\cap D_h)$. By the preceding paragraph these quotients belong to a set $S$ of size $O(n)$.
+
+Here is the elementary extraction in the required order of multiplication. For $z\in\mathcal G$ write $V_z=\{x\in\mathcal G:xz^{-1}\in S\}$. Then $\sum_z |V_z|^2\gg n^3$. Call a quotient popular if it has at least $\eta n$ representations in $S/S$. Their set $D$ has size $O_\eta(n)$. For each ordered pair $x,y$ with $xy^{-1}\notin D$, fewer than $\eta n$ sets $V_z$ contain both, as every such $z$ supplies a distinct representation. For sufficiently small fixed $\eta$ the total number of these bad pairs over the $V_z$ is at most $\sum_z|V_z|^2/16$. Thus some $V_z$ has size $\gg n$ and at most $|V_z|^2/8$ bad pairs. Delete members with more than $|V_z|/4$ bad partners. The remaining family $A$ has size $\gg n$. Each $xy^{-1}$ for $x,y\in A$ has at least $|V_z|/2$ representations in $D/D$ using a common good partner. Hence $|A/A|\ll n$.
+
+\par\smallskip\noindent \textbf{Controlling fixed products.} The number of coincidences $xy^{-1}=zw^{-1}$ in $A$ is $\gg n^3$ by Cauchy--Schwarz. The same equality says $z^{-1}x=w^{-1}y$. Let $H$ consist of reverse quotients $u^{-1}v$ with $u,v\in A$ and at least $c_1 n$ representations, for a sufficiently small constant $c_1>0$. The discarded quotients contribute at most $c_1n|A|^2$ coincidences, and each retained quotient has at most $|A|$ representations. Thus $H$ is symmetric, $|H|\asymp n$ and there exist $a\in A$ and $F=A\cap aH$ with $|F|\gg n$. For any finite set of maps $Y$,
+\[
+c_1 n\, |YH/A| \le |Y/A|\,|A/A|.
+\]
+Indeed an element $yhw^{-1}$ has at least $c_1 n$ representations $(yu^{-1})(vw^{-1})$ from $h=u^{-1}v$. Iterating from the identity gives $|H^j|\le |H^j/A|\ll_j n$ for each fixed $j$.
+
+\par\smallskip\noindent \textbf{Scales and translations.} Let $R$ be the set of real scales in $H$ and let $T_j$ be the vectors of pure translations in $H^j$. Picking one representative of each scale gives
+\[
+|H|\le |T_2||R|,\qquad |T_j||R|\le |H^{j+1}|.
+\]
+The first bound uses symmetry, and the second uses products of translations with the representatives. Conjugation by a map of scale $r$ multiplies a translation vector by $r$, so
+\[
+T_2+r\cdot T_2\subset T_6,\qquad |T_2+r\cdot T_2|\ll |T_2|
+   \quad(r\in R).
+\]
+If $|T_2|$ is sufficiently large, consider the maps $z\mapsto d-rz$ for $r\in R$, $d\in T_2+r\cdot T_2$. There are between $|R||T_2|$ and $O(|R||T_2|)$ maps. They give $|R||T_2|^2$ visits on $T_2$ because each input and output determine $d$ at each scale. The rich-map bound therefore gives $|R|=O(1)$.
+
+If $|R|=O(1)$, some $\gg n$ members of $F$ have one common scale. Their original sources form a set $X'$ with $\gg n^2$ pairs in $X'\times P$ having only $O(n)$ differences. Cauchy--Schwarz gives mixed difference energy $\gg n^3$, whereas matching equal differences in $X'$ and $P$ bounds this energy by $\sqrt{E(X')E(P)}$. Since $E(X')\le |X'|^3$, this proves the energy alternative of (F10).
+
+Otherwise $|T_2|=O(1)$ and $|T_4|\ll |H|/|R|=O(1)$. Choose $g(z)=rz+b$ in $H$ with $r\ne1$. Group $f\in F$ by the commutator of $g$ with $h=a^{-1}f\in H$. Writing $h(z)=s z+c$, the commutator $gh(hg)^{-1}$ is translation by
+\[
+(r-1)c-(s-1)b\in T_4.
+\]
+Within each of the boundedly many groups, $h(z)$ is a fixed vector plus $s(z+b/(r-1))$. For fixed $z\ne -b/(r-1)$ the outputs of the different $f=ah$ in that group are distinct and collinear. If the maximal line size of $P$ is $b_P$, the total number of visits of $F$ from $U$ into $P$ is consequently $O(|U|b_P)+|F|$, including the single exceptional input. On the other hand it is $\gg n^2$. This proves the line alternative of (F10), with \textbf{only} the target line bound used in the argument.
+
+The common-neighbour extraction uses the same principle as the additive extraction in Paper III. The order of the quotients and the control of the commutators are included here because the displacement estimate with a fixed line cap in that paper does not yield (F10).
+
+\formal{The formal argument uses \leanname{RichMotion}, \leanname{RichIncidence}, \leanname{RichFamily}, \leanname{RichCommon}, \leanname{RichCore}, \leanname{RichOverlap}, \leanname{RichProducts}, \leanname{RichScales}, \leanname{RichTranslations}, \leanname{RichOrbit}, \leanname{RichCluster}, \leanname{RichExtract}, \leanname{RichMixed} and \leanname{Rich.\allowbreak{}target\_\allowbreak{}inverse} in \leanname{RichTarget}.}
+
+\subunit{Partial direction tests on the targets}
+
+Let $\mathcal V$ be a set of allowed directions. Assume that each $p\in P$ has at most $b'$ exceptions $q\in P$, counting $p$ itself, to the test that $p\ne q$ and $pq$ has direction in $\mathcal V$. For an integer $l$ write
+\[
+\mathcal R_l=\left\{\frac{i-j}{i-k}:0\le i,j,k<l,\ i,j,k
+                 \text{ pairwise distinct integers}\right\}.
+\]
+If $b'=o(n)$, for each $C$ there is a fixed $l=l(C)$ such that avoidance of triples
+\[
+p,\ q,\ (1-\alpha)p+\alpha q\in P,\qquad
+p\ne q,\quad pq\in\mathcal V,\quad \alpha\in\mathcal R_l \tag{F11}
+\]
+forces $CE(P)<n^3$ for all sufficiently large $n$. We use $pq\in\mathcal V$ as shorthand for membership of its direction.
+
+Indeed, otherwise take $A\subset P$ by additive extraction with $|A|\gg_C n$ and $|A-A|\le K|A|$. Greedily choose $X_0\subset A$ with all pair directions allowed and $|X_0|\ge |A|/b'$, deleting at most $b'$ elements per choice. Fix $a_0\in A$, set $l=2K^3+1$ and form
+\[
+\big(x_j+ja+(l-j)a_0\big)_{0\le j<l},
+  \qquad a\in X_0,\quad x_j\in A.
+\]
+Each coordinate has at most $K^{l+1}|A|$ possibilities. As $|X_0|\to\infty$, eventually two distinct inputs give the same vector. They have different $a,a'$, so $d=a-a'$ has allowed direction and $jd\in A-A$ for all $j<l$. The $l|A|$ expressions $x+jd$ lie in $2A-A$, of size at most $K^3|A|$. Three representations of a common value give three distinct points of the form $w-jd$ and contradict (F11). This proves the claim. Every threshold in it comes from a fixed bound on $b'/n$ and a fixed lower bound on $n$ once $C$ is fixed.
+
+\subunit{Five-direction records}
+
+Let $X$ and $P$ have size $O(T)$. Each $x\in X$ has a prescribed partner $u=u(x)\ne x$ whenever it is used. A pair $(x,y)\in X\times P$ is recorded by choosing $z$ with $x,u,y,z$ distinct, $xyz$ and $uyz$ noncollinear, and specifying the five actual directions
+\[
+xz,\quad xy,\quad yz,\quad uz,\quad uy. \tag{F12}
+\]
+There is no size restriction on the set of possible auxiliary points. The elementary shape determination from Paper III, Section~6, applies verbatim. Choose a nonzero vector on the direction $yz$, place $z$ at that vector from $y$, and intersect the two prescribed sightlines for each of $x,u$. Up to translation and common signed dilation this fixes the four points. Thus (F12) determines $(y-x)/\lambda_x$ for $\lambda_x$ the first nonzero coordinate of $u(x)-x$.
+
+Suppose there are $O(T)$ available records, the target line size and $b'$ are $o(T)$, and one can exclude the triples in (F11) with a prescribed finite list. For every $\eta>0$ a list depending only on $\eta$ and the size constants suffices to guarantee fewer than $\eta T^2$ distinct recorded pairs for large $T$. For otherwise $n=|P|\gg_\eta T$ and (F10) applies. The line alternative is excluded, and the required energy lower bound is excluded by avoiding (F11) with $C$ chosen from (F10). In particular the list is chosen \textbf{before} constructing the finite drawing.
+
+\formal{The dictionary of shapes is \leanname{Rich.\allowbreak{}frame\_\allowbreak{}dictionary} in \leanname{RichFrames}. See also \leanname{DiffuseFree} and \leanname{DiffuseTarget} for the partial tests.}
+
+\unit{F5}{Repetition forces a purely atomic speed distribution}
+
+Assume \leanname{SlowLines}. We prove the following alternative on a common conull set. Either all speeds are distinct or there are masses $p_a\ge0$ summing to one such that every realized speed $a$ has $p_a>0$, and its frequency tends to $p_a$ on each of $\{0,\ldots,n-1\}$, $\{0,-1,\ldots,1-n\}$ and $I_n$. Absent speeds have mass zero. This is \leanname{Weak.\allowbreak{}atomic}. The word ``atomic'' refers to the spatial law of a \textbf{single sample}. The masses and their locations may vary between samples. The conclusion allows infinitely many distinct speeds.
+
+\subunit{Sparse classes and simultaneous spatial estimates}
+
+Call the class of $i$ sparse if
+\[
+\#\{j\in I_n:\sigma_j=\sigma_i\}=o(n).
+\]
+This is a measurable test by integer quantifiers. Sparsity is unchanged by any fixed space-time reroot, with the label of the particle transported by (F4). Indeed $i\mapsto r_t(i)-b$ maps $I_n$ into $I_{3n}$ eventually by Section~F3, and its inverse has the same property. Use the conull set where the estimates hold at every translated root.
+
+Two consequences of spatial stationarity will be useful. For any decreasing sequence of measurable site tests with empty intersection almost surely, their limiting spatial densities decrease to zero almost surely. This follows by taking the countable set of ergodic limits and integrating the decreasing densities. Also, occurrence of one fixed test anywhere implies positive density, as in Section~F3.
+
+First, the maximal size of a \textbf{sparse} class in $I_n$ is $o(n)$, simultaneously over the classes. To see this, fix rational $\varepsilon>0$. Mark $i$ if its class is sparse and for some $m\ge M$ there are at least $\varepsilon m/2$ members of that class in $i+I_m$. The marks decrease to the empty set as $M\to\infty$. If a sparse class contributes at least $\varepsilon n$ members in $I_n$, then for $2n\ge M$ all these sites are marked, by taking $m=2n$. This contradicts the vanishing limiting densities if it happens arbitrarily late. Moreover if a sparse class occurs, the predicate of belonging to some sparse class occurs with positive spatial density. Finitely many sparse classes could not account for this, so there are infinitely many distinct sparse speeds.
+
+Second, we need uniform sublinear bounds on lines in a finite drawing. Let $\mathcal T(i,j,k)$ mean that $i$ exchanges with $j$ and $k$ in the same column. For fixed $i,j$ the possible $k$ form a finite set by Section~F3. For a fixed integer $A$ mark $i$ if for some $0<|j-i|\le A$ the number of such $k$ exceeds $M$. These measurable tests decrease to the empty set almost surely. In any injective drawing of a subset of $I_n$ in which collinear triples of a given direction imply $\mathcal T$ at their first vertex, a line in that direction containing more than $M+2$ drawn points has the following property. Each of its indices is marked or has no other index of that line within distance $A$. The latter indices number at most $1+2n/A$. Choose $A$ large and then $M$ large to get an $o(n)$ line bound, uniform over all such directions and drawings. This argument requires the incidence implication only for triples on the line being counted.
+
+\subunit{Genuine tests on arbitrary fixed windows}
+
+For any finite $I_n$ and any specified finite list of rational ratios, choose a sufficiently late reading using Sections~F2 and F4. Call its points $Q_i$ and let $\mathcal V$ be the directions of all unequal-speed pairs in the window. Every exchange has its true column direction. More precisely, if any pair $i,j$ of the window exchanges at $t$, another distinct pair in the window with the same finite direction must exchange at $t$ in the limiting record. Indeed the slope indices agree exactly in that reading, (F5) puts both pairs at that column, and the orders before and after $t$ are eventually exact. Take the maximum of the finitely many necessary cutoffs. Only finitely many exchange times are relevant by the single-exchange property.
+
+It follows that each pair whose direction belongs to $\mathcal V$ exchanges, all collinear triples in one of these directions satisfy the incidence implication above, and no triple in (F11) with a tested ratio occurs in these directions. In the set of \textbf{sparse targets}, consisting of the $Q_i$ with sparse speed, each point has at most $o(n)$ exceptional directions counted with endpoints, since every endpoint missed by $\mathcal V$ belongs to its own speed class. Thus even a line of direction outside $\mathcal V$ contains at most $o(n)$ sparse targets. Together with the previous paragraph this proves both bounds required for the count using (F12) for these targets. The estimates depend on the limiting sample and window size and hold uniformly over the admissible readings. No bound on the size of a dense same-speed class is needed.
+
+\subunit{A rooted configuration and its count}
+
+Suppose some speed repeats and a sparse class occurs. Choose $x$ with its next same-speed successor $u$. Choose a sparse particle $y$ of speed different from theirs. Choose $z$ of a third speed for which both $\mathcal T(x,y,z)$ and $\mathcal T(u,y,z)$ fail. This is possible by finiteness of the two classes of forbidden partners and infinitude of sparse speeds. The five pairs in (F12) all exchange. Set $t=g(x,y)$ and choose an integer $L$ bounding the distance of their exchange columns from $t$. Reroot at $(t,r_t(x))$. In this record $x$ is the origin particle exchanging with the sparse $y$ at zero. All the other conditions, including succession and the two failures of $\mathcal T$, are preserved. For some finite integer $C$ each of the four particles now satisfies
+\[
+|r_j(i)|\le C(|j|+1)\quad\text{for all }j\in\mathbb Z \tag{F13}
+\]
+by (F7) and finiteness of the remaining ranks. Let $E_{L,C}$ be the event that such a configuration exists at the root, including the bound (F13). This event is measurable by countably many tests.
+
+Fix $L,C$. In $[0,T)^2\cap\mathbb Z^2$ consider all sites $(t,a)$ for which $T_{t,a}x_{\rm state}\in E_{L,C}$, choosing one witness at each. In original labels, all four indices are in $I_{(C+1)T}$ by applying (F13) at $-t$. The transported pair $x,y$ determines the site, because its exchange column is unique and $a=r_t(x)$. The transported $u$ is the prescribed successor of $x$, independent of the choice of site. The transported $y$ is sparse.
+
+Choose the genuine drawing just described on $I_{(C+1)T}$. The five directions at each site give a record (F12), with noncollinearity guaranteed by the failures of $\mathcal T$. There are at most $T(2L+1)^5$ such records, as the five columns lie in $t+I_L$. There are $O_C(T)$ sources and targets. For any fixed $\eta>0$, choose the finite rational tests of Section~F4 for these bounds, then take $T$ sufficiently large, and finally take the genuine reading of this window sufficiently late to meet the tests. Section~F4 bounds the number of sites by $\eta T^2$. We conclude that the fraction of visits tends to zero almost surely. This reasoning only chooses finite witnesses pointwise. The quantity integrated is the measurable visit fraction, bounded by one. Its expectation equals $\nu(E_{L,C})$ for every $T$ by stationarity. Dominated convergence thus gives $\nu(E_{L,C})=0$.
+
+Intersect over $L,C$ and over every integer translation. The configuration forced by a repetition and a sparse class is now impossible. This proves that on samples with repetition \textbf{every} realized class is nonsparse.
+
+\subunit{Recovering the masses without an uncountable intersection}
+
+Here are details for passing from that statement to genuine frequencies. Compactify the speed line by its two endpoints at infinity, for example using the arctangent. The centred empirical measures of the speeds converge weakly almost surely on this compact interval, by the ergodic theorem on a countable dense set of continuous functions and compactness. For integer $K\ge1$ call a realized speed heavy at level $K$ if the upper limiting fraction in $I_n$ is at least $1/K$. This is unchanged by a spatial shift. There are at most $K$ such speeds, since each is an atom of size at least $1/K$ of this weak limit by the closed-set inequality for its singleton. That inequality is a deterministic deduction \textbf{after} weak convergence for the sample. It does not assert convergence of the frequencies of singletons.
+
+Apply the two-sided ergodic theorem to the countably many site tests ``my speed is heavy at level $K$ and lies in $(a,b)$'' with $a,b$ rational. For a realized nonsparse speed choose a level where it is heavy and a rational interval isolating it among that finite set of heavy speeds. On the spatial orbit of this sample its exact membership indicator agrees with the chosen test. It therefore has a common frequency on both one-sided intervals and the centred interval, positive by nonsparsity. For normalization, the sites with nonsparse speed still outside the level-$K$ heavy set decrease to the empty set. Their limiting densities tend to zero by the decreasing-test argument. On a sample with repetition this gives arbitrarily large fractions covered by finite sets of speeds. Their exact frequencies therefore sum to one. It also proves the assertion \leanname{FiniteSpeeds} of approximation by finite sets, which allows the set to depend on the desired error.
+
+\formal{For this section the formal modules are \leanname{DiffuseClass}, \leanname{DiffuseUniform}, \leanname{RichClass}, \leanname{RichPhysical}, \leanname{DiffuseGrid}, \leanname{DiffuseMeets}, \leanname{DiffusePattern}, \leanname{DiffusePlot}, \leanname{DiffuseCount}, \leanname{DiffuseIntensity}, \leanname{DiffuseReads}, \leanname{DiffuseWeak}, \leanname{DiffuseHeavy}, \leanname{DiffuseFrequency}, \leanname{DiffuseTotal} and \leanname{DiffuseAtoms}. The implementation of heaviness allows a translated centre in the test with threshold $n/K$ on counts. The same finite isolation and increasing exhaustion give the frequencies.}
+
+In particular the positive event from Section~F1 is covered up to null sets by exactly two speeds, at least three speeds with repetition and atomic frequencies, and injective speeds. These alternatives use the \textbf{same} limiting law. The further restriction to a multiple exchange in the injective case follows from the single-partner reduction in \pointer{I10}{Section~I10}. See \leanname{StepEnd} and \leanname{PowerCases} in \leanname{Power31/\allowbreak{}Limit}.
+
+\unit{F6}{A largest scale for three speeds}
+
+In Sections~F6 and F7 work with a typical limiting record with at least three speeds and any convergent genuine readings. Only \leanname{Boards} is required. To lighten notation suppress the superscript $L$ on the finite entries when taking a limit along these readings. Set $d_e=t_{e+1}-t_e$. For each fixed $e$ this gap is eventually positive. Write $e\preceq h$ if $d_e/d_h$ has finite limit, allowing limit zero. Since $d_e/(d_e+d_h)$ is recorded, either $e\preceq h$ or $d_e/d_h\to+\infty$. These alternatives make $\preceq$ a total preorder, intrinsic to the record. In particular a finite interval of gaps has a largest member up to equivalence. Call $h$ principal if $e\preceq h$ for all integers $e$.
+
+The following argument replaces the propagation through four speeds in Paper III, Section~9. No separation of the limits of the original bounded abscissae is assumed.
+
+\subunit{Extending a bounded interval of gaps}
+
+Say $h$ covers $n$ if $e\preceq h$ for $-n\le e\le n-2$. Thus all differences among slopes with labels in $[-n,n-1]$ are bounded in units of $d_h$. We show that for every sufficiently large $n$, every $h$ covering $n$ also covers $n+1$.
+
+Fix realized speeds $l<m<u$, and put $\delta=\min(m-l,u-m)/12$. For any one of these speeds $w$ and any fixed $A$, for all large $n$ there is a particle with
+\[
+|\sigma_i-w|\le\delta,\qquad
+|r_{-n}(i)-An|\le\delta n,\qquad
+|r_n(i)-(A+2w)n|\le\delta n. \tag{F14}
+\]
+Use (F8) with tolerance $\delta/2$ in a window of initial ranks within $\delta n/2$ of $(A+w)n$. Thus one can arrange seven particles, named in increasing order at time $-n$,
+\[
+\begin{array}{c|ccccccc}
+i&b&c&a&e&f&g&r\\ \hline
+w&m&u&l&m&u&l&m\\
+A&A_0&A_0+3\delta&A_0+6\delta&A_0+9\delta&
+ A_0+12\delta&A_0+15\delta&A_0+18\delta .
+\end{array}
+\]
+One may take $A_0=2\delta-l$. In the first four, $a$ is below $b,c$ and $e$ below $c$ at time $n$, by the inequalities in (F14). Hence $ab,ac,ec$ exchange at labels in $[-n,n-1]$. The pairs $bc,ae$ have exchanged strictly before $-n$, because they already have their eventual forward orders at $-n$. The same statements hold for the next four $e,f,g,r$, with the shared particle $e$.
+
+Suppose $-n-1\not\preceq h$. Fix these seven particles and $n,h$ while sending the reading index to infinity. Abbreviate $t_{g(i,j)}$ by $t_{ij}$. The exact finite triangle identities from (F5) give
+\[
+\frac{|X_b-X_c|}{|X_a-X_c|}
+   =\frac{|t_{ac}-t_{ab}|}{|t_{bc}-t_{ab}|}\longrightarrow 0,
+\qquad
+\frac{|X_a-X_e|}{|X_a-X_c|}
+   =\frac{|t_{ac}-t_{ec}|}{|t_{ae}-t_{ec}|}\longrightarrow 0.
+\]
+Indeed each numerator on the right is $O(d_h)$ and each denominator is at least $d_{-n-1}$ eventually. The abscissa inequalities from Section~F3 give $X_c<X_b<X_a$ and $X_c<X_e<X_a$ eventually. Once the two ratios are below $1/4$ we have
+\[
+X_a-X_c<2(X_e-X_b).
+\]
+The second group gives $X_g-X_f<2(X_r-X_e)$ at the same late readings. Adding contradicts $X_a,X_g>X_r$ and $X_c,X_f<X_b$, again by strict speed order. Thus $-n-1\preceq h$.
+
+To control the right edge perform the identical argument with ranks $r_{-j}$, speeds $-\sigma_i$, abscissae $-X_i$, ordinates $Y_i$ and slope sequence $-t_{-j-1}$. The new exchange label is $-g(i,k)-1$, so (F5) and the required strict abscissa comparisons hold. Gap $e$ in this reflection is the old gap $-e-2$. Thus the covered interval is reflected onto itself and the left extension yields $n-1\preceq h$. All seven particles in either construction are chosen in the limiting record by (F8), so the threshold on $n$ does not depend on $h$ or on a finite reading.
+
+Choose one large $n_0$ above the two thresholds and a maximal gap $h$ in $[-n_0,n_0]$. Induction gives coverage for all $n\ge n_0$, so $h$ is principal. The proof takes limits in the reading index separately at each fixed induction step.
+
+\subunit{The clock and the return of its positive gaps}
+
+Fix an enumeration of $\mathbb Z$ and choose its first principal gap $h$. This is measurable by the countable comparisons. For $j\in\mathbb Z$ put
+\[
+s_j=\lim_L\frac{t_j^{(L)}-t_0^{(L)}}{d_h^{(L)}}. \tag{F15}
+\]
+Each limit is a finite signed sum of limiting gap ratios. The clock is nondecreasing, $s_0=0$, and $s_{h+1}-s_h=1$. Its positive increments occur exactly at principal gaps, since any two principal gaps have positive finite limiting ratio.
+
+All ratio records shift with time and are constant in the rank direction. This follows at once in finite readings and then by continuity for fixed shifts. The set of principal gaps is therefore a stationary random subset of the integers. Almost surely, whenever nonempty, it is unbounded in both directions. Indeed if a last member exists, its possible integer locations have equal probabilities, hence each has probability zero. The argument for a first member is identical. Impose this assertion on the conull set used in the preceding construction. Every level set $\{j:s_j=s_a\}$ is finite, even before proving that $s_j$ tends to infinity at the ends. Consequently each fixed particle meets only finitely many particles at one clock level, by finite partners per physical column.
+
+If $h'$ is the chosen principal index after translating by $(t,b)$, the new clock satisfies
+\[
+s'_j=\frac{s_{t+j}-s_t}{s_{t+h'+1}-s_{t+h'}}. \tag{F16}
+\]
+The denominator is strictly positive. A purely spatial translation leaves the clock unchanged. Hence (F15) is an affine chart of a well-defined direction parameter, with the change of origin and positive unit explicit. One must retain integer columns alongside this parameter. Distinct physical columns may have equal clock values.
+
+\formal{See \leanname{WildTriangle}, \leanname{WildLeaks}, \leanname{WildPanels}, \leanname{WildJoined}, \leanname{WildMirror} and \leanname{WildPrincipal} for the extension, and \leanname{WildMarks}, \leanname{RankDial}, \leanname{RecoverMaximum} and \leanname{WildChimes} for the scale and the recurrence. Only the elementary assertions on an already existing principal scale from \leanname{RecoverMaximum} are used here.}
+
+\unit{F7}{Reading all coordinates and proving escape}
+
+\subunit{Ratios through a third speed}
+
+For unequal-speed particles $i,k$ put $s_{ik}=s_{g(i,k)}$. A third particle $j$ is useful for this pair if its speed differs from both and $s_{ji}\ne s_{jk}$. Given a realized speed $w$ distinct from $\sigma_i,\sigma_k$, one can find such $j$ arbitrarily close in speed to $w$ and outside any prescribed finite set of particles.
+
+To prove this, assume $p=\sigma_i<q=\sigma_k$. Choose a target rank coefficient $b$ strictly between $p$ and $q$ if $w$ is outside $[p,q]$, and strictly above $q$ if $p<w<q$. Take positive integers $n$ arbitrarily large with $s_{n-1}<s_n$. By (F8) choose a particle of speed as close as needed to $w$ with initial rank near $(b-w)n$ and $r_n(j)$ near $bn$. The coefficient $b-w$ is nonzero, so any fixed finite set is avoided. Choose the relative errors smaller than the strict margins in the order comparisons. At $n$, the fixed ranks $r_n(i),r_n(k)$ are near $pn,qn$ by (F7). If $w>q$, the new particle is above $i$ and below $k$, having crossed $i$ but still to cross $k$. If $w<p$, the same positions put it after the exchange with $k$ and before the exchange with $i$. In the remaining case it is above both, after its exchange with $i$ and before its exchange with $k$. Thus one contact has label at most $n-1$, the other at least $n$. They have distinct clock values.
+
+For this $j$, the finite triangle identity and (F15) give the finite limit
+\[
+\lim_L \frac{X_j-X_i}{X_k-X_i}
+ =\frac{s_{ki}-s_{jk}}{s_{ji}-s_{jk}}. \tag{F17}
+\]
+The denominator on the right is nonzero by construction. The finite denominators on the left are nonzero eventually. We claim that the left side exists for \textbf{every} $j$, allowing the limiting ratio to be zero.
+
+Fix a desired particle $d$ with $\sigma_d\ne\sigma_i$. If there is a realized speed $w$ different from $\sigma_i,\sigma_k,\sigma_d$, choose the auxiliary $j$ as above so that $\sigma_j\ne\sigma_d$ and $s_{jd}\ne s_{id}$. Only finitely many partners of $d$ at that clock level have to be avoided. Then (F17) applies to $j$ over $i,k$ and to $d$ over $i,j$. Multiply the finite ratios and pass to the limit. If no such speed exists, a third speed for $i,k$ must be $\sigma_d$. First take any useful $j$ over $i,k$ near that third speed. For the pair $i,j$ the old speed $\sigma_k$ now differs from $\sigma_i,\sigma_j,\sigma_d$. Apply the preceding two-step argument to $i,j,d$ and multiply once more. Finally, if $\sigma_d=\sigma_i$ interchange the two anchors and subtract the resulting ratio from one. This proves the claim using at most three triangles.
+
+\subunit{Finite normalization, order and uniqueness}
+
+Choose anchors $a,b$ with $\sigma_a>\sigma_b$ and let $D_L=X_b-X_a>0$ for late readings. Define
+\[
+\begin{aligned}
+ z_i&=\lim_L (X_i-X_a)/D_L,\\
+ U_i&=\lim_L\frac{Y_i-Y_0-t_0(X_i-X_0)}{D_L d_h}.
+\end{aligned} \tag{F18}
+\]
+The first limit exists by the preceding argument. Whenever $\sigma_j\ne\sigma_i$, the ratio $(X_j-X_i)/D_L$ and its reciprocal both have finite limits by using both anchor pairs. Their product is one. Hence $\sigma_i>\sigma_j$ implies $z_i<z_j$, even if the original bounded abscissae converge to a common value. For the second limit, differences of the expressions with indices $i,k$ of different speeds converge by (F5) to $(z_i-z_k)s_{ik}$. To connect any particle to $0$ one may insert a particle of another speed if needed. The expression at zero is zero, so this proves convergence for all $i$, and
+\[
+U_i-U_k=(z_i-z_k)s_{ik}\quad(\sigma_i\ne\sigma_k). \tag{F19}
+\]
+
+The normalization uses the same positive unit $\gamma_L=D_L d_h$ for all projected differences. For every fixed $i,k,j$ we have
+\[
+\lim_L\frac{(Y_i-t_jX_i)-(Y_k-t_jX_k)}{\gamma_L}
+   =(U_i-s_j z_i)-(U_k-s_j z_k). \tag{F20}
+\]
+Equation (F20) and exact rank readings show that $U_i-s_j z_i$ is nondecreasing in the order $r_j$. In particular $U_i$ is nondecreasing in $i$. Ties in the limiting order need not record physical exchanges. The exact equalities for physical exchanges are (F19).
+
+For fixed anchors all the ratios in (F18) are determined by the record, as (F17) and its finite products show. The formulae also give measurable choices whenever needed by taking the first successful finite chain in a countable enumeration. The same is true for $U$ using (F19). Changing the horizontal anchors applies a positive affine map to $z$ with the corresponding common scale on the $U$ differences. More explicitly, on translating the root by $(t,b_0)$, reindex by $i'=r_t(i)-b_0$. With $c=s_{t+h'+1}-s_{t+h'}>0$ as in (F16), there are constants $A>0,B_0,B_1$ such that
+\[
+z'_{i'}=A z_i+B_0,\qquad
+U'_{i'}=\frac{A}{c}(U_i-s_t z_i)+B_1.
+\]
+Indeed the translated finite readings reindex the same points eventually on each fixed list. A horizontal unit change has a positive finite ratio by the reciprocal argument. Changing the reference projection from $t_0$ to $t_t$ gives the stated shear by (F20), while the new slope unit accounts for the factor $1/c$. The formula is independent of the choice of genuine readings by the preceding uniqueness. These changes of chart account for the projective interpretation of the slope clock in an affine coordinate.
+
+\subunit{Escape of the clock}
+
+It remains to prove that the monotone clock is unbounded both ways. Recurrence of its positive increments alone would allow summable increments. We give an argument which requires no bound on the normalized abscissae.
+
+Fix $p,q,r$ with $\sigma_p<\sigma_q<\sigma_r$. Choose one fixed $t$ with $s_t=c>0$. Arbitrarily far to the right there are pairs $i<k$ with
+\[
+\sigma_i>\sigma_q>\sigma_k,\qquad r_t(i)<r_t(k),\qquad
+U_k-U_i\ge c(z_k-z_i)>0. \tag{F21}
+\]
+Indeed use (F8) near the speeds of $r,p$ in separate initial rank windows $(n,2n),(3n,4n)$. The order at this fixed $t$ follows from the sublinear spatial displacement in Section~F3, and the last inequality follows from (F20). In particular choose such a pair to the right of $q$ and a fixed $k_0$ there with $\Delta=U_{k_0}-U_q>0$.
+
+Suppose first that $s_j\le R$ for all $j$, with $R>0$. For pairs in (F21) beyond $k_0$, (F19) implies
+\[
+\Delta\le U_k-U_q\le R(z_k-z_q)<R(z_k-z_i).
+\]
+If instead $s_j\ge -R$ for all $j$, (F19) gives
+\[
+\Delta\le U_i-U_q\le R(z_q-z_i)<R(z_k-z_i).
+\]
+In either case (F21) forces increments at least $c\Delta/R$ on arbitrarily far disjoint intervals. Thus $U_i\to+\infty$ on the right. But arbitrarily far to the right there are also $d$ with $\sigma_p<\sigma_d<\sigma_r$, by (F8) near $\sigma_q$. For such particles the upper clock bound would give $U_d\le U_r+R(z_p-z_r)$ and the lower clock bound would give $U_d\le U_p+R(z_p-z_r)$. Each contradicts the divergence just proved under its respective hypothesis. Therefore
+\[
+s_j\longrightarrow +\infty \quad(j\to+\infty),\qquad
+s_j\longrightarrow -\infty \quad(j\to-\infty). \tag{F22}
+\]
+
+\subunit{Equal abscissae and the two spatial ends}
+
+For $i<k$ of equal speed, the order never changes, so $U_i-s_j z_i\le U_k-s_j z_k$ for every $j$. By (F22) this forces $z_i=z_k$. Combined with the strict comparisons above, we have
+\[
+\sigma_i=\sigma_k\ \Longleftrightarrow\ z_i=z_k.
+\]
+There now exist two open speed intervals about realized speeds with every abscissa in the slower interval exceeding every abscissa in the faster interval by a fixed $\delta>0$. With four distinct speeds use small intervals around the two outer speeds and the abscissa gap between the inner two. With exactly three speeds isolate the two outer speeds.
+
+Repeat (F21) with the faster and slower intervals in that order. This supplies increments at least $c\delta$ arbitrarily far to the right. The same construction in $(-4n,-3n)$ and $(-2n,-n)$ supplies the same increments arbitrarily far to the left. Monotonicity gives $U_i\to\pm\infty$ at the respective ends. This completes the recovery of all the assertions in part~4 of \pointer{B2}{Section~B2} except the assertion about the actual slope index, which we prove next.
+
+\formal{The comparison of coordinates uses \leanname{WildMoving}, \leanname{WildAims}, \leanname{WildLinks}, \leanname{WildRatio}, \leanname{WildReach}, \leanname{WildRelative}, \leanname{WildOrdinate} and \leanname{WildAxes}. For the two escape statements and the final assembly see \leanname{WildFar}, \leanname{WildRise}, \leanname{WildUnbounded}, \leanname{WildParallel}, \leanname{WildBands}, \leanname{WildBoth} and \leanname{WildRecovered}. The proof in \leanname{WildFar} obtains the ordered pairs at large fixed $t$ directly from the two-sided drift windows. The fixed-time spatial estimate gives the equivalent use above.}
+
+\unit{F8}{The true index of a same-speed pair}
+
+Assume \leanname{SlowLines}. On a conull set of records, whenever at least three distinct speeds occur, the readings of \pointer{F2}{Section~F2} can be chosen to satisfy the following bound for every fixed $i\ne k$ with $\sigma_i=\sigma_k$. The distance in the \textbf{full slope list} satisfies
+\[
+\begin{aligned}
+ d_L(i,k)&=|\kappa_L(i,k)-\ell_L(0)|\longrightarrow\infty,\\
+ d_L(i,k)^q&<N_{p(L)}\quad\text{eventually for every fixed integer }q\ge1.
+\end{aligned}\tag{F23}
+\]
+The divergence holds for every genuine reading on the conull set of Section~F3, even without the third speed. For each fixed offset $j$ the pair never exchanges there, so (F5) and its converse exclude $\kappa_L(i,k)=\ell_L(j)$ eventually. Intersect finitely many such statements for each bounded window. Proving the second assertion requires an additional selection. A bound on the \textbf{number} of intervening slopes cannot be deduced just from the rescaled real slope differences.
+
+\subunit{A finite exceptional set}
+
+For a finite set $P$ of $N$ points with distinct abscissae, let $J(x,y)$ be the index of its pair direction, $\lambda_j$ the slope at index $j$ and $\pi_j(v)=v_{\rm im}-\lambda_j v_{\rm re}$. All these indices are in the full list. For $x\ne u$ say that $u$ is regular at $x$ if, writing $\rho=|u-x|$,
+\[
+2|P\cap\overline B(x,\rho/4)|\le |P\cap\overline B(x,4\rho)|.
+\tag{F24}
+\]
+For every such pair at least one of the two orientations is regular. The two smaller balls are disjoint and each larger ball contains both, so one may take the endpoint with the smaller count in the small ball.
+
+For positive integer $R$ and integer $L\ge0$, define $\mathcal W(P,L,R)$ to consist of ordered pairs $(x,y)$ of distinct points for which, with $t=J(x,y)$, there are $u,z_1,z_2\in P$ satisfying the following requirements.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}We have $u\ne x$, (F24) holds and $|J(x,u)-t|\ge R$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}Each $z_i$ differs from $x,y$, both $J(x,z_i)$ and $J(y,z_i)$ are within $L$ of $t$, and $t,J(y,z_1),J(y,z_2)$ are pairwise distinct.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}For each $w\in\{y,z_1,z_2\}$ there are two indices $j_-,j_+$ within $L$ of $t$, with $|\lambda_{j_\pm}|\le1$, for which
+\[
+   \pi_{j_-}(w-x)<-128|\pi_{j_-}(u-x)|,\qquad
+   \pi_{j_+}(w-x)>128|\pi_{j_+}(u-x)|. \tag{F25}
+\]
+Their subscripts specify signs and impose no order on the indices.
+
+For each fixed $D,L,k$ with $k\ge1$, as $N\to\infty$ along sets with at most $DN$ directions and maximal collinearity $b=N^{o(1)}$,
+\[
+|\mathcal W(P,L,R)|=o(N^2)\quad\text{uniformly when }N\le R^k.
+\tag{F26}
+\]
+This is the angular estimate \leanname{Angles.\allowbreak{}power}. In its finite form, for every positive integer $q$ there is an exponent $H=H(q,D,L,k)$ such that $(b+1)^H<N$ and $N\le R^k$ imply $q|\mathcal W(P,L,R)|<N^2$ under the stated geometric hypotheses. We give the proof of (F26) since a bounded-window estimate alone would miss a possible escape to a distant genuine direction.
+
+\subunit{Selecting a partner independent of the target}
+
+Let $S=\lfloor N^{1/(2k)}\rfloor$ so $S^2\le R$ and $b=S^{o(1)}$. Partition the full ordered list into consecutive blocks of $S^2$ columns, each divided into subblocks of $S$ columns, allowing the last pieces to be shorter. Work with one fixed source $x$ and one large block. Every possible regular witness $u$ for a pair at a label of this block has $J(x,u)$ outside it. For all such candidates group the distances $\rho=|u-x|$ by the integer
+\[
+\left\lfloor\log_2 |P\cap\overline B(x,\rho/4)|\right\rfloor .
+\]
+There are $O(1+\log N)$ groups, and within a group distance ratios are at most $16$. Otherwise the ball of radius $\rho_{\rm large}/4$ contains the ball of radius $4\rho_{\rm small}$, contradicting the common group by (F24).
+
+In each group retain at most three representatives. For steep vectors $v=u-x$ with $|v_{\rm im}|\ge2|v_{\rm re}|$, take one if present. For $|\lambda|\le1$,
+\[
+|v|/4\le |v_{\rm im}-\lambda v_{\rm re}|\le 2|v|.
+\]
+Thus the chosen representative has absolute projection at most $128$ times that of any steep candidate of the group. For the remaining vectors retain the ones with nearest slope to the block on each of its two sides whenever present. The magnitude of the real component of any such vector lies between $|v|/3$ and $|v|$. Also a representative on the correct side is at least as close in slope to every label of the block. The formula $|\pi_j(v)|=|v_{\rm re}|\,|{\rm slope}(v)-\lambda_j|$ gives a factor at most $48$. Therefore at any label of the block with slope in $[-1,1]$, the smallest absolute projection among representatives is at most $128$ times that of any candidate.
+
+There are $O((1+\log N)^2)$ subblocks where no single representative minimizes throughout. Indeed, the order of two absolute linear functions of the slope is fixed off the at most two roots of the difference of their squares unless those squares agree identically. Break permanent ties by a fixed order. Each root affects only a bounded number of subblocks, including equality at a sampled slope. With no candidates the corresponding witness count is zero. In every remaining subblock fix one minimizing partner $f(x)$ for the whole subblock, independent of the target $y$.
+
+Discard central labels within $L$ positions of a subblock boundary, so every label used in (F25) lies in the same subblock. For each $w=y,z_1,z_2$ the projections of $w-f(x)$ at $j_-,j_+$ then have opposite strict signs, by (F25) and the minimizing property. Thus $w\ne f(x)$ and the true slope of $f(x)w$ is strictly between the two tested slopes. Its index is within $L$ of $t$. At least one $z_i$ has $J(y,z_i)\ne J(y,f(x))$, since the two observer labels are distinct. For this $z_i$, both $xyz_i$ and $f(x)yz_i$ are noncollinear, the first because $J(y,z_i)\ne t$. We have obtained (F12) for $u$ replaced by the prescribed partner $f(x)$, with all five labels within $L$ of $t$.
+
+\subunit{Paying for the deletions and localizing ranks}
+
+First discard ordered pairs on lines with at least $K$ points, at cost $O(bN+N^2/K)$ by (F1). For the remaining pairs each endpoint has fewer than $K$ partners per direction. Subblock boundaries and changes of minimizer cost at most
+\[
+O_D\left(KN^2\frac{2L+(1+\log N)^2}{S}\right).
+\]
+Indeed there are $O_D(N/S)$ subblocks, $O_D(N/S^2)$ large blocks, and the change count is per source and large block. This estimate includes an incomplete last block.
+
+For each point and subblock, count its partners in that subblock on \textbf{all} lines. These counts sum to at most $N^2$ over points and subblocks. If the count is above $CS$ at either endpoint, discard the pair. There are at most $N^2/(CS)$ such point-subblock incidences, each costing at most $KS$ remaining pairs in either orientation, for total loss at most $2KN^2/C$.
+
+In a subblock let ranks now be taken just before its first full-list column. The two endpoints of a surviving pair have initial rank difference at most $2CS$. To see this, their order reverses by the end of the subblock. Each intervening particle must reverse with at least one endpoint, and the endpoints also reverse with one another. This uses the actual full-list rank order including every discarded pair. Group sources into rank strips of width $S$ and enlarge each strip by $2CS$ ranks on either side. Both endpoints then lie in a common set of at most $(4C+1)S$ points. There are $O_D(N^2/S^2)$ subblock-strip combinations.
+
+Within one such combination at most $S(2L+1)^5$ five-direction records can occur. We claim that $o(S^2)$ distinct pairs can use them, uniformly in the combination at fixed $D,L,k,C$. Otherwise along a subsequence some enlarged strips of size $\asymp S$ carry $\gg S^2$ pairs. By the shape determination in Section~F4 and (F10) their point sets must have a line of size $\gg S$ or additive energy $\gg S^3$. Both contradict $b=S^{o(1)}$, the second by (F9) and additive extraction. The prescribed partner $f(x)$ and the auxiliary $z_i$ need not lie in the enlarged strip. Only the endpoints are used for the size and line bounds.
+
+Summing gives $o(N^2)$ surviving pairs. For fixed $K,C$ first take the upper limit as $N\to\infty$, then take $C$ large relative to $K$ and finally $K$ large. This proves (F26) and explains the order of parameters in its finite form.
+
+\formal{For this angular estimate see \leanname{Angles.\allowbreak{}power} in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}AnglePower.\allowbreak{}lean} of the physical-column supplement~\cite{Frontier}. The supporting modules in that directory are \leanname{AngleScale}, \leanname{AngleCompare}, \leanname{AngleCover}, \leanname{AngleSwitch}, \leanname{AnglePick}, \leanname{AngleWitness}, \leanname{AnglePin}, \leanname{AngleFees}, \leanname{AngleWaste}, \leanname{AngleLoad}, \leanname{AngleRanks}, \leanname{AngleLocal}, \leanname{AngleGrid}, \leanname{AngleBudget} and \leanname{AngleSparse}.}
+
+\subunit{Selection and transfer to the true pair}
+
+For level $L$ and board size $N$ put
+\[
+R_L(N)=\min\{r\in\mathbb N:N\le r^{L+1}\}.
+\]
+For each \textbf{fixed} $L$, use (F26) with $k=L+1$ to delete $\mathcal W(P_n,L,R_L(N_n))$ by the exceptional-pair rule in Section~F2. Intersect this condition at level $L$ with any other prescribed large set of roots at that level. Choose a single sequence of genuine readings as in Section~F2 and apply Sections~F6 and F7 to it. We do not apply a bound uniform in growing $L$ to the original sequence.
+
+Fix a same-speed pair $i\ne k$ and an auxiliary particle $l$ of different speed. Set $a=g(i,l)$ and $b=g(k,l)$. First orient the pair from $i$ to $k$, with finite points named $x,u$ and the point of $l$ named $y$. Choose two further particles $z_1,z_2$ of speeds different from those of $i,l$ so that their exchange labels with $l$ are distinct and avoid both $a$ and $b$. There are arbitrarily many particles with speed close to a third realized speed by (F8), and only finitely many exclusions per prescribed label by Section~F3. The labels of their contacts with $i,k,l$ and the labels $a,b$ are now fixed. By (F5) condition 2 of the witness test holds for large $L$, with central index $t=\ell_L(a)$.
+
+For each $w=y,z_1,z_2$ the limiting projection of $w-x$ at offset $j$ in (F20) is
+\[
+U_w-U_i-s_j(z_w-z_i),
+\]
+where a point name in a subscript denotes its particle and $z_w$ is its normalized abscissa. Here $z_w\ne z_i$, whereas the projection of $u-x$ tends to $U_k-U_i$ for every fixed $j$. By (F22) choose two \textbf{fixed} labels making the strict inequalities in (F25) true in the limit. This works even for $U_k=U_i$. The common positive divisor in (F20) and the eventual genuine flags transfer the strict inequalities to the finite readings, with both labels within $L$ of $\ell_L(a)$ for large $L$.
+
+Since $(i,l)$ exchanges at $a$, the ordered pair $(x,y)$ is eventually outside the deleted family. Whenever the finite orientation from $i$ to $k$ satisfies (F24), condition~1 of the witness test must therefore fail in its distance requirement. Thus $|J(x,u)-\ell_L(a)|<R_L(N_{p(L)})$, which gives
+\[
+d_L(i,k)\le R_L(N_{p(L)})+|a|.
+\]
+In the reverse orientation, $(k,l)$ exchanges at $b$, so the ordered pair $(u,y)$ also avoids the deleted family. Repeating the projection test with $u$ as source and the same auxiliary particles gives the analogous implication with $|b|$ on the same readings. For every sufficiently late $L$ at least one regular orientation exists, although it may vary with $L$. Finally $R_L(N)\le1+N^{1/(L+1)}$, so for $N=N_{p(L)}\to\infty$ this bound plus $|a|+|b|$ has every fixed positive integer power eventually less than $N$. This proves (F23). Every use of fixed particles and offsets allows its own eventual threshold. The reading sequence is common to all pairs.
+
+\formal{The corresponding modules are \leanname{WildBracket}, \leanname{WildObservers}, \leanname{WildWitness}, \leanname{WildSubpower}, \leanname{WildOffset}, \leanname{WildLocation} and \leanname{WildReduction}, ending in \leanname{Weak.\allowbreak{}readback}. In particular none of these arguments turns a subpower index distance into a bounded one.}
+
+\unit{F9}{The finite count for a third coordinate}
+
+We include the modification of the finite list lemma of Paper III, Section~11, used for the injective branch. Let $P$ have size $n$ and maximum line size $b=o(n)$. Give the points any three real marks $v,U,Z$. Let $\Lambda$ be at most $mn$ tags $(t,c)$, each with a list of at most $B_0$ genuine directions, where $m,B_0$ are fixed. A tag on edge $ij$ must have its actual direction in the list and satisfy
+\[
+(v_j-v_i,U_j-U_i,Z_j-Z_i)=(v_j-v_i)(1,t,c),
+\qquad v_j\ne v_i.
+\]
+Count ordered quadruples $x,u,y,z$ of distinct points whose six edges admit tags and which satisfy the following conditions.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The tags $p,q,r$ on $xu,xz,xy$ have pairwise distinct first coordinates. Each of the three lines joining them pairwise contains at most $H=o(n)$ tags.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Each of these three actual directions from $x$ has at most $B_0$ possible partners at $x$ among the points of $P$.\par
+
+For each $\eta>0$ there is a finite list of nontrivial rational ratios, fixed in terms of $\eta,m,B_0$, such that avoiding (F11) on \textbf{all} directions bounds the count by $\eta n^4$ for large $n$. An ordered quadruple is counted once even if it has several descriptions.
+
+Indeed the oriented difference identity in a triangle puts the tags on $uz,zy,uy$ respectively on the lines $pq,qr,pr$. At most $2bn^3$ quadruples have $z$ on $xy$ or $uy$. Discard those. For a large fixed integer $k$, the number of ordered tag pairs spanning a line with between $k$ and $H$ tags is
+\[
+O(H|\Lambda|+|\Lambda|^2/k)
+\]
+by the rich-line bound summed over dyadic multiplicities. This bound uses the cutoff $H$ only on the lines being counted. If one of $pq,qr,pr$ falls into this range, fix that ordered pair and choose $x$ and the remaining outer vertex arbitrarily. The other two vertices have at most $B_0^4$ choices, by choosing their two directions and then the two endpoint indices at $x$. Thus these cases cost $O_{m,B_0}(n^4/k+Hn^3)$.
+
+For the rest fix $p,q$, the directions on $xu,xz$, and their endpoint indices. This specifies $u=u(x)$ and $z=z(x)$, using any fixed order of the endpoints in each direction. For each $r$ the five directions in (F12) have at most $B_0^2(kB_0)^3$ possible records, by taking the unions of lists along the three short lines. There are $O_{m,B_0,k}(n)$ records summed over $r$. The last conclusion of Section~F4, with all directions allowed and $b'=1$, bounds the number of distinct $(x,y)$ by $\varepsilon n^2$ after a fixed finite ratio test. Each gives at most one quadruple for these fixed choices. The number of fixed choices is at most $m^2B_0^4n^2$. Take $k$ large in terms of $\eta,m,B_0$, then $\varepsilon$ small, select the associated list, and finally use $b/n,H/n\to0$. This proves the claimed form of \leanname{Rich.\allowbreak{}configuration\_\allowbreak{}few}. It is enough for the pointwise use in the injective proof, where the genuine drawing may be selected after specifying the required list.
+
+The bounded number of partners is used only on the three edges out of $x$. The sublinear line bound handles the two collinear degeneracies. This separation of the two multiplicity conditions is the change from the finite count in Paper III.
+
+\formal{The tag conditions are given in \leanname{Lift30/\allowbreak{}Flows/\allowbreak{}LiftGeometry.\allowbreak{}lean}. For the count see \leanname{RichRadial} and \leanname{RichQuad} in \leanname{Frontier/\allowbreak{}Flows}, with \leanname{Rich.\allowbreak{}local\_\allowbreak{}frames} in \leanname{RichFrames}.}
+
+\unit{F10}{Dependencies and scope}
+
+The finite incidence bound used throughout is the Szemerédi--Trotter theorem~\cite{ST}. The additive sumset estimate used in Section~F4 is the Plünnecke--Ruzsa inequality in the form proved by Petridis~\cite[Theorem~1.2]{Petridis}. The covering by difference-set translates in Section~F4 is Ruzsa's covering argument~\cite[p.~324]{Ruzsa}, also given in \cite[Lemma~4.1]{Petridis}. The measure-theoretic inputs are weak compactness on compact metric spaces, the open- and closed-set inequalities for weak convergence, the maximal ergodic inequality, the pointwise ergodic theorem, and elementary convergence and recurrence results as used above.
+
+Paper III~\cite{III} is \emph{Linear Bounds on Directions and the Principal Conic}. Its Section~6 supplies the additive extraction and the five-side shape determination, its Section~9 supplies the moving-interval principle, and its Section~11 supplies the strategy for the finite tag count. For historical background on the use of homotheties and directions of spatial lifts see Aiger and Sharir~\cite{AS} and Pach, Pinchasi and Sharir~\cite{PPS}. We have given the further incidence and quotient arguments needed for the target-only conclusion (F10). The dense general-position implication in Section~F1 is a prior geometric result of the project, used solely to produce the counterexample sequence with small traces.
+
+\formal{The argument in \leanname{PowerBoards} applies \leanname{LinearChief.\allowbreak{}dense} from \leanname{Lift30/\allowbreak{}Incidence/\allowbreak{}ElekesLinear.\allowbreak{}lean} to \leanname{linear\_\allowbreak{}chief} from \leanname{Lift30/\allowbreak{}Linear.\allowbreak{}lean}.}
+
+The following list records the additional hypotheses beyond the board assumptions and the role of each result.
+
+\par\noindent\textbf{Active nonconstant sample, F1--F3.}\quad Width, direction budget and subpower lines. Used for the common-law alternatives in \leanname{PowerCases}.\par
+\par\noindent\textbf{Exact finite readings, F2.}\quad A prescribed large test at each level, including finite intersections from a countable family. Used for all three branches.\par
+\par\noindent\textbf{Finite partners, drift and separation, F3.}\quad No further hypothesis. Used for all three branches.\par
+\par\noindent\textbf{Rational or algebraic tests, F4.}\quad Subpower lines. Used for exact finite incidence restrictions on exchanging pairs.\par
+\par\noindent\textbf{Atomicity, F5.}\quad \leanname{SlowLines} and repetition. Used for repeated speeds, including exactly two.\par
+\par\noindent\textbf{Principal clock and coordinates, F6--F7.}\quad At least three speeds. Used for the repeated and injective branches with three or more speeds.\par
+\par\noindent\textbf{True index bound, F8.}\quad \leanname{SlowLines} and at least three speeds. Used for same-speed pairs of the repeated branch.\par
+\par\noindent\textbf{Count for a third coordinate, F9.}\quad Finite drawing, ratio tests and the stated line and endpoint hypotheses. Used for rigidity in the injective branch.\par
+
+The Frontier modules cited above are grouped under \leanname{Frontier/\allowbreak{}Flows} for \leanname{Wild} and \leanname{Rich} and \leanname{Frontier/\allowbreak{}Windows} for \leanname{Diffuse} and \leanname{Angle}. The earlier clock and finite-incidence arguments use \leanname{Lift30/\allowbreak{}Ranks} and \leanname{Lift30/\allowbreak{}Incidence}. Modules in this paper with prefix \leanname{Power} or \leanname{Step} cited in Part~F lie in \leanname{Power31/\allowbreak{}Limit}. The branch arguments start after these common inputs. In particular (F23) presupposes three speeds, and the exactly-two-speed argument has its own finite selection and geometric estimates.

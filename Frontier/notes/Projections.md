@@ -57,8 +57,8 @@ $$
 
 The choice of $n$ and the witnesses may depend on $R$. The proof combines [two-velocity windows](../Flows/DuoLayouts.lean), [control of conic traces](../Windows/BudgetBridge.lean) and the [transfer from the limit to finite configurations](../Flows/PredictHinge.lean).
 
-## What remains open
+## From the earlier reduction to the power bound
 
-A proof that the density above cannot occur would exclude the two-velocity case by [`Weak.one_or_three`](../Flows/PredictTwo.lean). For states with at least three distinct velocities, [`Weak.readback`](../Flows/WildReduction.lean) recovers finite samples under the hypotheses stated there. This still leaves the reduction to a conic incomplete.
+A proof that the density above cannot occur would exclude the two-velocity case by [`Weak.one_or_three`](../Flows/PredictTwo.lean). For states with at least three distinct velocities, [`Weak.readback`](../Flows/WildReduction.lean) recovers finite samples under the hypotheses stated there. These reductions supply part of the input to [the proof of the power theorem](../../research/Power.md).
 
-For injective velocities, [`Flow.Stationary.physical`](../Flows/InjectPhysical.lean) gives a law for crossing times under stationarity, integrable displacement, single crossings and the stated ray conditions. The [affine rigidity theorem](../Flows/RichLaw.lean) also assumes unit growth, two crossing equations, bounded marks and stationarity conditions for the marks and clock. Establishing the needed normalization and rigidity for unbounded jumps remains a separate step. These results leave the [power bound for conics](../README.md) open.
+For injective velocities, [`Flow.Stationary.physical`](../Flows/InjectPhysical.lean) gives a law for crossing times under stationarity, integrable displacement, single crossings and the stated ray conditions. The [affine rigidity theorem](../Flows/RichLaw.lean) also assumes unit growth, two crossing equations, bounded marks and stationarity conditions for the marks and clock. The [injective case](../../Power31/Injective/WildInjective.lean) and the [two-speed and repeated-speed cases](../../Power31/Limit/PowerAngular.lean) now give the [unrestricted power bound](../../Power31/PowerMain.lean). The [earlier argument](../README.md) above records the quantifiers of the finite event.

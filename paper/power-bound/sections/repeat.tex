@@ -1,0 +1,483 @@
+\unit{R1}{Statement and inputs}
+
+Let $P_n$ be the boards of \pointer{B1}{Section~B1} defining a weak subsequential limit $\nu$ of the rooted rank process. Write $N=|P_n|\to\infty$. We use clean coordinates, meaning distinct horizontal coordinates on each board, with points in a fixed bounded disk. There are at most $DN$ undirected directions, where $D$ is fixed. At most $B_n$ points lie on any line, and $B_n+1$ is subpower in $N$. Here a nonnegative sequence $u_n$ is subpower if $u_n^j<N$ eventually for every fixed positive integer $j$. The number of columns with slope in $[-1,1]$ is positive and at least a fixed positive multiple of $N$. The finite root is uniform on those columns and the $N$ ranks, so for a constant $C_{\rm box}$ independent of $n$,
+\[
+ N^2\le C_{\rm box}|\mathcal B_n|,
+ \tag{R1.1}
+\]
+where $\mathcal B_n$ denotes this box of roots.
+
+\par\smallskip\noindent \textbf{Proposition.} Under the two finite observer estimates below, $\nu$-almost surely, if the speed function takes at least three values then it is injective.
+
+The conclusion concerns one branch of the classification. We give the counting and limiting arguments because two orders of quantification matter. The constants for a single observed contact must work across arbitrarily large packets, and the finite realization of a fixed limit state may be chosen after fixing the observation window.
+
+\formal{The statement is \leanname{Weak.\allowbreak{}three\_\allowbreak{}distinct} in \leanname{Power31/\allowbreak{}Repeated/\allowbreak{}ObserverRepeated.\allowbreak{}lean}, with hypotheses \leanname{Boards}, \leanname{Weak}, \leanname{SlowLines} and \leanname{Angles.\allowbreak{}ObserverBounds}. All unqualified file names in Part~R refer to \leanname{Power31/\allowbreak{}Repeated}.}
+
+\subunit{Finite notation and observer estimates}
+
+In Part~R we use $s(i)$ for speed and reserve $\sigma$ for finite slopes. On a board $P=P_n$ list \textbf{all} distinct slopes as $\sigma_0<\cdots<\sigma_{s-1}$, including those outside the sampled interval. For $x\ne y$ let $t(x,y)$ be the index of the slope of $xy$, let $v_x$ be the horizontal coordinate, and write
+\[
+ r(x,y)=|v_x-v_y|,\qquad
+ \pi_t(x)=\operatorname{Im}x-\sigma_t v_x .
+\]
+For an observed ordered pair $(x,y)$ and a witness $u\ne x$ put
+\[
+ t=t(x,y),\quad d=t(x,u),\quad h=1+|t-d|,\quad
+ r=r(x,y),\quad s_u=r(x,u),\quad \Delta=|\sigma_t-\sigma_d|.
+\]
+All ordinals and rank differences use these true columns. The projected order immediately before a physical column is nondecreasing in $\pi_t$, allowing ties.
+
+For $A\ge1$ and a nonnegative integer $L$, the pair $(x,y)$ is supported if some $z\in P$ satisfies
+\[
+ r/A\le r(x,z)\le Ar,\qquad |t(y,z)-t(y,x)|\le L.
+\]
+For a diagonal pair the finite definition sets $t(y,y)$ to the number of slopes strictly below zero. Our supporting points will always be distinct from both endpoints. Two-sided support requires support in each order, possibly with different points $z$.
+
+Fix $A,\Lambda\ge1$, $L$, a positive integer $q$ and a subpower upper cutoff $H_n$. In each of the following estimates count only two-sided supported ordered pairs. All assertions of eventual smallness are along the boards.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For each fixed real $\alpha\ne0,1$ there exists an integer $b$ such that eventually fewer than $N^2/q$ pairs have a witness $u\in P\setminus\{x\}$ with $z=x+\alpha(u-x)\in P$ and\par
+\[
+     b\le h\le H_n,\qquad h\max(r(x,u),r(x,z))\le\Lambda r .
+\]
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}There exists $m_0$ such that for every fixed integer $m\ge m_0$, eventually fewer than $N^2/q$ pairs have $m$ distinct points $z\ne x$ of $P$ on a common line through $x$, with $u$ one of them, and\par
+\[
+    m^2\le h\le H_n,\qquad h r(x,z)\le\Lambda m r
+    \quad\text{for every such }z.
+\]
+
+These are the ratio and line clauses of \leanname{ObserverInput.\allowbreak{}lean}. In the application, \pointer{16}{Section~16.1} proves the stronger estimates \leanname{RatioSmall} and \leanname{LineSmall} for all observations. Restricting each estimate to two-sided supported pairs gives the two clauses above. In the notation of that section the horizontal multiplier is $\Lambda$ here, the line multiplicity is $m$ and the board size is $N$. We use the ratio estimate only for a finite set of negative rational numbers at each fixed observation window.
+
+\formal{The restriction to supported pairs is \leanname{Angles.\allowbreak{}of\_\allowbreak{}small} in \leanname{Power31/\allowbreak{}Scales/\allowbreak{}ScaleChoice.\allowbreak{}lean}. For the two orders of support see \leanname{Support} in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}AngleRadialCount.\allowbreak{}lean} and \leanname{TwoSided} in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}AngleGather.\allowbreak{}lean}.}
+
+\subunit{Rank process and finite realizations}
+
+Write $R_t(i)$ for the rank of particle $i\in\mathbb Z$ immediately before column $t$, with $R_0(i)=i$. At each time this is a permutation of the integers. Its speed is denoted by $s(i)$. Write $c(i,j)$ for the contact time when the order of $i,j$ flips between columns $c(i,j)$ and $c(i,j)+1$, whenever they cross. Translation of the root by $(t,r)$ changes the particle labels by $i\mapsto R_t(i)-r$.
+
+A realization of a limit state means a sequence of actual rooted finite sheets converging to it, at a state with the usual depth and validity properties. Denote by $Q(i)$ the board point read at initial relative rank $i$. Suppressing the sequence index, all fixed finite sets of particle labels eventually give distinct board points. The ranks at each fixed time are read exactly after translation by the rank of the finite root. Each fixed contact at time $t$ is eventually read at the full slope ordinal of the root plus $t$. These statements are for fixed data, and a finite collection of them can be used simultaneously.
+
+We use the limit law of \pointer{B2}{Section~B2} and the following results of Part~F.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}By Sections~F2 and F3, the law is invariant under integer translations of the root. Almost surely the rank drifts exist in both time directions, pairs cross at most once and cross exactly when their speeds differ. Equal-speed particles keep their order. For each ordered pair of distinct particles there are only finitely many third particles crossing simultaneously with it. The last assertion follows from finite swaps and uniqueness of a contact.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}On the event that a speed repeats, every speed that occurs has positive spatial frequency on both sides of the initial rank axis. This is \leanname{Weak.\allowbreak{}atomic} of \pointer{F5}{Section~F5}. We also use the regularity of the speed windows, stated explicitly in \pointer{R5}{Section~R5} below.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}With at least three speeds the coordinate recovery of Sections~F6 and F7 applies to every converging realization of a regular state. For particles $i,l$ of different speeds and any fixed $k$, the ratios
+\[
+   \frac{v_{Q(k)}-v_{Q(i)}}{v_{Q(l)}-v_{Q(i)}}
+   \tag{R1.2}
+\]
+converge to finite limits. Equal speeds have equal recovered horizontal coordinates, and different speeds have distinct recovered coordinates. In particular (R1.2) tends to zero when $s(k)=s(i)$. If $s(i)<s(l)$ then eventually $v_{Q(i)}>v_{Q(l)}$. The proofs in \leanname{Reads.\allowbreak{}model} and \leanname{Reads.\allowbreak{}recover} allow ties in the recovered clock.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 4.}We use the finite alarm bound of \pointer{F8}{Section~F8} and the implication \leanname{RealRead.\allowbreak{}witness} in \pointer{R3}{Section~R3}, and the coupled-row theorem \leanname{Weak.\allowbreak{}paired\_\allowbreak{}rows} in \pointer{R7}{Section~R7}. Their exact consequences are given there.
+
+\formal{See \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}DiffuseAtoms.\allowbreak{}lean} for atomicity. In \leanname{Frontier/\allowbreak{}Flows} the coordinate statements are in \leanname{WildAxes.\allowbreak{}lean} and \leanname{WildRecovered.\allowbreak{}lean}. The witness implication is in \leanname{WildWitness.\allowbreak{}lean}. The coupled-row result is in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}PacketPairs.\allowbreak{}lean}.}
+
+\unit{R2}{One-sided projection spacing with a linear occupancy factor}
+
+Fix $D,L,A$ as above. For an integer $M\ge1$, a sign $\epsilon\in\{-1,1\}$ and any function $W$ on the full ordinal list, impose at $(x,y)$
+\[
+ W(t)>0,\quad
+ |\{p\in P:0\le\epsilon(\pi_t(p)-\pi_t(x))\le 2W(t)r\}|\le M .
+ \tag{R2.1}
+\]
+The function $W$ may depend on the board and $M$. It is fixed for all pairs under consideration on that board.
+
+\par\smallskip\noindent \textbf{Spacing estimate.} For every positive integer $q$ there is $C_*=C_*(q,D,L,A)$ independent of $M,W$ such that, for all sufficiently large boards, fewer than $N^2/q$ two-sided supported pairs satisfy (R2.1) and admit $u\ne x$ with
+\[
+ s_u\le r,\qquad \Delta s_u\le A W(t)r,\qquad
+ C_* M r\le h s_u .
+ \tag{R2.2}
+\]
+The same board size threshold works for all $M,W$.
+
+\par\smallskip\noindent \textbf{Proof.} We recall the finite extraction bounds to make the constants explicit. Put $q'=2q+1$, $K=2304q'$ and assume $18(12q')B_n\le N$. This eventually holds since $B_n+1$ is subpower. By (F1), the number of ordered pairs on lines containing at least $K$ points is at most $N^2/q'$. Among the pairs in (R2.1) and (R2.2) with fewer than $K$ points on their line, suppose there are at least $N^2/q'$. By \leanname{Angles.\allowbreak{}supported\_\allowbreak{}packed} we may keep a subfamily $E$ with
+\[
+ |E|\ge N^2/E_0,\quad R_0\le r(x,y)\le F_0 R_0\quad ((x,y)\in E),\quad R_0>0,
+\]
+where $F_0=(32A)^6$ and $E_0=\operatorname{extractCost}(q',L)$. One explicit value is obtained by putting $Q_0=12q'$,
+\[
+ P_0=Q_0+Q_0^2(2304Q_0(2L+1)+1),\qquad
+ E_0=\big(4q'(P_0+1)^2\big)^2.
+\]
+Set $Q=E_0(5K+2)D+1$ and $C_*=A F_0 Q^2$.
+
+For each first endpoint $x$ remove the pairs in $E$ whose ordinal $t$ is an endpoint of an interval of labels for which $Q$ times the number of row edges of $E$ in the interval is smaller than its length. Use closed intervals of integer labels and count edges with multiplicity. For intervals ending on the right at $t$, take the largest remaining bad $t$ and one witnessing interval, delete its labels from the bad list and proceed to the left. The selected intervals are disjoint. The number of deleted row edges with bad labels is at most the total label count divided by $Q$. Reflect the procedure for the other orientation. Summed over rows this costs at most $2DN^2/Q$, as in \leanname{Angles.\allowbreak{}blind\_\allowbreak{}bound}.
+
+For any surviving pair the interval with endpoints $d,t$ supplies at least $h/Q$ edges of the original $E$ at $x$, hence that many distinct targets $p$. Their projections satisfy
+\[
+ |\pi_t(p)-\pi_t(x)|\le\Delta F_0 R_0.
+\]
+Set $\delta=W(t)R_0$ and $b=\delta h/(Q^2 M)$. From (R2.2), $h\ge Q^2M$, and $\Delta F_0\le W(t)h/(Q^2M)$. Thus $b\ge\delta$ and
+\[
+ Q M b\le\delta\,|\{p\in P:|\pi_t(p)-\pi_t(x)|\le b\}|.
+ \tag{R2.3}
+\]
+
+Now fix $t$ and take the projected first endpoints of the surviving pairs at $t$, with multiplicity. An interval of length $2\delta$ contains at most $KM$ centers. Indeed choose the center with least signed projection $\epsilon\pi_t(x)$. Its one-sided strip in (R2.1) covers the first endpoints in the interval since $r\ge R_0$. Each first endpoint contributes fewer than $K$ pairs at this column.
+
+Select a center of largest remaining $b$, keep its radius-$b$ interval and delete all centers within $2b$ of it. Repeat. The kept intervals are disjoint since the radii are nonincreasing. At each step at most $5KM b/\delta$ centers are deleted, by partitioning the length-$4b$ interval into pieces of length at most $2\delta$ and using $b\ge\delta$. Equation (R2.3) therefore bounds the number of surviving centers by $5KN/Q$ at this column. Summing over columns and adding back the removed row edges gives
+\[
+ Q |E|\le(5K+2)D N^2,
+\]
+contradicting the choice of $Q$. Thus fewer than $N^2/q'$ of the short-line pairs satisfy (R2.1) and (R2.2). Together with the rich pairs this gives the assertion. In particular the occupancy factor $M$ cancels in the projection covering estimate, so $C_*$ is chosen before $M$.
+
+\formal{\leanname{OneSide.\allowbreak{}lean} contains \leanname{row\_\allowbreak{}bound}, \leanname{spacing\_\allowbreak{}algebra}, \leanname{packed\_\allowbreak{}density}, \leanname{packed\_\allowbreak{}column}, \leanname{packed\_\allowbreak{}total}, \leanname{short\_\allowbreak{}bound} and \leanname{steps\_\allowbreak{}bound}. These use the earlier \leanname{rich\_\allowbreak{}charge}, \leanname{supported\_\allowbreak{}packed}, \leanname{blind\_\allowbreak{}bound} and \leanname{maximal} estimates in \leanname{AngleBudget}, \leanname{AngleGather}, \leanname{AngleFans} and \leanname{AngleMaximal}, respectively, in \leanname{Frontier/\allowbreak{}Windows}.}
+
+\unit{R3}{The subpower cutoff and the two finite exceptional families}
+
+\subunit{The cutoff}
+
+For each fixed integer $k\ge0$, let $\mathcal A_n(k)$ be the finite alarm family at radius $k$ of \pointer{F8}{Section~F8}, denoted there by $\mathcal W(P_n,k,b_n(k))$. Its separation threshold is
+\[
+ b_n(k)=\min\{b\in\mathbb N:N\le b^{k+1}\}.
+\]
+We recall its defining tests. At $(x,y)$ the alarm requires a witness $u\ne x$ with $|t(x,u)-t(x,y)|\ge b_n(k)$ and the doubling property
+\[
+ 2|P\cap\overline B(x,\|u-x\|/4)|
+ \le |P\cap\overline B(x,4\|u-x\|)|.
+\]
+It also requires the local bracketing tests and two auxiliary observers. For a point $w$ the bracket requires two sampled slope ordinals $i,j$ within $k$ places of $t=t(x,y)$ with
+\[
+ \pi_i(w)-\pi_i(x)<-128|\pi_i(u)-\pi_i(x)|,\qquad
+ \pi_j(w)-\pi_j(x)>128|\pi_j(u)-\pi_j(x)|.
+\]
+The bracket is imposed on $y$ and on two other points $z,z'$ distinct from the endpoints. For each of these other points both its contacts with $x,y$ are within $k$ of $t$, and the two contacts with $y$ give distinct ordinals different from $t$. Equation (F26), applied with exponent $k+1$, gives $|\mathcal A_n(k)|=o(N^2)$ for each fixed $k$.
+
+Choose
+\[
+ k_n=\max\{k\le n:k^{k+1}<N,\quad k|\mathcal A_n(k)|\le N^2\},
+ \qquad b_n=b_n(k_n),\qquad H_n=(b_n+1)^2 .
+\]
+The choice $k=0$ is admissible, and each fixed $k$ becomes admissible, so $k_n\to\infty$. We have $b_n>k_n$, $|\mathcal A_n(k_n)|=o(N^2)$ and $(b_n-1)^{k_n+1}<N$. Thus $b_n-1$, $b_n+1$ and $H_n$ are subpower.
+
+We will use realizations indexed by $j$ on boards $P_{n_j}$ with $k_{n_j}\ge j$, in which every fixed contact of a fixed ordered pair eventually avoids $\mathcal A_{n_j}(k_{n_j})$. Suppose the state is regular with at least three speeds, $s(i)=s(k)$, $i\ne k$, and $s(i)\ne s(l)$. In such a realization put $x=Q(i)$, $u=Q(k)$ and $y=Q(l)$. Then
+\[
+ \text{for every fixed } b,\qquad b\le h\le H_{n_j}
+ \quad\text{eventually}.
+ \tag{R3.1}
+\]
+
+For the lower bound, $i,k$ do not cross in the limit. A bounded subsequence of their true contact offsets would give a fixed contact in the limit by exact finite reading. Their true offsets thus escape every fixed interval, while the $xy$ contact has fixed offset $a=c(i,l)$.
+
+For the upper bound, at least one of $x,u$ has the doubling property at their distance. In fact the two small balls are disjoint and both are contained in either large ball, so the smaller of their populations works. The implication \leanname{RealRead.\allowbreak{}witness} says that for either orientation with the doubling property, all local tests at radius $j$ hold eventually with observer $y$, simultaneously for every separation threshold met by the true labels. Its hypotheses are exactly the equal-speed pair, the mixed contact and the recovered realization. Increasing the local test radius preserves these tests. Avoidance of the alarm at the $xy$ and $uy$ contacts therefore bounds $|t(x,u)-t(x,y)|$ by $b_{n_j}+|a-c(k,l)|$. In particular $h\le2b_{n_j}+1\le H_{n_j}$ for large $j$. This step uses a large \textbf{ordinal} separation. It gives no lower bound on a true slope gap.
+
+\subunit{Marked pairs}
+
+From now on take the upper cutoff $H_n$ just constructed. Fix $A\ge8$, $L$ and an integer $a\ge1$. For each pair of integers $R,m\ge1$ put
+\[
+ M_0=aRm,\qquad C(a,R)=2a^2R+1,\qquad
+ W_\pm(t)=\tfrac14|\sigma_{t\pm M_0}-\sigma_t| .
+\]
+For definiteness extend the slope list to the left by its first value and to the right by zero. Both ordinals will be genuine at every application to a recovered contact. Say $(x,y)$ is marked by $u\ne x$ at $(a,R,m)$ if, for one of these two functions and one of the two signs,
+\[
+ \text{(R2.1) holds with } M=C(a,R)m,\quad
+ s_u\le r,\quad \Delta s_u\le 8 W_\pm(t)r .
+ \tag{R3.2}
+\]
+The finite definitions use the same test also for $R=0$, in which case the strict positivity in (R2.1) makes the family empty.
+
+Let $\mathcal L_n(R,m)$ consist of the two-sided supported pairs for which $m^2\le h\le H_n$ and a witness $u$ satisfying (R3.2) is horizontally farthest among a set of at least $m$ other points of $P_n$ on the line $xu$. The set contains $u$ and excludes $x$.
+
+For $\alpha\ne0,1$ let $\mathcal G_n(R,\alpha,b)$ consist of the two-sided supported pairs with a witness $u$ satisfying (R3.2) for $(a,R,1)$, with $b\le h\le H_n$ and
+\[
+ z=x+\alpha(u-x)\in P_n,\qquad r(x,z)\le r(x,u).
+\]
+For integer $I\ge0$ set
+\[
+ \mathcal F_n(I,b)=
+ \bigcup_{0\le R,p,r'\le I}
+ \mathcal G_n\!\left(R,-\frac{r'+1}{p+1},b\right).
+\]
+
+For any fixed positive integer $q$ the following estimates hold.
+\[
+\begin{aligned}
+ &\forall R\ \exists m_0\ \forall m\ge m_0\ \text{eventually in }n,
+   && q|\mathcal L_n(R,m)|\le N^2,\\
+ &\forall I\ \exists b\ \text{eventually in }n,
+   && q|\mathcal F_n(I,b)|\le N^2.
+\end{aligned}
+ \tag{R3.3}
+\]
+To prove the first estimate apply \pointer{R2}{Section~R2} at precision $8q$ for each of the four choices of width and sign. Outside a union of size at most $N^2/(2q)$, every marked witness satisfies
+\[
+ h s_u\le \Lambda m r,\qquad
+ \Lambda=\max(1,C_*(8q,D,L,A)C(a,R)).
+\]
+This multiplier is independent of $m$. All the other chosen points have horizontal distance at most $s_u$, so the line observer estimate of \pointer{R1}{Section~R1} at precision $2q$ proves the first assertion. The identical spacing argument with $m=1$ puts $u,z$ under the ratio test. Apply it separately to each fixed triple $R,p,r'$ at a sufficiently high precision and take the largest of the finitely many thresholds $b$. The families decrease as $b$ increases, proving the second assertion.
+
+\formal{\leanname{SlowLines.\allowbreak{}rare} in \leanname{Frontier/\allowbreak{}Flows/\allowbreak{}WildSubpower.\allowbreak{}lean} supplies the fixed-radius alarm bound. \leanname{ObserverHorizon.\allowbreak{}lean} gives \leanname{stage\_\allowbreak{}grows}, \leanname{alert\_\allowbreak{}rare}, \leanname{horizon\_\allowbreak{}slow} and \leanname{Read.\allowbreak{}control}. The finite definitions and the four-way union are in \leanname{ObserverMark.\allowbreak{}lean}, in particular \leanname{Mark}, \leanname{spill\_\allowbreak{}bound}, \leanname{line\_\allowbreak{}inclusion} and \leanname{ratio\_\allowbreak{}inclusion}. Equation (R3.3) is \leanname{lines\_\allowbreak{}sparse} and \leanname{bundle\_\allowbreak{}sparse} in \leanname{ObserverSparse.\allowbreak{}lean}.}
+
+\unit{R4}{Selecting finite realizations with a bound on every square}
+
+This section allows the ratio tests to be imposed on a finite list chosen after the observation window, while keeping the line estimate uniform over all window sizes.
+
+Let $t_{\rm first}$ be the ordinal of the first sampled slope. For an ordered pair $e=(x,y)$ put
+\[
+ \operatorname{site}(e)=
+ (t(x,y)-t_{\rm first},\,\operatorname{rank}_{t(x,y)}(x)).
+\]
+Here the second coordinate is the true finite rank just before the column of the pair. If its contact in a fixed realization is at offset $t$ for particles $i,l$, its site is eventually the finite root plus $(t,R_t(i))$. Several pairs may have the same site. We count the pairs with multiplicity.
+
+For a finite family $\mathcal U$ of ordered pairs call a root $w$ good for $(\mathcal U,q)$ when
+\[
+ q\,|\{e\in\mathcal U:\operatorname{site}(e)\in w+[-T,T]^2\}|<T^2
+ \quad\text{for every integer }T\ge1.
+ \tag{R4.1}
+\]
+At most $25q|\mathcal U|$ roots of the sampling box fail this condition. Assign a witnessing radius to each failing root. Choose a largest remaining radius $T$ and remove the roots within $\ell^\infty$-distance $2T$ of its center. At most $(4T+1)^2\le25T^2$ roots are removed. The selected radius-$T$ squares are disjoint, since the radii decrease. Each contains sites of at least $T^2/q$ pairs, proving the bound. This argument gives a single good root condition at \textbf{every} radius, even though (R3.3) was proved only for each fixed $m$.
+
+The alarm and ratio exclusions use the particle's initial relative label. Write $\mathcal X_n(K,\mathcal U)$ for the set of roots at which some pair in $\mathcal U$ occurs with both the time offset and the initial relative rank of its first endpoint in $[-K,K]$. We may use a superset of this exceptional set of cardinality at most
+\[
+ (2K+1)^2|\mathcal U|.
+ \tag{R4.2}
+\]
+Indeed a pair and a time offset determine the initial column of the root. At that column the first endpoint's rank and the prescribed initial relative label determine the root rank. This count works with simultaneous exchanges. Equations (R4.1) and (R4.2) use different rank coordinates.
+
+Fix $A,L,a$ and a precision $q\ge1$. For each $R\ge1$ one can choose an integer $m\ge1$ such that for every $I$ one can choose $b$ so that, for every fixed $K$, eventually at least a proportion $1-1/R$ of the roots $w$ satisfy all of
+\[
+\begin{aligned}
+ &k_n\ge K,\qquad w\notin\mathcal X_n(K,\mathcal A_n(k_n)),\\
+ &w\text{ is good for }(\mathcal L_n(R,m),q),\\
+ &w\notin\mathcal X_n(I,\mathcal F_n(I,b)).
+\end{aligned}
+ \tag{R4.3}
+\]
+Indeed use the first part of (R3.3), the square bound and (R1.1) to choose $m$ with exceptional proportion at most $1/(4R)$. For a given $I$, use (R4.2) and the second part of (R3.3) to choose $b$ with exceptional proportion at most $1/(4R)$. For each fixed $K$ the alarms cost at most $1/(2R)$ eventually.
+
+Let $C_K(I,b)$ be the closure in the compact state space of the finite rooted states from boards of indices $n\ge K$ satisfying (R4.3). Its open complement has $\nu$-measure at most $1/R$ by the open-set inequality for weak convergence. The sets decrease in $K$. Thus
+\[
+ \mathcal R_{R,m}=\bigcap_{I\ge0}\ \bigcup_{b\ge0}\ \bigcap_{K\ge0} C_K(I,b)
+ \tag{R4.4}
+\]
+has measure at least $1-1/R$. For the last intersection over $I$, use that the union over $b$ decreases as $I$ increases. This follows from the nested lists of ratio tests and the increasing exclusion radius.
+
+Consequently, for almost every state and every $R_0$ there are $R\ge R_0$ and $m\ge1$ with the state in $\mathcal R_{R,m}$. Indeed a state missing every such set lies in the complement of a set of measure at least $1-1/R$ for each arbitrarily large $R$. Intersect these full-measure statements over the countably many precision and support parameters needed below.
+
+For such a state, after fixing $I$, choose $b$ from (R4.4). For each $K$ take a finite rooted state in the defining family of $C_K(I,b)$ within distance $1/(K+1)$ of the state. The resulting realization satisfies all of (R4.3), with $K$ now its sequence index. For a regular state with at least three speeds it admits the real-coordinate recovery of \pointer{R1}{Section~R1}. Every fixed contact eventually avoids the alarms, so (R3.1) applies. Every contact with time and initial first label in $[-I,I]$ eventually avoids the entire ratio family. The square estimate (R4.1) holds throughout the realization. The parameters $R,m$ were fixed before $I$, and the realization itself can depend on $I$.
+
+\formal{The square bound is \leanname{cover} and \leanname{small\_\allowbreak{}bound} in \leanname{ObserverCubes.\allowbreak{}lean}. The closure construction is \leanname{retained\_\allowbreak{}price} and \leanname{retained\_\allowbreak{}read} in \leanname{ObserverSelect.\allowbreak{}lean} and \leanname{permit\_\allowbreak{}price}, \leanname{ready\_\allowbreak{}price}, \leanname{ready\_\allowbreak{}often} and \leanname{trial\_\allowbreak{}exists} in \leanname{ObserverReady.\allowbreak{}lean}. The two ways of locating an observation are \leanname{read\_\allowbreak{}site}, \leanname{read\_\allowbreak{}bill} and \leanname{skip\_\allowbreak{}fixed} in \leanname{ObserverSlots.\allowbreak{}lean}.}
+
+\unit{R5}{Finding a suitable rooted contact}
+
+\subunit{Four particles}
+
+Call a configuration of four particles $x,u,y,z$ clear at time $t$ with radius $L$ when the following hold.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The particle $u$ is the immediate successor of $x$ in its speed class, with respect to the initial rank order. This order is preserved at every time.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The pair $x,y$ crosses at $t$, and $xz,yz,uz,uy$ all cross in $[t-L,t+L]$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Neither $x,y,z$ nor $u,y,z$ has a simultaneous triple contact. In this condition a triple $i,j,k$ means that $i$ crosses $j$ and $k$ at the same time.\par
+
+Suppose at least three speeds occur and some speed repeats. By the atomicity result recalled in \pointer{R1}{Section~R1}, choose three occurring speeds $\alpha<\beta<\gamma$, consecutive members $x,u$ of the $\alpha$ class and $y$ of speed $\gamma$. Choose $z$ of speed $\beta$ avoiding the two finite sets of simultaneous contacts just described. All required mixed contacts exist. Increasing $L$ if needed gives a clear configuration with $s(x)<s(z)<s(y)$. Translate the root to $(t,R_t(x))$. The four labels now have the form $0,k,d,j$, respectively, with $t=0$ and
+\[
+ s(0)<s(j)<s(d),\qquad c(0,d)=0 .
+ \tag{R5.1}
+\]
+
+\subunit{Uniform support in a neighborhood}
+
+For fixed $A,L,d$, remove the closure of the set of all finite rooted sheets for which the pair of initial labels $0,d$ fails two-sided support with constants $A,L$. Call the remaining open set $\mathcal O(A,L,d)$. Every regular, valid, deep state with (R5.1) and the clear configuration belongs to $\mathcal O(A,L,d)$ for some $A\in\{8,9,\ldots\}$.
+
+Otherwise, for each integer $p\ge0$ choose a finite sheet failing support at $A=p+8$ and lying within $1/(p+1)$ of the given state. This is a converging realization. The third particle $j$ has speed distinct from both $0,d$. By (R1.2), the ratios of horizontal distances between $0,j$ and $0,d$, in both directions, are eventually bounded by $p+8$ in absolute value. The same holds with first endpoint $d$. The contacts of $j$ with $0,d$ lie within $L$ true columns of the $0,d$ contact. Thus $j$ supplies support in both orders, a contradiction.
+
+This neighborhood has a useful consequence for unrooted realizations. If the translate by $(t,r)$ belongs to $\mathcal O(A,L,d)$, every converging realization of the original state eventually supplies two-sided support for the particles whose ranks at $t$ are $r$ and $r+d$. Indeed the root shift is continuous, and the particle labels in that finite shift eventually agree by exact rank reading. There is no choice of a measurable system of recovered horizontal coordinates in this argument.
+
+\subunit{Two estimates for a common speed class}
+
+For a rooted contact as in (R5.1) we claim that one positive integer $a$ has both properties below.
+\[
+ s(i)=s(0)\ \Longrightarrow\ |c(i,d)|\le a|i|.
+ \tag{R5.2}
+\]
+Also, for every $M\ge1$ there are particles $v,w$ of speed $s(0)$ with
+\[
+ |v|,|w|\le aM,\qquad c(v,d)<-M,\qquad c(w,d)>M.
+ \tag{R5.3}
+\]
+
+For (R5.2), let
+\[
+ \eta=\min\left(\frac{s(j)-s(0)}2,\frac{s(d)-s(j)}8\right)>0 .
+\]
+The speed-window property (F8) of a regular state gives a fixed $N_0$ with the following consequence. For all sufficiently large integers $n$ there are ranks $q$ and $-k$ with
+\[
+ \eta n<q,k<2\eta n
+\]
+whose speeds differ from $s(j)$ by at most $\eta$, and for $p=q,-k$ one has
+\[
+ |R_t(p)-p-t s(j)|\le\eta |t|\qquad(|t|\ge N_0).
+\]
+This is the specialization of the two \leanname{Windows} conditions of \leanname{Frontier/\allowbreak{}Flows/\allowbreak{}WildSites.\allowbreak{}lean} to the middle speed and the intervals $(\eta n,2\eta n)$ and $(-2\eta n,-\eta n)$. For the fixed particle $d$, the drift estimate gives the analogous inequality with $s(d)$ at large times. Taking $n$ also large enough that $|d|<\eta n$, the gap $s(d)-s(j)\ge8\eta$ yields
+\[
+ R_n(q)<R_n(d),\qquad R_{-n}(d)<R_{-n}(-k).
+\]
+For every $i$ with $s(i)=s(0)$ and $|i|<\eta n$, both auxiliary particles have higher speed than $i$. Since $i<q$ at time zero, it stays below $q$ in rank for nonnegative times. Similarly $-k<i$ at time zero implies $R_{-n}(-k)<R_{-n}(i)$. Hence $R_n(i)<R_n(d)$ while $R_{-n}(d)<R_{-n}(i)$. The unique contact of $i,d$ has absolute time at most $n$. Choose $a$ exceeding the threshold for $n$ and satisfying $a\eta>1$, and apply this with $n=a|i|$ for $i\ne0$. The case $i=0$ follows from (R5.1).
+
+For (R5.3), the contacts with $d$ are injective on the speed class of $0$. Two distinct members crossing $d$ at the same time would have their finite representatives on one line with $Q(d)$ in that same column. They would therefore cross each other, impossible for equal speeds. This is also the content of the ray-plot argument in \leanname{contact\_\allowbreak{}inj} of \leanname{ObserverRoom.\allowbreak{}lean}. The contacts are monotone in class order because each member stays in this order and $d$ crosses them in sequence. As $s(0)<s(d)$ and $c(0,d)=0$, class members with positive index have nonnegative contact times and those with negative index have nonpositive contact times. Positive frequency on both sides gives an integer $a_1$ such that each of $[0,a_1M)$ and $(-a_1M,0]$ contains more than $2M+1$ members of this class for every $M\ge1$. To obtain a uniform $a_1$, use half the positive limiting frequency as a lower bound from some size on and increase $a_1$ past that size. Injectivity forces one contact on each side outside $[-M,M]$. Enlarging $a$ to cover $a_1$ proves both estimates.
+
+At a general root with contact $c(i,l)=t$, the translated forms of these estimates are
+\[
+ |c(k,l)-t|\le a|R_t(k)-R_t(i)|\quad\text{if }s(k)=s(i),
+ \tag{R5.4}
+\]
+and for each $M\ge1$ there are two particles of speed $s(i)$ within $aM$ ranks of $i$ at time $t$ whose contacts with $l$ are respectively before $t-M$ and after $t+M$. Together with $s(i)<s(l)$ and the crossing at $t$, these properties constitute \leanname{Flow.\allowbreak{}Beacon}. The distance in (R5.4) is in the full rank order at the contact time.
+
+\subunit{The measurable event to be counted}
+
+Fix $A\in\{8,9,\ldots\}$, $L,C\ge0$, $a\ge1$ integers and a label $d\in\mathbb Z$. Let $\mathcal E(A,L,a,C,d)$ consist of states in $\mathcal O(A,L,d)$ with the two preceding contact estimates at $0,d$, the crossing at time zero and $s(0)<s(d)$, and with some $k,j$ giving a clear configuration at time zero for which
+\[
+ |R_t(i)|\le C(|t|+1)\qquad
+ (t\in\mathbb Z,\quad i\in\{0,k,d,j\}).
+ \tag{R5.5}
+\]
+This event is measurable. Its conditions consist of the open support condition and countable combinations of speed, rank and crossing conditions. All four tracks in the configuration constructed above satisfy (R5.5) for some finite $C$ by their two-sided drifts. Thus, after taking the full-measure regularity properties at every translate, a repeated speed and three occurring speeds force some translate to belong to one of the countably many events $\mathcal E$. It suffices to show that each fixed event has measure zero.
+
+\formal{\leanname{ObserverSpot.\allowbreak{}lean} proves \leanname{Atomic.\allowbreak{}crossing}, \leanname{Atomic.\allowbreak{}rooted} and \leanname{beacon\_\allowbreak{}exists}. The support neighborhood is \leanname{gate} in \leanname{ObserverGate.\allowbreak{}lean}, with \leanname{gate\_\allowbreak{}exists} in \leanname{ObserverSupport.\allowbreak{}lean}. Equations (R5.2) and (R5.3) are \leanname{fast\_\allowbreak{}cone} and \leanname{fast\_\allowbreak{}exists} in \leanname{ObserverFast.\allowbreak{}lean} and \leanname{Atomic.\allowbreak{}room} in \leanname{ObserverRoom.\allowbreak{}lean}. The translation is \leanname{Beacon.\allowbreak{}unroot} in \leanname{ObserverBeacon.\allowbreak{}lean}. The event is \leanname{sight} in \leanname{ObserverGate.\allowbreak{}lean} and its measurability is \leanname{measurable\_\allowbreak{}sight} in \leanname{ObserverNull.\allowbreak{}lean}.}
+
+\unit{R6}{A contact produces the one-sided mark}
+
+Suppose $s(i)<s(l)$, $c(i,l)=t_0$, and (R5.4) and its two-sided companion hold at this contact. Fix $R,m\ge1$ and a particle $k\ne i$ with $s(k)=s(i)$ and
+\[
+ |R_{t_0}(k)-R_{t_0}(i)|\le Rm.
+ \tag{R6.1}
+\]
+We prove that in every recovered realization, eventually $(Q(i),Q(l))$ is marked by $Q(k)$ at $(a,R,m)$ in the sense of (R3.2).
+
+Write $x=Q(i)$, $y=Q(l)$, $u=Q(k)$, $t=t(x,y)$ and $r=r(x,y)$. For any fixed particle $b$ of speed $s(i)$, (R1.2) and the ordering of horizontal coordinates yield, eventually,
+\[
+ v_x>v_y,\quad r(x,Q(b))\le r,\quad
+ r/2<v_{Q(b)}-v_y\le2r.
+ \tag{R6.2}
+\]
+Indeed $|v_{Q(b)}-v_x|/r\to0$. This includes the auxiliary particles chosen next, since their labels can be fixed before taking the finite realization limit.
+
+Put $M_0=aRm$. By (R5.4) and (R6.1) the ordinal of $uy$ differs from $t$ by at most $M_0$. By the companion of (R5.4) choose particles of the same first speed with board images $v,w$ whose contact ordinals with $y$ satisfy
+\[
+ t(v,y)+M_0<t<t(w,y)-M_0 .
+\]
+Their ranks at $t$ are within $aM_0$ of the rank of $x$. All ordinal statements hold exactly in sufficiently late realizations, by reading the fixed contacts. In particular $t-M_0$ and $t+M_0$ are valid ordinals.
+
+Choose $\theta=1$ if $t(u,y)\ge t$ and $\theta=-1$ otherwise, and take $W(t)=|\sigma_{t+\theta M_0}-\sigma_t|/4>0$. For every point $b\ne y$ on the board the projection identity is
+\[
+ \pi_t(b)-\pi_t(x)=
+ (\sigma_{t(b,y)}-\sigma_t)(v_b-v_y).
+ \tag{R6.3}
+\]
+For $b=u$ the same difference is $(\sigma_{t(x,u)}-\sigma_t)(v_u-v_x)$. The slope factor on the right in (R6.3) is at most $4W(t)$ in absolute value, by monotonicity and the chosen side. Combined with (R6.2) this gives $\Delta s_u\le8W(t)r$.
+
+For $\theta=1$, (R6.3) at $v$ has negative sign, while at $w$ it exceeds $4W(t)\cdot r/2=2W(t)r$. For $\theta=-1$ exchange $v,w$ and reverse the sign of the projection. Thus all points of the closed one-sided strip
+\[
+ 0\le\theta(\pi_t(b)-\pi_t(x))\le2W(t)r
+\]
+lie strictly between the two auxiliary projections. Since the pre-exchange rank order is nondecreasing in the projection, their ranks are within $aM_0$ of the rank of $x$. The strip contains at most
+\[
+ 2aM_0+1\le(2a^2R+1)m
+\]
+points, including all ties at the projection of $x$. This proves (R3.2). The argument used only the monotone ordering of finite slopes, and remains valid with arbitrarily small finite gaps, flat intervals of the recovered clock and simultaneous exchanges.
+
+\formal{\leanname{horizontal\_\allowbreak{}close} in \leanname{ObserverSlots.\allowbreak{}lean} gives (R6.2). \leanname{OneSideContact.\allowbreak{}lean} contains \leanname{slot\_\allowbreak{}order}, \leanname{bracket\_\allowbreak{}gap}, \leanname{at\_\allowbreak{}contact}, \leanname{at\_\allowbreak{}witness} and \leanname{Contacts.\allowbreak{}gap}. The choice of the two sides is \leanname{mark\_\allowbreak{}of\_\allowbreak{}posts} in \leanname{ObserverPosts.\allowbreak{}lean}, and the conclusion for fixed particles is \leanname{marked} in \leanname{ObserverBeacon.\allowbreak{}lean}.}
+
+\unit{R7}{Counting the contacts from a single state}
+
+Fix one event $\mathcal E=\mathcal E(A,L,a,C,d)$ of \pointer{R5}{Section~R5} and a positive integer $q$. Work at a state with all the almost-sure properties used above, including the selection conclusion of \pointer{R4}{Section~R4} for precision $q'=3q$. Assume that a speed repeats and at least three speeds occur. For $T\ge1$ let $N_T=(C+1)T$ and $\mathcal I_T=[-N_T,N_T]\cap\mathbb Z$.
+
+An observation is an ordered pair $(i,l)$ of labels in $\mathcal I_T$ for which there exist $u,z\in\mathcal I_T$ giving a clear configuration at some $t\in[-T,T]$. Among observations retain those satisfying all of the following further requirements, and call their set $\mathcal T_T$.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}At $t=c(i,l)$ the contact has $s(i)<s(l)$, property (R5.4) and its two-sided companion with constant $a$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Both $t$ and $r_0=R_t(i)$ belong to $[0,T)$, and $R_t(l)=r_0+d$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}In every converging realization the finite pair $(Q(i),Q(l))$ is eventually two-sided supported with constants $A,L$.\par
+
+The map $(i,l)\mapsto(t,r_0)$ is injective on $\mathcal T_T$. At fixed $t,r_0$ the ranks $r_0,r_0+d$ uniquely determine both particles. We will prove that, eventually in $T$,
+\[
+ q|\mathcal T_T|<T^2 .
+ \tag{R7.1}
+\]
+
+\subunit{The coupled-row alternative}
+
+Use \leanname{Weak.\allowbreak{}paired\_\allowbreak{}rows} for the fixed state and parameters $L,C,q'$. It supplies integers $H,M$ with $M>0$. We take its packet parameter to be one. For all sufficiently large $T$, every nonnegative integer $J$ with $MJ<T$, and every converging realization, the following alternative holds in all sufficiently late finite sheets except for fewer than $T^2/q'$ observations.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}Each endpoint lies on a line containing more than $J$ points from its own speed class in $\mathcal I_T$, counting the endpoint itself.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}With $x=Q(i)$ and $y=Q(l)$ there are a nonzero vector $v$ and positive integers $p,r'$ with $p+r'\le H$ for which
+\[
+      (x-pv,y-pv),\qquad (x+r'v,y+r'v)
+\]
+are finite images of observations with the same ordered pair of speeds as $(i,l)$.
+
+The second assertion is the consequence \leanname{Rich.\allowbreak{}Coupled.\allowbreak{}neighbors} of the coupled packet in the theorem, proved in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}PacketCouple.\allowbreak{}lean}. The lines in the first assertion are actual lines on the finite board. The constants may depend on the state, so we apply the theorem before choosing $R,m$.
+
+\subunit{Fixing the parameters and excluding packets}
+
+Define
+\[
+ \mathcal P(C,M)=60(2C+3)^2(M+1)^2 .
+\]
+From \pointer{R4}{Section~R4} choose $R>q'\mathcal P(C,M)$ and $m\ge1$ with the state in the set (R4.4) for precision $q'$. Take any sufficiently large $T$ for the coupled-row alternative with $T\ge M+1$ and $T\ge Rm$, and put
+\[
+ J=\left\lfloor T/(M+1)\right\rfloor .
+\]
+Then $J\ge1$, $MJ<T$ and $T\le2(M+1)J$.
+
+Choose an integer $I\ge\max(1,N_T,T,H)$ large enough to bound
+\[
+ |R_{c(i,l)}(k)-R_{c(i,l)}(i)|
+\]
+for all relevant triples $i,l,k\in\mathcal I_T$. This is a finite choice at the fixed state and $T$. Take the threshold $b$ and realization of \pointer{R4}{Section~R4} for this $I$. We may use all the ensuing eventual conclusions simultaneously, since the particles, observations and contacts now under consideration form finite sets.
+
+For every $(i,l)\in\mathcal T_T$ and every other $k\in\mathcal I_T$ with $s(k)=s(i)$, (R3.1) and \pointer{R6}{Section~R6} give
+\[
+ b\le 1+|t(Q(i),Q(k))-t(Q(i),Q(l))|\le H_n
+\]
+and the mark at parameters $(a,I,1)$. Suppose the packet alternative occurs. Its two other first endpoints have the same speed as $i$. Call the horizontally farther one $u$ and the other $z$, choosing either in case of equality. They have
+\[
+ z=x+\alpha(u-x),\qquad r(x,z)\le r(x,u),\qquad
+ \alpha\in\{-r'/p,-p/r'\}.
+\]
+Both possibilities are among the finite tests in $\mathcal F_n(I,b)$. Thus the observed pair belongs to that family. But $|c(i,l)|\le I$ and $|i|\le I$, so (R4.3) excludes it. We conclude that every nonexceptional tracked pair has the first endpoint on a true line containing more than $J$ members of its own speed class in $\mathcal I_T$.
+
+\subunit{Counting failures of local concentration}
+
+For an observation $e=(i,l)\in\mathcal T_T$ with $t=c(i,l)$ and $r_0=R_t(i)$, say it has a cluster if there is a subset $X\subset\mathcal I_T$, with $i\in X$ and $|X|>m$, such that
+\[
+ s(k)=s(i),\qquad |R_t(k)-r_0|\le Rm\qquad(k\in X)
+\]
+and all the $Q(k)$ for $k\in X$ lie on a single line. Let $\mathcal M$ consist of the pairs in $\mathcal T_T$ with the first endpoint on a line as in the preceding paragraph but without a cluster. The count needed is
+\[
+ R|\mathcal M|\le\mathcal P(C,M)T^2 .
+ \tag{R7.2}
+\]
+
+Relate $e\in\mathcal M$ to each ordered pair $(v,w)$ of distinct points in $Q(\mathcal I_T)$ for which $v$ is the image of a member of the first speed class of $e$ and $v,w,Q(i)$ are collinear. Every $e$ has at least $J^2$ such pairs, by using ordered distinct pairs from the line with more than $J$ members. For fixed $(v,w)$ group the related observations by the key
+\[
+ \left(t,\left\lfloor R_t(i)/(Rm)\right\rfloor\right).
+\]
+There are at most $m$ observations for each key. Indeed they all have the same first speed, since the preimage of $v$ is unique on $\mathcal I_T$. Their first endpoints lie on the line $vw$, and at the common time $t$ all their first ranks are in one interval of length $Rm$. These first endpoints are distinct by the injectivity of the map to $(t,r_0)$ and the fixed offset $d$. More than $m$ observations would give a cluster for each of them.
+
+Using the symmetric time and rank ranges gives the convenient upper bound
+\[
+ |\mathcal M|J^2
+ \le (2N_T+1)^2
+     m(2T+1)\left(2\left\lfloor T/(Rm)\right\rfloor+3\right).
+\]
+Now $2N_T+1\le(2C+3)T$, $2T+1\le3T$ and $Rm(2\lfloor T/(Rm)\rfloor+3)\le5T$ since $Rm\le T$. Use $T\le2(M+1)J$ to obtain (R7.2). The choice of $R$ implies $q'|\mathcal M|<T^2$. This double count groups ranks at the physical exchange time. It allows the rich lines to change with the finite realization.
+
+\subunit{Counting clusters}
+
+If a tracked pair has a cluster, take the images of the other members of $X$ and choose a horizontally farthest one $u$ from $Q(i)$. There are at least $m$ distinct such images, and all are on the line through $Q(i),u$. The bound (R6.1) holds for all candidates. Apply (R3.1) with lower threshold $m^2$ and apply \pointer{R6}{Section~R6} with the already fixed $R,m$. The pair lies in $\mathcal L_n(R,m)$.
+
+The site of this finite pair is the finite root plus $(t,r_0)$ with $0\le t,r_0<T$. The realization satisfies (R4.1) for $\mathcal L_n(R,m)$ and precision $q'$. As the image map $(i,l)\mapsto(Q(i),Q(l))$ is injective on the fixed label window, fewer than $T^2/q'$ tracked pairs have a cluster. This estimate counts finite ordered pairs, so no uniqueness of the projection value at a site is required.
+
+The three bounds just proved apply on the same sufficiently late finite sheet. They bound the unpaired observations, the pairs of $\mathcal M$ and the pairs with a cluster by $T^2/q'$ each. Hence $|\mathcal T_T|<3T^2/q'=T^2/q$, proving (R7.1). Although the finite realization can change as $T$ varies, $\mathcal T_T$ is defined from the original limit state alone.
+
+\formal{\leanname{ObserverPrize.\allowbreak{}lean} proves \leanname{packet\_\allowbreak{}prize} and \leanname{packet\_\allowbreak{}charge}. The rank window and exclusion are \leanname{covers\_\allowbreak{}exists}, \leanname{Trial.\allowbreak{}checked} and \leanname{Trial.\allowbreak{}forced} in \leanname{ObserverTracks.\allowbreak{}lean}. The double count is \leanname{clustered\_\allowbreak{}of\_\allowbreak{}fiber}, \leanname{few\_\allowbreak{}misses} and \leanname{misses\_\allowbreak{}bound} in \leanname{ObserverClusters.\allowbreak{}lean}. The transfer of clusters is \leanname{Trial.\allowbreak{}captured}, \leanname{Trial.\allowbreak{}charged} and \leanname{Trial.\allowbreak{}count} in \leanname{ObserverCapture.\allowbreak{}lean}. The constants and final order of choices are \leanname{misses\_\allowbreak{}cost}, \leanname{misses\_\allowbreak{}cheap} and \leanname{tracks\_\allowbreak{}count} in \leanname{ObserverCost.\allowbreak{}lean}.}
+
+\unit{R8}{Stationarity and conclusion}
+
+For a fixed event $\mathcal E$ of \pointer{R5}{Section~R5}, count the translates by $(t,r_0)$ with $0\le t,r_0<T$ at which $\mathcal E$ occurs. Each such occurrence gives a pair in $\mathcal T_T$. Indeed, translate its four particles back to the initial labeling. By (R5.5), each initial label has absolute value at most
+\[
+ r_0+C(t+1)\le (C+1)T .
+\]
+The bound uses $t<T$. The immediate successor in the common speed class is preserved by the absence of equal-speed crossings. The two contact estimates translate as in (R5.4), and the open support condition gives the last defining condition of $\mathcal T_T$. Distinct offsets give distinct ordered pairs because a pair has only one contact time and its first rank at that time is determined.
+
+If a state has any such translate, its speed function has a repetition and at least three distinct values, by the clear configuration and separation. Otherwise the number of visits is zero. On taking the almost-sure statements (R7.1) for all positive integers $q$, the fraction of visits in $[0,T)^2$ tends to zero almost surely. Stationarity makes the expectation of this fraction equal to $\nu(\mathcal E)$ for every $T$. Bounded convergence shows that $\nu(\mathcal E)=0$.
+
+Finally use the countable union over $A,L,a,C,d$ and over all integer translations. By \pointer{R5}{Section~R5} any regular state with a repetition and at least three speeds lies in this union up to a null set. This proves the proposition.
+
+\formal{The bound on visits is \leanname{sight\_\allowbreak{}tracks} and \leanname{sight\_\allowbreak{}count} in \leanname{ObserverGate.\allowbreak{}lean}. Its measure consequence is \leanname{no\_\allowbreak{}sight} in \leanname{ObserverNull.\allowbreak{}lean}, using \leanname{Flow.\allowbreak{}null\_\allowbreak{}of\_\allowbreak{}rare\_\allowbreak{}visits} in \leanname{Frontier/\allowbreak{}Windows/\allowbreak{}DiffuseIntensity.\allowbreak{}lean}. The two final countable steps are \leanname{Repeated.\allowbreak{}no\_\allowbreak{}clear} and \leanname{Weak.\allowbreak{}three\_\allowbreak{}distinct} in \leanname{ObserverRepeated.\allowbreak{}lean}.}

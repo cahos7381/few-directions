@@ -1,6 +1,43 @@
 # Results and citations
 
-[Paper I](paper/rigidity.pdf) · [Paper II](paper/field-degree/field-degree.pdf) · [Paper III](#paper-iii) · [Papers IV and V](#papers-iv-and-v) · [Companions](#companion-results) · [BibTeX](citation.bib) · [How to cite](#how-to-cite-a-result)
+[New results](#research-results-in-050) · [Paper I](paper/rigidity.pdf) · [Paper II](paper/field-degree/field-degree.pdf) · [Paper III](#paper-iii) · [Papers IV and V](#papers-iv-and-v) · [Companions](#companion-results) · [BibTeX](citation.bib) · [How to cite](#how-to-cite-a-result)
+
+## Research results in 0.5.0
+
+The [guides](research/README.md) give the hypotheses and direct links to the formal proofs. Paper numbers I through V refer to the earlier manuscripts. In the first two sections, $m$ counts the unoriented directions determined by pairs of distinct points, including the vertical direction.
+
+### Power bound and the principal conic
+
+For every $C>0$ there exist $\delta>0$ and $N$ such that each set of $n\ge N$ planar points with $m\le Cn$ contains at least $n^\delta$ points on a real conic, allowing a pair of lines. The exponent can depend on the budget. Its optimal value remains open. See [Theorem 1](paper/power-bound/power.pdf#page=1), [the guide](research/Power.md), [`elekes_power`](Power31/PowerMain.lean) and [the projected box examples](Power31/Box/SieveExponent.lean).
+
+[Theorem 2](paper/power-bound/power.pdf#page=2) gives a [stronger dichotomy](Power31/MainStatements.lean) with a uniform exponent for each integer $D\ge1$ over all fixed $C<D+1$. The starting size can depend on $C$. If no line has more than $2D+1$ points, the unique largest conic trace misses at most $2D-1$ points and lies on a nonsingular conic. Otherwise some line contains polynomially many points. The two thresholds can be attained together.
+
+### Critical configurations
+
+For noncollinear sets of odd size $n$, equality $m=n-1$ holds precisely for the [four families with the specified boundary cases](research/Critical.md#the-four-families) and the [117 other affine classes](research/CriticalCatalogue.md). Among these 117, exactly 110 have central symmetry. The largest sporadic example is the $7\times7$ grid. The least integer cutoffs for the four families and for central symmetry are 50 and 14, respectively. See [the sharp thresholds](Critical31/SharpFour.lean), [the full classification](Atlas31/SporadicMain.lean) and [the census](Atlas31/SporadicCensus.lean).
+
+* [Coordinate fields](Odd31/FieldOptimum.lean) and [order types](Odd31/OrderOptimum.lean) measure two different costs. The least degree of a real number field supporting all 117 affine classes is 24. To represent all 109 unlabelled order types by odd critical configurations it is 8.
+* A noncollinear even set with $m=n$ has [at most one completion](Odd31/Even/EvenComplete.lean) by a point introducing no direction. For $n\ge14$ there is a [completion](Odd31/Even/EvenCriterion.lean) exactly when the set is centrally symmetric or becomes so upon one deletion. The [33 exceptions](Odd31/EvenException.lean) at smaller sizes are included in the [691 classes](Odd31/Punctures/PunctureCensus.lean) arising by single deletions from sporadic models.
+* [Primitive segments](research/Critical.md#primitive-segments) give four obstructions among odd equality cases. A [29-point example](Odd31/SystemExample29Final.lean) outside the equality cases gives a separate obstruction. The [independent table check](scripts/critical/README.md) recovers all 117 rows and the additional example.
+
+### Direction excess
+
+For $k\ge2$ baseline points and a finite prescribed set $T$ off the line, let $E_T(k)$ be the minimum of the direction count minus $k+1$, truncated at zero. One may require the baseline to contain $0,1$. The [real uniform gap](Odd31/Real/GapSharp.lean) is equivalent to a real version of Lehmer's problem. The [complex affine statement](Lehmer31/CGMain.lean) and a [plane similarity statement](Lehmer31/ComplexPacking/CGPairs.lean) give equivalences with the full problem. The [precise hypotheses](research/Excess.md) differ. None of the equivalences establishes the conjectured arithmetic gap.
+
+For each integer $d\ge1$, set
+
+$$
+J_d(T,k)=\frac{d!}{d^{d-1}}\left(\frac{E_T(k)}k\right)^d
+\frac{\log k}{\log\log k}.
+$$
+
+* For [fixed $T$](research/Profiles.md), this has a [nonnegative integer limit or tends to infinity](Toric31/ToricQuantized.lean). See also the [real version](Toric31/ToricReal.lean), [complete order classification](Profile31/TypeComplete.lean) and [two-height constants](Profile31/LevelLimit.lean).
+* When $T$ can vary with $k$, maximize over $s+1$ points occupying at most $d+1$ heights, where $s\ge2$ and $1\le d\le s$. The [maximum tends to $s-1$](Facets31/FreeMinimax.lean). The [dyadic construction](Toric31/DyadicMaxLimit.lean) retains this value with rational baseline points.
+* [One algebraic multiplier](research/Mixed.md) gives an exact limit on another scale. For example, take $T=\{(1,1),(0,1/2),(0,1/t)\}$ for any fixed real transcendental $t$. Then $E_T(k)\sim k\sqrt{2\log 2/\log k}$. See [the real example](Mixed31/MixedRealInteger.lean) and [the general criterion and limit](Mixed31/MixedIntrinsicProfile.lean).
+
+### Grid conics
+
+Let $L$ count the squares in $1,25,\ldots,24N+1$. For all sufficiently large $N$, a nonsingular real conic contains at most $2L$ points of $\{0,\ldots,N\}^2$. The maximum is $2L-2$ when the original mixed coefficient is nonzero. Both bounds are attained, with all equality cases and their lattice traces classified. See [Theorem 1.1, p. 1](paper/grid-conics/grid.pdf#page=1), [Theorem 1.2, p. 2](paper/grid-conics/grid.pdf#page=2), [the joint proof](Grid31/Grid/GridConics.lean) and [the relation to prior arithmetic work](research/Grid.md#relation-to-earlier-work).
 
 ## Paper I. Sharp rigidity
 
@@ -43,7 +80,7 @@ Here $M$ is an upper bound on the number of directions. The field varies in F1�
 
 **Line bound.** Fix $C\ge2$ and put $D=\lfloor C\rfloor$. For $m\le Cn$ the sharp exception count is $2D-2$ in general position and $2D-1$ with any fixed bound $B\ge3$ on collinearity. The explicit values $4D+3$ for integer budgets and $8D+4$ for real budgets are size bounds for the examples. The threshold for the structural upper bound may depend on $C$ and $B$.
 
-**No line bound.** For every fixed $C>0$ and $k\ge1$, a sufficiently large set with $m\le Cn$ contains $k$ collinear points or $k$ points in general position on a nondegenerate conic. The size threshold depends on $k$. See [the original question and its extensions](THIRD_PARTY.md#the-conic-question). The power version remains [open in this project](Frontier/README.md).
+**No line bound.** For every fixed $C>0$ and $k\ge1$, a sufficiently large set with $m\le Cn$ contains $k$ collinear points or $k$ points in general position on a nondegenerate conic. The size threshold depends on $k$. See [the original question and its extensions](THIRD_PARTY.md#the-conic-question). The [later power theorem](research/Power.md) gives a growing subset.
 
 **Relation to F1–F4.** For sufficiently large $n$ the finite formula in F3 holds simultaneously for $n\le M\le2n-7$ in general position. Hence the intervals and limits in F1 and F2 hold for every fixed $1<\alpha<2$. At $5/3$ the unrestricted interval is $[e^{-\gamma}/6,e^{-\gamma}/4]$ in the original normalization.
 
@@ -69,11 +106,13 @@ In Paper V the pairs are rational and sorted, $0<r\le t<1$. For $c=\cot(\pi r)+\
 * [Wheels](paper/principal-conic/companions/Wheels-en.md), [tangent pencils](paper/principal-conic/companions/TangentPencils-en.md) and [expansion in a valuation](paper/principal-conic/companions/Places-en.md) record the exceptional families, deletion bounds and arithmetic restrictions.
 * [Critical square roots and prescribed directions](paper/ambiguity/README.md) counts realizations up to affine equivalence, with size and rotational symmetry hypotheses. [Gradient entropy](paper/entropy/README.md) develops the analytic argument of Paper I and identifies external inputs in its final applications.
 * [Additional results](Addenda/README.md) include the one-interior-point minimum, additive growth of ordinary slopes and a limitation of the continuous model. The [residue-class note](studies/residue-directions/README.md) gives a finite bound with missing pairs.
-* [Partial results](Frontier/README.md) concern the power version without a line bound and the unresolved branches of the nine- and ten-input classification without simultaneous antipodes.
+* [Earlier reductions](Frontier/README.md) contribute to the power theorem. The nine- and ten-input classifications without simultaneous antipodes still have unresolved cases.
 
 ## How to cite a result
 
-The [BibTeX file](citation.bib) includes the manuscripts, companion notes and their Lean sources. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e). The second pair points to the [version 0.3.0 source snapshot](https://github.com/cahos7381/few-directions/tree/1827eb848effe62845a12e52180a7d4f057c8fdc). The remaining entries link to the [version 0.4.0 source snapshot](https://github.com/cahos7381/few-directions/tree/cad13c74c09315b51aaf369e73af644d99c88528).
+The [BibTeX file](citation.bib) includes the manuscripts, companion notes and their Lean sources. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e). The second pair points to the [version 0.3.0 source snapshot](https://github.com/cahos7381/few-directions/tree/1827eb848effe62845a12e52180a7d4f057c8fdc). The entries for Papers III through V and the accompanying studies link to the [version 0.4.0 source snapshot](https://github.com/cahos7381/few-directions/tree/cad13c74c09315b51aaf369e73af644d99c88528).
+
+For the 0.5.0 results, use `FewDirections2027Power`, `FewDirections2027Critical`, `FewDirections2027Excess` or `FewDirections2027Grid` and give the theorem name or guide section. For the common formalization cite `FewDirections2027Lean` and the Lean declaration.
 
 * For R1–R4, use `FewDirections2026Rigidity` with the theorem or corollary number. For example, use `\cite[Theorem~16.5]{FewDirections2026Rigidity}` for the minimum in R4.
 * For R5 or a proof checked in Lean, use `FewDirections2026Lean` and name the declaration. If you used a different revision, give its commit.

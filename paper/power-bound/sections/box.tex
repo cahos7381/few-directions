@@ -1,0 +1,87 @@
+\unit{U1}{A generic projection and two incidence bounds}
+Let $q\ge5$ and $d\ge1$. Put
+\[
+                         Q=\{0,\ldots,q-1\}^d.
+\]
+We will use real affine maps $\pi=(x,y):\R^d\to\R^2$. There is a single
+map injective on $Q$ such that
+\[
+ \max_{\ell\ \mathrm{line}}|\ell\cap\pi(Q)|\le q,\qquad
+ \max_{\Gamma\ \mathrm{conic}}|\Gamma\cap\pi(Q)|\le2q.           \tag{U1}
+\]
+For $d\ge2$ both inequalities are equalities. Take one coordinate line of
+$q$ points, or two disjoint parallel coordinate lines. In the image these
+supply the required witnesses, using a reducible conic for the second.
+
+\subunit{Choosing one map for all subsets}
+In the real coefficients of $\pi$ form the following finite list of polynomials.
+\begin{enumerate}
+\item Take $x(p)-x(p')$ for all distinct $p,p'\in Q$.
+\item For each ordered triple of points of $Q$ take the determinant measuring
+the signed area of its image, up to the usual factor of two.
+\item For each $S\subseteq Q$ let $M_S$ have one row
+$(x(p)^2,x(p)y(p),y(p)^2,x(p),y(p),1)$ for each $p\in S$. Take
+$\det(M_S^{\mathrm T} M_S)$.
+\end{enumerate}
+Choose coefficients avoiding the zeros of the product of all the nonzero
+polynomials in this list. The first tests give injectivity of $x$, since
+a coordinate function separates any two different points for some choice
+of coordinate. If three points have collinear images under the chosen map, their area
+determinant vanishes at these coefficients. By the second tests it is
+the zero polynomial. Their images are therefore collinear under every
+affine map to the plane. In the third test the
+Gram matrix and $M_S$ have the same kernel over $\R$. Thus if $\pi(S)$
+lies on a conic, the image of $S$ under \emph{every} affine map lies on
+a conic. Its equation is allowed to change with the map.
+
+\subunit{Specializing to a coordinate}
+For $S$ with more than one point choose a coordinate $H$ nonconstant
+on $S$. If $|S|>q$, the map $p\mapsto(x(p),H(p))$ has two points
+at the same height and a third at a different height. Their images
+under this map are noncollinear, proving the line bound in (U1).
+
+We use the elementary fact that if a conic subset has a collinear triple,
+it is covered by two lines. Indeed the restriction of its equation to the
+line vanishes identically, so its linear equation divides the polynomial.
+Thus a conic subset of more than $2q$ points under our chosen projection
+must be in general position.
+
+Suppose there is such a subset $\pi(S)$ and fix $H$ as above. If every
+level of $H$ has at most $q$ points of $S$, then under $(x,H)$ each
+horizontal line has at most $q$ image points, and each other line has
+at most $q$ by the number of levels. This is an injective image on a
+conic, so again it is in general position. Each horizontal line now has
+at most two points, which is impossible.
+
+Consequently some level $H=c$ of $S$ has at least $q+1\ge6$ points.
+Let $T$ be their images under $\pi$. Consider
+\[
+                    \pi_w(p)=\pi(p)+(H(p)-c)w,\qquad w\in\R^2 .
+\]
+This fixes $T$ pointwise and can send one chosen point of $S$ off the
+level to any desired point of the plane. For distinct $a,b\in T$ send
+it to $2a-b$. This point is outside $T$ by general position. The extended
+set has a collinear triple, at least seven points and at most three on
+any line. It cannot lie on a conic, contradicting the third polynomial
+test. This proves (U1).
+
+\subunit{A simpler bound at every odd side length}
+For $q=2k+1$ a nonzero difference vector of the original box lies in the
+integer cube $[-2k,2k]^d$. If its image gives a direction, take the first vector in the sequence
+$v,2v,4v,\ldots$ whose maximum coordinate magnitude exceeds $k$, where
+$v$ is the original difference. This vector still lies in the cube and
+gives the same direction. The vector
+and its negative are distinct. The outer region therefore gives
+\[
+                   2m+q^d\le (2q-1)^d .
+\]
+For $n=q^d$ we already obtain the obstruction $\delta\le1/d$ at the
+budget $C=2^{d-1}-1/2$. The next argument improves the coefficient
+and retains the endpoint. The proof of (U1) is independent of the more
+general projection result in Part G.
+
+\formal{See \leanname{Box.test\_iff}, \leanname{Box.exists\_generic},
+\leanname{Box.Generic.lines}, \leanname{Box.Generic.slice\_many},
+\leanname{Box.Generic.extension}, \leanname{Box.Generic.all\_conics},
+\leanname{Box.direction\_count}, \leanname{Box.projected\_box} and
+\leanname{Box.no\_uniform\_exponent}.}

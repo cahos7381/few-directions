@@ -1,0 +1,585 @@
+\unit{G1}{The affine projection criterion}
+
+Let $S$ be a finite subset of a real vector space $E$ of arbitrary
+dimension. A \emph{view} is a map $\pi=(x,y):E\to\mathbb R^2$ given by
+two real affine forms. We allow views of rank zero or one. Call a plane
+point set \emph{co-conic} if some nonzero real polynomial of total degree
+at most two vanishes on it. This includes subsets of a line or a union
+of two lines. A conic is \emph{nonsingular} if its projective
+homogenization of degree two is nonsingular.
+
+For five or more distinct points with no collinear triple, every
+such equation defines a nonsingular conic. Indeed, an equation of
+degree at most one cannot work. A singular quadratic factors over
+$\mathbb C$. A pair of real lines covers at most four such points, and
+two distinct nonreal conjugate lines have at most one real point in
+their union.
+
+\term{Theorem.}
+One may choose a generic affine view $\pi$ once for $S$ so that the
+following conditions are equivalent for every $T\subseteq S$ with
+$|T|\ge6$.
+\begin{enumerate}
+\item The image $\pi(T)$ is co-conic.
+\item The image of $T$ in every affine view is co-conic.
+\item At least one of the following holds.
+  \begin{itemize}
+  \item $T$ lies on a nonsingular conic in an affine plane of $E$.
+  \item $T$ consists of six points forming three pairs with a common
+        midpoint.
+  \item Two affine lines of $E$ cover $T$. The lines may coincide or
+        be skew.
+  \end{itemize}
+\end{enumerate}
+The alternatives can overlap. The first coordinate of $\pi$ is
+injective on $S$, and nonparallel chords of $S$ have nonparallel
+images. In finite dimension a nonempty Zariski open set of views has
+all these properties.
+
+In particular, if at least seven images lie on a nonsingular conic,
+their preimages form an affine copy of those very points. For six
+points with no collinear triple the only noncoplanar possibility is an
+affine octahedron. Indeed, the three half-differences of the opposite
+pairs must be linearly independent in the noncoplanar case. The
+threshold of six in the theorem comes from the six coefficients of a
+quadratic equation. Any five points satisfy such a nontrivial equation.
+
+\subunit{Scope of the formal statement}
+
+The affine criterion and the reconstruction for seven or more points
+are formalized in Lean. We give their proofs through
+\pointer{G4}{Section~G4}. The Zariski open description below and the
+geometric interpretation of the certificates are consequences of the
+argument. \pointer{G5}{Sections~G5}--\pointer{G7}{G7} give written
+deductions and comparisons. We identify the separate square-grid
+theorems in \pointer{G6}{Section~G6}.
+
+The certificate \leanname{PlaneSection} uses affine forms $f,g$
+whose images are co-conic and for which every triple of distinct
+points has nonzero image area. It requires vectors $w,u,v\in E$ with
+\[
+ p=w+f(p)u+g(p)v \qquad(p\in T).
+\]
+The affine map $(X,Y)\mapsto w+Xu+Yv$ is inverse to $(f,g)$ on the
+specified points. Composing in the plane fixes a noncollinear triangle,
+hence the whole plane. Thus the certificate gives an affine embedding
+and the nonsingular plane conic in the first alternative. Conversely,
+choose affine coordinates on the containing plane and extend them to
+$E$. The predicate \leanname{Opposite} requires six distinct points.
+The predicate \leanname{TwoLines} expresses a union of two collinear
+subsets and allows either part to be empty or a singleton.
+
+\formal{In the namespace
+\leanname{Directions.\allowbreak{}BandGap.\allowbreak{}Lift.\allowbreak{}AffineConic},
+see \leanname{criterion}, \leanname{Generic.\allowbreak{}criterion},
+\leanname{Generic.\allowbreak{}seven} and
+\leanname{all\_\allowbreak{}views} in
+\leanname{ProjectCriterion.\allowbreak{}lean}. The hypothesis of
+\leanname{Generic.\allowbreak{}seven} is a co-conic image with no
+collinear triple. Its reconstruction uses the chosen $x,y$.}
+
+\unit{G2}{A single choice works on all subsets}
+
+Fix a basis of $E$. Use two sets of indeterminates for the values of
+two linear forms on the basis and two more indeterminates for their
+constant terms. Each $p\in S$ has finite support, so its formal
+coordinates $x(p),y(p)$ are polynomials. The entire finite set $S$
+involves only finitely many variables. Every affine view on $E$
+determines a specialization, and every specialization on this finite
+support extends to a view on $E$.
+
+Form the following list of polynomials. Include $x(a)-x(b)$ for each
+pair of distinct points of $S$. For every quadruple of points of $S$,
+allowing repetitions, include
+\[
+ (x(b)-x(a))(y(d)-y(c))-(x(d)-x(c))(y(b)-y(a)).
+\]
+For every $T\subseteq S$ also include $\det(M_T^{\mathrm T}M_T)$,
+where $M_T$ has one row for each $p\in T$, given by
+\[
+ \bigl(x(p)^2,\ x(p)y(p),\ y(p)^2,\ x(p),\ y(p),\ 1\bigr).
+\]
+Over the reals $M_T^{\mathrm T}M_T$ and $M_T$ have the same kernel,
+since $z^{\mathrm T}M_T^{\mathrm T}M_Tz=\|M_Tz\|^2$. The determinant
+therefore vanishes exactly when the image is co-conic, even in a view
+with coincident images.
+
+Discard the identically zero tests and multiply all remaining tests.
+The product is a nonzero polynomial over an infinite field. Choose a
+specialization at which it is nonzero. This is the promised Zariski
+open condition in finite dimension. Every test that vanishes in this
+view vanishes in every view. The algebraic dual separates points, and
+two independent differences can be mapped to independent vectors in
+the plane. This proves injectivity of the first coordinate and
+preservation of nonparallelism. The determinant tests prove the
+implication from the first condition to the second in
+\pointer{G1}{Section~G1}, simultaneously for all subsets.
+
+We will also use the resulting lift of collinear subsets. Suppose
+$a,b,p\in S$, $a\ne b$, and
+\[
+ \pi(p)-\pi(a)=t\bigl(\pi(b)-\pi(a)\bigr).
+\]
+The quadruple test for $(a,b,a,p)$ vanishes. Keep $x$ fixed and replace
+$y$ by any linear form $\ell$. Since $x(b)\ne x(a)$, we obtain
+$\ell(p-a)=t\ell(b-a)$. Separation by the dual gives
+$p=a+t(b-a)$.
+
+\formal{In \leanname{BoxTests.\allowbreak{}lean} see
+\leanname{Box.\allowbreak{}avoid} and
+\leanname{Box.\allowbreak{}test\_\allowbreak{}iff} under
+\leanname{Directions.\allowbreak{}BandGap.\allowbreak{}Lift}.
+In the \leanname{AffineConic} namespace see
+\leanname{Specialize.\allowbreak{}specialize},
+\leanname{exists\_\allowbreak{}generic} and
+\leanname{Generic.\allowbreak{}mono} in
+\leanname{ProjectGeneric.\allowbreak{}lean}.}
+
+\unit{G3}{The necessity argument in general position}
+
+Take the view of \pointer{G2}{Section~G2}. Fix $T\subseteq S$ with
+$|T|\ge6$ and suppose $\pi(T)$ is co-conic with no collinear triple.
+Let $V$ be the vector space of affine forms on $E$ restricted to $T$.
+Then $1,x,y\in V$, the $(x,y)$-image is in general position, and every
+pair of elements of $V$ gives a co-conic image. These are the hypotheses
+of \leanname{Chart} in \leanname{ProjectBasic.\allowbreak{}lean}.
+
+\subunit{A coordinate with three zeros}
+
+Let $a,b,c,d,e,f$ be distinct points of $T$ and let $h\in V$ satisfy
+\[
+ h(a)=h(b)=h(c)=0,\qquad h(d)=1,\qquad h(e)h(f)\ne0.
+\]
+We claim that $h(e)=h(f)=1$. For all but finitely many real $\lambda$,
+the form $u=x+\lambda y$ separates $a,b,c$. A nonzero polynomial
+of degree at most two vanishing on the $(u,h)$-image then has three
+distinct zeros on the axis of second coordinate zero. Its restriction
+to that axis vanishes identically. The second coordinate is a factor,
+and the remaining factor vanishes at the images of $d,e,f$. It must
+be a nonconstant linear polynomial. Hence
+\[
+ \det\begin{pmatrix}
+  1&u(d)&h(d)\\
+  1&u(e)&h(e)\\
+  1&u(f)&h(f)
+ \end{pmatrix}=0.
+\]
+Two admissible values of $\lambda$ force this determinant to vanish
+with $x$ and with $y$ in its middle column. On the three points $d,e,f$
+the columns $1,x,y$ are independent. The column $h$ belongs to both
+$\langle1,x\rangle$ and $\langle1,y\rangle$, so it is constant.
+Its value at $d$ proves the claim.
+
+\formal{The factorization argument and the claim appear as
+\leanname{residual} and \leanname{Chart.\allowbreak{}level} in
+\leanname{ProjectBasic.\allowbreak{}lean}.}
+
+\subunit{A tetrahedral coordinate system}
+
+Choose $a,b,c\in T$ with noncollinear images. If
+$V=\langle1,x,y\rangle$, take the affine map sending their image
+triangle back to $a,b,c$. Applying any linear functional to this map
+and evaluating on $\pi(T)$ reproduces the original functional on
+$T$, by interpolation on the triangle. The dual separates points,
+so the map reconstructs all of $T$. This gives the plane alternative.
+
+Otherwise take $h\in V$ outside $\langle1,x,y\rangle$. Write
+$\alpha,\beta,\gamma$ for the barycentric coordinates of $\pi(p)$
+relative to the image triangle, considered as functions of $p\in T$.
+The residual
+\[
+ r=h-\alpha h(a)-\beta h(b)-\gamma h(c)
+\]
+vanishes at $a,b,c$ and is nonzero at some $d\in T$. Set
+\[
+ \begin{aligned}
+ D&=r/r(d),                 & A&=\alpha-\alpha(d)D,\\
+ B&=\beta-\beta(d)D,        & C&=\gamma-\gamma(d)D .
+ \end{aligned}
+\]
+The four functions $(A,B,C,D)$ in $V$ take the four standard basis
+vectors as their values at $a,b,c,d$, respectively. They sum to $1$
+and interpolate $x,y$. For example,
+$x=A x(a)+B x(b)+C x(c)+D x(d)$. Interpolation of all of $V$ will
+require a further argument.
+
+At an extra point of $T$ at most one of the four coordinates can
+vanish, for two zeros would put the image on the line through two
+vertices. At least one coordinate lies outside $\{0,1\}$, since at
+least three are nonzero and the sum is $1$. Whenever two extra points
+have the same coordinate nonzero, it equals $1$ at both by the
+three-zero claim above.
+
+\formal{See \leanname{Chart.\allowbreak{}exists\_\allowbreak{}tetra}
+in \leanname{ProjectFrame.\allowbreak{}lean}, and
+\leanname{Tetra.\allowbreak{}support},
+\leanname{Tetra.\allowbreak{}atypical} and
+\leanname{Tetra.\allowbreak{}shared} in
+\leanname{ProjectOutside.\allowbreak{}lean}.}
+
+\subunit{Exactly two extra points}
+
+Choose one extra point $e$. Permute the vertices and coordinates so
+that $D(e)\notin\{0,1\}$. Every other extra point $f$ has $D(f)=0$,
+and $A(f),B(f),C(f)$ are all nonzero. If there were two such points,
+their three nonzero entries would all be $1$, contradicting the sum.
+There is at least one such point because $|T|\ge6$. Thus $|T|=6$.
+If $A(e),B(e),C(e)$ were all nonzero, the same contradiction would
+arise at $f$. Relabel $a,b,c$ so that $A(e)=0$. The two shared
+coordinates $B,C$ equal $1$, and the sum determines the remaining
+entries. In the order $(A,B,C,D)$ we obtain
+\[
+ e\longmapsto(0,1,1,-1),\qquad f\longmapsto(-1,1,1,0).
+\]
+
+To justify interpolation in arbitrary ambient dimension, take
+$k\in V$ vanishing at all four vertices. Suppose first that $k(f)\ne0$.
+The function $D+\lambda k$ still has the vertex values of $D$. It
+is nonzero at $f$ whenever $\lambda\ne0$, and its value at $e$ stays
+outside $\{0,1\}$ except for at most two values of $\lambda$. This
+contradicts the three-zero claim. Hence $k(f)=0$. Applying the same
+argument to $A$ with $e,f$ exchanged gives $k(e)=0$.
+
+For each $h\in V$, subtract its interpolation
+$Ah(a)+Bh(b)+Ch(c)+Dh(d)$. The difference vanishes on the vertices,
+hence everywhere on $T$. The displayed rows therefore give
+$h(d)+h(e)=h(b)+h(c)=h(a)+h(f)$. Applying this to every linear form
+on $E$ yields
+\[
+ d+e=b+c=a+f.
+\]
+These are the required pairs in the original space.
+
+\formal{See \leanname{Tetra.\allowbreak{}full},
+\leanname{Tetra.\allowbreak{}trap}, \leanname{Tetra.\allowbreak{}paired},
+\leanname{Chart.\allowbreak{}classification} and
+\leanname{Chart.\allowbreak{}seven} in \leanname{ProjectSix.\allowbreak{}lean}.
+The passage back to $E$ uses \leanname{Flat.\allowbreak{}planar},
+\leanname{Paired.\allowbreak{}opposite} and
+\leanname{Universal.\allowbreak{}classification} in
+\leanname{ProjectPlane.\allowbreak{}lean}.}
+
+\unit{G4}{Collinear triples and the converse implications}
+
+Suppose the co-conic image in the chosen view has a collinear triple.
+Change affine coordinates in the image plane so that its line has
+second coordinate zero. The triple still consists of distinct points.
+As in \pointer{G3}{Section~G3}, the equation has the second coordinate
+as a factor. All off-axis points lie on a line if there are any.
+By \pointer{G2}{Section~G2} the two collinear subsets lift to collinear
+subsets, giving the two-line alternative.
+
+It remains to obtain a co-conic image in \emph{every} view from each
+of the three geometric alternatives in \pointer{G1}{Section~G1}.
+
+\term{A plane conic.}
+On its plane the view is an affine isomorphism onto $\mathbb R^2$ or
+has image contained in a line. In the first case transport the equation
+by the inverse. In the second use a line equation.
+
+\term{Three opposite pairs.}
+Translate the image of the common midpoint to the origin. One
+representative from each pair imposes a homogeneous linear condition
+on the four coefficients in
+\[
+ aX^2+bXY+cY^2+f.
+\]
+There is a nonzero solution to the three conditions. The equation is
+even, so it also holds at the three opposite points, including in views
+with coincident images. Undo the translation.
+
+\term{Two lines.}
+Each line maps into a line even under a singular view. Multiply two
+nonzero affine linear equations for the covering lines. This completes
+the proof.
+
+\formal{See \leanname{even\_\allowbreak{}three},
+\leanname{Opposite.\allowbreak{}universal},
+\leanname{Planar.\allowbreak{}universal} and
+\leanname{universal\_\allowbreak{}iff} in
+\leanname{ProjectConverse.\allowbreak{}lean}. The results for arbitrary
+configurations include \leanname{Generic.\allowbreak{}line},
+\leanname{Generic.\allowbreak{}split} and
+\leanname{TwoLines.\allowbreak{}universal} in
+\leanname{ProjectCriterion.\allowbreak{}lean}.}
+
+\unit{G5}{Projective interpretation and earlier results}
+
+In real projective three-space fix a plane $H$ disjoint from a finite
+configuration $T$ and use its complementary affine chart. A rank-two
+affine view has a one-dimensional kernel for its linear part. The
+point of $H$ representing this direction is the centre of the
+corresponding projective projection. The image lies in an affine
+chart of the target plane. Two rank-two views with the same direction
+differ by an affine isomorphism of the target, so co-conicity depends
+only on the centre. For a real image set the existence of a complex equation
+also implies the existence of a real one, by taking a nonzero real
+or imaginary part.
+
+Here a general centre means one in a nonempty Zariski open subset of
+$H$. The directions of the generic rank-two views in
+\pointer{G2}{Section~G2} include such a subset. Indeed, near any one
+such direction choose a fixed complementary plane in the source.
+Projection onto it along a varying direction is rational in that
+direction wherever it is defined. Compose with the restriction of the
+chosen view to the complementary plane. This recovers the chosen
+view at the starting direction, so the finitely many nonvanishing
+conditions persist on a nonempty Zariski open set. Conversely, a
+general-centre condition intersects that set.
+
+\term{Six points.}
+For six noncoplanar points with no three collinear, a general centre
+on $H$ projects them onto a conic if and only if they form three
+opposite pairs in the chosen chart. This follows from
+\pointer{G1}{Section~G1} since neither a plane nor two lines can
+account for these points. Equivalently, the three joining lines of
+the pairs concur at a point $O$ off $H$, and the intersection of each
+line with $H$ is the harmonic conjugate of $O$ with respect to its
+pair. On an affine line the harmonic conjugate of a midpoint is the
+point at infinity. For seven or more noncoplanar points with no
+collinear triple, \pointer{G1}{Section~G1} rules out such a disjoint
+plane of centres.
+
+\term{Weddle surfaces.}
+The six-point construction occurs in the work of Chiantini, Farnik,
+Favacchio, Harbourne, Migliore, Szemberg and Szpond
+\cite[Proposition~2.17]{Configurations},
+\cite[Proposition~4.13]{Weddle}. For three noncoplanar concurrent
+lines with a pair marked on each away from the common point, they
+compute a Weddle surface consisting of four planes. Three are spanned
+by pairs of lines. The fourth passes through the three harmonic
+conjugates. Taking this fourth plane at infinity gives the
+sufficiency of the octahedral example. For seven points in projective
+linear general position, the same authors show that the $2$-Weddle
+locus is a curve \cite[Proposition~4.12]{Weddle}. Linear general
+position in projective three-space excludes four coplanar points.
+Our no-three-collinear hypothesis permits coplanar quadruples, which
+occur even among the vertices of an affine octahedron.
+
+\term{Other projection conditions.}
+The geproci property requires a complete intersection as the image
+under a general projective projection. The unexpected cone property
+$C(2)$ concerns a dimension condition on quadric cones. For a
+nondegenerate set of at least six points in projective three-space,
+Chiantini and Migliore \cite[Proposition~4.3]{CM} characterize $C(2)$
+by containment in two skew lines carrying at least three points each.
+Our affine criterion asks for containment in a conic, with the centre
+restricted to the plane at infinity in dimension three. For example,
+four points on one line and two on a skew line satisfy affine
+containment and fall outside the stated characterization of $C(2)$.
+These comparisons explain the overlap with previous results without
+asserting priority for the general affine criterion.
+
+\unit{G6}{Application to integer boxes}
+
+Let $d\ge2$ and $q\ge3$ be integers. Apply the simultaneous view of
+\pointer{G2}{Section~G2} to $B=\{0,\ldots,q-1\}^d$. The image has
+$q^d$ distinct points and at most
+\[
+ \frac{(2q-1)^d-1}{2}
+\]
+unoriented directions. Indeed the source has $(2q-1)^d-1$ nonzero
+differences, and opposite differences give the same direction.
+At most $q$ images lie on a line. Lift the collinear subset and use
+a coordinate nonconstant on its supporting line. A coordinate row attains
+the bound.
+
+The largest co-conic subset has exactly $2q$ points. Two distinct
+parallel rows attain this number. For the upper bound it suffices
+to consider sets of size at least six. The two-line and opposite-pair
+alternatives of \pointer{G1}{Section~G1} give at most $2q$ and $6$
+points, respectively. In the plane alternative choose a source
+coordinate nonconstant on the plane. Each of its $q$ possible levels
+meets the nonsingular conic in at most two points. The restriction
+$q\ge3$ matters here. For $q=2$ and $d\ge3$, three opposite pairs
+from the cube already give six co-conic images.
+
+\subunit{Reduction to a square}
+
+Write $M(q)$ for the largest number of points of the ordinary square
+$\{0,\ldots,q-1\}^2$ on a nonsingular real conic. For every $d\ge2$
+and $q\ge37$ the maximum on a nonsingular conic in the generic image
+of $B$ equals $M(q)$.
+
+Indeed, two coordinate directions of a face of $B$ have independent
+images, so the face projects by an affine isomorphism on its plane.
+This proves the lower bound $M(q)$ for the projected box. In
+particular, the graph $Y=X^2$ for nonnegative integral $X$ gives
+\[
+ M(q)\ge\lfloor\sqrt{q-1}\rfloor+1\ge7 \qquad(q\ge37).
+\]
+For the converse take a nonsingular trace of at least seven image
+points. It has no collinear triple. By \pointer{G1}{Section~G1} it
+lifts to a plane in $\mathbb R^d$ with a nonsingular conic on that
+plane. The coordinate functionals restrict to a spanning set of the
+dual of its two-dimensional direction space. Choose two independent
+restrictions. The corresponding coordinates map the plane
+isomorphically to $\mathbb R^2$ and the lifted points into the
+ordinary square, still on a nonsingular conic. This proves the
+equality, with a sufficient cutoff independent of $d$.
+
+\subunit{The eventual exact value}
+
+The companion paper \emph{Extremal Conics in a Square Grid}
+\cite[Theorems~1.1 and~1.2]{Grid} treats arbitrary real nonsingular
+conics in the ordinary square. Set $N=q-1$ and
+\[
+ L(N)=\#\{j\in\{0,\ldots,N\}:24j+1\text{ is a square}\}.
+\]
+For all sufficiently large $N$ the unrestricted result gives
+\[
+ M(q)=2L(N),\qquad
+ \left|2L(N)-\frac{4\sqrt6}{3}\sqrt N\right|\le2.
+\]
+Every maximizing conic in the ordinary square is a parabola with
+axis parallel to a side. The reduction above transfers the maximum
+cardinality to generic images in every dimension. The cutoff $37$
+applies only to the reduction. The exact theorem gives no numerical
+threshold.
+
+The companion paper also imposes a nonzero coefficient of $XY$ in
+the \emph{original square coordinates}. For all sufficiently large
+$N$ this gives maximum $2L(N)-2$. All maximizers in this class have
+diagonal axes and arise by integral translations and coordinate
+reflections from
+\[
+ (X-Y)^2=3(X+Y)-2.
+\]
+The mixed-coefficient restriction is coordinate dependent, so the
+second maximum does not transfer by the preceding affine argument.
+The companion paper gives all placements and lattice traces and
+discusses earlier work on squares in arithmetic progressions.
+
+\formal{The square-grid classification and the gap are separate
+results, \leanname{Directions.\allowbreak{}Grid.\allowbreak{}grid\_conics}
+and \leanname{Directions.\allowbreak{}Grid.\allowbreak{}grid\_gap}
+in \leanname{Grid31.\allowbreak{}Grid.\allowbreak{}GridConics}.
+The reduction from the projected box is a written application of
+\pointer{G1}{Section~G1}.}
+
+\subunit{A shorter argument for the order of magnitude}
+
+For a comparison independent of the exact square-grid result, we
+give a direct proof that $M(q)\ll\sqrt q$. Together with the elementary
+parabola above this gives $M(q)\asymp\sqrt q$. The following counting
+argument is a written deduction.
+
+Classical uniform estimates for absolutely irreducible plane curves
+give $q^{1/2+o(1)}$ in degree two by Bombieri and Pila
+\cite[Theorem~5]{BP}, and $O(\sqrt q(\log q)^7)$ by Pila
+\cite[\S1]{Pila}. The affine curve theorem of Castryck, Cluckers,
+Dittmann and Nguyen \cite[Theorem~3]{CCDN} gives $O(\sqrt q\log q)$
+once one has a model over $\mathbb Q$.
+
+\term{An integral model.}
+It suffices to consider a nonsingular real conic with at least five
+lattice points in the square. Choose five of them. For each chosen
+point the product of lines pairing up the other four vanishes on the
+four and misses the chosen one, since no three are collinear. Thus
+the five-row evaluation matrix of \pointer{G2}{Section~G2} has rank
+five. Its signed maximal minors span its kernel. After dividing by
+their common factor they give a primitive equation
+\[
+ aX^2+bXY+cY^2+d_1X+eY+f=0
+\]
+with integer coefficients of absolute value at most $5!\,q^8$. Indeed
+the six column degrees are $2,2,2,1,1,0$. The equation defines the
+original conic, which is absolutely irreducible by nonsingularity.
+For $b^2-4ac\ne0$, Lemma~5 of Konyagin and Shparlinski \cite{KS}
+with $H=120q^8$ bounds the number of solutions in $[0,H]^2$ by
+$H^{o(1)}=q^{o(1)}$.
+
+\term{Parabolas.}
+If $b^2-4ac=0$, the quadratic part is a rational multiple of the
+square of a primitive integer linear form, by its rank one.
+Primitivity of the square makes this multiple integral. Thus the
+quadratic part is $A(uX+vY)^2$, with $A\in\mathbb Z\setminus\{0\}$
+and $\gcd(u,v)=1$. In particular
+$\max(|u|,|v|)\le\sqrt{120}\,q^4$. Choose $s,w\in\mathbb Z$ with
+$uw-vs=1$ and set
+\[
+ t=uX+vY,\qquad r=sX+wY.
+\]
+The equation becomes $P(t)+Cr=0$, where
+\[
+ P(t)=At^2+(wd_1-se)t+f,\qquad C=ue-vd_1.
+\]
+Here $C\ne0$, since otherwise the equation would factor over
+$\mathbb C$. Put $m=|C|\ll q^{12}$. Integral solutions require
+$P(t)\equiv0\pmod m$, and $t$ determines $r$ uniquely.
+
+After substituting $r=-P(t)/C$ in $X=wt-vr$, $Y=-st+ur$, at least
+one coordinate has quadratic coefficient of absolute value at least
+$1/m$. Requiring that coordinate to be in $[0,q-1]$ puts $t$ in at
+most two intervals of total length at most $2\sqrt{qm}$. Indeed, after
+completing the square one has $(t-t_0)^2$ in an interval of length
+at most $qm$. Its nonnegative part has inverse image of length at
+most $2\sqrt{qm}$ by $\sqrt{a_0+h}-\sqrt{a_0}\le\sqrt h$ for
+$a_0,h\ge0$.
+
+\term{Counting admissible parameters.}
+The unimodular substitution preserves primitivity. For every prime
+power $p^k\parallel m$ at least one coefficient of $P$ is a unit at
+$p$. If $p$ divides the leading coefficient, there is either no root
+modulo $p$ or a single simple root, which lifts uniquely. At $p=2$
+an odd linear coefficient likewise gives at most two simple roots
+and hence at most two lifts.
+
+In the other cases divide by the unit leading coefficient and
+complete the square, halving the even linear coefficient first at
+$p=2$. This translates the congruence to
+$z^2\equiv J\pmod{p^k}$. If $J\equiv0\pmod{p^k}$, the solutions
+are one class modulo $p^{\lceil k/2\rceil}$. Otherwise solubility
+requires $v_p(J)=2j<k$. Write $z=p^j z'$ and solve a unit
+square-root problem modulo $p^{k-2j}$. There are at most two unit
+roots for odd $p$ and at most four for $p=2$. To see this, factor
+the difference of two squares. At odd $p$ at most one factor is
+divisible by $p$. For odd roots at $p=2$ one of the sum and the
+difference has valuation one, so the roots agree up to sign modulo
+$2^{k-2j-1}$. Each unit root gives one whole class for $z$ modulo
+$p^{k-j}$.
+
+For $p\ge5$ the number of roots modulo $p^k$ is at most $p^{k/2}$,
+since $2p^j\le p^{k/2}$ in the unit-root case. For $p=2,3$ the same
+bound holds up to absolute constant factors. The Chinese remainder
+theorem therefore gives a density $O(m^{-1/2})$ and expresses the
+solutions as a disjoint union of $O(2^{\omega(m)})$ classes, using
+the shortened moduli just described. Here $\omega(m)$ counts
+distinct prime factors. For $m=1$ there is simply one class.
+
+A class modulo $h$ contributes at most $1+\ell/h$ on an interval
+of length $\ell$. Summing over the classes and the two intervals
+gives
+\[
+ O\bigl(\sqrt{qm}\,m^{-1/2}+2^{\omega(m)}\bigr)=O(\sqrt q).
+\]
+Indeed $2^{\omega(m)}\ll_\epsilon m^\epsilon$ by separating the
+finitely many primes below $2^{1/\epsilon}$, and we may take
+$\epsilon=1/24$ since $m\ll q^{12}$. Using the shortened moduli
+controls the interval error even when $m$ is large. This proves the
+claimed order of magnitude.
+
+\unit{G7}{Prior uses of projected grids}
+
+Generic projections from high dimension have a history in discrete
+geometry. Pach \cite[\S3]{Pach} projects a lattice sphere slice in a
+midpoint problem. Balogh and Solymosi \cite[p.~12]{BS} project a
+subset of a grid while keeping its collinear triples and creating no
+new ones. In a distinct-angle problem, Fleischmann, Konyagin, Miller,
+Palsson, Pesikoff and Wolf \cite[Proposition~2.1]{FKMPPW} count
+translation classes of triples and project a sphere slice of a
+high-dimensional grid. They cite the related distance construction
+of Erd\H{o}s, F\"uredi, Pach and Ruzsa \cite{EFPR}.
+
+Konyagin, Passant and Rudnev \cite[\S1]{KPR} discuss the
+few-directions question of Elekes. The formulation in the survey
+\cite[Conjecture~3.31]{Elekes02} asks for six points on a single
+possibly degenerate conic, allowing a pair of lines. Solymosi
+\cite[Conjecture~14 and the following paragraph]{Solymosi} records
+the quantifiers and reproduces the discussion of the square-grid
+obstruction credited to Simonovits.
+
+For this question a projection preserving collinearity still leaves
+open which six-point quadratic incidences must occur.
+\pointer{G1}{Section~G1} identifies them for every subset of the
+same configuration in one view.

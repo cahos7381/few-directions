@@ -1,0 +1,827 @@
+\unit{I1}{Statement and inputs}
+
+\par\smallskip\noindent \textbf{Theorem.} Let $P_n$ satisfy \leanname{Boards P B} and \leanname{SlowLines P D}, and let $\nu$ be any subsequential weak limit of the uniform rooted physical-column laws. Then
+\[
+\nu\{x:\ i\mapsto \sigma_i(x)\ \text{is injective}\}=0.
+\tag{I.1}
+\]
+Here $\sigma_i$ is the asymptotic speed in the original rank order. Individual steps may be arbitrarily large. Any number of disjoint finite blocks can reverse during a single step.
+
+We use the definitions and recovery statements in \pointer{B1}{Sections~B1--B2} and \pointer{F2}{Sections~F2--F9}. Injectivity on the event under consideration supplies infinitely many speeds, so the requirement of three distinct speeds in the recovery theorem is automatic. All the indices $i,k,p,q$ for particles and $j$ for physical columns are integers. Write $r_j(i)$ for the rank of particle $i$ immediately before column $j$. The physical column where two distinct speeds exchange order is denoted by $g(i,k)$. The corresponding geometric time can coincide with that of other physical columns. Throughout the proof a label means an integer column, even after the slope of its geometric realization has been specified. Write $I_n=[-n,n]\cap\mathbb Z$.
+
+The proof uses three established inputs from the project in addition to the physical-column construction.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The finite incidence estimates of \leanname{Rich} include a sparse bound for a prescribed affine ratio, a rich-line second moment bound, and an obstruction to four separated classes of velocities carrying sufficiently many distinct lifted slopes. We give the uses and the hypotheses below.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The rank calibration, finite six-point estimates and macroscopic quadratic lemma of \leanname{Lift30} are deterministic except for the spatial recurrence and growth assertions in the calibration. We explain where the required bounds come from.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The bounded-step obstruction \leanname{no\_\allowbreak{}rows} applies to a stationary unit-step law with the marked finite drawings, paired root, profiles and readbacks specified in \leanname{Rank.\allowbreak{}Drawing.\allowbreak{}LimitRows}. It will be invoked only after the unbounded model has been proved to have unit steps.\par
+
+\formal{The finite estimates used here are \leanname{Rich.\allowbreak{}sparse\_\allowbreak{}triples}, \leanname{Rich.\allowbreak{}richPairs\_\allowbreak{}size} and \leanname{Rich.\allowbreak{}configuration\_\allowbreak{}few} in \leanname{RichRatio.\allowbreak{}lean}, \leanname{RichPairs.\allowbreak{}lean} and \leanname{RichQuad.\allowbreak{}lean} of \leanname{Frontier/\allowbreak{}Flows}. For the trace bound see \leanname{RichPhysical.\allowbreak{}lean} and \leanname{RichLaw.\allowbreak{}lean} in the same directory. The bounded-step input is used in \pointer{I10}{Section~I10}.}
+
+Suppose the event in (I.1) has positive mass. It is measurable by countably many comparisons of measurable speeds, and it is invariant under both root shifts. Indeed, at a new root $(a,b)$ the permutation of labels is $i\mapsto r_a(i)-b$ and the corresponding speed is unchanged. Restrict $\nu$ to this event and denote the resulting finite nonzero measure by $\mu$. Normalizing $\mu$ has no effect on the proof. The one-step displacement remains integrable under restriction by Section~F2. An almost-sure assertion needed at every rerooting is intersected over the countable group $\mathbb Z^2$. We explicitly indicate the discretizations used for all other simultaneous assertions.
+
+\subunit{I1.1. What the finite drawings provide}
+
+On this restriction every distinct pair exchanges once. In a fixed physical column, exchange is the union of complete graphs on disjoint finite blocks. The complete-graph property follows by reading three particles in a genuine drawing. Finiteness follows from the finite-partner assertion. The measurable ternary relation
+\[
+\mathcal R(i,k,l)\ \Longleftrightarrow\
+i\ne k,\quad i\ne l,\quad g(i,k)=g(i,l)
+\]
+is translated by spatial shifts. For each $i,k$ its fiber in $l$ is finite. Each fixed window of particles can be realized by distinct points in a genuine drawing. Every pair then has the direction of its prescribed label, and a common line through three distinct points implies $\mathcal R$ at each of its vertices. We call this last implication the trace condition. It concerns lines of the approximating drawing. Additional collinearities could appear on passage to a limit.
+
+Two consequences are useful.
+
+\par\smallskip\noindent \textbf{Sublinear maximal lines.} At spatial scale $n$, any genuine drawing of $I_n$ satisfying the trace condition has at most $o(n)$ points on a line, almost surely. Here is a way to see the uniformity over drawings. At any fixed vertex $i$, a line meeting the window in many points either has a nearby second vertex or is part of a sparse sequence of separated vertices on that line. For a fixed distance $A$, the maximum size of a fiber $\mathcal R(i,k,\cdot)$ over $0<|k-i|\le A$ is finite. The density of vertices where it exceeds $H$ tends to zero as $H\to\infty$ by spatial Birkhoff and monotone convergence. On a line with more than $H+1$ points, every vertex with another vertex at distance at most $A$ belongs to this exceptional set. The other vertices are $A$-separated in $I_n$. First take $A$ large and then $H$ large. This gives a uniform bound, also on $I_{\lfloor Cn\rfloor}$ for each fixed $C$. This is the content of \leanname{Rich.\allowbreak{}tight\_\allowbreak{}classes} and \leanname{Rich.\allowbreak{}PhysicalLaw.\allowbreak{}plots}.
+
+\par\smallskip\noindent \textbf{Avoidance of exact algebraic ratios.} Fix $\lambda\in\mathbb R\setminus\{0,1\}$. As in \pointer{F4}{Section~F4}, the finite result \leanname{Rich.\allowbreak{}sparse\_\allowbreak{}triples} and the subpower bound give
+\[
+\#\{(p,q)\in P_n^2:(1-\lambda)p+\lambda q\in P_n\}
+=o(N_n^2),\qquad N_n=|P_n|.
+\tag{I.2}
+\]
+The same holds for any fixed finite union of these tests. Enumerate the real algebraic numbers and at level $h$ use the first $h$ nontrivial tests. For each fixed $h$ discard roots near the exchange of a tested pair, with rank and time offsets bounded at this level. A fixed ordered pair costs at most a constant depending on $h$ since it exchanges at most once. More explicitly, for a prescribed time offset the root column is fixed by the pair, and a prescribed rank offset of its first endpoint at the root fixes the root rank. The number of discarded roots is $o(N_n^2)=o(m_nN_n)$ by the board inequality $N_n\le |B|m_n$.
+
+Apply the selection of Section~F2 to these level-dependent tests, together with the recovery and location requirements of Section~F8. For $\mu$-almost every state a single sequence of genuine readings, with levels tending to infinity, has simultaneous pointwise recovery and the following property. For each fixed distinct pair and each real algebraic $\lambda\ne0,1$, eventually the point $(1-\lambda)p+\lambda q$ of that pair is absent from the entire finite set. Indeed, the pair and its exchange label are fixed, its exchange is eventually exact, and the index of the test is finite. All eventual thresholds may depend on the pair and on $\lambda$. This is \leanname{Weak.\allowbreak{}algebraic\_\allowbreak{}readback}. The separate finite test lists required in \leanname{Rich.\allowbreak{}Physical} are supplied by \leanname{Weak.\allowbreak{}injective\_\allowbreak{}physical}. The proof of (I.1) will use avoidance only after recovering an exact relation in the finite readings.
+
+\formal{For the two assertions see \leanname{AlgebraicRead.\allowbreak{}lean} and \leanname{WildSlice.\allowbreak{}lean} in \leanname{Power31/\allowbreak{}Injective}.}
+
+\unit{I2}{Calibrating unbounded trajectories}
+
+\subunit{I2.1. A spatially stationary frame}
+
+Sections~F6 and F7 give a monotone clock $s_j$ with $s_0=0$ escaping at both ends, and points $(z_i,U_i)$ with $z$ strictly oppositely ordered to $\sigma$, $U$ monotone and unbounded at both ends, and
+\[
+U_i-U_k=s_{g(i,k)}(z_i-z_k).
+\tag{I.3}
+\]
+At each fixed column $j$, $U_i-s_jz_i$ is nondecreasing in $r_j(i)$. The clock obtained from the comparison of consecutive slope gaps is unchanged at every spatial shift. A shift by $j$ columns subtracts $s_j$ and divides by a positive scale factor.
+
+We describe a measurable normalization so that one can apply the spatial ergodic theorem to the coordinates. Set $s_{ik}=s_{g(i,k)}$ for distinct particles. For fixed $i\ne0$, and for every sufficiently large integer $k$, we have
+\[
+\frac{z_i-z_0}{z_k-z_0}=\frac{s_{k0}-s_{ik}}{s_{i0}-s_{ik}}.
+\]
+Indeed only finitely many $k$ have $s_{k0}=s_{i0}$, since a clock level has finitely many labels and each fiber of partners is finite. For the remaining $k$, (I.3) proves both the formula and the nonvanishing of its denominator. Taking the quotient of this expression and its analogue for $i=1$ recovers $(z_i-z_0)/(z_1-z_0)$. Set $z_0=0$ and $|z_1-z_0|=1$ in this temporary normalization, with the sign of the first difference determined by the speed order. This is a measurable construction by eventually constant ratios. It determines $z$ up to positive affine change. Equation (I.3) determines the corresponding $U$ up to vertical translation.
+
+Choose the first rational cuts $c<d$ in a fixed enumeration with a speed below $c$, two distinct speeds in $(c,d)$, and a speed above $d$. If $b_e=\sup_{\sigma_i>e} z_i$, then $-\infty<b_d<b_c<\infty$ by the opposite orders. Replace $z$ by $(z-b_d)/(b_c-b_d)$ and divide vertical differences by the same positive denominator. Center the new vertical coordinates at particle $0$. Write $(X_i,Y_i)$ for this frame. Spatial translation reindexes $X$, and reindexes all differences $Y_i-Y_k$ without altering them. Every choice was countable or used a supremum over countably many particles. Arbitrary measurable default values suffice on exceptional states.
+
+\subunit{I2.2. Linear growth at both ends}
+
+The calibration statement \leanname{Rank.\allowbreak{}SpaceLaw.\allowbreak{}calibrated} in \leanname{Lift30/\allowbreak{}Ranks/\allowbreak{}RankPreliminary.\allowbreak{}lean} applies to this frame. Its hypotheses are spatial stationarity of the vertical increments and clock, spatial covariance of the horizontal marks and ranks, and the physical diagram data. These consist of the bijections $r_j$, the single exchanges and drift limits, the opposite horizontal order, (I.3), the monotonicities, and a nonconstant vertical coordinate. In particular it has no bounded-step or matching hypothesis. It gives positive finite $a,b$ such that
+\[
+Y_i/i\longrightarrow a,\qquad s_j/j\longrightarrow b,\qquad
+b(X_k-X_i)=a(\sigma_i-\sigma_k).
+\tag{I.4}
+\]
+Both limits hold at both ends. The passage from the physical-column law to this calibration is in \leanname{Power31/\allowbreak{}Injective/\allowbreak{}WildGrowth.\allowbreak{}lean}.
+
+We recall the growth argument to clarify why pointwise drift suffices. Normalize the finite measure and work on a spatial ergodic component, equivalently conditioning on the spatial invariant sigma field. The clock is fixed there. Almost every actual mark $(\sigma_i,X_i)$ belongs to the conditional support. Each marginal law is diffuse. Within a component, recurrence applied to the inverse image of any atom would force that value to occur twice with positive probability, contrary to injectivity. Membership of the actual marks in the support follows from spatial Birkhoff on a countable basis. In an occupied box we may impose a common bound on the starting time for the drift error
+\[
+|r_j(i)-i-j\sigma_i|\le\epsilon|j|\qquad (|j|\ge J)
+\]
+and still retain positive two-sided frequency by taking $J$ large enough.
+
+Choose three positive-frequency boxes in increasing $X$ order with strictly separated horizontal projections. The speeds decrease in this order. Make the first two speed projections sufficiently close that the difference of speeds drawn from them is less than $1/(3K)$ and separate the third from the first by more than $2/K$ for an integer $K$. Such a choice follows by picking two nearby actual speeds above a third separated speed, then shrinking neighborhoods of the three actual marks. Keep the drift errors at $Kn$ below $n/30$. Choose a fixed first-box particle $p$ and, for all large $n$, particles $q,r$ in the second and third boxes with $n/2\le q\le3n/4$ and $11n/10\le r\le6n/5$. At column $Kn$ the order is $r,p,q$. Comparing the levels at these particles and using $Y_q\le Y_n\le Y_r$ gives, for positive constants $d,D$,
+\[
+d\,s_{Kn}\le Y_n\le D\,s_{Kn}
+\qquad(n\text{ sufficiently large}).
+\tag{I.5}
+\]
+The term $Y_p$ can be absorbed since $s_{Kn}\to\infty$. The boxes can be chosen from a rational list, with $K,d,D$ fixed on the component.
+
+For completeness, put $a_n=s_{Kn}$. If $a_n/n$ were unbounded, take successive records of this ratio. Choose $N_0$ with the set of starts at which the upper inequality of (I.5) holds at every length $\ge N_0$ of conditional measure greater than $1-\epsilon$, where $2D\epsilon<d$. Begin at a typical such start. Partition a record interval of length $n$ at all good starts within it, also including its endpoint. Segments of length $h\ge\max(2,N_0)$ have at least $h-1$ bad starts and thus occupy at most $(2\epsilon+o(1))n$ places. Each costs at most $Da_h\le Dh\,a_n/n$. Shorter segments cost $O(1)$ each by monotonicity and the upper bound at the fixed length $\max(2,N_0)$. The resulting upper bound contradicts $Y_n\ge d a_n$ along records. Nonnegative stationary increments now have finite mean by applying Birkhoff to bounded truncations. The mean is positive because $Y$ is nonconstant almost surely. Birkhoff in both directions gives the first limit in (I.4).
+
+For $h=\sigma_p-\sigma_q>0$, pick particles close to the mark of $q$ in the rank ranges $[(h-2\epsilon)n,(h-\epsilon)n]$ and $[(h+\epsilon)n,(h+2\epsilon)n]$, with speed and relative drift errors below $\epsilon/4$ each. At time $n$ they straddle $p$. The level comparisons bound $s_n/n$ between ratios tending to $ah/(X_q-X_p)$ as the neighborhoods and $\epsilon$ shrink. At time $-n$ use the reflected ranges. This proves the remaining assertions of (I.4), simultaneously for all particle pairs.
+
+\subunit{I2.3. Unit coordinates and moving ranks}
+
+Define $v_i=-\sigma_i$, $u_i=Y_i/a$, and $\tau_j=s_j/b$. Then
+\[
+\frac{u_i}{i}\to1,\qquad
+\frac{\tau_j}{j}\to1,\qquad
+u_i-u_k=\tau_{g(i,k)}(v_i-v_k).
+\tag{I.6}
+\]
+The velocity $v$ is carried by the particles. Writing $y_j(i)=u_i-\tau_jv_i$, we have $y_j(i)$ nondecreasing in $r_j(i)$. The clock after a time translation by $t$ is $\tau_{t+j}-\tau_t$, since its recalibrated asymptotic slope is one. Positions after rerooting are obtained by subtracting the shear $\tau_t v$ and centering at the new root. This follows from (I.6) for differences. Equivalently $u_i=(v_i-v_0)\tau_{g(i,0)}$ with $u_0=0$, making the coordinates measurable.
+
+The following uniform strengthening is needed twice. For every fixed $C<\infty$, as $n\to\infty$,
+\[
+\sup_{\substack{|j|\le Cn\\
+          \min(|r_j(i)|,|y_j(i)|)\le Cn}}
+|r_j(i)-y_j(i)|=o(n).
+\tag{I.7}
+\]
+Fix a small $\epsilon>0$. In a small velocity neighborhood of $v_0$ retain a positive-frequency set with common drift threshold $J$ and with both the speed error and the relative drift error smaller than $\epsilon/(10(C+1))$. Almost every root admits such sets for all rational tolerances. A set of positive two-sided asymptotic frequency meets every interval of length $\epsilon n/5$ within a fixed multiple of $[-n,n]$ for all large $n$, by a finite mesh. For $J\le |j|\le Cn$ and $|z|\le(C+1)n$ choose a probe near $z+jv_0$. Both its rank and level differ from $z$ by at most $\epsilon n$ for all large $n$. Here (I.6) gives $u_i-i=o(n)$ uniformly on any fixed multiple of $I_n$, and gives the same estimate for $\tau_j-j$. Probe on both sides of the specified rank or level, at distances $2\epsilon n$. Monotonicity bounds the other coordinate to within $3\epsilon n$. At the finitely many smaller $j$ use (I.6) at the root shifted to time $j$. This proves (I.7) for all particles. The same elementary consequence of unit growth will be used for the clock when $|\tau_j|$ rather than $|j|$ is bounded by $Cn$.
+
+Only countably many integer window bounds and rational tolerances are required in these arguments. Bounds involving other fixed constants can then be obtained by enlargement.
+
+\unit{I3}{Bands and the cost of exceptional incidences}
+
+Fix a positive integer $L$ for which particles $0,\ldots,5$ have $|v_i|<L$. Every sufficiently large integer qualifies. Keep
+\[
+\mathcal I=\{i:|v_i|<L\},\qquad
+w_i=v_i/L,\qquad h_i=u_i/L\qquad (i\in\mathcal I).
+\]
+All rank windows are still in the original ranks. A label $j$ is active if two particles of $\mathcal I$ exchange at $j$. Denote the active labels by $\mathcal J$, and write $i\sim_j k$ for such an exchange. Then
+\[
+h_i-h_k=\tau_j(w_i-w_k),\qquad
+y_j(i)=L(h_i-\tau_jw_i).
+\tag{I.8}
+\]
+All the $w_i$ are distinct.
+
+\subunit{I3.1. Spatial sampling in a band}
+
+A convenient compact code for $v$ is
+\[
+\theta_L(v)=
+\begin{cases}
+v/(2L)&\text{if }|v|<L,\\
+7/8+S(v)/8&\text{otherwise},
+\end{cases}
+\qquad S(z)=\frac{z}{1+|z|}.
+\]
+It is Borel and injective. Its band part has absolute value less than $1/2$ and its complement lies above $3/4$. The spatial empirical laws of this code have the same limit in the two directions, almost surely, by Birkhoff applied to a countable determining class. The law is diffuse and contains every actual code in its support. For example, condition on the spatially invariant sigma field. An atom in a component would recur infinitely often there. A basis element of zero component mass contains none of the actual marks, by countable intersection over the sites. These are the assertions of \leanname{BandLaw}.
+
+We use two consequences.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}For each $A>0$ and $\epsilon>0$ there is a $\delta>0$ such that for all sufficiently large $n$ the number of ordered band pairs in $I_{\lfloor An\rfloor}$ with $|w_i-w_k|<\delta$ is at most $\epsilon n^2$. Indeed the product of the empirical measures converges to the product of their diffuse limit. The mass of the closed strips around the diagonal tends to zero.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Let $V=\overline{\{w_i:i\in\mathcal I\}}$. For each $v\in V$, every velocity neighborhood of $v$ has a positive two-sided frequency of band particles, in the sense of a positive lower bound. For any fixed bounded set of $b$ values and fixed $\delta>0$, there are $\rho>0$ and $T_0$ such that for every $|T|\ge T_0$ and $b$ in that set, at least $\rho|T|$ particles from that neighborhood satisfy $|h_i/T-b|<\delta$. It suffices to take a smaller code interval with positive mass and null boundary, use two-sided frequencies on a finite mesh, and use (I.6) to replace $i/L$ by $h_i$. Uniformity in bounded $b$ and either sign of $T$ follows by using a mesh of diameter smaller than a fixed fraction of $\delta$. This argument also works with an extra translation $Z$ in $h_i$ whenever $|Z/T|$ is bounded.\par
+
+This sampling does not assert a product law for additional marks.
+
+\subunit{I3.2. Robust crossings}
+
+Let $P_j(m)$ be the number of ranks in $I_m$ just before $j$ occupied by band particles with a band partner at that column. The partner may be outside $I_m$. Fix integers $d,K\ge0$ and write $\eta_K=1/(K+1)$. Say that an active column is \textbf{heavy} if both conditions below hold.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}Eventually $m\le(d+1)P_j(m)$.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}For every $m\ge K$, after deleting any finite set $U$ of ranks with $8(d+1)|U|<m$, there exist band particles $i,k$ crossing at this column with ranks in the remaining part of $I_m$ and satisfying $|w_i-w_k|\ge\eta_K$.
+
+All other active columns are \textbf{light}. In particular the definition in part 2 does not require the choice of a matching.
+
+For each fixed column the first condition holds for some $d$ almost surely on the active event. Indeed Birkhoff gives the limiting participant density. The conditional density being zero forces the participant indicator at every fixed rank to vanish on that event. If condition 1 fails at a prescribed $d$, the same density limit gives $(d+1)P_j(m)\le3m$ eventually.
+
+We check that condition 1 implies condition 2 for some $K$. Call a participant safe at level $K_0$ if every band partner lies within rank distance $K_0$ and is separated in velocity by at least $\eta_{K_0}$. Finiteness of its partner set and distinct velocities make it safe at some level. Thus for fixed $d$ one can choose $K_0$ so that eventually fewer than $r/[2(d+1)]$ participants in $I_r$ are unsafe, by Birkhoff and monotone convergence. Take $r=\lfloor m/2\rfloor\ge K_0$. Suppose that no crossing of gap $\eta_{K_0}$ survives in $I_m\setminus U$. A safe surviving participant in $I_r$ must then have each partner in $U$, since every partner lies in $I_m$. Two safe survivors cannot share a partner, for they would then belong to one physical block and would cross one another. Consequently
+\[
+P_j(r)\le\#\{\text{unsafe ranks in } I_r\}+2|U|.
+\]
+If $8(d+1)|U|<m$, then $4(d+1)|U|\le r$. This contradicts condition 1 for all large $m$. Increase $K$ to cover the finitely many initial exceptions, using $\eta_K\le\eta_{K_0}$.
+
+Here is the uniform budget for moving windows. For all fixed positive integers $A,q$ there exist $d,K$ such that, for all sufficiently large $n$, with $\mathcal L_n$ the light labels in $I_{An}$,
+\[
+q\,|\mathcal L_n|\le n,\qquad
+q(d+1)\sum_{j\in\mathcal L_n} P_j(An)\le n^2.
+\tag{I.9}
+\]
+To prove it, first consider the active columns failing condition 1. As $d$ grows these events decrease to the empty event almost surely. Their frequencies along the time axis therefore tend to zero by conditional monotone convergence. Choose $d$ so that their count in $I_{An}$ is eventually at most $n/(6Aq)$. At this fixed $d$, consider columns for which either condition 1 holds and condition 2 fails, or condition 1 fails and the bound $(d+1)P_j(m)\le3m$ fails somewhere at $m\ge K$. This second exception decreases almost surely to the empty event as $K$ grows. Choose $K$ so its count in $I_{An}$ is eventually at most $n/(6Aq(d+1))$. A light column outside the second exception has load at most $3An/(d+1)$ for $An\ge K$. On the second exception use $P_j(An)\le2An+1\le3An$. This proves (I.9). All these events are measurable by countably many tests of ranks, velocities and finite deletion sets. They use the column rooted at its current rank origin, so their enumeration over $j$ is a time translate of the event at zero.
+
+Write $W$ for the heavy labels. A useful consequence of (I.7) and condition 2 is that, for all large $n$, each $j\in W$ with $|\tau_j|\le2n$ has, outside any set of fewer than $n/[8(d+1)]$ particles, a pair $p\sim_j q$ satisfying
+\[
+|w_p-w_q|\ge\eta_K,\qquad
+|h_i-\tau_jw_i|\le 3n/2\quad(i=p,q).
+\tag{I.10}
+\]
+In fact delete the corresponding current ranks and take the pair in $I_n$. Since $|j|\le3n$ eventually and $L\ge1$, (I.7) gives the displayed bounds. For any particle $i$ one has $|h_i|\le|h_i-\tau_jw_i|+|\tau_j|$.
+
+\subunit{I3.3. Counting whole physical classes}
+
+For any finite set $P$ of band particles and finite label family $J$, let $\mathcal C(P,J)$ consist of each nontrivial block of each label in $J$, restricted to $P$ and retained only if at least two members remain. Different blocks have disjoint sets of ordered distinct pairs. Put
+\[
+M(P,J)=\sum_{C\in\mathcal C(P,J)}|C|,
+\qquad E(P,J)=\sum_{C\in\mathcal C(P,J)}|C|^2.
+\]
+Take $P\subset I_{An}$ and a genuine drawing of the entire window with maximal line size $b'_n=o(n)$ as in Section~I1.1. Every block lies on a true line. With $H=2An+1$, the rich-pair estimate (F1) of \leanname{Rich.\allowbreak{}richPairs\_\allowbreak{}size} gives, for every integer $R\ge1$,
+\[
+E(P,J)\le R M(P,J)+9b'_n H+1152 H^2/R.
+\tag{I.11}
+\]
+Indeed blocks of size at most $R$ cost at most $R$ times their sizes. For a larger block of size $m$, its excess $m^2-Rm$ is bounded by its $m(m-1)$ ordered distinct pairs, all on a rich line. These pairs can be charged only once. No separation of the limiting geometric times is involved.
+
+Two uniform consequences will be used. Given $A$ and any desired positive coefficient $\beta$, there is an integer $q$ such that for all large $n$ and all $P,J$ as above, $q M(P,J)\le n^2$ implies $E(P,J)\le\beta n^2$. Choose $R$ first and then $q$ in (I.11). Also $M(P,J)\le H|J|$ by disjointness within each label. Thus the same conclusion holds, after increasing $q$, if $q|J|\le n$. In particular $o(n)$ labels account for only $o(n^2)$ ordered pairs, uniformly on the given rank window.
+
+We now fix any large spatial and time radius $R_0$ and integer $N_0>0$. For scale $n$ put $m=\lfloor n/N_0\rfloor$ and set
+\[
+P_n^*=\{i\in\mathcal I: |h_i|\le R_0 n\},
+\qquad J_n^*=\{j\in\mathcal J\setminus W:|\tau_j|\le R_0 n\}.
+\]
+By (I.6) and (I.7) there is an integer $A$ covering $P_n^*$ in initial rank, all labels with $|\tau_j|\le R_0 n$ in column index, and $P_n^*$ in current rank at every such column, by $I_{An}$ for all large $n$. Indeed $|y_j(i)|\le2LR_0n$ at those particles. We can now choose $d,K$ in (I.9) so that
+\[
+|J_n^*|\le m,\qquad
+8(d+1)|X_n|<m,
+\tag{I.12}
+\]
+where $X_n$ consists of the particles of $P_n^*$ having at least $2m$ distinct neighbors via $J_n^*$ within $P_n^*$.
+
+For the proof, choose $q$ large depending on $A,N_0$ before choosing $d,K$. The block mass is at most the load sum in (I.9). As $n\le2N_0m$ eventually, (I.11) gives $E(P_n^*,J_n^*)\le m^2$ by taking $\beta=(2N_0)^{-2}$. For $k_C=|C\cap X_n|$,
+\[
+2m|X_n|\le\sum_C k_C|C|
+ \le M(P_n^*,J_n^*)+
+      \left(\sum_C(k_C-1)_+^2\right)^{1/2}
+      E(P_n^*,J_n^*)^{1/2}
+ \le M(P_n^*,J_n^*)+m|X_n|.
+\]
+The last inequality uses $\sum_C k_C(k_C-1)\le |X_n|^2$. Thus $m|X_n|\le n^2/[q(d+1)]$. Taking also $q\ge16(2N_0)^2$ proves (I.12), including its first assertion by (I.9). We call the particles of $P_n^*\setminus X_n$ good at scale $n$. The same parameters and the same deletion set apply to all labels under consideration at that scale.
+
+\unit{I4}{Six anchors and a finite set of generating labels}
+
+A frame for a finite target set $Y$ over a label set $F$ consists of six particles, the anchors, with the following properties.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Every two anchors exchange with a label in $F$. No three anchor points $(w_i,h_i)$ are collinear.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Each target has edges to two anchors at distinct geometric times, with labels in $F$.\par
+
+This condition makes sense for targets that are themselves anchors. In the second part the two edges must have distinct endpoints and the anchors used must differ from the target. Distinct labels alone would give no guarantee that the two geometric times are different.
+
+\subunit{I4.1. Geometry of the six boxes}
+
+List the rescaled velocities $w_i$ of particles $0,\ldots,5$ in increasing order $b_1<\cdots<b_6$. Choose a center $c_0\in[-1,1]$ between $b_3$ and $b_4$, and $0<g\le1$ sufficiently small that consecutive gaps are at least $3g$ and $b_3\le c_0-2g<c_0+2g\le b_4$. Here $g$ without arguments denotes this positive constant. Put
+\[
+D(v)=v-\frac{v-c_0}{4}+\frac{(v-c_0)^2}{64},
+\qquad C=\frac{256}{g},\qquad \gamma=1-\frac{g}{32}.
+\]
+For real $Z,S$ with $S\ne0$ use the displayed coordinates $(w_i,z_i')$, where $z_i'=(h_i-Z)/S$. The six closed boxes have centers $(b_a,D(b_a))$ and coordinate half-width $g^2/4096$. A target is admissible if $z_i'=w_i$ or $|z_i'-c_0|\le g/16$. Call a pair eligible if
+\[
+|w_i-w_k|\ge g,\qquad
+\frac{g}{32}<\frac{z_i'-z_k'}{w_i-w_k}<\gamma.
+\tag{I.13}
+\]
+By (I.8) the quotient is $\tau_{g(i,k)}/S$, also for $S<0$. In particular every eligible pair has $|\tau_{g(i,k)}|\le\gamma |S|$.
+
+Any two points in different boxes are eligible. Indeed all box points under consideration have $|w_i|\le1$ and satisfy $|z_i'-D(w_i)|\le g^2/1024$. The exact secant slope of the graph of $D$ between $v,w$ is $3/4+(v+w-2c_0)/64$, in $[11/16,13/16]$. Perturbations of the heights change this by at most $g/512$ at separation $\ge g$. Moreover two slopes from one anchor to two others, all in distinct boxes, differ by more than $g/128$ since the exact slopes differ by at least $g/64$.
+
+Every admissible target has eligible edges to \textbf{all} the points of three boxes. For $w_i\le c_0$ use the right three. Their points $(v,z)$ satisfy $v\ge c_0+g$ and $c_0+g/8<z<v-g/8$, by the formula for $D$ and the error bound. If $z_i'=w_i$ or $|z_i'-c_0|\le g/16$, then both $z-z_i'$ and $(v-w_i)-(z-z_i')$ are greater than $g/16$. Dividing by $v-w_i\le2$ proves (I.13). The left three work for $w_i\ge c_0$ by the inequalities $v\le c_0-g$ and $v+g/8<z<c_0-g/8$. Among three such edges at least two have distinct slopes, since the three anchors are noncollinear.
+
+\subunit{I4.2. Selection at one scale}
+
+By Section~I3.1 there is $\rho>0$ such that each box contains at least $\rho|S|$ particles for all sufficiently large $|S|$ and $|Z|\le8|S|$. Fix $N_0$ with $\rho N_0>100$, and now use Section~I3.3 with $R_0=40C^2$ to fix the remaining parameters $A,d,K$ and $W$. Choose an integer $M_0\ge1$ such that all estimates needed in (I.10), (I.12) and the box count hold for $n\ge M_0$ and
+\[
+n\le |S|\le 2C^2n,\qquad |Z|\le8|S|.
+\tag{I.14}
+\]
+Also require $m=\lfloor n/N_0\rfloor\ge1$. All box points lie in $P_n^*$ since $|z_i'|\le2$, hence $|h_i|\le10|S|$. After deleting $X_n$ each box has a pool of at least $90m$ good points.
+
+For at most three good admissible targets, one can choose a frame from these pools with all anchor edges and three eligible edges per target in $W$. In each pool discard points on eligible light edges from any target. This costs at most $6m$ in each pool since each such label belongs to $J_n^*$ and the targets are good. Select one anchor per pool successively, avoiding light neighbors of the previously chosen anchors, losing at most $10m$ more in each pool. All anchor pairs are eligible. This proves the claim. The same selection works for a larger label set $F\supset W$, and arbitrary admissible targets, if at most $2m$ eligible edges per target and pool have labels outside $F$. Anchor pairs can still be chosen in $W$.
+
+\subunit{I4.3. Strict descent and repair}
+
+Let $j\in W$, $|\tau_j|>M_0$, and take $n=\lfloor|\tau_j|\rfloor$. Then $n\le|\tau_j|\le2n$. By (I.10) and (I.12) choose good $p\sim_j q$ with $|w_p-w_q|\ge\eta_K$ and $|h_p-\tau_j w_p|\le3n/2$. Their membership in $P_n^*$ follows from $|h_i|\le7n/2$ at both endpoints. With $S=\tau_j$ and $Z=h_p-\tau_jw_p=h_q-\tau_jw_q$, (I.14) holds and both targets have $z_i'=w_i$. Thus they have a common frame using only heavy labels $k$ with $|\tau_k|\le\gamma|\tau_j|$.
+
+Call a label repaired if it is heavy or if it has an edge whose two endpoints admit a common frame over $W$. Write $\widehat W$ for this set. Every triple of particles has a frame over $\widehat W$. To prove this, take $n\ge M_0$ large enough that the three heights have absolute value at most $13n$. Use $S=Cn$ and $Z=-c_0 S$. The targets are admissible since $13/C\le g/16$, but may be bad. Every good point in a pool at this scale has $|h_i|\le3Cn$. Any two such points are admissible at the outer scale $S'=C^2n$, $Z'=-c_0 S'$. They remain good, because the same $n$ was used in both choices. They have a common heavy frame by the selection argument at the outer scale.
+
+Fix a target $p$ and one inner pool. If two different pool members $q,r$ exchange with $p$ at the same label $j$, then $q\sim_j r$ by the physical block property. The outer frame of $q,r$ repairs $j$. Consequently eligible edges from $p$ to this pool with unrepaired labels have pairwise different labels, each in $J_n^*$. There are at most $m$ of them. The extended selection argument gives the required frame. This use of the block property allows arbitrarily many partners in a single column.
+
+The heavy seed
+\[
+F_0=\{j\in W:|\tau_j|\le M_0\}
+\tag{I.15}
+\]
+is finite by (I.6). Suppose that a property of labels passes from all labels of a frame for $p,q$ to the label of $p,q$ whenever $p\ne q$. If it holds on $F_0$, it holds on all heavy labels by strict descent. One may induct on the number of heavy labels $k$ with $|\tau_k|\le|\tau_j|$, which is finite even with repeated times. Hence it holds on all repaired labels, and then on all active labels by the triple cover, allowing repeated targets. Every such deduction for a single specified label uses finitely many edges. This is the principle formalized in \leanname{Repair.\allowbreak{}generate} together with \leanname{Kit.\allowbreak{}repair}.
+
+\unit{I5}{A hypothetical nonquadratic perturbation}
+
+Call $(A_i,U_i,c_j)$ a tangent solution if
+\[
+U_i-U_k-\tau_j(A_i-A_k)=(w_i-w_k)c_j
+\quad(i\sim_j k).
+\tag{I.16}
+\]
+The $U_i$ used from here on are tangent marks, independent of the preliminary realization in (I.3). Clock rigidity is the assertion that for every such solution $c_j=Q(\tau_j)$ on $\mathcal J$ for some polynomial of degree at most two.
+
+\subunit{I5.1. Exact and quantitative use of a frame}
+
+Subtracting a translation and a common multiple of $(w_i,h_i)$ from $(A_i,U_i)$ preserves (I.16). With two distinct reference particles $p,q$ there is a unique such subtraction making $A_p=U_p=A_q=0$. If all edge labels of a frame have $c_j=0$, use this normalization with two anchors. Their connecting edge gives $U_q=0$. At any other anchor the equations with these two anchors give zero marks since the two slopes differ. Then each target has zero marks by two equations. Thus the $c_j$ on an edge between two targets must be zero. By Section~I4.3, vanishing on $F_0$ implies vanishing everywhere. We may subtract $Q(t)=a+bt+et^2$ from a tangent clock by changing the marks to
+\[
+A_i+bw_i+eh_i,\qquad U_i-aw_i.
+\]
+Consequently agreement with a quadratic on $F_0$ implies agreement everywhere.
+
+For quantitative bounds use the displayed coordinates of Section~I4.1, replacing $\tau_j$ by $\tau_j/S$, $h_i$ by $z_i'$ and $A_i$ by $SA_i$. This leaves $U_i,c_j$ unchanged. The normalization for the new marks $(X_i,Y_i)$ subtracts
+\[
+(X_p,Y_p)+\frac{X_q-X_p}{w_q-w_p}(w_i-w_p,z_i'-z_p').
+\tag{I.17}
+\]
+In these coordinates write $s_{pi}$ for the slope of the edge $pi$. Suppose a target $p$ has three eligible edges to three anchors $i,j,k$ in distinct boxes. Two edges differ in slope by at least $\alpha=g^2/512$. Indeed
+\[
+(s_{pi}-s_{ij})(w_i-w_j)=(s_{pi}-s_{pj})(w_p-w_j).
+\]
+If both $s_{pj}$ and $s_{pk}$ differed from $s_{pi}$ by less than $\alpha$, then $s_{ij},s_{ik}$ would be within $2\alpha/g=g/256$ of $s_{pi}$, contrary to Section~I4.1.
+
+If the anchor marks have absolute values at most $B'$ and the incident edge clocks have absolute values at most $H$, each such edge gives $|Y_p-s_{pi}X_p|\le 2H+2B'$. The two equations bound both target marks by
+\[
+D_1(H+B'),\qquad D_1=2+4/\alpha.
+\]
+When all the anchor edges have $|c_j|\le H$, (I.17) at the first two anchors bounds their marks by $2H$. The other anchors have bounds $3D_1H$ by the same two-line argument, since their two slopes to those anchors differ by more than $g/128$. Thus a frame selected in Section~I4.2, with edge clocks bounded by $H$, gives a common normalization with all its target marks bounded by $D_2H$, where $D_2=D_1(1+3D_1)$.
+
+In particular suppose that $|c_j|\le H$ for $j\in W$, $|\tau_j|\le R$, with $R\ge M_0$. For $j\in W$ with $R<|\tau_j|\le R/\gamma$ use the frame of Section~I4.3. It has the required bound $H$ on every edge and gives $D_2 H$ on the marks of both endpoints of the chosen exchange. Their displayed slope equals one. Applying (I.16) with their velocity separation gives $|c_j|\le4D_2H/\eta_K$. Iteration proves that a unit bound on the heavy window of radius $n\ge M_0$ gives a bound $R_1\ge1$ on its enlargement to radius $C^2n$. All constants are independent of $n$ and of the solution.
+
+\subunit{I5.2. Bounds for good points in one common normalization}
+
+Suppose this enlarged bound holds. Choose good $p,q$ in two different inner pools at $S=Cn$, $Z=-c_0S$. They satisfy $|w_q-w_p|\ge g$ and $|h_p|,|h_q|\le3Cn$. Use the outer display $S'=C^2n$, $Z'=-c_0S'$ and normalize at this pair. All good $i$ with $|h_i|\le13Cn$ now have both marks bounded by
+\[
+B_1=(2+4/g)D_2R_1.
+\tag{I.18}
+\]
+Indeed each triple $p,q,i$ has an outer frame by Section~I4.2. The normalization at the first two anchors of that particular frame bounds all six scalar marks of the triple by $D_2R_1$. Reapplying (I.17) at $p,q$ gives the same result as normalizing directly at $p,q$. Both displayed coordinate differences from $p$ to $i$ are bounded by two. This proves (I.18). Dividing the first mark by $C$ moves the clock scale from $C^2n$ to $Cn$, preserving (I.18). In particular the marks on the six inner pools are bounded.
+
+\subunit{I5.3. Bounds outside a set of arbitrarily small relative size}
+
+Fix an inner pool $E$ and $\delta>0$. A point $p\in P_n^*$ is exceptional for $E$ if all its edges to $E$ exist with labels in $J_n^*$, and within each such label the velocities of its neighbors in $E$ have diameter at most $\delta$. The first condition requires a distinct neighbor for each member of $E$, so $p\notin E$. Denote this set of exceptional points by $X$.
+
+Let $H_\delta$ be the number of ordered distinct pairs of band points in $I_{An}$ at velocity distance at most $\delta$. Use the blocks of $\mathcal C(P_n^*,J_n^*)$ that meet $X$, and for each such block $F$ write $a_F=|F\cap X|$ and $b_F=|F\cap E|$. Then
+\[
+\sum_F a_F b_F \ge 2m|X|,\quad
+\sum_F a_F\le m|X|,\quad
+\sum_F a_F^2\le m|X|+|X|^2,\quad
+\sum_F b_F(b_F-1)\le H_\delta .
+\]
+The first inequality counts the edges to the pool, which has size at least $90m$. The second uses (I.12), and the last two use uniqueness of the block containing a pair. In the last one a member of $F\cap X$ sees all the pool members of $F$ on its own label. Subtract the second bound from the first and use Cauchy--Schwarz on $a_F(b_F-1)_+$ to obtain
+\[
+m^2|X|^2\le(m|X|+|X|^2)H_\delta .
+\]
+If $2H_\delta\le m^2$ then $m|X|\le2H_\delta$. Section~I3.1 and $n\le2N_0m$ allow us, given any $\epsilon>0$, to choose $\delta>0$ so that the union of the six exceptional sets has size at most $\epsilon n$ for all large $n$. This is uniform over the choice of the six pools. One can use the strict strip of width $2\delta$ in Section~I3.1.
+
+Consider a point $p$ with $|h_p|\le13n$ outside this union. Its three opposite pools at $S=Cn$ consist entirely of eligible neighbors. For each of them either there is a heavy edge from $p$, or there are two pool members $q,r$ with the same light label $j$ from $p$ and $|w_q-w_r|>\delta$. Indeed all eligible light labels lie in $J_n^*$. In the second case $q\sim_j r$ and $|\tau_j/(Cn)|\le1$, hence (I.18) and the edge equation give $|c_j|\le4B_1/\delta$. Each of the three pools therefore supplies a neighbor with marks bounded by $B_1$ and edge clock bounded by $\max(R_1,4B_1/\delta)$. The target estimate of Section~I5.1 bounds both marks of $p$. Finally divide the first mark by $C$ once more to use the clock scale $n$.
+
+In this argument the normalization at $p,q$ in Section~I5.2 is chosen before $\epsilon$ and $\delta$. The latter affect only the exceptional set and the numerical bound. This distinction will ensure tightness for a single sequence of marked diagrams.
+
+\subunit{I5.4. Normalized solutions}
+
+Assume clock rigidity fails. Take a solution whose clock is nonquadratic. It is already nonquadratic on $F_0$ by Section~I5.1. On each finite $W_N=\{j\in W:|\tau_j|\le N\}$ for sufficiently large integers $N$, the distance of its restriction from the subspace of quadratic evaluations is strictly positive in the maximum norm. Choose a quadratic giving error at most twice that distance, subtract it in (I.16), and divide the three mark families by the error. The resulting clock has absolute value at most one on $W_N$ and has maximum distance at least $1/4$ there from every quadratic in $\tau_j/N$. The constants leave room for an approximate minimizer. The formal construction \leanname{Lift30.\allowbreak{}quadratic\_\allowbreak{}fit\_\allowbreak{}exists} in \leanname{Lift30/\allowbreak{}Flows/\allowbreak{}QuadraticFit.\allowbreak{}lean} uses three distinct heavy times, supplied by any triangle of an all-heavy frame in Section~I4.2.
+
+Apply Sections~I5.1--I5.3 with $n=N$. We have a sequence $N\to\infty$ of positive integers and marks denoted by $(A_i,U_i,c_j)$, now depending on $N$, such that
+\[
+\begin{aligned}
+U_i-U_k-(\tau_j/N)(A_i-A_k)&=(w_i-w_k)c_j &&(i\sim_j k),\\
+|c_j|&\le1 &&(j\in W_N),\\
+\max_{j\in W_N}|c_j-Q(\tau_j/N)|&\ge1/4 &&(\deg Q\le2).
+\end{aligned}
+\tag{I.19}
+\]
+Moreover for every $\epsilon>0$ there is a finite $B_\epsilon\ge1$ such that, eventually,
+\[
+\#\{i\in\mathcal I:|h_i|\le13N,\
+       \max(|A_i|,|U_i|)>B_\epsilon\}\le\epsilon N.
+\tag{I.20}
+\]
+No common bound is asserted for the light clocks. We work at a fixed typical original diagram. The marks in (I.19) need not be measurable choices as functions of that diagram. Every subsequence tending to infinity still satisfies (I.19) and (I.20).
+
+\unit{I6}{A bounded score and two weak limits}
+
+The next step converts (I.19) into an identity on the support of a probability measure. There are two different limits. The first samples the original particles with rescaled coordinates. The second samples translated roots in the two-dimensional array of columns and current ranks. The second will force a cancellation for the first.
+
+\subunit{I6.1. Centering that survives a change of time}
+
+Let $m$ be the indicator that the root particle is in the band, and let $f$ be $v_0/L$ on that event and zero outside it. Write $\bar m,\bar f$ for the spatial Birkhoff means. We may take the upper limits of one-sided averages to define them everywhere. Define
+\[
+M=\operatorname{clip}_{[-1,1]}(\bar f/\bar m),\qquad
+d_i=\begin{cases}w_i-M&i\in\mathcal I,\\0&i\notin\mathcal I.\end{cases}
+\tag{I.21}
+\]
+A vanishing denominator gives zero. Since $|\bar f|\le\bar m$ almost surely, the spatial average of $d_i$ is zero, including the zero-mass case.
+
+Both Birkhoff means in (I.21) are invariant almost surely under time translations. Here is an integral verification that also deals with unbounded displacements. Let $F_t$ be following the root particle by $t$ columns, a measure-preserving bijection modulo null sets. For either observable $b=f,m$ we have $b\circ F_t=b$. Its spatial mean $\bar b$ is spatially invariant, and $\bar b\circ F_t$ is its translate by $t$ columns, since following differs from time translation by a spatial shift. In particular this function is spatially invariant. For every spatially invariant measurable set $E$, the set $F_t E$ is spatially invariant modulo null sets for the same reason applied to $F_{-t}$. Hence
+\[
+\int_E \bar b\circ F_t\,d\mu=\int_{F_t E}\bar b\,d\mu
+=\int_{F_t E}b\,d\mu=\int_E b\,d\mu=\int_E\bar b\,d\mu.
+\]
+Equality on all such sets implies equality almost surely. Taking the countable intersection over $t$ shows that $M$ is unchanged at every root shift and $d_i$ follows its particle. The Birkhoff means are only needed for the original stationary law and for the good base states it supplies below.
+
+\subunit{I6.2. The first limit}
+
+For each $N$ of (I.19) sample $i$ uniformly in $I_{AN}$, with the fixed integer $A$ of Section~I3.3. Record
+\[
+P_N(i)=
+\begin{cases}
+(h_i/N,w_i,A_i,U_i)& i\in\mathcal I,\ |h_i|\le12N,\\
+P_\infty=(20,0,0,0)&\text{otherwise}.
+\end{cases}
+\]
+Let $\pi_N$ be the resulting empirical probability measure on $\mathbb R^4$. For large $N$ every particle meeting the first condition is sampled. The number of sampled indices lies between $N$ and $3AN$. Thus (I.20) gives uniform tightness, after enlarging the compact sets to include the finitely many initial samples. Pass to a subsequence along which $\pi_N\Rightarrow\pi$. We keep this subsequence until a further extraction in Section~I6.4.
+
+Use coordinates $(x,w,A',U')$ in $\mathbb R^4$ and write $\bar w=\operatorname{clip}_{[-1,1]}(w)$, $\chi(r)=\max(1-2|r|,0)$. Recall $S(z)=z/(1+|z|)$. For any probability law $\lambda$ on this space put
+\[
+G_\lambda(t,c)=
+\int \chi\bigl(L(x-t\bar w)\bigr)\,(\bar w-M)\,
+S\bigl(U'-tA'-c(\bar w-M)\bigr)\,d\lambda .
+\tag{I.22}
+\]
+The integrand is continuous jointly in the point and the two real parameters, and bounded by $1+|M|$. Thus $G$ is jointly continuous in $\lambda,t,c$ for the weak topology. For instance, integrate this one bounded continuous function against $\delta_{(t,c)}\otimes\lambda$, using continuity of the product of probability laws. Neither compact support of the marks nor convergence of their moments is required.
+
+For $j\in\mathcal J$ set $t_j=\tau_j/N$ and $\omega_j=(1+|c_j|)^{-1}$. Our aim on a further subsequence is to prove, for every $\epsilon>0$,
+\[
+\#\{j\in\mathcal J:|t_j|<2,\
+          |\omega_jG_{\pi_N}(t_j,c_j)|>\epsilon\}=o(N).
+\tag{I.23}
+\]
+The weight is important for unbounded light clocks. It is strictly positive at every finite value of $c$.
+
+\subunit{I6.3. Which base states survive the second limit}
+
+There is a full-measure condition to impose on the original state \textbf{before} making any choices of the marks in (I.19). At an arbitrary root save the original compact state and the three additional entries
+\[
+\mathbf 1_{\{\text{root particle in the band}\}},\qquad
+\mathbf 1_{\{\text{column zero active}\}},\qquad d_0 .
+\tag{I.24}
+\]
+The two bits have the discrete topology, and $d_0\in[-2,2]$. The resulting map $\mathcal B$ is Borel. In particular activity is a countable union over pairs, without any bound on their distance from the root.
+
+For almost every original state $x_0$, the empirical probability laws of $\mathcal B$ on the growing squares $I_n^2$ of rerootings of $x_0$ converge to a law $\lambda_{x_0}$. Apply the square ergodic theorem to a countable dense set of continuous tests on the compact saved space. Equivalently, for a bounded test one first takes its spatial Birkhoff mean and then its time mean. To see that equal side lengths suffice, the error in the spatial average at all lengths $\ge n_0$ is bounded by its supremum over those lengths. This bounded error envelope decreases almost surely to zero as $n_0$ increases. Its time averages for fixed $n_0$ converge by Birkhoff, and their limits decrease almost surely to zero by integration. Countable intersection over $n_0$ proves the assertion for growing squares.
+
+The integral consistency relation is
+\[
+\int \lambda_{x_0}\,d\mu(x_0)=\mathcal B_*\mu.
+\tag{I.25}
+\]
+Indeed it holds on continuous tests by invariance of each finite average and bounded convergence. These tests determine finite measures, and the law is measurable by the same countable determining class. Consequently every specified full-measure condition for the saved law holds $\lambda_{x_0}$-almost surely for almost every $x_0$. This applies to the graph equality in (I.24), validity of all rank records, injectivity and the unit coordinates of (I.6), the finite physical drawings with their tests and finite partner classes, the zero spatial mean in (I.21), and invariance of the center. For any assertion given only on a set of full measure, use a measurable full-measure subset. This is the transfer in \leanname{Walking.\allowbreak{}starts}.
+
+Take this full-measure set for every positive integer $L$ by countable intersection, together with all previous typicality conditions. The remainder of the proof at scale $N$ is for one fixed such $x_0$ and a band $L$ as in Section~I3. The arbitrary marked diagrams in (I.19) are introduced only after this choice. The graph assertion in (I.25) is essential because the activity and speed functions of the underlying state need not be continuous.
+
+\subunit{I6.4. The second limit}
+
+At every site $(j,k)$ of the array let $i=r_j^{-1}(k)$. Extend $A_i,U_i$ by zero off the band. At inactive columns set $c_j=\omega_j=0$ and still use $t_j=\tau_j/N$. Write
+\[
+Z_j(i)=U_i-t_j A_i,\qquad
+b_j=\begin{cases}1&G_{\pi_N}(t_j,c_j)\ge0,\\-1&G_{\pi_N}(t_j,c_j)<0.\end{cases}
+\]
+Adjoin the entries (I.24) at that site and the following seven bounded coordinates to the original array,
+\[
+\begin{aligned}
+a&=S(A_i), & z&=S(Z_j(i)), & q&=\chi(y_j(i)/N),\\
+r&=\omega_j, & s&=\omega_j c_j, & b&=b_j,\\
+R&=\omega_j d_i\, S\bigl(Z_j(i)-c_jd_i\bigr).
+\end{aligned}
+\tag{I.26}
+\]
+The sign at an inactive column is immaterial. Here $y_j(i)$ is defined for all particles by (I.6), even off the band. All seven entries lie in $[-2,2]$. On this enlarged compact product let $\Phi=q b R$ denote the bounded continuous function at the origin.
+
+Sample a uniform root $(j,k)$ in $I_{5N}^2$ of the enlarged array, retaining the entire shifted array. Along a further subsequence the laws converge weakly to a probability law $\Lambda$. This law is stationary under both shifts by the vanishing relative boundary. Its continuous projection to the underlying state together with just the three saved entries at the root is $\lambda_{x_0}$, by Section~I6.3. Thus (I.24) is correct at the origin $\Lambda$-almost surely. Stationarity and countable intersection give the same at every site, with the corresponding rerooted underlying state. The assertions transferred by (I.25) hold on the underlying state. No assertion about stationarity of a conditional law of the chosen tangent marks is needed.
+
+We verify two facts about these arrays. The first is an exact equality for every sufficiently large $N$ and $j\in I_{5N}$. Denoting the value of $\Phi$ at site $(j,k)$ by $\Phi_N(j,k)$, we have
+\[
+\sum_{k\in I_{5N}}\Phi_N(j,k)
+=|I_{AN}|\,\omega_j\,|G_{\pi_N}(t_j,c_j)|.
+\tag{I.27}
+\]
+Indeed $|\tau_j|\le6N$ by (I.6), and $|k|\le5N$ implies $|y_j(i)|\le6N$ by (I.7). Thus every band particle at such a rank satisfies $|h_i|\le6N/L+6N\le12N$. Conversely $q\ne0$ implies $|y_j(i)|<N/2$, hence $|r_j(i)|\le5N$ by (I.7). Off the band $d_i=0$ and the padding point $P_\infty$ has zero integrand. On the band the cutoff of (I.22) is exactly $q$ by (I.8). Reindex the nonzero terms by the rank bijection and use the common sign $b_j$ to obtain (I.27). All column sums are nonnegative. This uses the full original sampling denominator even when few particles lie in the band.
+
+The second fact is finiteness of the two unsquashed coordinates at every fixed rank in the origin column, almost surely under $\Lambda$. Given $\epsilon>0$ take $H=B_\epsilon$ from (I.20). Each exceptional particle contributes at most one rank per column, hence exceptional sites have proportion at most $\epsilon$ in the square. Elsewhere $|A_i|\le H$ and $|Z_j(i)|\le7H$, using the bound $|t_j|\le6$ and the preceding screen $|h_i|\le12N$. Thus the complement of the closed set $|a|,|z|\le S(8H)$ at the origin has empirical mass at most $\epsilon$. By the open-set inequality of Portmanteau its limiting mass is at most $\epsilon$. Since $S(8H)<1$, the event $|a|\ge1$ or $|z|\ge1$ has zero mass by taking $\epsilon$ arbitrarily small. Spatial stationarity and countable intersection prove the assertion.
+
+\subunit{I6.5. Reading the limiting edge equations}
+
+For a typical sample from $\Lambda$, use tildes for the underlying state, in particular $\tilde v_i,\tilde\tau_j,\tilde u_i,\tilde d_i,\tilde M$ and $\tilde g(i,k)$. Use subscripts $(j,k)$ for limiting entries of (I.26). Define
+\[
+Z_i=\frac{z_{0,i}}{1-|z_{0,i}|},\qquad
+\lambda_j=\begin{cases}s_{j,0}/r_{j,0}&r_{j,0}\ne0,\\0&r_{j,0}=0.\end{cases}
+\]
+Use any finite default for the null event where inversion fails, making these measurable. The following assertions hold simultaneously.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}For distinct band particles of the limiting state,
+\[
+   Z_k-Z_i=\frac{\lambda_{\tilde g(i,k)}}{L}(\tilde v_k-\tilde v_i).
+   \tag{I.28}
+\]
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}The entries $q_{0,i},b_{0,i},r_{0,i},s_{0,i}$ are independent of $i$. If $r_{0,0}\ne0$ then the limiting column zero is active.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}For every $i$,
+\[
+   R_{0,i}=r_{0,0}\tilde d_i\,S(Z_i-\lambda_0\tilde d_i).
+   \tag{I.29}
+\]
+
+To prove these statements take a support point of $\Lambda$ satisfying the full-measure conclusions above. It is a limit of rerooted samples at sites $(T_N,K_N)\in I_{5N}^2$ along some indices tending to infinity. Indeed every ball in a countable decreasing basis there has positive limiting measure and eventually contains a sample by Portmanteau. This further choice may depend on the support point and is used only to prove its identities.
+
+At relative rank $i$ let $p_N(i)=r_{T_N}^{-1}(K_N+i)$. For a fixed $i$ the band bit stabilizes and $d_{p_N(i)}\to\tilde d_i$ by (I.24). By the finiteness just proved and continuity of the inverse of $S$ on $(-1,1)$, the values $A_{p_N(i)}$ have finite limits and $Z_{T_N}(p_N(i))\to Z_i$. For fixed $j$,
+\[
+t_{T_N+j}-t_{T_N}=o(1)
+\]
+by the uniform consequence of (I.6) on $I_{6N}$. Thus $Z_{T_N+j}(p_N(i))\to Z_i$ along this same particle. Also $y_{T_N}(p_N(i))/N-K_N/N\to0$ by (I.7). This proves spatial constancy of the limiting cutoff, since $\chi$ is Lipschitz. The sign and the two clock entries are already constant across the finite column. A nonzero limiting $r_{0,0}$ implies eventual activity, and the saved activity bit then gives activity of the limiting column. Even if all finite witnesses to activity were far from the sampled rank, the graph equality of (I.24) gives this conclusion.
+
+Now fix a limiting exchange at relative label $j$ of two distinct band particles $i,k$. Validity of the path records makes their ranks immediately before and after $j$ eventually exact. Thus $p_N(i),p_N(k)$ exchange at $T_N+j$ and both are in the band for all sufficiently large indices in this realization. In particular this column is active. Equation (I.19) gives
+\[
+c_{T_N+j}=
+\frac{Z_{T_N+j}(p_N(k))-Z_{T_N+j}(p_N(i))}
+     {d_{p_N(k)}-d_{p_N(i)}}
+\longrightarrow
+\frac{Z_k-Z_i}{\tilde d_k-\tilde d_i}.
+\]
+The limiting denominator is $(\tilde v_k-\tilde v_i)/L\ne0$. Thus the limiting $r_{j,0}$ at such an exchange is positive and $s_{j,0}/r_{j,0}$ is precisely this finite limit. This proves (I.28). Finally, if $r_{0,0}\ne0$ the same quotient of entries gives $c_{T_N}\to\lambda_0$ directly. If $r_{0,0}=0$, use $|R|\le2|r|$. These two cases prove (I.29). All arguments are for fixed integer sites or pairs, with no uniform recovery of all exchanges at a finite stage.
+
+\unit{I7}{Affineness of the limiting heights and cancellation}
+
+We show that $\Lambda$-almost surely
+\[
+Z_i=a\tilde v_i+b\qquad (|\tilde v_i|<L)
+\tag{I.30}
+\]
+for some $a,b$. The extension to an open band is useful because (I.20) does not give a uniform bound on $Z_i$ even within this band. We give the argument for (I.30), including the finite counting input, before returning to (I.23).
+
+\subunit{I7.1. The finite input}
+
+Use the following consequence of \leanname{Rich.\allowbreak{}configuration\_\allowbreak{}few}, proved in \pointer{F9}{Section~F9}. Let $P$ be a genuine finite planar set of size $n'$ with maximum line size $o(n')$, and assign three arbitrary real coordinates $v,u,z$ to its points. Let $\mathcal D$ be a set of at most $W'n'$ points $(t,c)$ of a second plane, each with a list of at most $B'$ genuine directions. An edge $pq$ carries a tag $(t,c)\in\mathcal D$ if $v(q)\ne v(p)$,
+\[
+u(q)-u(p)=t(v(q)-v(p)),\qquad
+z(q)-z(p)=c(v(q)-v(p)),
+\]
+and its genuine direction belongs to the list at that tag. Consider ordered quadruples of distinct points for which all six edges carry tags and the following conditions hold.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The three tags from the first point have pairwise distinct first coordinates. Each line through two of those three tags contains at most $H$ points of $\mathcal D$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Each of the three genuine directions from that first point has at most $B'$ possible partners at that point in $P$.\par
+
+For fixed integers $q',W',B'\ge1$ there is a fixed finite set of nontrivial rational ratios to avoid in $P$ such that, if $H=o(n')$, the number of these quadruples is less than $(n')^4/q'$ for all sufficiently large $n'$. More precisely the finite theorem requires a fixed upper bound on $H/n'$ and on the maximal line size divided by $n'$, and a fixed lower bound on $n'$, all determined once $q',W',B'$ are chosen. Its ratio list is \leanname{Rich.\allowbreak{}tests} in \leanname{Frontier/\allowbreak{}Flows/\allowbreak{}RichForbidden.\allowbreak{}lean} at a fixed level. The sets in Section~I1.1 can meet every prescribed such finite requirement. No bounds on the three assigned coordinates at other points of $P$ are required.
+
+\subunit{I7.2. Sparsity in the plane of tags}
+
+Temporarily omit the tildes on the underlying state of a sample from $\Lambda$ and write $c_j^*=\lambda_j/L$. Then $j\mapsto(\tau_j,c_j^*)$ is stationary under time shift up to translation of the first coordinate. This follows from the clock rule after (I.6) and direct translation of the entries $r,s$ at spatial coordinate zero. We use only time stationarity here. All values $c_j^*$ are finite, and the following estimates are simultaneous for all integer parameters.
+
+For an integer $R\ge0$, call a label $j$ remote at distance $D'$ if some label $k$ with $|k-j|>D'$ has either $\tau_k=\tau_j$ or both of the following properties.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}$|c_k^*|\le R$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}The tag at $k$ lies on a line through the tag at $j$ and that at some $l$ with $|l-j|\le R$ and $c_l^*\ne c_j^*$.\par
+
+At a fixed $j$ only finitely many $k$ can occur. A repeated time has finitely many preimages, and for each of the finitely many possible $l$ a bound for the second coordinate bounds the first coordinate on the specified line, including a vertical line. Apply (I.6). Thus by time Birkhoff and monotone convergence, for every $R$ and every prescribed positive density tolerance one can choose $D'$ so that eventually fewer than that tolerance times $n$ labels in $I_n$ are remote. This uses the translation invariance of the tests under shifts of the first coordinate of the entire system of tags.
+
+Two consequences will be used. At $R=0$ the test controls precisely the distant repeats of a time. Secondly, for fixed integers $C',W'>0$, any subset of the distinct tags with indices in $I_{W'n}$ and $|c_j^*|\le C'$ meets any nonvertical line of nonzero slope in $o(n)$ points, uniformly over all these subsets and lines. Indeed, fix $R\ge C'$ large and remove tags represented by remote labels, with any prescribed small density. Choose representatives for the remaining distinct tags on the line. If two representatives have index distance at most $R$, their heights differ and the second is a nearby witness for the first. All the represented indices on that line must then lie within $D'$ of the first. Otherwise the indices are $R$-separated, so their number is at most $1+2W'n/R$. First choose $R$ and the density tolerance, then $D'$, and then take $n$ large. This proves the uniform assertion without taking limits of the lines.
+
+\subunit{I7.3. Four spatial clusters}
+
+The marked sequence $(v_i,Z_i)$ is spatially stationary. By Birkhoff on a countable basis, almost surely every neighborhood of every actual mark recurs with positive lower frequency. Indeed for each basis set the event that its conditional frequency is zero is spatially invariant, and there the probability that a fixed site belongs to the set is zero. The underlying state also has the physical drawings of Section~I1.1. Their uniform sublinear line bound holds under $\Lambda$ by the same argument as in Section~I1.1, using stationarity of the translated physical classes and their almost sure finiteness.
+
+Suppose (I.30) fails. In the open strip $|v|<L$ choose three noncollinear marks and then a fourth distinct mark using recurrence. After possibly changing the first point among the four, the three slopes from it to the others are distinct. In fact with no three collinear any point works, and with a collinear triple the remaining point works. Injectivity of $v$ ensures all slopes exist. Choose bounded open neighborhoods of the four marks within the strip such that any transversal retains distinct slopes from the first and all six velocity gaps exceed some $\delta>0$. There is an integer $C_0$ bounding the absolute heights in the chosen neighborhoods. There is an integer $A_0>0$ such that for $n=A_0m$ and all sufficiently large integers $m$, each of these four clusters has at least $12m$ members in $I_n$. These choices are made after the simultaneous recurrence assertions.
+
+By the unit growth of $u,\tau$ and (I.6), every pair in different clusters has its physical label in $I_{W'n}$ for a fixed integer $W'>0$. Indeed $|u_i|\le3n$ on $I_n$ eventually, so $|\tau_{g(i,k)}|\le6n/\delta$. Also (I.28) bounds $|c_{g(i,k)}^*|\le 2C_0/\delta$. Fix an integer $C'$ above this bound. Put $\alpha=2A_0+1$, $K'=2304\alpha^2+1$, and take a repeat distance $B_0$ from Section~I7.2 at $R=0$ such that eventually
+\[
+K'|E|\le m,\qquad
+E=\{j\in I_{W'n}: \exists k,\ |k-j|>B_0,\ \tau_k=\tau_j\}.
+\]
+Also $K'(2B_0+1)\le m$ for large $m$.
+
+The dictionary $\mathcal D$ consists of the tags of labels in $I_{W'n}\setminus E$ with $|c_j^*|\le C'$. We have $|\mathcal D|\le W'(2n+1)$. A given first coordinate in this dictionary has at most $2B_0+1$ representing labels. With $B'=\max(K',2B_0+1)$ and $q'=\alpha^4$, take the genuine drawing $P$ of $I_n$ with the finite tests from Section~I7.1. Choose the drawing late enough to read all the finitely many column labels in $I_{W'n}$. Assign coordinates $(v_i,u_i,Z_i)$ at the corresponding points and list at each tag the genuine directions of its representing labels. Each list has size at most $B'$.
+
+We detail the count of usable quadruples. Since $n'=2n+1\le\alpha m$, the rich-pair bound used in (I.11) shows that fewer than $m^2$ ordered pairs lie on lines with more than $K'$ points for all large $m$. The contribution $9b'_n n'$ is $o(m^2)$ and $1152(n')^2/K'<m^2/2$. Delete the fewer than $m$ vertices with at least $m$ such partners, leaving at least $11m$ members in each cluster. From any remaining vertex, avoiding all these rich pairs costs fewer than $m$ choices. Among the other partners forbidding a set of labels $J$ costs at most $K'|J|$, since a fixed label reads a single genuine direction through that vertex.
+
+Choose vertices from the four clusters in order. From each previously selected vertex avoid rich pairs and labels in $E$. From the first vertex also forbid index distance at most $B_0$ from the labels to the previously chosen other vertices. Even at the last step this removes at most $3(2m)+2m$ choices. At least $m^4$ ordered quadruples result. Each of their edges carries the required tag by (I.6) and (I.28). The three tags from the first vertex have distinct second coordinates by the cluster choice, and distinct first coordinates by the repeat exclusions. Lines through pairs of these tags therefore contain $o(n)$ dictionary points by Section~I7.2. The short genuine directions give the second condition of Section~I7.1. The finite conclusion bounds the number by strictly less than $(n')^4/\alpha^4\le m^4$, a contradiction.
+
+This proves (I.30). The bounded neighborhoods were chosen only at four witnesses of nonaffineness. No truncation of (I.28) on exchanges between those neighborhoods was made.
+
+\subunit{I7.4. Returning to the score}
+
+Restore tildes. If $r_{0,0}\ne0$, the limiting column zero is active by Section~I6.5. Evaluating (I.28) at a band exchange there forces $a=\lambda_0/L$ in (I.30). Therefore for every band particle
+\[
+Z_i-\lambda_0\tilde d_i=b+\lambda_0\tilde M.
+\]
+Off the band $\tilde d_i=0$. Equations (I.26) and (I.29) now show that the values of $\Phi$ on the spatial translates of this sample are a single scalar multiple of $\tilde d_i$, with scalar
+\[
+q_{0,0}b_{0,0}r_{0,0}S(b+\lambda_0\tilde M).
+\]
+If $r_{0,0}=0$ the multiple is zero by (I.29). In either case the spatial average tends to zero by (I.21) and the saved law. Bounded convergence and spatial stationarity give $\int\Phi\,d\Lambda=0$. The affine coefficients can be chosen pointwise because the averaged functions themselves are bounded and measurable.
+
+By weak convergence and continuity of $\Phi$,
+\[
+\frac1{N^2}\sum_{j,k\in I_{5N}}\Phi_N(j,k)\longrightarrow0
+\]
+since $(10N+1)^2/N^2$ is bounded. All labels with $|t_j|<2$ lie in $I_{5N}$ eventually by (I.6). By (I.27) each column counted in (I.23) contributes more than $\epsilon N$, while all other column sums are nonnegative. This proves (I.23) along the chosen subsequence, for every $\epsilon>0$ from the same scalar limit.
+
+\unit{I8}{A continuous clock on the first support}
+
+Return to the original state $x_0$ of Section~I6. Let $T=\operatorname{supp}\pi$ and $V=\overline{\{w_i:i\in\mathcal I\}}\subset[-1,1]$. The second extraction preserved $\pi_N\Rightarrow\pi$. We now use only this convergence, (I.19), (I.23), and the spatial and incidence statements for $x_0$.
+
+\subunit{I8.1. Support and the zero of the score}
+
+Every point of $T$ belongs to the closed set
+\[
+\{P_\infty\}\ \cup\ ([-12,12]\times V\times\mathbb R^2).
+\]
+For $|x|\le6$ and $v\in V$, the pair $(x,v)$ belongs to the closure of the projection of $T$ to its first two coordinates. Indeed Section~I3.1 supplies at least $\rho' N$ particles in every sufficiently small fixed box about $(x,v)$ in these coordinates, for some $\rho'>0$ depending on the box. Use an inner box with closure inside it, so that no point meets the screen boundary. In the first law the closed cylinder over the inner box has mass at least $\rho'/(3A)$. By the closed-set inequality the limiting mass is at least this large. The cylinder therefore meets $T$. This proves the claim even though the last two coordinates have no a priori uniform bound.
+
+For $|t|<3/2$ choose $v\in V$ different from $M$. There are at least six choices of distinct velocities in $V$. Near $(tv,v)$ the cutoff in (I.22) is positive and the centered velocity is nonzero. The projection assertion supplies a support point there. Hence
+\[
+B(t)=\int \chi(L(x-t\bar w))\,|\bar w-M|\,d\pi>0.
+\]
+For fixed $t$ the function $c\mapsto G_\pi(t,c)$ is strictly decreasing. Each integrand is nonincreasing, and the difference for two distinct values of $c$ is strictly positive in the decreasing direction near the support point just chosen. Dominated convergence gives limits $B(t)$ at $-\infty$ and $-B(t)$ at $+\infty$. By continuity there is a unique finite zero, denoted by $F(t)$. The function $F$ is continuous on $(-3/2,3/2)$. At a fixed $t$ the signs of $G_\pi(t,F(t)\pm\epsilon)$ are strict and persist on a neighborhood of $t$ by joint continuity. This traps nearby roots in the same interval.
+
+\subunit{I8.2. The identity for every pair of support points}
+
+For $P=(x,v,a,b)$ and $Q=(y,w,a',b')$ with $v\ne w$ set
+\[
+t(P,Q)=\frac{x-y}{v-w},\qquad
+c(P,Q)=\frac{b-b'-t(P,Q)(a-a')}{v-w}.
+\]
+We claim
+\[
+c(P,Q)=F(t(P,Q))
+\tag{I.31}
+\]
+whenever $P,Q\in T\setminus\{P_\infty\}$, $v\ne w$ and $|t(P,Q)|<3/2$.
+
+Otherwise $G_\pi(t(P,Q),c(P,Q))\ne0$. Its weighted absolute value with weight $(1+|c(P,Q)|)^{-1}$ is also positive. By Section~I6.2 there exist open neighborhoods of $P,Q$ avoiding the padding point and a neighborhood of $\pi$ on which the velocity difference stays nonzero, $|t|<2$ and the weighted absolute score is greater than some $\epsilon>0$. For all sufficiently large $N$, the two point neighborhoods carry respectively more than $\alpha N,\beta N$ genuine sampled particles for some $\alpha,\beta>0$, by Portmanteau for open sets. Their cross pairs are distinct particles. For each such pair, (I.8) and (I.19) give exactly $t=t_j$ and $c=c_j$ at its label $j$. All these pairs must therefore use the $o(N)$ labels in (I.23), contrary to the $o(N^2)$ pair bound of Section~I3.3 in $I_{AN}$. This proves (I.31) for all the indicated support pairs by a deterministic argument on the two limiting laws. It requires no uncountable intersection of almost-sure pair tests.
+
+\subunit{I8.3. Recovering a compact central graph}
+
+The projection claim from Section~I8.1 alone does not exclude escape of marks along a sequence of bases. Fix a base $y=(x,v)$ with $|x|\le5$ and $v\in V$. Choose $w\in V\setminus\{v\}$. The two bases
+\[
+(x,w),\qquad (x-(v-w)/4,w)
+\]
+are in the interior of the $|x|\le6$ window. Using the projection claim, choose support points $P_1,P_2$ with first coordinates of absolute value at most six, whose base slopes from $y$ are within $1/16$ of $0,1/4$ respectively. The two slopes are distinct and their denominators nonzero. These properties and the bound $|t|<3/2$ persist near $y$.
+
+Writing $P_l=(x_l,w_l,a_l,b_l)$, for each nearby support point $(X,V',a,b)$ with $|X|\le6$, (I.31) forces
+\[
+b-t_l a=b_l-t_l a_l+(V'-w_l)F(t_l),\qquad
+t_l=(X-x_l)/(V'-w_l),\qquad l=1,2.
+\tag{I.32}
+\]
+The unique solution for $a,b$ is continuous in the nearby base. Along any sequence of bases of support points tending to $y$ within this neighborhood, their marks thus have the prescribed finite limit. Closedness of $T$ gives existence over $y$ from density, and (I.32) gives uniqueness. In particular
+\[
+T_0=T\cap\{|x|\le5\}
+\]
+is compact. Indeed any sequence in it has a subsequence whose bases converge in $[-5,5]\times V$, and (I.32) gives convergence of the marks. The projection covers $(-5,5)\times V$ and the resulting two mark functions are continuous there.
+
+\subunit{I8.4. Three velocities give a quadratic}
+
+We include the elementary macroscopic calculation of \leanname{Lift30.\allowbreak{}MacroSupport.\allowbreak{}quadratic} in \leanname{Lift30/\allowbreak{}Flows/\allowbreak{}MacroSupport.\allowbreak{}lean}. Denote the marks over $(x,v)$ by $A_v(x),B_v(x)$ and use $|x|\le4$. For any distinct $v,w\in V$ and $x-y=t(v-w)$, $|t|<3/2$, (I.31) reads
+\[
+B_v(x)-B_w(y)-t(A_v(x)-A_w(y))=(v-w)F(t).
+\tag{I.33}
+\]
+At $t=0$ it gives $B_v(x)-B_w(x)=(v-w)F(0)$. Comparing (I.33) with the equation for $w,v,-t$ at $x,y$ yields, for $H_{vw}=A_v+A_w$,
+\[
+t(H_{vw}(x)-H_{vw}(y))=(v-w)(2F(0)-F(t)-F(-t)).
+\]
+For equal successive increments of length at most $|v-w|$ this gives equality of successive differences of $H_{vw}$. Thus $H_{vw}$ satisfies the local midpoint equation. It is affine on $[-4,4]$ by continuity, first on sufficiently short intervals by dyadic interpolation and then on their overlaps. Substitution at $t=1$, $x=v-w$, $y=0$ gives the slope $p=2F(0)-F(1)-F(-1)$, independent of the pair. Using three distinct velocities and adding two of their pair sums and subtracting the third gives $A_v(x)=A_v(0)+px/2$ for each of them.
+
+Now (I.33) and its zero-time case imply
+\[
+B_v(x)-B_v(y)
+=(v-w)(F(t)-F(0))
++t\bigl(A_v(0)-A_w(0)+(p/2)t(v-w)\bigr).
+\]
+Again equal short increments give a local midpoint equation, so $B_v(x)=B_v(0)+q_v x$ on $[-4,4]$. Set $x=t(v-w),y=0$, which is allowed throughout $|t|<3/2$ since $|v-w|\le2$. We conclude
+\[
+F(t)=Q_*(t)=F(0)+\left(q_v-\frac{A_v(0)-A_w(0)}{v-w}\right)t-\frac p2t^2
+\qquad (|t|<3/2).
+\tag{I.34}
+\]
+
+\subunit{I8.5. Contradiction at a heavy label}
+
+There is an open neighborhood $U$ of $T_0$ such that for every pair of points of $U$ with first coordinates of absolute value at most $9/2$, velocity gap at least $\eta_K$ and $|t(P,Q)|\le1$,
+\[
+|c(P,Q)-Q_*(t(P,Q))|<1/4 .
+\tag{I.35}
+\]
+Indeed, if no such neighborhood existed, there would be violating pairs approaching $T_0\times T_0$. Compactness gives a limiting pair there. Its velocity gap is positive, so $t,c$ are continuous at it. The other weak inequalities survive the limit, and (I.31) and (I.34) give zero error, a contradiction.
+
+The closed set $U^c\cap\{|x|\le5\}$ has zero $\pi$-mass. Portmanteau and $|I_{AN}|\le3AN$ show that only $o(N)$ sampled points belong to it. Every band particle with $|h_i|\le(9/2)N$ is genuinely sampled for all large $N$. Thus we may delete fewer than $N/[8(d+1)]$ particles and have all remaining points in this last window lie in $U$.
+
+Choose a heavy label witnessing the third line of (I.19) for the polynomial in (I.34). Use (I.10) with this deletion set. We get a pair outside it, with gap at least $\eta_K$, $|h_i|\le(3/2)N+|\tau_j|\le(5/2)N$ at both endpoints and $|t|=|\tau_j|/N\le1$. The exact signal of this pair has $c=c_j$ by (I.19), contradicting (I.35). This proves clock rigidity for the band. The original full-measure assertions were simultaneous for all positive integer $L$, so the conclusion holds simultaneously for all the bands containing particles $0,\ldots,5$.
+
+\unit{I9}{From infinitesimal rigidity to exact algebraic ratios}
+
+Work in one of the preceding bands. In this section $w_i,h_i,\tau_j$ again denote its fixed coordinates and physical times. The marks of (I.19) have been discarded. We retain the frame properties of Section~I4, the finite seed $F_0$, and clock rigidity. To exclude a multiple partner it is crucial to obtain an equality in the genuine drawings. A ratio known only to converge to an algebraic number would give no contradiction to (I.2).
+
+\subunit{I9.1. Algebraicity in the limit}
+
+Let $K_0=\mathbb Q(\tau_j:j\in F_0)\subset\mathbb R$. Then all the active times $\tau_j$, $j\in\mathcal J$, lie in $K_0$. For a frame whose edge times lie in $K_0$, translate its first anchor to the origin and divide both coordinates by the nonzero horizontal difference from the first to the second. The second anchor has coordinates $(1,\tau)$ for the corresponding time $\tau$. Every other anchor is determined by intersecting two lines of known distinct slopes through these anchors. Each target is likewise determined by a pair of nonparallel lines through known anchors. Thus the normalized coordinates of both endpoints of any outgoing edge lie in $K_0$, and its slope belongs to $K_0$. Apply finite generation from Section~I4.3. The same argument, for a repaired frame covering any triple $p,q,i$, gives
+\[
+V_i=\frac{w_i-w_p}{w_q-w_p}\in K_0,\qquad
+H_i=\frac{h_i-h_p}{w_q-w_p}\in K_0
+\tag{I.36}
+\]
+for a single fixed pair $p\ne q$ and every $i$ in the band. Indeed the three coordinates first calculated in a local normalization can be translated and divided again inside $K_0$.
+
+For a $\mathbb Q$-derivation $\partial:K_0\to K_0$, differentiating $H_i-H_k=\tau_j(V_i-V_k)$ gives
+\[
+\partial H_i-\partial H_k-\tau_j(\partial V_i-\partial V_k)
+=(V_i-V_k)\partial\tau_j .
+\]
+Multiplying both particle mark families by $w_q-w_p$ brings this into (I.16). Hence $\partial\tau_j=a+b\tau_j+c\tau_j^2$ for some real $a,b,c$ independent of $j$. In particular
+\[
+\partial(\tau_j-\tau_l)=(\tau_j-\tau_l)(b+c(\tau_j+\tau_l)).
+\]
+By the product and quotient rules every defined cross-ratio
+\[
+[x,y;z,r]=\frac{(x-z)(y-r)}{(x-r)(y-z)}
+\tag{I.37}
+\]
+of band times is killed by $\partial$. The numerator and denominator acquire the same multiplicative factor $2b+c(x+y+z+r)$. This computation also covers a zero numerator.
+
+Every element of the finitely generated field $K_0$ killed by all these derivations is algebraic over $\mathbb Q$. Indeed if such an element were transcendental, extend it to a transcendence basis and take the partial derivative in that basis variable. This extends uniquely from the rational function field through the finite separable algebraic extension in characteristic zero. For a simple extension one differentiates the minimal polynomial and divides by its nonvanishing derivative. The resulting derivation takes value one on the chosen element, a contradiction. This proves algebraicity of (I.37). The field argument is \leanname{Repair.\allowbreak{}algebraic} using \leanname{Lift30.\allowbreak{}clock\_\allowbreak{}numberField} from \leanname{Lift30/\allowbreak{}Flows/\allowbreak{}ClockAlgebra.\allowbreak{}lean}.
+
+\subunit{I9.2. Calibrating genuine drawings at three times}
+
+Use the sequence of genuine readings in Section~I1.1 with simultaneous avoidance of all nontrivial real algebraic ratios. For each fixed band particle and active label there are real coordinates and times
+\[
+V_i^{(n)}\to w_i,\qquad H_i^{(n)}\to h_i,\qquad T_j^{(n)}\to\tau_j
+\]
+such that for each fixed $i\sim_j k$,
+\[
+H_i^{(n)}-H_k^{(n)}
+=T_j^{(n)}(V_i^{(n)}-V_k^{(n)})
+\qquad\text{eventually}.
+\tag{I.38}
+\]
+The superscript $n$ now indexes genuine readings. To make the coordinate changes explicit, use the genuine slopes $s_j^{(n)}$ at offsets $j$, a positive gap $e_n$ chosen as unit in the recovery, and the positive vertical scale $d_n$ of that recovery. For genuine coordinates $(X_i^{(n)},Y_i^{(n)})$ apply
+\[
+(X,Y)\longmapsto
+\left(\frac{e_n X}{d_n},\frac{Y-s_0^{(n)}X}{d_n}\right)
+\]
+and translate particle $0$ to its recovered position. The new slopes are $(s_j^{(n)}-s_0^{(n)})/e_n$. Convergence of the second coordinates is the recovered level convergence at zero. Convergence of the first coordinates follows by subtracting recovered levels across the chosen unit gap. The resulting limit is the realization in (I.3) for these readings. By Sections~I2.1--I2.3 the band coordinates are obtained by a fixed translation and positive scalings of the two axes, with the corresponding fixed slope scaling. Apply those as well to get (I.38). All changes are invertible affine changes for sufficiently large indices. For each finite set of exchanges the eventual equalities are simultaneous, by a finite intersection. No global stabilization of the entire countable drawing at one index is required.
+
+Fix three active labels $j_0,j_1,j_2$ with distinct limiting times. Make one additional linear change of coordinates, tending to the identity, that sends their three slopes exactly to the three limits. Here are formulas, suppressing $n$ and writing $T_l,\tau_l$ for this triple. Put
+\[
+R_l=\frac{\tau_l-\tau_0}{T_l-T_0}\quad(l=1,2),\qquad
+\beta=\frac{R_1-R_2}{\tau_2-\tau_1},\qquad
+\delta=R_1+\tau_1\beta.
+\]
+Use the matrix
+\[
+\begin{pmatrix}
+1-\beta T_0 & \beta\\
+\tau_0-\delta T_0 & \delta
+\end{pmatrix}.
+\]
+Indeed $R_l\to1$, $\beta\to0$, $\delta\to1$ and $\delta=R_l+\tau_l\beta$ for both $l$. The induced fractional linear transformation sends each $T_l$ to $\tau_l$. Its denominator tends to one for every fixed label, and the determinant tends to one. Use the same notation for the changed drawing. For each fixed edge (I.38) still holds eventually and all pointwise limits are unchanged.
+
+\par\smallskip\noindent \textbf{Exactness claim.} For every fixed $j\in\mathcal J$ we now have $T_j^{(n)}=\tau_j$ eventually.
+
+Suppose some fixed label $j_*$ violates the claim infinitely often. Work on that subsequence. Among $F_0\cup\{j_*\}$ choose a label maximizing the absolute slope deviation. Pass to a subsequence with a fixed maximizing label $j'$. Divide every slope deviation by the signed nonzero deviation $e'_n=T_{j'}^{(n)}-\tau_{j'}$. The resulting $d_j^{(n)}$ equal one at $j'$ and are bounded by one in absolute value on the seed. Extract a further subsequence so that the finitely many seed deviations converge. The Lean proof uses the equivalent refinement to an ultrafilter for these bounded real sequences.
+
+Set $A_i^{(n)}=(V_i^{(n)}-w_i)/e'_n$ and $U_i^{(n)}=(H_i^{(n)}-h_i)/e'_n$. Subtracting the limiting equation from (I.38) gives exactly
+\[
+U_i^{(n)}-U_k^{(n)}-\tau_j(A_i^{(n)}-A_k^{(n)})
+=(V_i^{(n)}-V_k^{(n)})d_j^{(n)}
+\quad\text{eventually for }i\sim_j k .
+\tag{I.39}
+\]
+In particular the coefficient on the right tends to $w_i-w_k\ne0$. The coefficient of the particle errors on the left is the fixed limiting time.
+
+Convergence of the deviations on frame edges implies convergence of the deviation on an outgoing edge. To see this, subtract translations and a common multiple of $(w_i,h_i)$ from the particle errors in (I.39) to normalize at the first two anchors. This leaves the right side unchanged. Three scalar errors at the reference pair vanish, and the fourth converges by their edge. The two nonparallel equations at each remaining anchor have convergent right sides, hence the anchor errors converge. Then the errors converge at each target. Divide the outgoing equation by its convergent nonzero coefficient. Section~I4.3 therefore proves convergence of every $d_j^{(n)}$ for $j\in\mathcal J$ along the same refinement, without further extraction.
+
+Fix two reference particles $p\ne q$. For any $i$ use a frame over $\widehat W$ covering $p,q,i$ and then normalize again at $p,q$. Just as in (I.17), the result agrees with directly normalizing at $p,q$, independently of the chosen frame. This single normalization gives pointwise convergent particle errors everywhere. Taking limits of (I.39) yields a tangent solution. Clock rigidity makes its clock a quadratic. Its values at $j_0,j_1,j_2$ vanish by the calibration, so it vanishes identically, contradicting $d_{j'}^{(n)}=1$. This proves the claim.
+
+\subunit{I9.3. Excluding a second partner}
+
+Suppose $i\sim_j k$ and $i\sim_j l$ with $k\ne l$ in this band. Write $c=\tau_j$. A frame for the triple supplies an anchor $o$ with slope $x$ from $i$ to $o$ different from $c$. Then $o$ differs from $i,k,l$. Let $y,z$ be the slopes from $k,l$ respectively to $o$, available by complete exchange in the band. Since the limiting horizontal coordinates are distinct and $o$ is off the common line, $x,c,y$ are pairwise distinct and $c\ne z$. The secant equations imply
+\[
+(w_k-w_i)(c-y)=(w_i-w_o)(y-x),\qquad
+(w_l-w_i)(c-z)=(w_i-w_o)(z-x).
+\]
+Consequently
+\[
+w_l-w_i=\rho(w_k-w_i),\qquad
+\rho=[x,c;z,y].
+\tag{I.40}
+\]
+We have $\rho\ne0,1$ by distinctness, and $\rho$ is algebraic by Section~I9.1.
+
+Use the three labels with times $x,c,y$ in Section~I9.2. The exactness claim applies also to the fourth label. For all sufficiently large readings the same computation now proves (I.40) exactly for the changed horizontal coordinates. Both remaining points are on the line through the first with slope $c$, so the full changed point at $l$ equals $(1-\rho)$ times that at $i$ plus $\rho$ times that at $k$. Inverting the affine changes gives the same identity in the genuine finite set. The eventual avoidance for the pair $i,k$ and the one fixed algebraic ratio $\rho$ in Section~I1.1 rules this out. The ratio was determined from the limiting state, which is why the original avoidance was arranged for a countable list of \textbf{all} real algebraic numbers.
+
+Any three specified indices lie in a common sufficiently large integer band. We have proved that $\mu$-almost surely every particle has at most one partner in each physical column.
+
+\unit{I10}{Passing to the bounded-step obstruction}
+
+We exclude the stationary law with injective speeds and at most one partner per particle and column. This step can also be applied directly to the restriction of the original law to this event. The event is invariant under both root shifts since rerooting reindexes the particles and translates their exchange labels. The restriction is finite and inherits the integrable one-step displacement and genuine readings from Section~F2. The passage to the bounded model uses actual order reversals. An abstract bijection of $\mathbb Z$ with no order reversals could still be a nonzero translation.
+
+In a genuine finite block reversal, if $r_j(i)<r_j(k)\le r_{j+1}(i)$ then $i,k$ exchange at $j$. Indeed they lie in the same reversed interval. The same statement holds with the two rank columns interchanged. Each implication for fixed $i,k,j$ passes to the limiting paths by eventual rank equality. If a particle moved upwards by at least two ranks, choose the particles at the next two initial ranks. Both would be partners. For a downward move of size at least two use the reverse assertion at the next two final ranks. Hence
+\[
+|r_{j+1}(i)-r_j(i)|\le1 \qquad\text{for every }i,j.
+\]
+If rank zero moves at column zero it exchanges with the neighbor at $1$ or $-1$. This follows directly for an upward move. For a downward move the particle ending at zero exchanges with it by the reverse implication, and its initial rank must be $-1$ by the step bound. This is the paired-root condition.
+
+We spell out the hypotheses for \leanname{Directions.\allowbreak{}BandGap.\allowbreak{}Lift.\allowbreak{}no\_\allowbreak{}rows}, the bounded-step obstruction in \leanname{Lift30/\allowbreak{}BelowTwo.\allowbreak{}lean}. Encode the valid integer paths by the bounded-step records of \leanname{Rank.\allowbreak{}Drawing} while retaining all original sensor entries. The unit-step event is measurable and invariant under all rerootings, so on its complement use stationary paths $r_j(i)=i$ to define an everywhere measurable equivariant map. The image of $\mu$ is finite, nonzero and stationary. On the full-measure valid unit-step set the encoding preserves every rank and has a measurable inverse on its image, obtained by restoring the equality bits. Thus almost-sure drawing properties transfer even when stated using existential choices of realizations. The image speeds agree almost surely with the original speeds by uniqueness of the drift limits. Exchanges remain single and the paired-root condition persists.
+
+For every fixed rank window, take a genuine finite drawing satisfying the trace condition of Section~I1.1. A collinear triple in that drawing would give a particle with two partners. Thus the image has finite plots with line bound two. The genuine slope and point readings supply the marked drawing hypotheses of \leanname{Rank.\allowbreak{}Flow.\allowbreak{}Marked}. The horizontal observations and ratio data are unchanged, as are their translation rules. At any fixed finite list of columns the genuine slopes are eventually strictly increasing, and each exchange has the required horizontal order and equality of levels by the finite reading. These facts give the layered slope system and the marked realizations in \leanname{Reads.\allowbreak{}encode\_\allowbreak{}drawn}.
+
+Apply \leanname{Rank.\allowbreak{}Flow.\allowbreak{}Marked.\allowbreak{}recover} under stationarity, single exchange and injective speed to obtain injective horizontal marks. This step is needed because the original unnormalized horizontal observations might coincide in the limit. Apply \leanname{Rank.\allowbreak{}Flow.\allowbreak{}Marked.\allowbreak{}rows} with these marks to get a representing profile, its stationary process and its preliminary rows with readback. The bounded-step hypotheses now give precisely \leanname{Rank.\allowbreak{}Drawing.\allowbreak{}LimitRows} for a finite nonzero measure. The theorem \leanname{no\_\allowbreak{}rows} excludes it. This contradicts the positive mass assumed in Section~I1 and proves (I.1).
+
+\formal{The bounded model uses \leanname{Rank.\allowbreak{}Flow.\allowbreak{}Marked}, \leanname{Rank.\allowbreak{}Flow.\allowbreak{}Marked.\allowbreak{}recover} and \leanname{Rank.\allowbreak{}Flow.\allowbreak{}Marked.\allowbreak{}rows} in \leanname{RankFlowModel.\allowbreak{}lean}, \leanname{RecoverMarks.\allowbreak{}lean} and \leanname{RankFlowRows.\allowbreak{}lean} of \leanname{Lift30/\allowbreak{}Ranks}. See \leanname{Lift30/\allowbreak{}Flows/\allowbreak{}DrawingRows.\allowbreak{}lean} for \leanname{Rank.\allowbreak{}Drawing.\allowbreak{}LimitRows}. For the passage to this model see \leanname{encode\_\allowbreak{}rows} in \leanname{Power31/\allowbreak{}Limit/\allowbreak{}StepRows.\allowbreak{}lean} and \leanname{Weak.\allowbreak{}no\_\allowbreak{}simple} in \leanname{Power31/\allowbreak{}Limit/\allowbreak{}StepEnd.\allowbreak{}lean}.}
+
+\unit{I11}{Lean source index}
+
+The namespace \leanname{Directions.\allowbreak{}BandGap.\allowbreak{}Lift.\allowbreak{}Rank.\allowbreak{}Wild.\allowbreak{}Drawing} contains the entry point \leanname{Weak.\allowbreak{}no\_\allowbreak{}injective} in \leanname{Power31/\allowbreak{}Injective/\allowbreak{}WildInjective.\allowbreak{}lean}. This theorem is (I.1). Its immediate corollary \leanname{Weak.\allowbreak{}no\_\allowbreak{}injective\_\allowbreak{}multiple} excludes the conjunction of injectivity and failure of unique partners. The following index lists all 113 modules of \leanname{Power31} in the import closure of the entry point, including the entry point itself. The seven names beginning with \leanname{Step} correspond to files in \leanname{Power31/\allowbreak{}Limit}. The other 106 are in \leanname{Power31/\allowbreak{}Injective}. We omit the file extension throughout this index. The earlier libraries cited in the proof are additional dependencies.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I1. Restriction and arithmetic tests} -- \leanname{WildSlice}, \leanname{AlgebraicRead}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I2.1--I2.3. Recovering a stationary frame and unit scales} -- \leanname{WildCoords}, \leanname{WildGauge}, \leanname{WildShift}, \leanname{WildGrowth}, \leanname{WildUnit}, \leanname{WildScale}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I2.3. Uniform rank comparison} -- \leanname{ScaleEstimates}, \leanname{RankAnchor}, \leanname{RankProbes}, \leanname{RankUniform}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I3.1. Spatial law, boxes and band edges} -- \leanname{WildMarker}, \leanname{BandLaw}, \leanname{BandDiffuse}, \leanname{BandBoxes}, \leanname{BandEdges}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I3.2. Column participation and robustness} -- \leanname{ColumnLink}, \leanname{ColumnSites}, \leanname{ColumnStock}, \leanname{ColumnRobust}, \leanname{ColumnTime}, \leanname{ColumnBudget}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I3.3. Counting physical classes} -- \leanname{LightLines}, \leanname{LightRays}, \leanname{BandClasses}, \leanname{ClassCount}, \leanname{ClassSquare}, \leanname{ClassSmall}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I3.3--I4.2. One common scale for the exceptional set and the pools} -- \leanname{BandRange}, \leanname{BandStock}, \leanname{BandExceptions}, \leanname{BandSupply}, \leanname{BandKit}, \leanname{BandPools}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I4.2--I4.3. Selection, strict descent and repair} -- \leanname{KitShape}, \leanname{KitChoose}, \leanname{KitFrame}, \leanname{KitMeeting}, \leanname{KitCenter}, \leanname{KitRepair}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I5.1--I5.2. Propagation and growth} -- \leanname{KitTangent}, \leanname{KitMarks}, \leanname{KitGrow}, \leanname{KitWindow}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I5.3. Exceptional targets and quantitative bounds} -- \leanname{KitObservers}, \leanname{KitLoss}, \leanname{KitPass}, \leanname{KitBound}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I5.4. Normalization and tightness} -- \leanname{KitNormalize}, \leanname{KitPacket}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.1. Spatial means and invariant center} -- \leanname{WalkMean}, \leanname{WalkWave}, \leanname{WalkCenter}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.2. Weak compactness of the first laws} -- \leanname{CloudMeasure}, \leanname{CloudTight}, \leanname{CloudPoints}, \leanname{CloudCompact}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.2. Bounded continuous integral} -- \leanname{ScoreIntegral}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.3--I6.4. Saved data and projected laws} -- \leanname{WalkBase}, \leanname{WalkLaw}, \leanname{WalkScene}, \leanname{WalkPass}, \leanname{WalkMarks}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.4. Reading sites and bounded coordinates} -- \leanname{WalkOrigin}, \leanname{Paint}, \leanname{PaintRead}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.4. Exact column sums and tightness} -- \leanname{PaintScreen}, \leanname{PaintCompare}, \leanname{PaintSum}, \leanname{PaintTrial}, \leanname{PaintRadius}, \leanname{PaintTight}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.5. Rank realization and moving particle limits} -- \leanname{PaintRun}, \leanname{PaintVisual}, \leanname{PaintTime}, \leanname{PaintSpace}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I6.5. Activity, reports and limiting secants} -- \leanname{PaintColumns}, \leanname{PaintReport}, \leanname{PaintCross}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I7.1--I7.3. Open-band affine rigidity} -- \leanname{BandRow}, \leanname{BandBridge}, \leanname{BandStraight}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I7.4. Cancellation and the square average} -- \leanname{WalkPhysical}, \leanname{WalkFactor}, \leanname{WalkTotal}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I8.1. Empirical neighborhoods and dense projection} -- \leanname{CloudMass}, \leanname{CloudBox}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I8.1--I8.2. Strict decrease, limits, root and support identity} -- \leanname{ScoreStrict}, \leanname{ScoreLimits}, \leanname{ScoreRoot}, \leanname{ScoreSparse}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I8.3--I8.5. Central compactness and the heavy contradiction} -- \leanname{CloudArc}, \leanname{CloudRead}, \leanname{CloudCentral}, \leanname{CloudTube}, \leanname{CloudFinish}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I8.5. Assembly of the rigidity argument} -- \leanname{ScoreEnd}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I9.1--I9.3. Generation, field, exactness and ratios} -- \leanname{Repair}, \leanname{RepairField}, \leanname{RepairExact}, \leanname{RepairRatio}, \leanname{RepairRead}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I9.3. Transfer to finite drawings and large bands} -- \leanname{RepairEnd}, \leanname{WildKits}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I10. Bounded steps and encoding} -- \leanname{StepBlock}, \leanname{StepPaired}, \leanname{StepEncode}, \leanname{StepLaw}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I10. Marked drawings, profiles and exclusion} -- \leanname{StepDrawn}, \leanname{StepRows}, \leanname{StepEnd}.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}\textbf{I1 and I10. Assembly and exported theorems} -- \leanname{WildInjective}.\par

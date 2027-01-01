@@ -1,0 +1,114 @@
+\unit{M5}{The sharp integer cut and the dense-set conclusion}
+The next step retains the additive constants from \cite{III}.
+For $D\ge1$ assume
+\[
+             m+30D^2+1 <(D+1)n+7D.                         \tag{M.4}
+\]
+This implies $m\le(D+1)n$. For each real $C<D+1$ it follows from
+$m\le Cn$ as soon as $n>(30D^2+1)/(D+1-C)$.
+
+\subunit{Reducing the exceptional set}
+Apply Proposition~\ref{th:core} with $E=D+1$. In the principal case the
+result of \cite{III} on the number of exceptional orbits applies at
+$n\ge 9000000(D+1)^7$. More precisely, after an invertible affine map
+we have one of the three models
+\[
+              x^2+y^2=1,\qquad y=x^2,\qquad xy=1.
+\]
+Take the full trace $X$ and write $T$ for the off-curve points other
+than the origin in this frame. There are at most $D$ classes in $T$
+under $z\sim-z$. If there are $D$, the lower estimate of \cite{III}
+gives $(D+1)n+7D\le m+30D^2+1$. Thus (M.4) leaves at most $D-1$ classes.
+The loss is at most $2(D-1)+1$. When $P$ is in general position and
+contains the origin, each nonzero class has just one point at most.
+For $D\ge2$ the loss in general position is therefore at most
+$\max(D,2(D-1))=2D-2$. Affine inversion preserves the size of the trace
+and all the direction counts.
+
+Any conic containing five points of $X$ is the same curve, since five
+points in general position determine a unique projective conic.
+At most $2D-1$ points lie outside $X$, so any conic subset with
+more than $2D+3$ points is contained in it. For $n\ge4D+3$ this gives
+uniqueness of the largest subset. Also, a line has at most two points of
+$X$, so $b(P)\le2D+1$. In the line case of (M.1), taking $n>(2D+1)^k$
+forces $b(P)>2D+1$. This proves the dichotomy uniformly under (M.4).
+
+\subunit{One exponent for every dense subset}
+Fix $J\ge1$. We show that under (M.4), for large $n$, either the above
+trace exists, or \emph{every} $Y\subseteq P$ with $n\le J|Y|$ contains
+a collinear subset $Z$ with $n\le |Z|^{k'+1}$. Here $k'$ is the exponent
+of (M.1) for $E'=(D+1)J$.
+
+Suppose $\mathcal P_{D+1}(P)$ fails, since otherwise we just obtained
+the trace. Each such $Y$ has at most $E'|Y|$ directions. If (M.1) on
+$Y$ gives its principal alternative, it gives at least $|Y|/2\ge n/(2J)$
+points in general position for sufficiently large $n$. Apply the
+fixed-fraction result from \pointer{M3}{Section M3} with $2J$ on $P$.
+This contradicts failure of $\mathcal P_{D+1}(P)$. Hence there is a
+collinear $Z\subseteq Y$ with $|Y|\le |Z|^{k'}$. Once $|Y|>J^{k'}$,
+\[
+                  n\le J|Y|\le |Z|^{k'+1}.
+\]
+All thresholds just used are uniform in $Y$. Taking any integer
+$J\ge1/\eta$ proves Theorem~\ref{th:main}, including its last assertion.
+The dense conclusion does not assert that all such sets meet any one
+prescribed line.
+
+\formal{The earlier results are \leanname{ArbitraryChief.principal\_gap},
+\leanname{OrbitGap.lower}, \leanname{Fraction.general\_bound} and
+\leanname{LinearChief.dense}. See \leanname{Power.gap}, \leanname{Power.strip},
+\leanname{Power.Trace.full}, \leanname{Power.Trace.unique},
+\leanname{Power.dense\_gap} and \leanname{Power.DenseLines.pack}.}
+
+\unit{M6}{A diameter construction at every large size}
+We give the examples needed for Corollary~\ref{th:spectrum}.
+For a prescribed maximum $b\ge2$ put $r=\lfloor b/2\rfloor$ and $j=r-1$.
+There are examples with exactly $n$ points and $m\le rn$ for every $n\ge b+2$.
+
+For $b=2$ use the vertices of a regular $n$-gon. Otherwise start with
+an even regular $h$-gon, $h\ge4$, centered at the origin and with two
+vertices on the horizontal axis. Add $j$ new antipodal pairs on this
+axis, avoiding the origin and all earlier points. The result $P'$ satisfies
+\[
+    |P'|=h+2j,\qquad b(P')=2j+2,\qquad m(P')\le(j+1)h+j^2.        \tag{M.5}
+\]
+Indeed a regular $h$-gon has $h$ directions, indexed by the sum of the
+endpoint indices modulo $h$. In adjoining the pair $\{x,-x\}$ to a
+centrally symmetric set of size $u$, the chords to $-x$ repeat the
+directions from $x$. The added pair costs at most $u+1$ directions.
+Summing $h+2i+1$ over $0\le i<j$ proves (M.5). Any line contains at
+most two old vertices and the axis attains the asserted maximum.
+
+\begin{itemize}
+\item If $b=2j+3$, take $h=n-2j-(n\bmod 2)$. Adjoin the origin to $P'$.
+It adds no direction because all opposite pairs are present. If necessary,
+delete one polygon vertex off the axis to leave $n$ points. Since
+$h+2j\le n$, (M.5) gives $m\le(j+1)n$.
+\item If $b=2j+2$ and $j\ge1$, take $h=n-2j+(n\bmod2)$. Delete one
+vertex off the axis if necessary. Here $h+2j\le n+1$, and
+$(j+1)(2j-1)\ge j^2$, giving the same bound.
+\end{itemize}
+For $2\le b\le 2D+1$ this cost is at most $Dn$. The other implication of
+Corollary~\ref{th:spectrum} follows from Theorem~\ref{th:main}. For
+$b=2D+1$ the trace in that theorem must miss at least $2D-1$ points
+of the axis. Since it is the unique largest conic subset, this proves
+both sharpness assertions on the same example.
+
+\subunit{The leading cost of a fixed maximum}
+For completeness, let $m_b(n)$ denote the smallest attainable direction
+count with $b(P)=b$, and put $s=\lfloor b/2\rfloor-1$. For each fixed $b$
+and all large $n$ we have
+\[
+          (s+1)n+7s-30s^2-1\ \le\ m_b(n)\ \le\ (s+1)n.
+\]
+For $s=0$ the lower bound is Ungar's. Otherwise violation gives (M.4)
+with $D=s$, and the fixed line maximum excludes the large-line case.
+This would imply $b\le2s+1$, contrary to its definition. This particular
+fixed-$b$ consequence also follows from the bounded-line theorem of
+\cite{III} and the same construction.
+
+\formal{The example is proved by \leanname{Power.Diameter.grow},
+\leanname{Power.Diameter.complete}, \leanname{Power.Diameter.trim}
+and \leanname{Power.small\_example}. See also
+\leanname{Power.sharp\_line}, \leanname{Power.small\_spectrum},
+\leanname{Power.simultaneous\_sharpness} and \leanname{Power.fixed\_cost}.}

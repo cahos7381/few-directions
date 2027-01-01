@@ -1,0 +1,338 @@
+Group Power31
+Exporting 13 declarations and their dependencies
+Target Directions.BandGap.Lift.Power.elekes_power
+Target Directions.BandGap.Lift.Power.principal_dichotomy
+Target Directions.BandGap.Lift.Power.dense_alternative
+Target Directions.BandGap.Lift.Power.density
+Target Directions.BandGap.Lift.Power.small_spectrum
+Target Directions.BandGap.Lift.Power.fixed_cost
+Target Directions.BandGap.Lift.Power.below_one
+Target Directions.BandGap.Lift.Power.simultaneous_sharpness
+Target Directions.BandGap.Lift.Box.exponent_obstruction_zeta
+Target Directions.BandGap.Lift.Box.no_uniform_exponent
+Target Directions.BandGap.Lift.AffineConic.universal_iff
+Target Directions.BandGap.Lift.AffineConic.criterion
+Target Directions.BandGap.Lift.AffineConic.all_views
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 791,082,634 bytes, SHA-256 2c3db5510e4eef251227c7c6b418be0abe19efdfb7a2ec82f02a531d9d1b9fa4
+Matches recorded export Power31
+Group Critical31
+Exporting 11 declarations and their dependencies
+Target Directions.Critical.four_by_slopes
+Target Directions.Critical.slopes_cutoff
+Target Directions.Critical.symmetry_by_slopes
+Target Directions.Critical.jamison
+Target Directions.Critical.jamison_cutoff
+Target Directions.Critical.seven_square
+Target Directions.Critical.mixedGraph
+Target Directions.Critical.mixedSymbolic
+Target Directions.Critical.ScaledFan.singleton_models
+Target Directions.Critical.row_critical_iff
+Target Directions.Critical.cross_critical_iff
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 366,095,812 bytes, SHA-256 3890f2f87ce6bceaaa4b5692e841dcc3d6e164e16e740ee4fbeaa410150c4d7f
+Matches recorded export Critical31
+Group Atlas31
+Exporting 18 declarations and their dependencies
+Target Directions.Critical.odd_by_slopes
+Target Directions.Critical.sporadic_iff
+Target Directions.Critical.unique_sporadic
+Target Directions.Critical.sporadic_count
+Target Directions.Critical.sporadic_census
+Target Directions.Critical.largest_sporadic
+Target Directions.Critical.critical_asymmetric_iff
+Target Directions.Critical.critical_asymmetric_rational_iff
+Target Directions.Critical.sporadic_field_iff
+Target Directions.Critical.sporadic_field_count
+Target Directions.Critical.over_iff_coordinates
+Target Directions.Critical.sporadic_coordinate_count
+Target Directions.Critical.rational_coordinate_count
+Target Directions.Critical.Atlas.model_field
+Target Directions.Critical.ShortAsym.h_cubic
+Target Directions.Critical.ShortAsym.h_notMem_bot
+Target Directions.Critical.slopes_cutoff
+Target Directions.Critical.symmetry_by_slopes
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 424,003,083 bytes, SHA-256 9dadc51d08e33b2955d38fda66b3c75a017bb13ab095e3e7a3a5543fdb2e4dd7
+Matches recorded export Atlas31
+Group Lehmer31
+Exporting 24 declarations and their dependencies
+Target Directions.Critical.ComplexGap.direction_iff_mahler_measure
+Target Directions.Critical.ComplexGap.triangle_iff_mahler_measure
+Target Directions.Critical.ComplexGap.affine_iff_lehmer
+Target Directions.Critical.ComplexGap.growth_iff_lehmer
+Target Directions.Critical.ComplexGap.template_iff
+Target Directions.Critical.ComplexGap.inactive
+Target Directions.Critical.ComplexGap.largest_atom
+Target Directions.Critical.ComplexGap.fixed_estimate
+Target Directions.Critical.ComplexGap.growth_test
+Target Directions.Critical.ComplexGap.reciprocal_constant
+Target Directions.Critical.ComplexGap.digits_upper
+Target Directions.Critical.ComplexGap.scene_card
+Target Directions.Critical.ComplexGap.triangle_card
+Target Directions.Critical.ComplexGap.witness
+Target Directions.Critical.ComplexGap.lehmer_iff_no_approximation
+Target Directions.Critical.ComplexGap.similarity_iff_lehmer
+Target Directions.Critical.ComplexGap.pair_iff_lehmer
+Target Directions.Critical.ComplexGap.pair_constant
+Target Directions.Critical.ComplexGap.dobrowolski_explicit
+Target Directions.Critical.ComplexGap.unconditional_affine
+Target Directions.Critical.ComplexGap.unconditional_directions
+Target Directions.Critical.ComplexGap.Effective.word_count
+Target Directions.Critical.MeasureGrowth.digits_rate
+Target Directions.Critical.MeasureGrowth.digits_sandwich
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 451,825,976 bytes, SHA-256 b0fca03b73e728dcd49000920dc5aa7e90d70830f95f745b37474943a42ae887
+Matches recorded export Lehmer31
+Group Odd31
+Exporting 29 declarations and their dependencies
+Target Directions.Critical.classification_unique
+Target Directions.Critical.classification_over
+Target Directions.Critical.FieldCosts.exact_budget
+Target Directions.Critical.FieldCosts.full_iff
+Target Directions.Critical.FieldCosts.exact_type_budget
+Target Directions.Critical.FieldCosts.full_types_iff
+Target Directions.Critical.odd_order_type_count
+Target Directions.Critical.odd_parallel_type_count
+Target Directions.Critical.odd_chord_type_count
+Target Directions.Critical.odd_order_signed_count
+Target Directions.Critical.odd_signed_permutation_iff
+Target Directions.Critical.odd_isomorphism_affine_iff
+Target Directions.Critical.critical_system_iff
+Target Directions.Critical.obstruction_card
+Target Directions.Critical.System.failure_iff
+Target Directions.Critical.System.no_n_minus_three
+Target Directions.Critical.completable_iff_unique
+Target Directions.Critical.all_completable_iff
+Target Directions.Critical.exceptional_deletion_count
+Target Directions.Critical.TwoLine.two_line_obstructions
+Target Directions.Critical.Radial.count
+Target Directions.Critical.Punctured.total
+Target Directions.Critical.Punctured.by_size
+Target Directions.Critical.Punctured.exact_budget
+Target Directions.Critical.Boundary.dominant_cover
+Target Directions.Critical.Boundary.direction_gap
+Target Directions.Critical.Boundary.unconditional_minimum
+Target Directions.Critical.Boundary.optimal_iff_real_lehmer
+Target Directions.Critical.Boundary.three_off_iff_real_lehmer
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 765,536,748 bytes, SHA-256 4daa4421845a9a0065037af1ad8b6db0c3a088dabbeb6acee3687c0cc7e643ff
+Matches recorded export Odd31
+Group Profile31
+Exporting 37 declarations and their dependencies
+Target Directions.Critical.ComplexGap.GrowthTypes.fixed_template_orders
+Target Directions.Critical.ComplexGap.GrowthTypes.classification
+Target Directions.Critical.ComplexGap.GrowthTypes.unique_order
+Target Directions.Critical.ComplexGap.GrowthTypes.Data.intrinsic
+Target Directions.Critical.ComplexGap.GrowthTypes.Data.at_anchor
+Target Directions.Critical.ComplexGap.power_template
+Target Directions.Critical.ComplexGap.Rank.trichotomy
+Target Directions.Critical.ComplexGap.Fibres.recurring_iff
+Target Directions.Critical.ComplexGap.Fibres.affordable_iff
+Target Directions.Critical.ComplexGap.LocalSize.triangle_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.pair_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.outer_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.worst_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.sum_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.rank_trade
+Target Directions.Critical.ComplexGap.LocalSize.free_limit
+Target Directions.Critical.ComplexGap.LocalSize.triangle_precise
+Target Directions.Critical.ComplexGap.LocalSize.pair_precise
+Target Directions.Critical.ComplexGap.LocalSize.outer_precise
+Target Directions.Critical.ComplexGap.Levels.Two.algebraic
+Target Directions.Critical.ComplexGap.Levels.Two.transcendental
+Target Directions.Critical.ComplexGap.Levels.Two.rank
+Target Directions.Critical.ComplexGap.Levels.Base.algebraic_lower
+Target Directions.Critical.ComplexGap.Levels.Base.transcendental_lower
+Target Directions.Critical.ComplexGap.Sharp.triangle_second
+Target Directions.Critical.ComplexGap.Sharp.joint_second
+Target Directions.Critical.ComplexGap.Sharp.pair_second
+Target Directions.Critical.ComplexGap.cube_many
+Target Directions.Critical.ComplexGap.algebraic_or_expansion
+Target Directions.Critical.ComplexGap.power_branch_lower
+Target Directions.Critical.ComplexGap.one_add_matching
+Target Directions.Critical.ComplexGap.dimension_matching
+Target Directions.Critical.ComplexGap.digits_rate_algebraic
+Target Directions.Critical.ComplexGap.digits_cubic_rate
+Target Directions.Critical.ComplexGap.RealModel.project
+Target Directions.Critical.ComplexGap.RealModel.attainable_eq
+Target Directions.Critical.ComplexGap.RealModel.least_eq
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 499,993,411 bytes, SHA-256 87e848ac9b6bafa04d1e7f6c8427d036b89ce4087a747186840d4c08d3b4dd7a
+Matches recorded export Profile31
+Group Facets31
+Exporting 52 declarations and their dependencies
+Target Directions.Critical.ComplexGap.GrowthTypes.Law.card_minimum
+Target Directions.Critical.ComplexGap.GrowthTypes.real_example_iff
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.example_iff
+Target Directions.Critical.ComplexGap.Levels.Strip.cyclic_limits
+Target Directions.Critical.ComplexGap.Levels.Strip.ChartData.algebraic
+Target Directions.Critical.ComplexGap.Levels.Strip.ChartData.transcendental
+Target Directions.Critical.ComplexGap.Levels.Strip.trichotomy
+Target Directions.Critical.ComplexGap.Levels.Strip.rigidity
+Target Directions.Critical.ComplexGap.Levels.Strip.positive_examples
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.complete_limits
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.realizes
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.realizes_infinity
+Target Directions.Critical.ComplexGap.LocalSize.sum_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.worst_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.worst_implicit
+Target Directions.Critical.ComplexGap.LocalSize.pair_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.outer_transcendental
+Target Directions.Critical.ComplexGap.LocalSize.triangle_transcendental
+Target Directions.Critical.ComplexGap.Simplex.weighted_int
+Target Directions.Critical.ComplexGap.Simplex.sharp_int
+Target Directions.Critical.ComplexGap.Simplex.Covers.rigid_int
+Target Directions.Critical.ComplexGap.Simplex.equality_iff
+Target Directions.Critical.ComplexGap.SharpD.escape_estimate
+Target Directions.Critical.ComplexGap.SharpD.joint_estimate
+Target Directions.Critical.ComplexGap.SharpD.direction_estimate
+Target Directions.Critical.ComplexGap.SharpD.estimate.moving
+Target Directions.Critical.ComplexGap.SharpD.Reals.escape_limit
+Target Directions.Critical.ComplexGap.SharpD.Reals.joint_limit
+Target Directions.Critical.ComplexGap.SharpD.Reals.direction_limit
+Target Directions.Critical.ComplexGap.SharpD.Reals.direction_estimate
+Target Directions.Critical.ComplexGap.wulff_upper
+Target Directions.Critical.ComplexGap.Wulff.uniform
+Target Directions.Critical.ComplexGap.Label.lower
+Target Directions.Critical.ComplexGap.Levels.Free.uniform_lower
+Target Directions.Critical.ComplexGap.Levels.Free.Full.limit
+Target Directions.Critical.ComplexGap.Levels.Free.Full.intrinsic
+Target Directions.Critical.ComplexGap.Levels.Free.Full.real_limit
+Target Directions.Critical.ComplexGap.Levels.Free.moving_triangle
+Target Directions.Critical.ComplexGap.Levels.Free.spectrum
+Target Directions.Critical.ComplexGap.Levels.Free.positive_iff
+Target Directions.Critical.ComplexGap.Levels.Free.realize_distinct
+Target Directions.Critical.ComplexGap.Levels.Free.realize_cartesian
+Target Directions.Critical.ComplexGap.Levels.Free.realize_profile
+Target Directions.Critical.ComplexGap.Levels.Free.all_upper
+Target Directions.Critical.ComplexGap.Levels.Free.height_spectrum
+Target Directions.Critical.ComplexGap.Levels.Free.height_positive_iff
+Target Directions.Critical.ComplexGap.Levels.Free.height_zero_iff
+Target Directions.Critical.ComplexGap.Levels.Free.coefficients
+Target Directions.Critical.ComplexGap.Levels.Free.raised_spectrum
+Target Directions.Critical.ComplexGap.Levels.Free.minimax
+Target Directions.Critical.ComplexGap.Levels.Free.minimax_real
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.independent_triangle
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 526,533,319 bytes, SHA-256 9f17ecbd39bdaa3e5a8930bec44cc1b9c55a7c26382a8c967b071a7400e6477d
+Matches recorded export Facets31
+Group Toric31
+Exporting 65 declarations and their dependencies
+Target Directions.Critical.ComplexGap.Toric.coordinates
+Target Directions.Critical.ComplexGap.Toric.Coordinates.growth
+Target Directions.Critical.ComplexGap.Toric.Coordinates.isomorphism
+Target Directions.Critical.ComplexGap.Toric.Coordinates.dimension
+Target Directions.Critical.ComplexGap.Toric.Coordinates.sum_card
+Target Directions.Critical.ComplexGap.Toric.integral_limit
+Target Directions.Critical.ComplexGap.Toric.calibrated
+Target Directions.Critical.ComplexGap.Toric.geometry
+Target Directions.Critical.ComplexGap.Toric.anchored
+Target Directions.Critical.ComplexGap.Toric.upper
+Target Directions.Critical.ComplexGap.Toric.lower
+Target Directions.Critical.ComplexGap.Toric.exact_limit
+Target Directions.Critical.ComplexGap.Toric.pure_profile
+Target Directions.Critical.ComplexGap.Toric.pure_integer
+Target Directions.Critical.ComplexGap.Toric.trichotomy
+Target Directions.Critical.ComplexGap.Toric.all_limits
+Target Directions.Critical.ComplexGap.Toric.rigidity
+Target Directions.Critical.ComplexGap.Toric.positive_order
+Target Directions.Critical.ComplexGap.Toric.divergence_iff
+Target Directions.Critical.ComplexGap.Toric.spectrum
+Target Directions.Critical.ComplexGap.Toric.infinity_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.support_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.phase_iff_data
+Target Directions.Critical.ComplexGap.Toric.Volume.multiplier_count_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.height_bound
+Target Directions.Critical.ComplexGap.Toric.Volume.freiman
+Target Directions.Critical.ComplexGap.Toric.Volume.positive_iff
+Target Directions.Critical.ComplexGap.Toric.Volume.signed_iff
+Target Directions.Critical.ComplexGap.Toric.Joint.complex_heights
+Target Directions.Critical.ComplexGap.Toric.Joint.complex_infinity
+Target Directions.Critical.ComplexGap.Toric.Joint.cap_eq_signed_iff
+Target Directions.Critical.ComplexGap.Toric.Joint.cap_two
+Target Directions.Critical.ComplexGap.Toric.Joint.even_hole
+Target Directions.Critical.ComplexGap.Toric.Joint.isolated
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_spectrum
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_infinity
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_heights
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_heights_infinity
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.signed_heights
+Target Directions.Critical.ComplexGap.RealModel.Cartesian.signed_heights_infinity
+Target Directions.Critical.ComplexGap.Label.General.lower_twisted_growth
+Target Directions.Critical.ComplexGap.Label.General.lower
+Target Directions.Critical.ComplexGap.shape_intrinsic
+Target Directions.Critical.ComplexGap.Levels.Free.profile_all_iff
+Target Directions.Critical.ComplexGap.Levels.Free.profile_zero_iff
+Target Directions.Critical.ComplexGap.Transfer.equal_spectra
+Target Directions.Critical.ComplexGap.Transfer.equal_prices_through
+Target Directions.Critical.ComplexGap.Transfer.prices_of_kernel
+Target Directions.Critical.ComplexGap.Transfer.field_minimum
+Target Directions.Critical.ComplexGap.Transfer.rational_minimum
+Target Directions.Critical.ComplexGap.Transfer.power_over
+Target Directions.Critical.ComplexGap.Transfer.affine_over
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.eventually_equal
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.moving_real
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.fixed_real
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.all_tables
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.Grid.attainable_eq
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.Grid.minimum
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.maximum
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.maximum_rational
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.normalized
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.normalized_rational
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.extremizers
+Target Directions.Critical.ComplexGap.Transfer.Dyadic.escape
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 510,343,236 bytes, SHA-256 82f4069edfc1752296d6004f6df35321ec343081330eeb55d70be9345f8df1b6
+Matches recorded export Toric31
+Group Mixed31
+Exporting 28 declarations and their dependencies
+Target Directions.Critical.ComplexGap.Mixed.limit_formula
+Target Directions.Critical.ComplexGap.Mixed.doubling
+Target Directions.Critical.ComplexGap.Mixed.algebraic_limit
+Target Directions.Critical.ComplexGap.Mixed.Configuration.algebraic_limit
+Target Directions.Critical.ComplexGap.Mixed.real_algebraic
+Target Directions.Critical.ComplexGap.Mixed.real_integer
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.growth
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.normalized_growth
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.transfer_iff
+Target Directions.Critical.ComplexGap.Mixed.phase_independent
+Target Directions.Critical.ComplexGap.Mixed.phase_span
+Target Directions.Critical.ComplexGap.Mixed.lower_profile
+Target Directions.Critical.ComplexGap.Mixed.upper_profile
+Target Directions.Critical.ComplexGap.Mixed.profile
+Target Directions.Critical.ComplexGap.Mixed.calibrated
+Target Directions.Critical.ComplexGap.Mixed.normalized_profile
+Target Directions.Critical.ComplexGap.Mixed.admits_iff
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.dimension
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.sum_card
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.volume
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.axis_unique
+Target Directions.Critical.ComplexGap.Mixed.Coordinates.invariants
+Target Directions.Critical.ComplexGap.Mixed.phase_attain
+Target Directions.Critical.ComplexGap.Mixed.phase_iff_data
+Target Directions.Critical.ComplexGap.Mixed.multiplier_count_iff
+Target Directions.Critical.ComplexGap.Mixed.unanchored_iff
+Target Directions.Critical.ComplexGap.Mixed.intrinsic_profile
+Target Directions.Critical.ComplexGap.Mixed.real_intrinsic_profile
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 485,991,763 bytes, SHA-256 07c4b15dc73f4e6c42835163078890cc3da0e71464672db0cb998656a4522fa6
+Matches recorded export Mixed31
+Group Grid31
+Exporting 11 declarations and their dependencies
+Target Directions.Grid.grid_conics
+Target Directions.Grid.grid_gap
+Target Directions.Grid.grid_maximum
+Target Directions.Grid.grid_asymptotic
+Target Directions.Grid.grid_equality
+Target Directions.Grid.grid_full
+Target Directions.Grid.grid_oblique_maximum
+Target Directions.Grid.grid_oblique_equality
+Target Directions.Grid.grid_oblique_full
+Target Directions.Grid.Pell.uniform
+Target Directions.Grid.integralModel
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 134,097,390 bytes, SHA-256 a94865587c92fc5230adeb1d9839442f98e4672aff7733151a9f1a10a36a6ebb
+Matches recorded export Grid31

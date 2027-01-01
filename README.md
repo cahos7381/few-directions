@@ -1,8 +1,20 @@
 # Few Directions
 
-How much of a planar point set can one recover from the directions it determines? The answer depends on the direction budget and on how many points can lie on a line. The first three papers treat the geometry and its arithmetic consequences. Two independent papers study roots of unity and cotangent sums that arise in the analysis of exceptional points.
+How much of a planar point set can one recover from the directions it determines? The answer depends on the direction budget and on how many points can lie on a line. The first three papers treat the geometry and its arithmetic consequences. Two independent papers study roots of unity and cotangent sums that arise in the analysis of exceptional points. The power theorem extends the principal-conic results to unrestricted collinearities. The grid paper studies nonsingular conics with many lattice points.
 
 [Results by theorem](RESULTS.md) · [Lean verification](VERIFICATION.md) · [Citation](#academic-citation) · [Licences](#open-research-and-attribution)
+
+## New results in 0.5.0
+
+With $n$ points and at most $Cn$ directions, how many points must lie on a conic if arbitrarily many can lie on a line? **For every fixed $C>0$, at least $n^{\delta(C)}$ points lie on a possibly reducible conic**, for some $\delta(C)>0$ and all sufficiently large $n$. [The power theorem](paper/power-bound/power.pdf#page=1) strengthens the fixed-size conclusion of Paper III. The [guide](research/Power.md) describes the sharp alternatives. The optimal exponent remains open.
+
+| Question | Result | Read the proof |
+| --- | --- | --- |
+| Which noncollinear sets of odd size $n$ determine $n-1$ directions? | Four families and 117 other real affine classes. These 117 classes give 109 unlabelled order types. | [Classification](research/Critical.md) · [Coordinates](research/CriticalCatalogue.md) |
+| What do points off a prescribed line cost? | Sharp uniform lower bounds are equivalent to versions of Lehmer's problem. For fixed off-line points, the normalized excess at each indicated scale tends to a nonnegative integer or to infinity. | [Equivalences](research/Excess.md) · [Profiles](research/Profiles.md) · [Mixed multipliers](research/Mixed.md) |
+| How many lattice points fit on a nonsingular conic in a square? | Requiring a nonzero mixed term lowers the maximum by exactly two for every sufficiently large square. Both sets of extremizers are classified. | [Paper](paper/grid-conics/grid.pdf) · [Guide](research/Grid.md) |
+
+[Reading order and dependencies](research/README.md) · [New Lean entries](research/Modules.md) · [Check selected proofs](VERIFICATION.md#research-statement-and-export-checks)
 
 ## Papers
 
@@ -13,8 +25,8 @@ How much of a planar point set can one recover from the directions it determines
 | III | [Linear Bounds on Directions and the Principal Conic](paper/principal-conic/linear.pdf) | [Guide](paper/principal-conic/Guide.md) · [Principal conic](Lift30/CapLinear.lean) · [Deletion](Lift30/PaperChain.lean) |
 | IV | [Eleven Roots of Unity Force Fourteen](studies/eleven-roots/paper/eleven.pdf) | [Guide](studies/eleven-roots/README.md) · [Fourteen](studies/eleven-roots/Fourteen.lean) |
 | V | [Triple and Quadruple Representations by Sums of Cotangents at Rational Angles](studies/cotangent-sums/paper/cotangent.pdf) | [Guide](studies/cotangent-sums/README.md) · [CotTrio](studies/cotangent-sums/CotTrio.lean) |
-
-**What changed in 0.4.0.** Paper III extends the staircase of Paper II to all fixed $1<\alpha<2$ in general position, including $5/3$. It recovers nested optimal subsets of the original point set under a degree hypothesis. The underlying conic theorem applies to **every fixed linear direction budget**. The [companion results](#companion-results) include exact direction spectra and the first exceptions to the ellipse theorem.
+| Power | [A Power Bound for Planar Sets with Few Directions](paper/power-bound/power.pdf) | [Proof map](paper/power-bound/README.md) · [Power theorem](Power31/PowerMain.lean) · [Dichotomy](Power31/MainStatements.lean) |
+| Grid | [Extremal Conics in a Square Grid](paper/grid-conics/grid.pdf) | [Guide](research/Grid.md) · [Joint statement](Grid31/Grid/GridConics.lean) |
 
 ## Contributions
 
@@ -88,7 +100,7 @@ Let $m\le Cn$ for a fixed real $C\ge2$ and write $D=\lfloor C\rfloor$. For suffi
 
 The threshold for this conclusion is existential. The [examples](Lift30/FanStrip.lean) attain exactly $\lfloor Cn\rfloor$ directions at every $n\ge8D+4$.
 
-**With no bound on collinearity**, for each fixed $C>0$ and positive integer $k$, every sufficiently large set with $m\le Cn$ has $k$ points on a possibly degenerate conic. This includes [Elekes's six-point question](https://people.math.sc.edu/laszlo/Elekessurvey.pdf#page=39). The threshold depends on $k$. A bound of the form $n^{\delta(C)}$ is [open here](Frontier/README.md).
+**With no bound on collinearity**, for each fixed $C>0$ and positive integer $k$, every sufficiently large set with $m\le Cn$ has $k$ points on a possibly degenerate conic. This includes [Elekes's six-point question](https://people.math.sc.edu/laszlo/Elekessurvey.pdf#page=39). The threshold in Paper III depends on $k$. The later [power theorem](Power31/PowerMain.lean) makes the subset grow with $n$.
 
 In general position, $m\le2n-7$ forces an ellipse with its centre allowed. The next count $2n-6$ admits counterexamples. The [finite minimum](Lift30/PaperFinite.lean) works simultaneously for $n\le M\le2n-7$ once $n$ is sufficiently large.
 
@@ -111,11 +123,11 @@ At a jump $2-1/q$, a [low field degree](paper/principal-conic/README.md#below-tw
 | How many affine classes realize a prescribed direction set under the symmetry and size hypotheses? | [Critical square roots and reconstruction](paper/ambiguity/README.md) | [Count](Addenda/Results/JamisonDirectionCount.lean) |
 | What does the entropy argument of Paper I imply for the Cauchy transform? | [Gradient entropy](paper/entropy/README.md) | [Polar sets](Addenda/Limits/JamisonBandGapTracePolar.lean) |
 
-The [additional results](Addenda/README.md) also cover additive slope estimates, configurations and bounds for auxiliary models. [Work on open problems](Frontier/README.md) records partial results for the power bound and the remaining small torsion domains with no simultaneous antipodes.
+The [additional results](Addenda/README.md) also cover additive slope estimates, configurations and bounds for auxiliary models. [Earlier reductions](Frontier/README.md) feed into the power bound. The remaining small torsion domains with no simultaneous antipodes are still open.
 
 ## Read or reproduce the proofs
 
-The main Lake project contains [Papers I and II](Directions/README.md), [Paper III and its companions](Lift30/README.md), [additional results](Addenda/README.md) and [partial results](Frontier/README.md). For the combined library use `import FewDirections`. The original `import Directions` remains available. The three [independent builds](studies/README.md) each have their own directory and lockfile.
+The main Lake project contains [Papers I and II](Directions/README.md), [Paper III and its companions](Lift30/README.md), [additional results](Addenda/README.md), [earlier reductions](Frontier/README.md) and [ten research roots](research/README.md). For the combined library use `import FewDirections`. The original `import Directions` remains available. The three [independent builds](studies/README.md) each have their own directory and lockfile.
 
 With [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later, run these commands at the root of a fresh checkout.
 
@@ -124,7 +136,7 @@ lake exe cache get
 python scripts/verify_all.py --jobs 3 --fresh
 ```
 
-See the [verification guide](VERIFICATION.md) for individual studies, the original 7,811-name audit, [export checks](VERIFICATION.md#replay-an-export) and the recorded runs. The [module indexes](MODULES.md) link short file names in the papers to import paths.
+See the [verification guide](VERIFICATION.md) for individual studies, the original 7,811-name audit, [export checks](VERIFICATION.md#research-statement-and-export-checks) and the recorded runs. The [module indexes](MODULES.md) link short file names in the papers to import paths.
 
 ## Open research and attribution
 
@@ -146,12 +158,15 @@ You are welcome to study, use, adapt and share this work, including commercially
 
 If your research builds on our results, constructions, proof techniques or formalization, please cite this repository in your publication or project. Identify the version and, where possible, the commit you used. This scholarly request adds no conditions to either licence.
 
-The [results index](RESULTS.md) maps the main results to manuscript pages and Lean entry points. The [BibTeX file](citation.bib) links to the [verified source revision for 0.4.0](https://github.com/cahos7381/few-directions/tree/cad13c74c09315b51aaf369e73af644d99c88528) and the two earlier versions.
+The [results index](RESULTS.md) maps the main results to manuscript pages and Lean entry points. The [BibTeX file](citation.bib) preserves the source revisions for earlier results. For version 0.5.0, use the specific guide or paper and cite the Lean declaration when quoting a formal statement.
 
 * **Paper I** · Few Directions Project (2026). *[The Sharp Rigidity Theorem for Planar Point Sets with Few Directions](paper/rigidity.pdf)*, version 0.2.0. For the explicit interval above $3/2$, cite [the formal classification](RESULTS.md#r5-an-explicit-classification-range).
 * **Paper II** · Few Directions Project (2026). *[A Staircase Law for the Least Field Degree of Planar Point Sets with Few Directions](paper/field-degree/field-degree.pdf)*, version 0.3.0. For the dependence on Paper I, see the [proof guide](paper/field-degree/README.md#geometric-inputs).
 * **Paper III** · [Linear Bounds on Directions and the Principal Conic](paper/principal-conic/linear.pdf). Cite `FewDirections2026Conic` and, for the shared formal library, `FewDirections2026IntegratedLean`.
 * **Papers IV and V** · [Eleven Roots of Unity Force Fourteen](studies/eleven-roots/paper/eleven.pdf) and [Triple and Quadruple Representations by Sums of Cotangents at Rational Angles](studies/cotangent-sums/paper/cotangent.pdf). Each independent study has its own BibTeX entry.
+* **Power theorem** · [A Power Bound for Planar Sets with Few Directions](paper/power-bound/power.pdf), Theorems 1, 2 and 5. Cite `FewDirections2027Power`.
+* **Grid paper** · [Extremal Conics in a Square Grid](paper/grid-conics/grid.pdf), Theorems 1.1 and 1.2. Cite `FewDirections2027Grid`.
+* **Research guides** · See the [citation keys](RESULTS.md#how-to-cite-a-result) for critical configurations, direction excess and the shared Lean proofs.
 
 For the project as a whole, use **Cite this repository** on GitHub to copy a citation generated from [CITATION.cff](CITATION.cff).
 

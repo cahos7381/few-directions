@@ -1,0 +1,153 @@
+\unit{M3}{How failure gives a moving limit}
+We prove Proposition~\ref{th:core} by contradiction. The next two sections
+assemble the proof. The longer arguments to which we refer are given in the
+order listed in the contents.
+
+\subunit{A diagonal choice}
+We need the following result of \cite{III}. Fix integers $E\ge2$, $J\ge1$.
+If $m\le En$ and some general-position subset of $P$ has size at least
+$n/J$, then $\mathcal P_E(P)$ holds for all sufficiently large $n$.
+Indeed the subset has direction ratio at most $EJ$, so \cite{III} first
+gives a conic containing at least half of it. The fixed-fraction theorem
+of that paper applies to this many points even with unrestricted
+collinearities in the rest of $P$.
+
+If (M.1) fails, apply its negation with $k=j+2$ and with threshold at least
+the one for $J=j+1$. Increase the threshold to at least $144^2+j+2$.
+The resulting sequence $P_j$ with $n_j=|P_j|$ satisfies
+\[
+ \begin{split}
+ m(P_j)&\le E n_j,\qquad b_j^{j+2}<n_j,\qquad b_j=b(P_j),\\
+ (j+1)|X|&\le n_j \qquad (X\subseteq P_j\text{ in general position}).
+ \end{split}                                                    \tag{M.2}
+\]
+In particular $(b_j+1)^a<n_j$ eventually for each fixed $a$, and every
+general-position trace has size $o(n_j)$, uniformly. The latter weaker
+hypothesis suffices in all further uses of the last inequality in (M.2).
+The dependence of the threshold on $J$ causes no loss of a power in this
+argument.
+
+\subunit{Why the limit has motion}
+Scale each set into the unit disk. Rotate to distinct abscissae so that
+at least half the ordered pairs of different points have slope in $[-1,1]$.
+A generic orthonormal frame and its quarter turn give the choice.
+For one set of size $n$ let $u$ be the number of slope values in this
+interval. Run the $u$ column reversals of \pointer{B1}{Section B1}.
+Call a site $(t,i)$ active when the point at rank $i$ just before step $t$
+changes rank at the step, and let $A$ be the number of active sites.
+
+There is an absolute lower bound
+\[
+                A\ge n^2/524288.                              \tag{M.3}
+\]
+For the count see \pointer{F1}{Section F1}. In detail, put $K=32768$.
+There are at most $9b_j n+1152n^2/K$ ordered pairs on lines containing
+at least $K$ points. Each remaining pair in the chart reverses at one
+step, so at least one endpoint moves. An active site accounts for at most
+$2K$ such ordered pairs. Since $144b_j\le n$, (M.3) follows from
+\[
+       n(n-1)/2\le9b_j n+1152n^2/K+2KA .
+\]
+In particular $n/524288\le u\le En$. The existence of many moving sites
+is important here. A single very long reversal can change the order of
+quadratically many pairs.
+
+Sample a uniform site and pass to a weak limit $\nu$ as in
+\pointer{B2}{Section B2}. The event that the central particle moves
+is the complement of one equality bit and is closed in the compact
+record space. It therefore has probability at least $1/(524288E)$
+in the limit. Almost surely the trajectories have two-sided speeds,
+equal-speed pairs never exchange, and the finite rank data can be
+read back in genuine drawings (\pointer{F2}{Sections F2--F3}).
+Motion forces an exchange. For example, if the central particle moves
+to the right, the particle immediately to its right at the start of
+the step is in its reversal block and the two exchange. This implication
+survives reading back the two particles at the two consecutive times.
+The leftward assertion follows in the same way. It follows that the speed
+function $i\mapsto\sigma_i$ is nonconstant on a set of positive probability.
+
+\formal{See \leanname{LinearChief.dense}, \leanname{counter\_sheet},
+\leanname{counter\_boards}, \leanname{Rich.richPairs\_size},
+\leanname{Sheet.active\_mass}, \leanname{Weak.awake\_mass} and
+\leanname{Weak.several}. The board constant in these statements is $524288$.}
+
+\unit{M4}{Three exclusions for a common law}
+Fix this one subsequence and this one law. Say that a particle has multiple
+partners in a column if its order reverses with at least two other
+particles in that column. The following facts are proved below.
+\begin{enumerate}
+\item If some speed is repeated, then almost surely in this event the
+empirical frequencies of the speeds exist, sum to one, and are positive
+at every speed present (\pointer{F5}{Section F5}). This includes the
+possibility of infinitely many distinct speeds.
+\item The part where all speeds are distinct and no particle has multiple
+partners in any column has measure zero (\pointer{I10}{Section I10}).
+The condition is invariant under translation of the root. On this part
+each step moves each rank by at most one, and the existing bounded-step
+obstruction applies to the restricted stationary law.
+\end{enumerate}
+Thus at least one of the following events would have positive probability.
+\begin{description}
+\item[Two speeds.] Exactly two speeds occur.
+\item[Repeated speed.] At least three occur, some speed is repeated,
+and the frequency conclusion of item 1 holds.
+\item[Injective speeds with a multiple exchange.] All speeds are distinct
+and some particle has multiple partners in some column.
+\end{description}
+
+\subunit{The common finite input for the first two exclusions}
+One has to bound exceptional ordered pairs at slope indices separated
+by distances which may diverge with the board. The directions in this
+test are indexed in the \emph{full} list. The proof first estimates
+the variation of the ordered angles of a genuine Cartesian product
+(\pointer{1}{Sections 1--9}). The indices in this product count pairs,
+including all ties. The resulting summable bound on scales, together
+with localization to a family of products, gives two estimates for the
+original set (\pointer{10}{Sections 10--16}). These are the estimates
+called \leanname{LineSmall} and \leanname{RatioSmall}. Each permits a
+subpower bound on the index separation. The order of limits is essential.
+For any fixed allowed fraction of exceptional pairs, one fixes a sufficiently
+large test parameter first, and then takes all sufficiently large boards.
+
+The hypotheses for localization are (M.2), the regular choice of axes
+and the bounds on board size and range. In particular, there is no
+assumption that the tested pairs are already concentrated on a set
+picked out by the limit law. The hypotheses pass to the chosen subsequence.
+This permits the estimates to be used for the original sequence in the
+repeated-speed argument, and for the chosen subsequence in the two-speed
+argument.
+
+\subunit{Applying the exclusions}
+For exactly two speeds, \pointer{17}{Sections 17--23} apply the two finite
+estimates to the observations obtained from a positive-probability event.
+They give a contradiction within one finite set. The observations need
+not recur at a fixed pair of labels as the test parameters increase.
+For a repeated speed with at least three speeds present,
+\pointer{R1}{Sections R1--R8} use the estimates and the recovered clock
+of \pointer{F6}{Sections F6--F8}. They give injectivity almost surely
+on the event of three or more speeds, contradicting repetition there.
+
+Finally \pointer{I1}{Sections I1--I9} prove that, almost surely on the
+injective part, each particle has at most one partner in each column.
+This argument uses the subpower line bounds and the direction budget.
+It does not need the angular estimates. This rules out the third event,
+finishing the contradiction and proving Proposition~\ref{th:core}.
+All uses of typical states in this argument concern almost-sure statements
+or restrictions of the same law. No independence of samples at different
+scales is assumed.
+
+\formal{The disjunction and implication are \leanname{power\_obstruction}
+and \leanname{of\_exclusions}. Use \leanname{angular\_budget},
+\leanname{Boards.observer\_estimates}, \leanname{Weak.exclude\_dual},
+\leanname{Weak.exclude\_repeat}, \leanname{Weak.no\_simple} and
+\leanname{Weak.no\_injective\_multiple}. They are assembled by
+\leanname{Power.power\_chief}.}
+
+\begin{proof}[Proof of Theorem~\ref{th:elekes}]
+Choose an integer $E\ge\max(2,C)$ and use (M.1). In the line case take
+the indicated collinear points. Their line times a distinct parallel
+line gives an equation with nonzero quadratic part. In the principal case
+take $X$ from $\mathcal P_E(P)$. For large $n$ its size is at least
+$n/2$ and at least three, so its equation cannot be linear. In either
+case $|X|^{k+1}\ge n$ for large $n$. Take $\delta=1/(k+1)$.
+\end{proof}

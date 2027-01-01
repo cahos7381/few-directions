@@ -2,16 +2,16 @@
 
 ## What to run
 
-The repository contains **four Lake projects**. The top-level project checks the three main papers together with the supporting material in `Addenda` and `Frontier`. Papers IV and V and the residue-class note each have an independent build. All four use Lean 4.37.1. Their sources and proof records are kept separate, even when two modules share a name.
+The repository contains **four Lake projects**. The top-level project checks Papers I–III, the supporting material in `Addenda` and `Frontier`, and the [ten roots added in 0.5.0](research/README.md#which-files-do-i-need). Papers IV and V and the residue-class note each have an independent build. All four use Lean 4.37.1. Their sources and proof records are kept separate, even when two modules share a name.
 
 | Directory | Imports | Local modules, including roots | Evidence |
 | --- | --- | ---: | --- |
-| [Repository root](FewDirections.lean) | `FewDirections` | 5,533 | [Inventory](verification/sources.txt) · [Build, audit and replay](verification/integrated.txt) |
+| [Repository root](FewDirections.lean) | `FewDirections` | 7,358 | [Inventory](verification/sources.txt) · [Build, audit and replay](verification/integrated.txt) |
 | [studies/eleven-roots](studies/eleven-roots/README.md) | `Fourteen` | 180 | [Inventory](studies/eleven-roots/verification/sources.txt) · [Record](studies/eleven-roots/verification/replay.log) |
 | [studies/cotangent-sums](studies/cotangent-sums/README.md) | `CotTrio` | 63 | [Inventory](studies/cotangent-sums/verification/sources.txt) · [Record](studies/cotangent-sums/verification/replay.log) |
 | [studies/residue-directions](studies/residue-directions/README.md) | `Directions` | 29 | [Inventory](studies/residue-directions/verification/sources.txt) · [Record](studies/residue-directions/verification/replay.log) |
 
-For a fast consistency check with Python 3.10 or newer, run `python scripts/check_snapshot.py` at the root. It compares the four inventories, including the normalized source digests, with the recorded runs and checks the three independent file manifests. It does not invoke Lean.
+For a fast consistency check with Python 3.10 or newer, run `python scripts/check_snapshot.py` at the root. It compares the four inventories, including the normalized source digests, with the recorded runs and checks the three independent file manifests. It also checks the client digest, axiom reports, selected proof records and export comparisons. It does not invoke Lean.
 
 ### Rebuild the main project
 
@@ -37,17 +37,73 @@ lake exe cache get
 python verify.py --jobs 3 --fresh
 ```
 
-Each verifier works relative to its own package. See [the three project roots](studies/README.md) for the import conventions. The independent records correspond to the original verified Lean sources, retained with their own checksums. On 30 December 2026 we exported the staged studies from Git, verified all three file manifests, and repeated compilation, the constant audits, local replays and fresh closure replays. All three transcripts matched the saved records after allowing for ordering and timing. The [integer certificates for Paper IV](studies/eleven-roots/README.md#reproduction), [tables for Paper V](studies/cotangent-sums/README.md) and [reconstruction checks](paper/ambiguity/CHECKS.md) can be recomputed separately.
+Each verifier works relative to its own package. See [the three project roots](studies/README.md) for the import conventions. The independent records correspond to the original verified Lean sources, retained with their own checksums. On 1 January 2027 we verified the three file manifests and repeated compilation, constant audits, local replays and fresh closure replays for all 272 study modules. The module lists, per-module constant counts and theorem totals agreed with the saved records. The [integer certificates for Paper IV](studies/eleven-roots/README.md#reproduction), [tables for Paper V](studies/cotangent-sums/README.md) and [reconstruction checks](paper/ambiguity/CHECKS.md) were also recomputed separately.
 
 ### What the counts mean
 
-The integrated project has 2,502 `Directions` modules, 1,542 `Lift30` modules, 1,137 `Addenda` modules, 351 `Frontier` modules and one common root. These counts include the package roots, reused results, supporting lemmas and vendored sources. The audit records declarations per module. It can count compiler-generated declarations and repeated equation lemmas. The numbers do not count independent mathematical discoveries.
+The integrated project has 2,502 `Directions` modules, 1,542 `Lift30` modules, 1,137 `Addenda` modules, 351 `Frontier` modules, 1,825 modules in the [ten additional roots](research/README.md#which-files-do-i-need) and one common root. Each module is counted once. These counts include the package roots, reused results, supporting lemmas and vendored sources. The audit records declarations per module. It can count compiler-generated declarations and repeated equation lemmas. The numbers do not count independent mathematical discoveries.
 
-On 30 December 2026 we built all 5,533 local modules in a new directory on 64-bit Windows with Lean 4.37.1. We used six compiler jobs and supplied the pinned external dependencies through `--env`. The [integrated audit](verification/integrated.txt) checked 72,491 constant records, including 59,514 theorem records, of which 34,807 were public.
+On 1 January 2027 we built all 7,358 local modules in a new directory on 64-bit Windows with Lean 4.37.1. We used six compiler jobs and supplied the pinned external dependencies through `--env`. The [integrated audit](verification/integrated.txt) checked 108,921 constant records, including 84,202 theorem records, of which 51,044 were public.
 
-We also ran the standard `lake build` with the existing cache available. All 13 axiom reports from [CheckPrincipal.lean](scripts/CheckPrincipal.lean) matched the [reports from the clean build](verification/principal.txt).
+We also ran the standard `lake build` from a clean local build directory with the dependency cache available. The two builds agreed module by module on all three counts. The 13 axiom reports from [CheckPrincipal.lean](scripts/CheckPrincipal.lean) matched the [saved reports](verification/principal.txt) in both builds.
 
-The [original library](Directions.lean) and its [7,811-target audit](Check.lean) are unchanged. The new Lake configuration changes the digest of the original verification command. The [current check](verification/original-audit.txt) uses the updated configuration. We also reran the four statement checks and both arithmetic examples in this checkout. Their outputs agree with the earlier records below. The [earlier record](#earlier-verification-of-papers-i-and-ii) belongs to the cited revision.
+The [original library](Directions.lean) and its [7,811-target audit](Check.lean) are unchanged. The new Lake configuration changes the digest of the original verification command. The [current check](verification/original-audit.txt) uses the updated configuration. We reran the four original statement checks and the rotation checks against both builds and repeated the arithmetic examples. Their outputs agree with the earlier records below. The [earlier record](#earlier-verification-of-papers-i-and-ii) belongs to the cited revision.
+
+## Research statement and export checks
+
+The [research guide](research/README.md#which-files-do-i-need) links each of the ten additional roots to a client. Each client imports just that root and checks selected statements in a separate file. For example, the [power client](scripts/claims/Power31.lean) defines its own direction count, including the vertical direction, and deduces the geometric conclusion in coordinates. The [client record](verification/research/claims.txt) contains 302 axiom reports, including specializations proved inside the clients. The separate build and the standard Lake build produced identical reports.
+
+The separate [export list](scripts/export_targets.json) has 288 entries and 286 distinct declarations. The two cutoff statements `slopes_cutoff` and `symmetry_by_slopes` occur under both Critical31 and Atlas31. Each group includes the transitive dependencies of its targets. Many dependencies occur in more than one group.
+
+| Root and client | Axiom reports | Export targets | Checker record |
+| --- | ---: | ---: | --- |
+| [Power31](scripts/claims/Power31.lean) | 13 | 13 | [Export and replay](verification/research/Power31.txt) |
+| [Critical31](scripts/claims/Critical31.lean) | 15 | 11 | [Export and replay](verification/research/Critical31.txt) |
+| [Atlas31](scripts/claims/Atlas31.lean) | 23 | 18 | [Export and replay](verification/research/Atlas31.txt) |
+| [Lehmer31](scripts/claims/Lehmer31.lean) | 27 | 24 | [Export and replay](verification/research/Lehmer31.txt) |
+| [Odd31](scripts/claims/Odd31.lean) | 29 | 29 | [Export and replay](verification/research/Odd31.txt) |
+| [Profile31](scripts/claims/Profile31.lean) | 37 | 37 | [Export and replay](verification/research/Profile31.txt) |
+| [Facets31](scripts/claims/Facets31.lean) | 52 | 52 | [Export and replay](verification/research/Facets31.txt) |
+| [Toric31](scripts/claims/Toric31.lean) | 65 | 65 | [Export and replay](verification/research/Toric31.txt) |
+| [Mixed31](scripts/claims/Mixed31.lean) | 28 | 28 | [Export and replay](verification/research/Mixed31.txt) |
+| [Grid31](scripts/claims/Grid31.lean) | 13 | 11 | [Export and replay](verification/research/Grid31.txt) |
+
+After `lake build`, use the following commands. Omit the root after `export` to run every group. The largest exports include substantial finite certificates and can take several hours to check.
+
+```sh
+python scripts/research.py claims
+python scripts/research.py export Grid31
+python scripts/research.py export Power31 --only Directions.BandGap.Lift.Power.elekes_power
+python scripts/research.py compare
+```
+
+Alternatively, retain a clean build and point the [same script](scripts/research.py) at its objects. Choose a new directory for the build.
+
+```sh
+python scripts/verify_all.py --jobs 3 --fresh --build .lake/replay
+python scripts/research.py claims --build .lake/replay
+python scripts/research.py compare --build .lake/replay
+python scripts/research.py export Mixed31 --build .lake/replay
+```
+
+* `claims` checks the clients with warnings as errors, verifies the names and order of the reports and checks their axiom sets. The client digest covers the target list followed by the client files in list order. For each file it hashes the UTF-8 path relative to the repository, a newline, the UTF-8 text with LF endings and one more newline.
+* `export` uses `leanexport` on one root at a time. Six configurations consume the same file for each group, namely `leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda_bin`, `con-leche` and `con-ron`. Some checkers share implementations. Only these selected exports have six-way records. The all-module checks use Lean's own kernel. Use `--kernels` to select a subset or `--jobs 2` for two concurrent checkers per export if memory permits. Use `--keep PATH` for a new directory containing the exports. By default each export is removed after its run.
+* `compare` exports all selected groups again and checks byte counts and SHA-256 digests against the corresponding checker records. It runs no proof checker. The [comparison from the joint build](verification/research/compare.txt) links each recorded export, including those first tested in a separate build, to the integrated sources. On 1 January 2027 we retained these exports from both the clean build and the standard Lake build. All ten pairs were byte-for-byte identical, with 4,955,503,372 bytes in each set of exports. If a different platform or toolchain produces a different stream, run the checkers on that stream before drawing conclusions.
+
+On a machine with limited memory, run large exports separately from the main replay. The script’s `--jobs` option limits the number of simultaneous checkers. Some checkers start their own worker threads. This example runs the first four checkers in sequence and gives `con-leche` and `con-ron` two workers each. Use a new directory for `--keep`. For the larger certificates in the odd-set classification, replace `Grid31` by `Odd31` in all three commands.
+
+```sh
+python scripts/research.py export Grid31 --keep .lake/export-check --kernels leanchecker leanchecker-paranoid lean4lean nanoda_bin
+con-leche --verified --jobs=2 .lake/export-check/Grid31/proof.ndjson
+con-ron --verified --jobs=2 .lake/export-check/Grid31/proof.ndjson
+```
+
+The [coordinate check](scripts/critical/README.md) supplies a separate exact calculation for the 117 affine models. It compares coordinates, order types, deletions, segment systems and other finite data. The assertion that the list is exhaustive uses the formal classification. Run the table check and the module index check with Python 3.10 or newer.
+
+```sh
+python scripts/critical/check.py
+python scripts/research_index.py
+```
 
 ## Locating the statements
 
@@ -105,7 +161,7 @@ python scripts/field_degree.py
 python scripts/proof_index.py
 ```
 
-The [integer calculation](scripts/sharpness.py) checks the two 21-direction diagrams and the centred examples of all odd orders from 3 to 101. The [field examples](scripts/field_degree.py) compare two exact order tests for 30,381 budgets, check 31,365 critical budgets and 20,000 replacements, and reproduce the six progression rows, 118 integral witnesses the order-12 exception and 200 quadratic-field comparisons. These finite calculations illustrate formulas within their stated scope.
+The [integer calculation](scripts/sharpness.py) checks the two 21-direction diagrams and the centred examples of all odd orders from 3 to 101. The [field examples](scripts/field_degree.py) compare two exact order tests for 30,381 budgets, check 31,365 critical budgets and 20,000 replacements, and reproduce the six progression rows, 118 integral witnesses, the order-12 exception and 200 quadratic-field comparisons. These finite calculations illustrate formulas within their stated scope.
 
 The [index check](scripts/proof_index.py) follows imports from the public entry points for Papers I and II and also checks the grouped indexes of the additional libraries. It rejects cycles, unreachable files and misplaced modules, and verifies the [alphabetical index](MODULES.md) and [stage guides](Directions/README.md). To refresh the guides after changing the layout or a source heading, run `python scripts/proof_index.py --write` and review the diff.
 

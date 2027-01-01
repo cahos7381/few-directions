@@ -1,5 +1,5 @@
 name = "few_directions"
-version = "0.4.0"
+version = "0.5.0"
 defaultTargets = ["FewDirections"]
 
 [leanOptions]
@@ -21,6 +21,36 @@ name = "Addenda"
 
 [[lean_lib]]
 name = "Frontier"
+
+[[lean_lib]]
+name = "Power31"
+
+[[lean_lib]]
+name = "Critical31"
+
+[[lean_lib]]
+name = "Atlas31"
+
+[[lean_lib]]
+name = "Lehmer31"
+
+[[lean_lib]]
+name = "Odd31"
+
+[[lean_lib]]
+name = "Profile31"
+
+[[lean_lib]]
+name = "Facets31"
+
+[[lean_lib]]
+name = "Toric31"
+
+[[lean_lib]]
+name = "Mixed31"
+
+[[lean_lib]]
+name = "Grid31"
 
 [[lean_lib]]
 name = "FewDirections"

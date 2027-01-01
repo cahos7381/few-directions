@@ -1,0 +1,386 @@
+Client and target SHA-256 6249deef38e1042741888cb5ae1fcc14e1ff16158a5ca37d3c943a969b7e0a1c
+Client Power31
+'PowerClient.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerClient.below_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerClient.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerClient.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Power.principal_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Power.dense_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Power.small_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Power.simultaneous_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Power.fixed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Box.no_uniform_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.Box.exponent_obstruction_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.AffineConic.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.BandGap.Lift.AffineConic.all_views' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Critical31
+'CriticalClient.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalClient.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalClient.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalClient.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.four_by_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.slopes_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.symmetry_by_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.jamison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.jamison_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.seven_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.mixedGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.mixedSymbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ScaledFan.singleton_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.row_critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.cross_critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Atlas31
+'AtlasClient.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasClient.orbit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasClient.grid_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasClient.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasClient.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_by_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.sporadic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.unique_sporadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.sporadic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.sporadic_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.largest_sporadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.critical_asymmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.critical_asymmetric_rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.sporadic_field_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.sporadic_field_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.over_iff_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.sporadic_coordinate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.rational_coordinate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Atlas.model_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ShortAsym.h_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ShortAsym.h_notMem_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.slopes_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.symmetry_by_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Lehmer31
+'LehmerClient.plane_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LehmerClient.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LehmerClient.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.direction_iff_mahler_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.triangle_iff_mahler_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.affine_iff_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.growth_iff_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.template_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.largest_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.fixed_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.growth_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.reciprocal_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.digits_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.scene_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.triangle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.lehmer_iff_no_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.similarity_iff_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.pair_iff_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.pair_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.dobrowolski_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.unconditional_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.unconditional_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Effective.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.MeasureGrowth.digits_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.MeasureGrowth.digits_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Odd31
+'Directions.Critical.classification_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.classification_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.FieldCosts.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.FieldCosts.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.FieldCosts.exact_type_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.FieldCosts.full_types_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_order_type_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_parallel_type_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_chord_type_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_order_signed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_signed_permutation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.odd_isomorphism_affine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.critical_system_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.obstruction_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.System.failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.System.no_n_minus_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.completable_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.all_completable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.exceptional_deletion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.TwoLine.two_line_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Radial.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Punctured.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Punctured.by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Punctured.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Boundary.dominant_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Boundary.direction_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Boundary.unconditional_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Boundary.optimal_iff_real_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.Boundary.three_off_iff_real_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Profile31
+'Directions.Critical.ComplexGap.GrowthTypes.fixed_template_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.GrowthTypes.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.GrowthTypes.unique_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.GrowthTypes.Data.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.GrowthTypes.Data.at_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.power_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Rank.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Fibres.recurring_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Fibres.affordable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.triangle_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.pair_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.outer_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.worst_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.sum_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.rank_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.free_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.triangle_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.pair_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.outer_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Two.algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Two.transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Two.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Base.algebraic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Base.transcendental_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Sharp.triangle_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Sharp.joint_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Sharp.pair_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.cube_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.algebraic_or_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.power_branch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.one_add_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.dimension_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.digits_rate_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.digits_cubic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.attainable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.least_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Facets31
+'Directions.Critical.ComplexGap.GrowthTypes.Law.card_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.GrowthTypes.real_example_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.example_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Strip.cyclic_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Strip.ChartData.algebraic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Strip.ChartData.transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Strip.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Strip.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Strip.positive_examples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.complete_limits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.realizes_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.sum_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.worst_transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.worst_implicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.pair_transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.outer_transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.LocalSize.triangle_transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Simplex.weighted_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Simplex.sharp_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Simplex.Covers.rigid_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Simplex.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.escape_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.joint_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.direction_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.estimate.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.Reals.escape_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.Reals.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.Reals.direction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.SharpD.Reals.direction_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.wulff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Wulff.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Label.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.Full.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.Full.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.Full.real_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.moving_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.realize_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.realize_cartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.realize_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.all_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.height_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.height_positive_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.height_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.raised_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.minimax_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.independent_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Client Toric31
+'Directions.Critical.ComplexGap.Toric.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Coordinates.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Coordinates.isomorphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Coordinates.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Coordinates.sum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.pure_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.pure_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.all_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.positive_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.divergence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.infinity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.phase_iff_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.multiplier_count_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.freiman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Volume.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Joint.complex_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Joint.complex_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Joint.cap_eq_signed_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Joint.cap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Joint.even_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Toric.Joint.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.quantized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_heights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.quantized_heights_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.signed_heights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.RealModel.Cartesian.signed_heights_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Label.General.lower_twisted_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Label.General.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.shape_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.profile_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Levels.Free.profile_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.equal_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.equal_prices_through' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.prices_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.field_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.rational_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.power_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.affine_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.eventually_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.moving_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.fixed_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.all_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.Grid.attainable_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.Grid.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.maximum_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.normalized_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.extremizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Transfer.Dyadic.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Mixed31
+'Directions.Critical.ComplexGap.Mixed.limit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.algebraic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Configuration.algebraic_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.real_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.real_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.normalized_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.transfer_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.phase_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.phase_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.lower_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.upper_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.normalized_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.admits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.sum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.axis_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.Coordinates.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.phase_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.phase_iff_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.multiplier_count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.unanchored_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.intrinsic_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Critical.ComplexGap.Mixed.real_intrinsic_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client Grid31
+'GridClient.maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridClient.both_equalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_conics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_oblique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_oblique_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.grid_oblique_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.Pell.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directions.Grid.integralModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Client statements passed. 302 axiom reports.

@@ -1,0 +1,33 @@
+Group Grid31
+Exporting 11 declarations and their dependencies
+Target Directions.Grid.grid_conics
+Target Directions.Grid.grid_gap
+Target Directions.Grid.grid_maximum
+Target Directions.Grid.grid_asymptotic
+Target Directions.Grid.grid_equality
+Target Directions.Grid.grid_full
+Target Directions.Grid.grid_oblique_maximum
+Target Directions.Grid.grid_oblique_equality
+Target Directions.Grid.grid_oblique_full
+Target Directions.Grid.Pell.uniform
+Target Directions.Grid.integralModel
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 134,097,390 bytes, SHA-256 a94865587c92fc5230adeb1d9839442f98e4672aff7733151a9f1a10a36a6ebb
+Running lean4lean
+Running leanchecker
+Passed leanchecker (13.5s)
+Running leanchecker-paranoid
+checked 22843 declarations
+Passed lean4lean (20.8s)
+Running nanoda_bin
+Passed nanoda_bin (3.5s)
+Running con-leche
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 0.4s
+con-leche: stats: check pool: 0.471s wall, 32 workers, 22846 records, busy 14.505s (96.1%); tail 0.019s after the last start, 32 busy then, 0.139s worker-time in it (21.9%)
+con-leche: accepted 22846 declarations (--verified)
+Passed con-leche (1.0s)
+Running con-ron
+con-ron: accepted 22846 declarations (--verified)
+Passed con-ron (1.3s)
+Passed leanchecker-paranoid (17.3s)
+All 6 requested kernel checks passed.

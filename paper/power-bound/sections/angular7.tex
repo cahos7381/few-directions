@@ -1,0 +1,191 @@
+\unit{7}{A quantitative estimate with a smoothed distribution function}
+Section 6 supplies a small fixed error on most windows. For summation
+we need a contraction in the existing error. The reason for using second
+differences is that an affine change of variable alters the linear
+part of a distribution function by another affine function. The
+translation error can therefore be charged to the deviation from
+linearity alone.
+
+\subunit{Statement}
+Write $\omega=\omega(a,n)$, $L=2^{32}$, and fix $0<\rho\le1/100$.
+For every $H\ge1$ there are $\varepsilon>0$, $D_0<\infty$ and $N_0$
+such that on an $H$-sample with $n\ge N_0$, $\omega,E\le\varepsilon$,
+the following estimates hold. Normalize the slopes by (1.2), writing
+$s_i=(f_i-f_a)/(f_{a+n}-f_a)$. The denominator is positive since
+we take $\varepsilon<1$. There is one function $R:\mathbb R\to[0,1]$
+with both properties below.
+\begin{enumerate}
+\item If $0\le d\le 1/L$ and $[s-d,s+d]\subset[1/3,2/3]$, then
+\[
+ |\Delta_d R(s)|\le\frac{\omega}{1000L}+D_0 E,\qquad
+ \Delta_d R(s)=R(s-d)-2R(s)+R(s+d).                            \tag{7a}
+\]
+\item If $[b,b+m)\subseteq I$, $b\le i\le b+m$ and
+$[s_i-\rho,s_i+\rho]\subset(s_b,s_{b+m})$, then
+\[
+ \left|R(s_i)-\frac{i-a}{n}\right|
+             \le 2\frac mn\omega(b,m)+8E.                       \tag{7b}
+\]
+\end{enumerate}
+The constants can depend on $\rho,H$. We use the normalization throughout
+the table, keeping the order, marks and costs. Identity (4.1) still
+holds by (1.1).
+
+\subunit{Secants and ranks}
+For a function $P$ write $[u,v]P=(P(v)-P(u))/(v-u)$ when $u<v$.
+With $x_+=\max(x,0)$ put
+\[
+ P(t)=\frac1n\sum_{k\in I}(t-s_k)_+,\quad
+ r_{u,v}(x)=\frac{(v-x)_+-(u-x)_+}{v-u},\quad
+ R(s)=[s-\rho,s+\rho]P.
+\]
+Thus a secant of $P$ averages a decreasing ramp, equal to one to the
+left of its support of variation $[u,v]$ and zero to its right.
+We use two elementary observations.
+
+First, if $F$ is $D$-Lipschitz on an interval and $u<v$, $u'<v'$
+belong to that interval with each endpoint moving by at most $\xi$,
+then
+\[
+ |[u,v]F-[u',v']F|\le 4D\xi/(v-u).                             \tag{7c}
+\]
+Multiply by $v-u$ and bound both endpoint changes and the change in
+length. Second, on $(s_b,s_{b+m})$ both one-sided derivatives of $P$
+differ from
+\[
+ A(t)=\frac{b-a}n+\frac mn\frac{t-s_b}{s_{b+m}-s_b}
+\]
+by at most $D_b=(m/n)\omega(b,m)+1/n$. Indeed the two derivatives
+count the fractions of ranks with $s_k<t$ and $s_k\le t$. For
+either count $q$, the two consecutive ranks $a+q-1,a+q$ bracket $t$
+and belong to the closed rank interval $[b,b+m]$. Apply the chord
+error at these ranks. It follows that $P$ minus a quadratic with
+derivative $A$ is $D_b$-Lipschitz on the interval. This follows also by
+splitting at the finitely many slope values. A secant of that quadratic
+is $A$ at the midpoint. Under the margin hypothesis of (7b),
+$|R(s_i)-A(s_i)|\le D_b$ and
+$|A(s_i)-(i-a)/n|\le(m/n)\omega(b,m)$.
+
+For $n\ge2$ we have $1/n\le 2E$. In fact at resolution zero the
+prefix of length one contributes row and column errors at least
+$1-d_{x_a}/n$ and $1-d'_{y_a}/n$, where $d'$ denotes column degree.
+Their sum is at least $1-1/n$, since the two classes intersect in one
+rank. This proves (7b). Taking the parent in the preceding argument
+shows that
+\[
+ F(t)=P(t)-t^2/2\quad\text{is $(\omega+1/n)$-Lipschitz on $(0,1)$}.
+                                                               \tag{7d}
+\]
+
+\subunit{Ramps whose endpoints depend on the opposite velocity}
+Fix $Z_i$ at resolution $\ell$ and write $v_k=v_{y_k}$. Suppose
+$u(v),w(v)$ on the velocities in $Z_i\cap I$ are $128$-Lipschitz
+and $w(v)-u(v)\ge\rho/4$. We claim
+\[
+ \left|\sum_{k\in Z_i\cap I}
+   \big(r_{u(v_k),w(v_k)}(s_k)-[u(v_k),w(v_k)]P\big)\right|
+ \le (2/\alpha+8192/\rho)\mathcal E_{x_i}.                       \tag{7e}
+\]
+For a fixed row mark $Z$ at any level, subtract $|Z\cap I|P(t)$
+from the sum of $(t-s_k)_+$ over $Z\cap I$. The result is
+$2e_Z$-Lipschitz on the real line, by the prefix estimate on both
+one-sided derivatives. Thus the error for a fixed pair of endpoints
+is at most $2e_Z$. By (7c) the change in the error when the two
+endpoints move by at most $\xi$ is at most $8e_Z\xi/(\rho/4)$.
+
+For each nonempty finer bin choose one velocity in that bin, starting
+with a single representative for $Z_i\cap I$. At the initial level
+use the fixed-endpoint estimate. At a refinement $p\to p+1$, group
+the changes by the marks $Z$ at level $p+1$. Each is a full row mark
+inside $I$, by nesting of the bins. The representatives before and
+after refinement differ by at most $2^{-p}$. The change per mark is
+at most $8192\,e_Z\,2^{-p-1}/\rho$. Eventually distinct velocities
+are separated, as there are finitely many. Summing the estimates
+proves (7e).
+
+\subunit{A small translation and its fourth corners}
+Let $\lambda=\rho/2^{64}$ and choose $\ell$ with
+$\alpha=2^{-\ell}\le\lambda$. Require
+\[
+ n\ge10,\quad n\lambda\ge1,\quad \omega\le\lambda,\quad
+ 200 E\le\lambda\alpha,\quad D_\ell(H)E\le1/40.
+\]
+For any $|h|\le1/40$, use Section 3 on the windows of relative rank
+within $\lambda$ of $1/2$ and $1/2-h$. Each contains at least
+$\lambda n$ ranks. Take the resulting pair $i,j$. Then
+$|s_i-s_j-h|\le4\lambda$. In the notation of (4.1) the inverse map
+from the fourth slope to the third, for column velocity $v$, is
+\[
+ U_v(t)=s_i+\frac{(v-u')(t-s_i)-(w-u')(s_j-s_i)}{v-u}.
+\]
+In particular $s_k=U_{v_k}(s_{k'})$. Each map has slope in $[1/8,8]$.
+For $0\le t\le1$ and the selected columns we have
+\[
+ |U_v(t)-(t+h)|\le20\lambda,\qquad
+ |U_v(t)-U_{v'}(t)|\le128|v-v'|.                               \tag{7f}
+\]
+For the first estimate subtract $t+s_i-s_j$. The numerator of the
+remaining fraction is $(u-u')(t-s_j)+(v-w)(s_j-s_i)$ and both
+velocity differences are at most $\alpha$. For the second, write
+$U_v(t)-t$ as a fraction with denominator $v-u\ge1/8$ and numerator
+independent of $v$ of absolute value at most two.
+
+In particular the map moves $[0,1]$ by at most $1/20$. Every rank
+of the source zone with $s_k\in[1/4,3/4]$ therefore has its opposite
+corner in $I$. The same holds in reverse. To bound $c=V_j/V_i$ below,
+apply (4.2) with $P$ the ranks in that central band and $Q=I$. At
+least $n/4$ ranks lie there, by $\omega\le\lambda$ and $n\ge10$.
+In particular $c\ge 1/16$, independently of the resolution.
+
+\subunit{Transport of second differences}
+For $s,d$ as in (7a), sum the second difference in the center $t$ of
+$r_{t-\rho,t+\rho}$, at $t=s$ with step $d$, over the target zone
+$Z_j\cap I$. This equals the sum of the same test at the fourth slopes
+$s_{k'}$ over the source zone $Z_i\cap I$. Indeed the test vanishes
+outside $[1/4,3/4]$. Whenever it is nonzero both corresponding ranks
+are inside $I$ by (7f), and the column correspondence is bijective
+on these terms.
+
+The target sum divided by $V_i$ is $c\Delta_d R(s)+O_{H,\rho}(E)$
+by (3.3) and the fixed-ramp estimate. For each $t=s-d,s,s+d$ the
+source summand before differencing is
+\[
+ r_{t-\rho,t+\rho}(s_{k'})
+      =r_{U_{v_k}(t-\rho),U_{v_k}(t+\rho)}(s_k).
+\]
+Apply (7e) using (7f) and the lower slope bound. By (3.3) the cost
+after dividing by $V_i$ is $O_{H,\rho}(E)$. The result averages
+secants of $P$ with the displayed moving endpoints. The part from
+$t^2/2$ in $P$ has secant $U_{v_k}(t)$, which is affine in $t$ and
+cancels under differencing. For the part from $F$, use (7c) with
+original endpoints $t+h\pm\rho$, new endpoints $U_{v_k}(t\pm\rho)$
+and $\xi=20\lambda$. All endpoints are in $(0,1)$. Thus (7d) gives
+an error at most $40\lambda(\omega+1/n)/\rho$ per secant. The
+linear midpoint of the translated ramp also cancels. We have proved
+\[
+ |c\Delta_d R(s)-\Delta_d R(s+h)|
+ \le (160\lambda/\rho)(\omega+1/n)+C E=:W .                      \tag{7g}
+\]
+Here $C$ depends only on $H,\rho$. In particular there is no additive
+error of order $\lambda$ independent of $\omega,E$.
+
+\subunit{Averaging}
+Take $m=2^{25}$, so $md\le1/128$. The exact identity
+\[
+ \sum_{p,q=0}^{m-1}\Delta_d R(s+(p-q)d)=\Delta_{md}R(s)
+\]
+follows by telescoping twice. Multiply by the sign of $\Delta_d R(s)$
+and use (7g) for each shift. The coefficients $c$ can vary with the
+shift, but all are at least $1/16$. Since $|R(t)-t|\le\omega+1/n$
+for $1/4\le t\le3/4$ by (7d), we get
+\[
+ |\Delta_dR(s)|\le16\big(4(\omega+1/n)/m^2+W\big).
+\]
+Now $16(4/m^2+160/2^{64})<1/(1000L)$ and $1/n\le2E$.
+This proves (7a), for instance with $D_0=16C+1$.
+
+\formal{See \leanname{atom\_error}, \leanname{affine\_control},
+\leanname{smooth\_rank}, \leanname{Controlled.move}, \leanname{MovingRamp},
+\leanname{Pair.sum\_input}, \leanname{Shift.calibrate},
+\leanname{Shift.translate}, \leanname{swing\_average} and
+\leanname{smooth\_control}.}

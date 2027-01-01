@@ -1,0 +1,329 @@
+\subunit{The form of the local estimate used in the sum}
+
+Let $I_i(v)=[iv,(i+1)v)$ and write $9I_i(v)=[(i-4)v,(i+5)v)$ when $i\ge4$. Define $\omega_i(v)$ to be the flatness of this ninefold enlargement. At a left boundary take its initial rank to be $\max(i-4,0)v$ and its length to be $9v$. Use the constant extension of $f$ at the right boundary. Only $0\le\omega_i(v)\le1$ will be used at a boundary.
+
+Fix $L=2^\ell=2^{32}$, $K=2^k=2^{20}$ and $\rho=1/(10LK)$. For $w\ge1$ put $u=Kw$ and $v=Lu$. Write $I=I_i(v)$, $J=I_j(u)\subset I$ and let $g$ be the largest $\omega_y(w)$ over the $9K$ ordinary $w$-cells contained in $9J$. Suppose that the concentric enlargement $9I=[a,a+n)$ lies in the rank list, that the smooth estimate of \S{}7 holds there, with constant $D_0$ and $\omega_i(v)\le\rho$. Its normalized slope coordinate is $s_t=(f_t-f_a)/(f_{a+n}-f_a)$.
+
+For clarity, here is how the two conclusions about the \textbf{same} smoothed function $R$ combine. The relative rank coordinates of $9J$ lie between $2/5$ and $3/5$, by $J\subset I$ and $L=2^{32}$. Their normalized slope coordinates lie between $1/3$ and $2/3$, and their span lies in $[1/L-2\rho,1/L+2\rho]\subset(0,2/L]$. Thus the second-difference estimate up to displacement $1/L$ applies in the endpoint argument used after (6.9). It gives an affine function of $s_t$ approximating $R(s_t)$ throughout $9J$ to error
+\[
+ \frac{\omega_i(v)}{1000L}+D_0 E(9I).
+\]
+For every rank $t$ in the closed interval of $9J$, choose a closed ordinary $w$-cell in $9J$ containing $t$, using the last one at the outer right endpoint. Its ninefold enlargement lies in $9I$, and $t$ is at least $4w$ ranks from either enlarged endpoint. In normalized slope coordinates the two margins are at least $4/(9LK)-2\rho>\rho$. The restoration estimate of \S{}7 on this enlarged cell gives
+\[
+ |R(s_t)-(t-a)/n|\le 2g/(LK)+8E(9I).
+\]
+Combine the estimates and subtract the chord at the endpoints of $9J$. The affine approximation cancels, with a loss at most four times the uniform error. As $|9I|/|9J|=L$, this proves
+\[
+ \omega_j(u)\le \omega_i(v)/250 +8g/K+4L(D_0+8)E(9I).
+\]
+Squaring and using $3(8/K)^2\le1/(1000K)$ proves the desired three-scale estimate with local error $P_0E(9I)^2$, where $P_0=3(4L(D_0+8))^2$.
+
+Fix the sample constant $H$. Let $\varepsilon_0>0$ be at most $\rho$ and the discrepancy and flatness thresholds from the smooth estimate. Use \S{}6 at tolerance $\varepsilon_0$ and call its enlargement and threshold $2z+1$ and $\delta$. Put
+\[
+ B_0=4+9z,\qquad d_z=9(2z+1)=2B_0+1,\qquad
+ P_* = P_0+\varepsilon_0^{-2}+\delta^{-2}.
+\]
+For an ordinary cell $I=I_i(v)$ define
+\[
+ p(i,v)=P_*\left(E(9I)^2+E(d_z I)^2\right),
+\]
+where enlargements are concentric and each term is set to zero if its window leaves the table. Suppose $d_z I$ is valid and $\delta$-fine, both windows are $H$-samples and $9v$ is larger than the two size thresholds. If $p(i,v)\ge1$ the bound $\omega_j(u)\le1$ suffices. Otherwise the two discrepancies are within the respective thresholds. Section 6 gives $\omega_i(v)\le\varepsilon_0$, and the preceding argument applies. Thus for each $J\subset I$ there is a $w$-cell $I_y(w)\subset9J$ with
+\[
+ \omega_j(u)^2\le
+   \frac1{100}\omega_i(v)^2+
+   \frac1{1000K}\omega_y(w)^2+p(i,v).
+ \tag{7.1}
+\]
+This deduction is \leanname{Middle.\allowbreak{}recover}, \leanname{recover\_\allowbreak{}square} and \leanname{improved} in \leanname{SmoothRecover.\allowbreak{}lean} and \leanname{Scheme.\allowbreak{}step} in \leanname{SmoothStep.\allowbreak{}lean}. The placement and margin estimates are in \leanname{SmoothCells.\allowbreak{}lean} and \leanname{SmoothRange.\allowbreak{}lean}.
+
+\unit{8}{Summation across scales}
+
+We first give a deterministic estimate. Take $b\ge1$, $G\subset[0,M)$, $B_0\ge4$, $L=2^\ell$, $K=2^k$ with $\ell,k\ge4$, and nonnegative $p(i,v)$. Assume (7.1) whenever $w\ge b$, $u=Kw$, $v=Lu$, $i\ge B_0$, $(i+B_0+1)v\le M$, and $9I_i(v)$ meets $G$. The cell $I_y(w)$ can depend on $j$. Put
+\[
+ v_t=2^t b,\qquad
+ F_t=\sum_{(i+1)v_t\le M}v_t\,p(i,v_t).
+\]
+
+\subunit{Accounting for the fine cell}
+
+A full cell $I_i(v)\subset[0,M)$ is active when $G$ meets $[(i-1)v,(i+2)v)$. For $x\in[0,M)$ put $P_v(x)=\omega_i(v)^2$ on each active cell and zero elsewhere. Let
+\[
+ A_v=\sum_{x<M}P_v(x),\quad
+ H_v(x)=\mathbf1_{\{\exists\,g\in G:\,|x-g|\le v\}},\quad
+ H_v=\sum_{x<M}H_v(x).
+\]
+Both sums are between zero and $M$. The fine cell in (7.1) need not be active. We use the nonnegative quantity
+\[
+ W(y)=P_w(y)+H_{8u}(y)-H_w(y).
+\]
+Take an active cell $J=I_j(u)$ and its containing $v$-cell $I$. If $I$ satisfies the two boundary conditions in (7.1), then $I$ is active, its ninefold enlargement meets $G$ and $9J$ is contained in the rank list. Every rank in $9J$ is within $8u$ of $G$ because $J$ is active. For every full $w$-cell $D=I_y(w)\subset9J$,
+\[
+ w\,\omega_y(w)^2\le\sum_{x\in9J}W(x).
+ \tag{8.1}
+\]
+Indeed if $D$ is active then $P_w=\omega_y(w)^2$ on $D$. Otherwise no rank of $D$ is within $w$ of $G$, so $W=1$ there. This explains why a single exceptional fine cell can be used even when the recursion is available only near $G$.
+
+If the containing cell $I$ fails a boundary condition, each rank in $J$ is within the two end strips $x<(B_0+1)v$ or $x+(B_0+1)v\ge M$. Charge at most one there. Elsewhere apply (7.1) and (8.1) pointwise on $J$. For the fine term the coefficient is now $1/(1000u)$. Its sum over $J$ cancels the factor $u$ in the denominator, and every rank is in at most nine enlarged intervals $9J$. The sum of the local error terms is at most the corresponding $F_t$. With $w=v_r$, $u=v_{k+r}$, $v=v_{\ell+k+r}$ this proves
+\[
+ A_u\le \frac{A_v}{100}+F_{\ell+k+r}
+       +\frac9{1000}\big(A_w+H_{8u}-H_w\big)
+       +2(B_0+1)L\,u\mathbf1_{\{u\le M\}} .
+ \tag{8.2}
+\]
+For $u>M$ the left side is zero, which explains the last indicator.
+
+\subunit{Absorption}
+
+For any depth $d$ write $\mathcal A=\sum_{t<d} A_{v_t}$. Sum (8.2) for $0\le r<\max(d-k-\ell,0)$. At most $k+\ell$ of the $d$ levels are missing from the left. The two shifted sums of the $A$'s on the right are individually at most $\mathcal A$. The difference $H_{8u}-H_w=H_{v_{r+k+3}}-H_{v_r}$ telescopes to at most $(k+3)M$ in total. The sum of the retained dyadic widths $u\le M$ is at most $2M$. It follows that
+\[
+ \mathcal A\le\frac{19}{1000}\mathcal A+\mathcal R M+\sum_{t<d}F_t,\qquad
+ \mathcal R=k+\ell+\frac9{1000}(k+3)+4(B_0+1)L .
+\]
+Hence
+\[
+ \mathcal A\le2(\mathcal R+1)\left(M+\sum_{t<d}F_t\right).
+ \tag{8.3}
+\]
+The argument is uniform in $d,b,M,G$. In particular there is no loss proportional to the number of available scales.
+
+\formal{The hypotheses are \leanname{Improves} in \leanname{SquareInput.\allowbreak{}lean}. The overlap count is in \leanname{SquareCells.\allowbreak{}lean}, the active-cell definitions are in \leanname{SquareHalo.\allowbreak{}lean}, and (8.1) is \leanname{child\_\allowbreak{}cost} in \leanname{SquareIndex.\allowbreak{}lean}. The pointwise and level estimates are \leanname{point\_\allowbreak{}rec}, \leanname{level\_\allowbreak{}rec} in \leanname{SquareStep.\allowbreak{}lean}. Equation (8.3) is \leanname{total\_\allowbreak{}budget} in \leanname{SquareSum.\allowbreak{}lean}.}
+
+\unit{9}{A stopped square estimate and a uniform budget on products}
+
+\subunit{Stability of the ordinary chord}
+
+Write $\lambda_i(v)=(f_{(i+1)v}-f_{iv})/v$. Suppose $i\ge4$, $(i+5)v\le M$ and $\omega=\omega_i(v)<1/100$. Let $\Sigma$ be the span of $9I_i(v)$. Then $\Sigma>0$. For any $t,t+h$ in its closed rank interval,
+\[
+ \left|f_{t+h}-f_t-\frac h{9v}\Sigma\right|\le2\omega\Sigma.
+ \tag{9.1}
+\]
+In particular $v\lambda_i(v)\ge(1/9-2\omega)\Sigma\ge\Sigma/12>0$. Suppose $v$ is even. Write $\lambda$ for this ordinary chord slope and $\lambda_-,\lambda_+$ for the slopes on the two halves. They satisfy
+\[
+ \lambda_-+\lambda_+=2\lambda,\qquad
+ |\lambda_--\lambda|\le72\,\omega\lambda .
+\]
+Indeed the difference between twice the increment on the left half and the increment on the whole cell is at most $6\omega\Sigma$ by (9.1). Fix a reference slope $\lambda_*>0$ and put $D=\lambda/\lambda_*-1$, with $D_\pm$ defined similarly. While $|D|<1/2$ we have $\lambda/\lambda_*\le2$. Thus
+\[
+ D_-^2+D_+^2
+ =2D^2+2(D_--D)^2
+ \le2D^2+41472\,\omega^2 .
+ \tag{9.2}
+\]
+
+\subunit{Stopping on a prescribed block}
+
+Take any interval of levels $[r,s]\subset[0,d)$ and write $V=2^s b$. A rank $x\in G$ passes the preliminary checks if at every level $r\le t\le s$ its cell $I_i(v_t)$ has $i\ge4$, $(i+5)v_t\le M$ and $\omega_i(v_t)<1/100$. Let $E$ be the set passing these checks. Outside the two strips of width $5V$, all the boundary requirements hold. A failure of flatness there contributes at least $10^{-4}$ to $P_{v_t}(x)$ at one level because $x\in G$. Therefore
+\[
+ |G\setminus E|\le10V+10000\sum_{t=r}^s A_{v_t}.
+ \tag{9.3}
+\]
+
+In each level-$s$ cell meeting $E$ use its own chord slope as $\lambda_*$. Discard $x\in E$ at the first level, starting at $s$ and proceeding downwards, where the chord of its current cell has $|D|\ge1/2$. The number of discarded ranks is bounded by
+\[
+ 82944\sum_{t=r}^s A_{v_t}.
+ \tag{9.4}
+\]
+To see this, fix any cell $I$ of level $j\in[r,s]$ below a given top cell, allowing the top cell itself. With the same $\lambda_*$ throughout this tree, the number of $x\in E\cap I$ having some exit at a level between $r$ and $j$ is at most
+\[
+ 4|I|D_I^2+
+ 82944\sum_{x\in I}\sum_{t=r}^{j}P_{v_t}(x).
+ \tag{9.5}
+\]
+The bound is immediate if $E\cap I$ is empty or if $|D_I|\ge1/2$. At the bottom level a cell with $|D_I|<1/2$ has no exit. At an internal cell with $|D_I|<1/2$ meeting $E$, split into halves and apply induction. The two leading terms total at most
+\[
+ 2|I|(2D_I^2+41472\,\omega_I^2)
+ =4|I|D_I^2+82944|I|\omega_I^2
+\]
+by (9.2). Since $I$ meets $E\subset G$, it is active throughout, and the last summand is exactly the new contribution in (9.5). At the top $D_I=0$. Summing over full top cells proves (9.4), since every rank of $E$ belongs to a full top cell.
+
+Put $c_t=100000 A_{v_t}$. For every such block we have obtained $E'\subset G$ satisfying
+\[
+ |G\setminus E'|\le12V+\sum_{t=r}^s c_t.
+ \tag{9.6}
+\]
+At every rank $x\in E'$ and every level in the block the ninefold interval is valid, the flatness is less than $1/100$ and the ordinary chord lies between $\lambda_*/2$ and $2\lambda_*$. This includes both ends of the block. The top chord may depend on the rank. Equation (8.3) gives
+\[
+ \sum_{t<d} c_t\le Y_0\Big(M+\sum_{t<d}F_t\Big),\qquad
+ Y_0=200000(\mathcal R+1).
+ \tag{9.7}
+\]
+
+\subunit{Products and uniformity of the constants}
+
+We spell out how the entropy estimates and the local geometry produce a single pair of constants for many products. Let $P$ be a finite point set in the chosen clean coordinates. Let $B$ bound the number of points of $P$ on any line. A product $X\times Y\subset P\times P$ of parameter $C$ has nonempty factors, with
+\[
+ N=\max(|X|,|Y|),\qquad n_*=\min(|X|,|Y|),\qquad M=N n_*,
+ \qquad N\le C n_*,\qquad |P|\le C n_*^2 .
+\]
+There is a nonzero signed horizontal unit $r_0$ such that $1\le(y_1-x_1)/r_0\le4$ throughout the product. The ambient ordinals of its slopes have diameter at most $C n_*$. List the distinct slopes of $P$ as $\theta_0<\cdots<\theta_{m_P-1}$. On sorting the product edges by slope, with any fixed tie order, write $t_i$ for the ambient ordinal at rank $i$. Thus $f_i=\theta_{t_i}$ and the $t_i$ are nondecreasing, with repetitions and gaps both allowed.
+
+\par\smallskip\noindent \textbf{Uniform conclusion.} Given positive integers $C$ and $q_0$ there exist an integer $A\ge1$ and a real $D>0$, chosen before the product, $B$, the base $b$ and depth $d$, with the following property. Assume
+\[
+ B^2\le n_*,\qquad A(B+1)N\le b.
+\]
+There is $G\subset[0,M)$ with $q_0|[0,M)\setminus G|\le M$, and for every $x\in G$ and $0\le i\le x\le j<M$,
+\[
+ j-i+1\le AN(t_j-t_i+1),\qquad
+ N(t_j-t_i)\le A(j-i+1).
+ \tag{9.8}
+\]
+There are nonnegative costs $c_t$ satisfying $\sum_{t<d}c_t\le DM$ such that (9.6) and all its chord conclusions hold on every block $[r,s]\subset[0,d)$.
+
+To prove this, put $U_0=2(10000C+1)q_0$ and $H_0=\exp(1000(U_0+1))$. Take the regular ranks from the entropy estimate, namely those for which every rank interval containing the rank has mean charge at most $U_0$. The maximal inequality and total charge bound give
+\[
+ U_0|[0,M)\setminus G|\le2(10000C+1)M.
+\]
+The ordinal estimates give (9.8) for any $A\ge\exp(U_0)$. Every valid window of length at least $N$ meeting $G$ is an $H_0$-sample. Each slope value occurs at most $BN$ times in the table, by fixing one endpoint and then using the line bound. Finally for every fixed positive odd integer $a'$ the discrepancy estimate is
+\[
+ \sum_{t<d}\ \sum_{(i+a')v_t\le M}
+ a'v_t\,E([iv_t,(i+a')v_t))^2
+ \le24704\,a'(10000C+1)M.
+ \tag{9.9}
+\]
+These are the four inputs \leanname{Table.\allowbreak{}On.\allowbreak{}loss}, \leanname{Table.\allowbreak{}On.\allowbreak{}rate}, \leanname{Table.\allowbreak{}On.\allowbreak{}sample} and \leanname{Table.\allowbreak{}On.\allowbreak{}budget} in \leanname{SampleCost.\allowbreak{}lean}, with \leanname{Table.\allowbreak{}On.\allowbreak{}fine} for the slope atoms.
+
+Use the choices at the end of \S{}7 for $H_0$. Increase $A$ beyond both size thresholds and $1/\delta$. When $w\ge b$, every valid enlarged window used there has length at least $b\ge A(B+1)N$, so is $\delta$-fine. If $9I$ meets $G$, both enlarged windows meet $G$. The recursion (7.1) follows when the boundary conditions of \S{}8 hold. To sum $v_t p(i,v_t)$, translate the index of each enlarged window to its left endpoint in units $v_t$. This is injective for each enlargement, and $v_t\le a'v_t$. Apply (9.9) for $a'=9$ and $a'=d_z$ to obtain
+\[
+ \sum_{t<d} F_t
+ \le P_*\,24704(9+d_z)(10000C+1)M .
+\]
+We may therefore take
+\[
+ D=Y_0\left(1+P_*\,24704(9+d_z)(10000C+1)\right).
+\]
+All these choices depend only on $C,q_0$.
+
+\formal{The chord bounds are \leanname{ordinary\_\allowbreak{}lower}, \leanname{ordinary\_\allowbreak{}step} and \leanname{dev\_\allowbreak{}step} in \leanname{SquareChord.\allowbreak{}lean}. The stopped estimate is \leanname{stopped} in \leanname{SquareStop.\allowbreak{}lean} and \leanname{exits} in \leanname{SquareExits.\allowbreak{}lean}. The conclusion (9.6) is packaged as \leanname{Ledger} and \leanname{SafePath} in \leanname{SquareInput.\allowbreak{}lean}, with \leanname{ledger} and \leanname{gains} in \leanname{SquareGains.\allowbreak{}lean}. The product calculation uses \leanname{joint\_\allowbreak{}total} in \leanname{SmoothCost.\allowbreak{}lean} and \leanname{Scheme.\allowbreak{}improves} in \leanname{SmoothStep.\allowbreak{}lean}. The final statement is \leanname{AngularBudget} in \leanname{AngularInterface.\allowbreak{}lean}, proved by \leanname{SmoothControl.\allowbreak{}angularBudget} in \leanname{SmoothBudget.\allowbreak{}lean}.}
+
+\unit{10}{From product ranks to a common observer scale}
+
+\subunit{The comparison required}
+
+Write $n=|P|$, let $\iota(x,y)$ be the ordinal of the slope of $xy$ in the ambient list, and let $R(x,y)=|x_1-y_1|$ be horizontal distance. All points have distinct horizontal coordinates. Write $\mathcal D(P)$ for the set of undirected directions. Every ordinal below is between $0$ and $m_P-1$.
+
+Given a set $U$ of ordered distinct pairs and integer parameters $H\ge0$ and $T,S,k\ge1$, the comparison needed for a real $F\ge1$ is as follows. We require $HT\le|\mathcal D(P)|$. Whenever $(x,y),(x,p)\in U$, put $t=\iota(x,y)$ and $j=\iota(x,p)$. For any integer $1\le h\le H$ and ordinal $d$ with
+\[
+ |t-d|\le h,\qquad |t-j|\le hT ,
+\]
+we require
+\[
+ R(x,y)\le4R(x,p),\qquad
+ h|\theta_i-\theta_j|\le 64(4Fk)|\theta_d-\theta_j|
+ \quad\Longrightarrow\quad |i-j|\le S
+ \quad\text{for every ordinal } i.
+ \tag{10.1}
+\]
+Here the distance bound is unconditional, and only the second assertion is an implication. This is \leanname{Gate P U H T S k F 4} in \leanname{AngularGate.\allowbreak{}lean}. The ordinals $d,i$ may be absent from the product. Both the root edge $(x,y)$ and the observer edge $(x,p)$ must be selected.
+
+\subunit{A comparison using only the observer rank}
+
+Fix one product from \S{}9. Let $x_0$ be a retained rank for a block $[r,s]$ in (9.6), with smallest width $v=2^r b=NT$ and largest width $V=2^s b$. Write $j=t_{x_0}$ and let $\lambda_*>0$ be its top chord. Every width $u=2^t b$ in this block satisfies $u\le x_0$, $x_0+u<M$ and
+\[
+\begin{aligned}
+ u\lambda_* &\le24(f_{x_0}-f_{x_0-u}),\\
+ u\lambda_* &\le24(f_{x_0+u}-f_{x_0}),\\
+ f_{x_0+u}-f_{x_0-u}&\le24u\lambda_*.
+\end{aligned}
+ \tag{10.2}
+\]
+Indeed all these endpoints are in the ninefold enlargement at $x_0$. Each of the two increments of rank length $u$ is at least $\Sigma/12$ by (9.1), where $\Sigma$ is its ninefold span. The ordinary chord increment lies between $\Sigma/12$ and $\Sigma$, and the chord slope lies between $\lambda_*/2$ and $2\lambda_*$.
+
+Choose an integer $a\ge F$. Suppose
+\[
+ \frac Vv\ge \max(3AH,10^6 Aak),\qquad
+ J=3\cdot10^6 A^2 a,\qquad S=JkT .
+ \tag{10.3}
+\]
+We show that the ordinal implication in (10.1) follows from $|d-j|\le2hT$, which is automatic under the two stated proximity conditions. Take the first width $u$ in the block with $u\ge3Ahv$. It satisfies $u\le6Ahv$. Then
+\[
+ t_{x_0-u}\le d\le t_{x_0+u}.
+\]
+If the left inequality failed, the first part of (9.8) on the ranks $[x_0-u,x_0]$ would imply $u+1\le AN(2hT+1)\le3Ahv\le u$. The same argument on the right proves the other inequality. Monotonicity in the ambient list and (10.2) give
+\[
+ |\theta_d-\theta_j|\le24u\lambda_*\le144Ahv\lambda_*.
+\]
+The hypothesis of the implication in (10.1) now gives
+\[
+ |\theta_i-\theta_j|\le36864\,Aakv\lambda_* .
+\]
+Take the first width $w$ with $w\ge10^6 Aakv$. It satisfies $w\le 2\cdot10^6 Aakv$. Since $24\cdot36864<10^6$, (10.2) puts $\theta_i$ strictly between $f_{x_0-w}$ and $f_{x_0+w}$. Apply the second part of (9.8) on the two sides of $x_0$. This yields
+\[
+ N|i-j|\le A(w+1)\le3\cdot10^6 A^2akv=NS.
+\]
+The entire comparison used one retained observer rank. In particular no regularity of gaps in the ambient slope list was assumed, and ties within the product cause no division by a small slope difference.
+
+If $AHT\le n_*$, the first part of (9.8) on the whole table also gives
+\[
+ N n_*=M\le AN(t_{M-1}-t_0+1)\le AN|\mathcal D(P)|,
+\]
+so $HT\le|\mathcal D(P)|$. Within one product the horizontal normalization gives the required factor four between the two distances.
+
+\subunit{A common block across all products}
+
+We specify the geometric localization hypothesis used in this step. Let $P$ run over a sequence with $n=|P|\to\infty$. For each fixed integer $q\ge1$ assume that a fixed $C$ works for all sufficiently large members of the sequence as follows. For every set $E$ of ordered distinct pairs with $q|E|\ge n^2$, there are $U_0\subset E$, a finite family $\mathcal F$ of products of parameter $C$, and a positive integer $W$ with
+\[
+ C|U_0|\ge n^2,\qquad
+ \sum_{Z\in\mathcal F}|X_Z||Y_Z|\le Cn^2,\qquad W^4\ge n .
+ \tag{10.4}
+\]
+For every $(x,y)\in U_0$ some product $X_Z\times Y_Z$ contains $(x,y)$ and every $(x,p)\in U_0$ satisfying $|\iota(x,p)-\iota(x,y)|\le W$. This is the localization statement in \leanname{ProductInput.\allowbreak{}lean}.
+
+Let $B$ be a positive integer bounding all line sizes and $H$ a nonnegative integer, both allowed to depend on the member of the sequence. Suppose $B+1$ and $H$ are subpower in $n$, meaning each fixed positive integral power is eventually less than $n$. Fix $F\ge1$ and $q$. Choose
+\[
+ q_0=6(C+1)^2,\quad A,D\text{ from §9 for }(C,q_0),\quad
+ a\in\mathbb N,\quad a\ge F,\quad J=3\cdot10^6 A^2 a,\quad d_0=2(C+1).
+\]
+Choose a positive integer $L_0\ge q_0D$. All these constants are fixed before the packet size $k$ and the requested exponent $p_0$. Here $k\ge1$ is an arbitrary integer, independent of the dyadic exponent used in \S{}8. We claim that for every fixed $k\ge1$ and integer $p_0\ge0$, eventually every such $E$ contains $U$ with $d_0|U|\ge n^2$ and common integers $T,S$ satisfying (10.1) and
+\[
+ (B+1)^{p_0}<S\le n,\qquad S=JkT.
+ \tag{10.5}
+\]
+
+For each member of the sequence set
+\[
+ \begin{aligned}
+ b_0&=(A+1)(B+1)^{p_0+1},\\
+ m&=\min\{j\ge0:2^j\ge \max(3AH,10^6 Aak)\},\\
+ d&=L_0(m+1),\qquad T_{\max}=2^d b_0,\\
+ K_0&=\max\{B^2, AHT_{\max},12q_0 T_{\max}\}.
+ \end{aligned}
+\]
+The bound $2^m\le2\max(3AH,10^6 Aak)$ shows that $T_{\max}$ and $K_0$ are subpower. This uses only closure under fixed powers, products and maxima. Consequently we may assume
+\[
+ JkT_{\max}\le n,\quad (HT_{\max})^4\le n,\quad C K_0^2<n .
+ \tag{10.6}
+\]
+For every product in (10.4) we then have $K_0\le n_*$ by $n\le C n_*^2$, and $HT_{\max}\le W$. These bounds hold simultaneously for every possible family in (10.4).
+
+Apply \S{}9 in each product with the product-dependent base $b=b_0 N$ and common depth $d$. Partition the levels into $L_0$ consecutive disjoint blocks
+\[
+ r_j=j(m+1),\qquad s_j=r_j+m,\qquad T_j=2^{r_j}b_0,\qquad 0\le j<L_0 .
+\]
+The bottom rank width in a product is $NT_j$ and its top to bottom ratio is $2^m$, as required in (10.3). For each product $Z$ and block $j$ mark the product edges whose ranks did not survive the selection (9.6), including those outside $G$. Call this set $V_{Z,j}$. Since $12q_0 T_{\max}\le n_*$ and $M=Nn_*$, (9.6) gives
+\[
+ q_0|V_{Z,j}|\le2M+q_0\sum_{t=r_j}^{s_j} c_t .
+\]
+Each edge corresponds to one rank even if several edges have the same slope. Summation over disjoint blocks and $q_0D\le L_0$ give
+\[
+ q_0\sum_{j<L_0}|V_{Z,j}|\le 3L_0 |X_Z||Y_Z| .
+\]
+Take the union over products separately for each $j$. By (10.4) and averaging there is a single $j$ such that
+\[
+ q_0\left|\bigcup_{Z\in\mathcal F} V_{Z,j}\right|\le3Cn^2.
+\]
+Remove this entire union from $U_0$ to get $U$. Since $3C/q_0\le1/(2(C+1))$, we have $2(C+1)|U|\ge n^2$. Every selected edge has a retained rank in every product containing it.
+
+Put $T=T_j$ and $S=JkT$. The bounds $b_0\le T\le T_{\max}$ and (10.6) give (10.5). For each root $(x,y)\in U$, the product supplied by (10.4) contains all the selected observers in (10.1), since $hT\le HT_{\max}\le W$. Apply the single-rank argument there to the observer. The bound on $HT$ follows in any product containing a selected edge, and such an edge exists. This proves (10.1) with the constants chosen in the required order.
+
+\subunit{Geometric meaning of the comparison}
+
+For a selected root $(x,y)$ and a witness $u\in P\setminus\{x\}$, put
+$h=1+|\iota(x,u)-\iota(x,y)|$. Suppose $256Fk\le h\le H$. Let $z\in P$ lie on the line $xu$ with $hR(x,z)\le Fk R(x,y)$. For any selected $(x,p)$ satisfying $|\iota(x,p)-\iota(x,y)|\le hT$, (10.1) gives $R(x,z)/R(x,p)\le4Fk/h\le1/64$. If $z=x$ then $\iota(p,z)=\iota(p,x)$. Otherwise, with $d=\iota(x,u)$ and $j=\iota(x,p)$, the identity for the three slopes gives
+\[
+ |\operatorname{slope}(p,z)-\theta_j|
+ =\frac{R(x,z)}{R(p,z)}|\theta_d-\theta_j|
+ \le \frac{64\cdot4Fk}{h}|\theta_d-\theta_j|.
+\]
+In particular $p\ne z$, and (10.1) puts $\iota(p,z)$ within $S$ places of $\iota(p,x)$. When ordinals are grouped into consecutive bins of length $S$, the two ordinals are in the same or adjacent bins. This is exactly the sector assertion needed for the observer counts, including witnesses which were never selected as observer edges.
+
+\formal{\leanname{TransferSpan.\allowbreak{}lean} proves (10.2) and the dyadic width choice in \leanname{SafePath.\allowbreak{}covers} and \leanname{SafePath.\allowbreak{}scale}. \leanname{TransferOrd.\allowbreak{}lean} proves \leanname{label\_\allowbreak{}bracket}, \leanname{label\_\allowbreak{}bracket\_\allowbreak{}back}, \leanname{Table.\allowbreak{}On.\allowbreak{}ordinal\_\allowbreak{}inside} and \leanname{Table.\allowbreak{}On.\allowbreak{}ordinal\_\allowbreak{}outside}. The constants in (10.3) and the complete single-rank comparison are in \leanname{TransferCompare.\allowbreak{}lean}, \leanname{Table.\allowbreak{}On.\allowbreak{}compare\_\allowbreak{}width} and \leanname{Table.\allowbreak{}On.\allowbreak{}enough\_\allowbreak{}lines}. The block costs use \leanname{Table.\allowbreak{}On.\allowbreak{}approve} in \leanname{TransferPatch.\allowbreak{}lean} and \leanname{table\_\allowbreak{}block}, \leanname{table\_\allowbreak{}run} in \leanname{TransferBlock.\allowbreak{}lean}. The union over products and the common choice are \leanname{global\_\allowbreak{}block}, \leanname{atlas\_\allowbreak{}gate} and \leanname{atlas\_\allowbreak{}selection} in \leanname{TransferAtlas.\allowbreak{}lean}. The finite conclusion is \leanname{Adequate.\allowbreak{}choice} in \leanname{TransferChoice.\allowbreak{}lean}. The asymptotic quantifiers are \leanname{adequate\_\allowbreak{}eventually} and \leanname{AngularBudget.\allowbreak{}choice} in \leanname{TransferGrowth.\allowbreak{}lean}. The resulting \leanname{ScaleChoice} is defined in \leanname{ScaleChoice.\allowbreak{}lean}, and the sector implication is \leanname{Gate.\allowbreak{}sector} in \leanname{AngularGate.\allowbreak{}lean}.}

@@ -1,0 +1,125 @@
+\unit{3}{Choosing two entries in the same column}
+In the next five sections the base window $I=[a,a+n)$ is an $H$-sample.
+Use the uniform probability $\mu$ on its ranks. We write $E=E(I)$ and
+use $v_x$ as an abbreviation for $v(x)$. The row degree $d_x$ is counted
+only in $I$. At resolution $\ell$, put
+\[
+ \alpha=2^{-\ell},\quad B_\ell=100/\alpha,\qquad
+ A_\ell=100B_\ell/\alpha,\quad C_\ell=1000B_\ell H.
+\]
+For a rank $i<M$ let $Z_i$ be the set of ranks $0\le k<M$ with $x_k=x_i$
+and with $v_{y_k},v_{y_i}$ in the same $\ell$-bin. Write
+$V_i=|I\cap Z_i|$. Call $i\in I$ usable if
+\[
+ \frac{n}{1000|X_0|}\le d_{x_i}\le\frac{Hn}{|X_0|},\qquad
+ \mathcal E_{x_i}\le 100 E d_{x_i},\qquad d_{x_i}\le B_\ell V_i.
+                                                               \tag{3.1}
+\]
+At most $3n/100$ ranks fail one of these conditions. The first accounts
+for $n/100$ by definition. For the second, sum the defects over the
+failing rows and use Section 2. When $E=0$ no row fails this test.
+For the third, each row loses at most $2^\ell d_x/B_\ell=d_x/100$.
+
+\subunit{Anchor selection}
+Let $P$ and $Q$ be two subwindows of $I$ of length at least $\beta n$,
+where $\beta>0$. If
+\[
+                              200 E\le \beta\alpha ,             \tag{3.2}
+\]
+there are usable $i\in P$, $j\in Q$ with the same column mark, that is,
+$y_i=y_j$ and the same $\ell$-bin for $v_{x_i},v_{x_j}$. We call such a
+pair admissible.
+
+Indeed, for any set of marks of one type at level $\ell$, the difference
+between its count in $P$ and its predicted count $|P|$ times its frequency
+in $I$ is at most $2nE/\alpha\le |P|/100$. This follows by subtracting
+two prefixes and summing the errors over the marks. The same estimate holds
+in $Q$. Usability is determined by the row mark. At least $96\%$ of each
+window is usable. The column marks of the usable ranks of $P$ therefore
+account for at least $95\%$ of $I$, and the same holds for $Q$. They
+intersect, as required.
+
+\subunit{Errors relative to a single row}
+For an admissible pair put $c=V_j/V_i$. Both volumes are positive.
+Using (3.1) for both ranks gives
+\[
+ C_\ell^{-1}\le c\le C_\ell,\qquad
+ \mathcal E_{x_i}\le100B_\ell E V_i,\qquad
+ e_{Z_i}(I)\le A_\ell E V_i .                                   \tag{3.3}
+\]
+Here $e_{Z_i}$ denotes the prefix error of the single row mark specifying
+$Z_i$, so $\alpha e_{Z_i}(I)\le\mathcal E_{x_i}$. The same two error
+bounds hold at $j$. Their normalization by the actual volumes will be
+important. The two columns of a rectangle used below can have very
+different frequencies.
+
+\formal{See \leanname{ReadyRows}, \leanname{Table.Sample.pair},
+\leanname{Table.Pair.ratio\_le}, \leanname{Table.Pair.defect} and
+\leanname{Table.Pair.error}.}
+
+\unit{4}{The fourth corner of a rectangle}
+Choose an admissible pair $i,j$ and $k\in Z_i\cap I$. Let $k'$ be the
+unique rank of $(x_j,y_k)$ among the original $M$ entries. Then $k'\in Z_j$, and
+$k\mapsto k'$ is injective. The map may leave $I$. The following
+identity determines when we can use it. Set $u=v_{x_i}$, $u'=v_{x_j}$,
+$w=v_{y_i}=v_{y_j}$, $v=v_{y_k}$. Summing the differences of the
+four $p$-coordinates in (1.1) gives
+\[
+ (v-u') f_{k'}=(w-u')f_j+(v-u)f_k-(w-u)f_i .                     \tag{4.1}
+\]
+Each coefficient before its sign is between $1/8$ and $1$.
+In particular (4.1) also holds with $f$ replaced by
+$g=\pm(f-z)$ for a constant $z$.
+
+For rank intervals $P,Q$ suppose $k'\in I\cap Q$ whenever
+$k\in Z_i\cap I\cap P$. Injectivity gives
+$|Z_i\cap I\cap P|\le |Z_j\cap I\cap Q|$.
+Subtracting prefix errors as above and dividing by $V_i$ proves
+\[
+ \mu(P)\le c\,\mu(Q)+D_\ell(H)E,\qquad
+ D_\ell(H)=2 A_\ell(1+C_\ell).                                  \tag{4.2}
+\]
+Intervals include arbitrary preimages of real intervals under $g$,
+with any choice of endpoint convention. If $g_{k'}$ lies strictly between
+$g_a$ and $g_{a+n}$ then $k'\in I$, including when $g$ is decreasing.
+The strict inequalities avoid problems at plateaus.
+
+\subunit{Two consequences at the coarsest resolution}
+For a closed interval $J$ put $\nu(J)=\mu\{k:g_k\in J\}$. In the rest
+of this section and Section 5 take
+\[
+ K=200+2C_0+2D_0(H),\qquad \theta>0,\qquad KE\le\theta .
+\]
+At level zero $Z_i$ is the whole row. Let $A=[-r,0]$, $B=[L,U]$,
+where $r\ge0$ and $0<L\le U$, with $\nu(A),\nu(B)\ge\theta$.
+Take anchors $i,j$ in the preimages of $A,B$ by (3.2).
+Writing $x=g_i,\ y=g_j,\ s=g_k,\ t=g_{k'}$, (4.1) becomes
+\[
+     t=b y+c' s-d x,\qquad b+c'=1+d,\qquad 1/8\le b,c',d\le8 .
+\]
+The two useful choices of the third corner are as follows.
+\begin{enumerate}
+\item If $L\ge512r$ and $s\in A$, then $L/16\le t\le16U$.
+Indeed the lower estimate follows from $L/8-8r$ and the upper
+from $8U+8r$.
+\item If $r\le U$ and $s\in B$, then $9L/8\le t\le32U$,
+using $b+c'\ge9/8$ and $-d x\ge0$.
+\end{enumerate}
+For either output interval suppose there is room above it, meaning
+that some $g_i$ with $a\le i\le a+n$ strictly exceeds its upper
+endpoint. Since $A$ has positive mass there is also room below.
+Thus (4.2) applies, and the additive term is at most half the input
+mass. We obtain respectively
+\[
+ \nu(A)\le K\nu([L/16,16U]),\qquad
+ \nu(B)\le K\nu([9L/8,32U]).                                    \tag{4.3}
+\]
+In particular if $\nu(A)\ge p\ge\theta$, we can have at most $K/p$
+intervals $B_j=[L_j,U_j]$ of mass at least $\theta$ with
+$L_1\ge512r$, $L_{j+1}\ge512U_j$ and room above $16U_j$.
+The first estimate in (4.3) would put mass at least $p/K$ in each of
+pairwise disjoint intervals. This bound is independent of the lower
+threshold $\theta$ for the $B_j$.
+
+\formal{See \leanname{Table.Pair.rect}, \leanname{Table.Pair.transport},
+\leanname{InternalQuad}, \leanname{BandTransport} and \leanname{ShellPacking}.}

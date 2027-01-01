@@ -1,0 +1,54 @@
+\thispagestyle{opening}
+\phantomsection\addcontentsline{toc}{section}{Main results and proof}
+\noindent{\small\sffamily\color{teal}\bfseries FEW DIRECTIONS\enspace\textperiodcentered\enspace GEOMETRY}
+\hfill{\small\sffamily\color{ash}Research draft\enspace\textperiodcentered\enspace January 2027}\par
+\vspace{2pt}\noindent{\color{line}\rule{\linewidth}{.65pt}}\par
+\vspace{9pt}
+{\raggedright\fontsize{24}{27}\selectfont\bfseries\color{ink}
+A Power Bound for Planar Sets\\with Few Directions\par}
+\vspace{5pt}
+\noindent{\sffamily\color{ash}Few Directions Project\hfill Revised 1 January 2027}\par
+\vspace{8pt}
+\begingroup\small\setlength{\leftskip}{1.2em}\setlength{\rightskip}{1.2em}
+\noindent\term{Abstract.}
+Let $P$ consist of $n$ points in the real affine plane and suppose that its chords
+determine at most $Cn$ unoriented directions. We prove that, for fixed $C>0$
+and all sufficiently large $n$, at least $n^{\delta(C)}$ points lie on a conic,
+possibly degenerate, where $\delta(C)>0$. This answers the power question
+raised by Elekes after Conjecture 3.31 of his survey.
+For $D\le C<D+1$, $D\ge1$ an integer, there is a sharper alternative.
+Either all but at most $2D-1$ points belong to a single nondegenerate conic,
+or some line contains a power of $n$ points. A line of size $2D+2$
+forces the second alternative. This threshold and the loss on the conic
+are sharp. In the second alternative the line conclusion persists inside
+every subset of any prescribed positive density, with a possibly smaller exponent.
+We also construct obstructions. For $d\ge2$ and $C\ge 2^{d-1}/\zeta(d)$,
+no power greater than $1/d$ works, even with an arbitrary positive prefactor.
+The lower bound on the exponent is existential. The main theorems are formalized in Lean.
+\par\endgroup
+
+\unit{M1}{A gap in the size of the longest line}
+For a finite set $P\subset\R^2$ write
+\[
+ n=|P|,\qquad \dom(P)=\{\R(x-y):x,y\in P,\ x\ne y\},
+ \qquad m=|\dom(P)|,\qquad b(P)=\max_\ell |P\cap\ell|.
+\]
+Here $\ell$ ranges over affine lines. A vertical chord contributes one direction,
+as does any set of parallel chords. A \emph{conic subset} lies in the
+zero set of a nonzero polynomial of total degree at most two. A \emph{trace}
+is the whole intersection of such a zero set with $P$. General position means
+that no three points are collinear.
+
+\begin{theorem}[Power bound]\label{th:elekes}
+For every real $C>0$ there are $\delta>0$ and $N$ such that, if $n\ge N$
+and $m\le Cn$, some $X\subseteq P$ has $|X|\ge n^\delta$ and satisfies
+\[
+ a x^2+bxy+c y^2+dx+ey+f=0\qquad ((x,y)\in X),
+ \qquad (a,b,c)\ne (0,0,0).
+\]
+The coefficients are real. One may require $X$ to be in general position
+or to lie on one line.
+\end{theorem}
+A line can be included in the union of two distinct parallel lines.
+This convention matters even for the example in which $P$ itself is collinear.
+The stronger result below identifies the two alternatives by the size of $b(P)$.

@@ -1,0 +1,64 @@
+\unit{M7}{Reading guide and scope}
+The main proof is modular. Part B gives the short description of the limit
+used in M3--M4. Readers familiar with the recovery arguments of \cite{III}
+can use the statements in B2 and return to Part F for the changes needed
+when a slope reverses several unbounded blocks simultaneously. The use
+of a moving root and asymptotic speeds is related to the local study of
+sorting networks \cite{ADHV,DV}. Our probability measures come from
+sampling sites on a given sequence of geometric drawings.
+
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.12\linewidth}p{.44\linewidth}p{.35\linewidth}@{}}
+\toprule
+\term{Part}&\term{What it supplies}&\term{Where it is used}\\
+\midrule
+B, F & Stationarity, finite readings, clocks and upper bounds for distant indices
+ & All three exclusions in M4\\
+A & Estimates for ordered slopes of a product and for tests on a selected scale
+ & L, then T and R\\
+L & Localization and estimates for arbitrary families of ordered pairs
+ & T and R\\
+T & Impossibility of exactly two speeds & M4\\
+R & Injectivity in the presence of at least three speeds & M4\\
+I & Rigidity for injective speeds and a bounded-step contradiction & M4\\
+U & Examples bounding the exponent & Theorem~\ref{th:box}\\
+G & A classification for affine projections & Independent of M1--M6\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+In Parts A, L and T the section numbers run consecutively from 1 to 23.
+Parts F, R and I have separate numbering. The symbol $n$ is local to
+each argument. In particular, in Part A a rank window of length $n$
+may be much smaller than the product of the two set sizes.
+
+\subunit{Quantitative questions}
+There is a gap between the existence of a positive exponent for each
+fixed budget and the examples in Part U. Determining the best exponent,
+even at small integral ratios, remains a separate question. At $C=2$,
+for example, our argument gives some positive exponent and the planar
+integer boxes preclude every exponent above $1/2$. We make no assertion
+of optimality for the additive correction in (M.4).
+
+\subunit{Contributions and verification}
+This is a research draft of the Few Directions Project.
+\href{https://github.com/cahos7381}{@cahos7381} initiated and directed the
+project and requested formal verification and checks of previous work.
+OpenAI Codex developed the arguments, searched the literature and public
+proof repositories, wrote the Lean proofs, and prepared this manuscript. Parallel Codex agents worked on separate parts and reviewed
+the mathematical statements. The repository includes the inputs from the project's previous work
+\cite{Frontier}. Import \leanname{Power31} to use the theorems.
+See \leanname{scripts/claims/Power31.lean} for the coordinate checks,
+\leanname{research/Power.md} for a guide to the statements, and
+\leanname{VERIFICATION.md} for the source inventory and checking procedure. A checked formal statement and a review
+of its mathematical interpretation are distinct tasks. External peer
+review is still needed.
+
+The paper and documentation are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The project code is licensed under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+The accompanying notices give third-party attributions.

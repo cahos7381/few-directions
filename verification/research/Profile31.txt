@@ -1,0 +1,59 @@
+Exporting 37 declarations and their dependencies
+Target Directions.Critical.ComplexGap.GrowthTypes.fixed_template_orders
+Target Directions.Critical.ComplexGap.GrowthTypes.classification
+Target Directions.Critical.ComplexGap.GrowthTypes.unique_order
+Target Directions.Critical.ComplexGap.GrowthTypes.Data.intrinsic
+Target Directions.Critical.ComplexGap.GrowthTypes.Data.at_anchor
+Target Directions.Critical.ComplexGap.power_template
+Target Directions.Critical.ComplexGap.Rank.trichotomy
+Target Directions.Critical.ComplexGap.Fibres.recurring_iff
+Target Directions.Critical.ComplexGap.Fibres.affordable_iff
+Target Directions.Critical.ComplexGap.LocalSize.triangle_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.pair_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.outer_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.worst_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.sum_algebraic
+Target Directions.Critical.ComplexGap.LocalSize.rank_trade
+Target Directions.Critical.ComplexGap.LocalSize.free_limit
+Target Directions.Critical.ComplexGap.LocalSize.triangle_precise
+Target Directions.Critical.ComplexGap.LocalSize.pair_precise
+Target Directions.Critical.ComplexGap.LocalSize.outer_precise
+Target Directions.Critical.ComplexGap.Levels.Two.algebraic
+Target Directions.Critical.ComplexGap.Levels.Two.transcendental
+Target Directions.Critical.ComplexGap.Levels.Two.rank
+Target Directions.Critical.ComplexGap.Levels.Base.algebraic_lower
+Target Directions.Critical.ComplexGap.Levels.Base.transcendental_lower
+Target Directions.Critical.ComplexGap.Sharp.triangle_second
+Target Directions.Critical.ComplexGap.Sharp.joint_second
+Target Directions.Critical.ComplexGap.Sharp.pair_second
+Target Directions.Critical.ComplexGap.cube_many
+Target Directions.Critical.ComplexGap.algebraic_or_expansion
+Target Directions.Critical.ComplexGap.power_branch_lower
+Target Directions.Critical.ComplexGap.one_add_matching
+Target Directions.Critical.ComplexGap.dimension_matching
+Target Directions.Critical.ComplexGap.digits_rate_algebraic
+Target Directions.Critical.ComplexGap.digits_cubic_rate
+Target Directions.Critical.ComplexGap.RealModel.project
+Target Directions.Critical.ComplexGap.RealModel.attainable_eq
+Target Directions.Critical.ComplexGap.RealModel.least_eq
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '6be762c4573d467cf3159beda61a8e74cc269a36', 'version': '4.37.1'}}}
+Export 499,993,411 bytes, SHA-256 87e848ac9b6bafa04d1e7f6c8427d036b89ce4087a747186840d4c08d3b4dd7a
+Running leanchecker
+Passed leanchecker (96.6s)
+Running leanchecker-paranoid
+Passed leanchecker-paranoid (117.3s)
+Running lean4lean
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 51970
+checked 63163 declarations
+Passed lean4lean (166.5s)
+Running nanoda_bin
+Passed nanoda_bin (17.1s)
+Running con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 1.6s
+con-leche: stats: check pool: 1.682s wall, 32 workers, 63166 records, busy 52.952s (98.3%); tail 0.026s after the last start, 32 busy then, 0.130s worker-time in it (15.2%)
+con-leche: accepted 63166 declarations (--verified)
+Passed con-leche (2.4s)
+Running con-ron
+con-ron: accepted 63166 declarations (--verified)
+Passed con-ron (4.2s)
+All 6 requested kernel checks passed.

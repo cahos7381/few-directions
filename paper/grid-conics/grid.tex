@@ -1,0 +1,944 @@
+% Few Directions Project. Research draft. CC BY 4.0.
+% The page design follows the project's Linear Bounds on Directions and the Principal Conic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=24pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{RGB}{20,44,55}
+\definecolor{teal}{RGB}{0,89,98}
+\definecolor{ash}{RGB}{68,88,98}
+\definecolor{rulegray}{RGB}{172,197,200}
+\definecolor{gridgray}{RGB}{210,223,225}
+\definecolor{terracotta}{RGB}{176,72,41}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Extremal Conics in a Square Grid},
+  pdfauthor={Few Directions Project},pdfsubject={Research draft. CC BY 4.0},
+  pdfkeywords={lattice points, conics, parabolas, squares in progressions, Lean}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\itshape\color{ash}Extremal conics in a square grid}
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\sffamily\color{ash}Few Directions Project\enspace\textperiodcentered\enspace
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\hfill
+  \href{https://github.com/cahos7381/few-directions}{github.com/cahos7381/few-directions}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\disc}{\mathcal D}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\grid}{\mathcal G}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\key}[1]{\textbf{\color{teal}#1}}
+\newcommand{\leanlist}[1]{\begingroup\raggedright #1\par\endgroup}
+\newcommand{\id}[1]{{\small\texttt{#1}}}
+\newcommand{\board}{%
+  {\color{gridgray}\linethickness{.28pt}%
+   \multiput(0,0)(1,0){26}{\line(0,1){25}}%
+   \multiput(0,0)(0,1){26}{\line(1,0){25}}}%
+  {\color{rulegray}\linethickness{.45pt}\put(0,0){\framebox(25,25){}}}%
+  {\scriptsize\color{ash}\put(-1,-1.5){\makebox(0,0){0}}%
+   \put(-1.8,25){\makebox(0,0){25}}\put(25,-1.5){\makebox(0,0){25}}}}
+\newcommand{\markpt}[2]{\put(#1,#2){\color{teal}\circle*{.75}}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\sffamily\color{teal}\bfseries FEW DIRECTIONS\enspace\textperiodcentered\enspace LATTICE GEOMETRY}
+\hfill{\small\sffamily\color{ash}Research draft\enspace\textperiodcentered\enspace January 2027}\par
+\vspace{2pt}\noindent{\color{rulegray}\rule{\linewidth}{.6pt}}\par
+\vspace{9pt}
+{\raggedright\fontsize{23}{27}\selectfont\bfseries\color{ink}
+Extremal Conics in a Square Grid\par}
+\vspace{6pt}
+\noindent{\sffamily\color{ash}Few Directions Project}\par
+\vspace{8pt}
+\begingroup\small\setlength{\leftskip}{1em}\setlength{\rightskip}{1em}
+\noindent\key{Abstract.}
+Let $L$ count the squares among $1,25,49,\ldots,24N+1$.
+For all sufficiently large $N$, a nonsingular real conic contains at most
+$2L$ points of $\{0,\ldots,N\}^2$. Every maximizer is a parabola with
+axis parallel to a side. Requiring a nonzero $xy$ coefficient lowers the
+maximum to $2L-2$. All maximizers in this class have diagonal axes and
+come from $(x-y)^2=3(x+y)-2$ by integral translations and reflections.
+We give all placements and all lattice points for both problems.
+The proof uses a congruence in one integral parameter. Near equality,
+the permissible parameters for the two coordinates differ by a shift
+of exactly three. We explain the relation with earlier work on squares
+in arithmetic progressions. The proofs are formalized in Lean~4.\par
+\endgroup
+
+\section{Two extremal problems}\label{sec:results}
+Write $\grid_N=\{0,\ldots,N\}^2$, with $N$ a nonnegative integer.
+For a polynomial
+\[
+ F(x,y)=a x^2+bxy+c y^2+dx+ey+f \qquad (a,b,c,d,e,f\in\R)
+\]
+let $n_N(F)$ be the number of points of $\grid_N$ on $F=0$. Put
+\[
+ \Delta=b^2-4ac,\qquad \disc=4acf+bde-ae^2-cd^2-b^2 f .
+\]
+We require $\disc\ne0$. Equivalently, the homogenized conic is nonsingular,
+since the determinant of the matrix with rows $(2a,b,d)$, $(b,2c,e)$,
+$(d,e,2f)$ is $2\disc$. There is no bound on the real coefficients, which
+may change with $N$. We identify equations that differ by a nonzero scalar.
+
+Our answer uses the generalized pentagonal numbers. For $j\ge0$ put
+\begin{equation}\label{eq:heights}
+ s_j=\floor{\frac{3j+3}{2}},\qquad
+ \hh(t)=\frac{t(t-1)}6,\qquad
+ g_j=\hh(s_j),\qquad L=\#\{j\ge0:g_j\le N\}.
+\end{equation}
+The $s_j$ begin $1,3,4,6,7,9$ and the $g_j$ begin $0,1,2,5,7,12$.
+Throughout the statements a reflection replaces a coordinate $x$ by
+$N-x$, or $y$ by $N-y$.
+
+\begin{theorem}[Unrestricted conics]\label{thm:unrestricted}
+For every sufficiently large $N$,
+\[
+ \max_{\disc\ne0} n_N(F)=2L,\qquad
+ \left|2L-\frac{4\sqrt6}{3}\sqrt N\right|\le2.
+\]
+Up to interchanging the coordinates and reflecting either coordinate,
+the maximizing equations are precisely
+\begin{equation}\label{eq:axis}
+ (x-x_0)(x-x_0-K)=6K^2(y-y_0)
+\end{equation}
+with integers $K\ge1$, $x_0$ and $y_0$. Choose a placement below,
+then put $S=s_{i+L-1}$.
+\begin{alignat*}{2}
+ &i=0,\qquad &&0\le y_0\le N-g_{L-1},\\
+ &i=1,\qquad &&y_0=-1,\quad N=g_L-1 .
+\end{alignat*}
+The horizontal condition is $K(S-1)\le x_0\le N-KS$.
+The full lattice trace consists of the points
+\[
+ (x_0+Kt,\ y_0+\hh(t)),\qquad
+ t\in\{s_j,1-s_j\},\quad i\le j<i+L .
+\]
+\end{theorem}
+
+\begin{theorem}[Nonzero mixed term]\label{thm:oblique}
+For every sufficiently large $N$,
+\[
+ \max_{\disc\ne0,\ b\ne0} n_N(F)=2L-2 .
+\]
+Up to reflecting either coordinate, the maximizing equations are precisely
+\begin{equation}\label{eq:diagonal}
+ (X-Y)^2-3(X+Y)+2=0,\qquad X=x-x_0,\quad Y=y-y_0 ,
+\end{equation}
+where the integers $x_0,y_0$ satisfy $0\le x_0,y_0\le N-g_{L-1}$.
+Their full lattice traces are
+\begin{align*}
+ &(x_0+\hh(t+3),\ y_0+\hh(t)),\\[-2pt]
+ &t\in\{s_j:0\le j<L-2\}\ \cup\ \{1-s_j:0\le j<L\}.
+\end{align*}
+\end{theorem}
+
+The condition $b\ne0$ is imposed in the original grid coordinates.
+It allows ellipses and hyperbolas as well as parabolas. Among parabolas
+it means that the axis is parallel to neither side of the square.
+The extremizers in Theorem~\ref{thm:oblique} all have diagonal axes.
+The symmetry of \eqref{eq:diagonal} already allows interchange of the axes.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{2.32mm}%
+\begin{minipage}[t]{.47\linewidth}
+\centering
+\begin{picture}(29,28)(-3,-2.4)
+\board
+{\color{terracotta}\linethickness{.65pt}
+ \qbezier(0,25)(5,4.1667)(10,0)
+ \qbezier(15,0)(20,4.1667)(25,25)}
+\markpt{0}{25}\markpt{1}{21}\markpt{3}{14}\markpt{4}{11}
+\markpt{6}{6}\markpt{7}{4}\markpt{9}{1}\markpt{10}{0}
+\markpt{15}{0}\markpt{16}{1}\markpt{18}{4}\markpt{19}{6}
+\markpt{21}{11}\markpt{22}{14}\markpt{24}{21}\markpt{25}{25}
+\end{picture}\par
+\small\key{A}\enspace $(x-12)(x-13)=6(y+1)$
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+\centering
+\begin{picture}(29,28)(-3,-2.4)
+\board
+{\color{terracotta}\linethickness{.65pt}
+ \qbezier(0,2)(.7298,7.1086)(14.2423,25)
+ \qbezier(0,1)(.1667,.1667)(1,0)
+ \qbezier(2,0)(7.1086,.7298)(25,14.2423)}
+\markpt{0}{1}\markpt{0}{2}\markpt{1}{0}\markpt{1}{5}
+\markpt{2}{0}\markpt{2}{7}\markpt{5}{1}\markpt{5}{12}
+\markpt{7}{2}\markpt{7}{15}\markpt{12}{5}\markpt{12}{22}
+\markpt{15}{7}\markpt{22}{12}
+\end{picture}\par
+\small\key{B}\enspace $(x-y)^2=3(x+y)-2$
+\end{minipage}
+\caption{Two constructions in $\grid_{25}$. Here $L=8$ and $g_8=26$.
+A uses the exceptional offset $y_0=-1$ and has $16$ points.
+B has $14$ points. This example illustrates the traces without assuming
+that $25$ exceeds the threshold in either theorem.}
+\label{fig:two}
+\end{figure}
+
+The proof has three steps. Five points give a primitive integral equation
+of polynomially bounded height. A divisor estimate then eliminates all
+nonparabolic conics. For parabolas we choose a primitive integer linear
+parameter and count it on either side of the vertex of each quadratic
+coordinate. The count forces the same denominator, six, in every such
+coordinate. When both coordinates are quadratic we must reconcile two
+sets of admissible parameters. A comparison of their three outermost
+values forces the loss of exactly two points at the optimum.
+
+\section{Relation to earlier work}\label{sec:context}
+\key{Integral points on curves.}
+The estimate of Bombieri and Pila \cite[Theorem~5]{BP} gives
+$N^{1/2+o(1)}$ uniformly for conics. They also discuss the large-sieve
+bound $O(\sqrt N\log N)$ immediately after that theorem.
+The latter order follows as well from the affine curve theorem of
+Castryck, Cluckers, Dittmann and Nguyen \cite[Theorem~3]{CCDN},
+after passing to a rational model as in Lemma~\ref{lem:model}.
+For nonparabolic conics of polynomial height, the much smaller
+$N^{o(1)}$ bound is already available from Konyagin and Shparlinski
+\cite[Lemma~5]{KS}, by enlarging the ambient box by a fixed power.
+Section~\ref{sec:norm} gives an elementary proof uniform in the signs
+and square classes of the discriminant.
+
+\key{Squares in progressions.}
+Let $Q(T,q,a)$ count the indices $0\le j<T$ for which $a+qj$ is a
+square, including zero, and take $q>0$. We have
+\[
+ L=Q(N+1,24,1)
+\]
+because $(2s_j-1)^2=24g_j+1$ and the numbers $2s_j-1$ are precisely
+the positive integers coprime to six. The benchmark progression is
+classical. Gonz\'alez-Jim\'enez and Xarles \cite{GX} verified the strong
+form of Rudin's conjecture for $6\le T\le52$,
+and studied uniqueness at lengths where the benchmark gains a square.
+Hajdu and Tengely \cite[Theorem~1]{HT} identified the optimal limiting
+coefficient $\sqrt{8/3}$ for squares in a fixed progression.
+
+There are particularly relevant recent public proofs and notes.
+Koc \cite{Koc} treats primitive progressions with polynomially bounded
+step and proves a uniform gap away from step $24$. Kravatskiy
+\cite[Sections~2--3]{Krav} gives the same arithmetic separation and
+classifies all eventual maximizing translates, including the exceptional
+one in Theorem~\ref{thm:unrestricted}. His argument for unrestricted
+steps assumes a height theorem. The last two sections apply directly
+when the step already has polynomial size. Henriksson's public Lean
+development \cite{Hen} gives the comparison $Q(T,q,a)\le Q(T,24,1)$
+for arbitrary positive step and integral start, in particular for
+$T\ge17877$. Its uniqueness theorem concerns jump lengths.
+
+The numerical bound in Theorem~\ref{thm:unrestricted} follows quickly
+from known results of this kind. Indeed on an integral parabola with
+$a\ne0$ we have
+\begin{equation}\label{eq:ap}
+ (2ax+by+d)^2=(2bd-4ae)y+d^2-4af .
+\end{equation}
+The step is nonzero because $\disc\ne0$ and $\Delta=0$. Reverse the
+order of the rows if necessary. Every occupied row gives a square, and
+each row contains at most two points. A five-point reduction supplies
+the integral equation. Thus the unrestricted upper bound also follows
+from \cite{Hen} and \cite{KS}.
+
+The distinction in the second problem is that both coordinates give
+such progressions and their parameters must correspond point for point.
+We determine how the two sets of signed roots fit together. We give
+the argument in a common integral parameter, without importing any
+of the arithmetic-progression proofs. Section~\ref{sec:alternate}
+explains exactly how their quantitative estimates can replace part of
+the proof. We claim no priority for the arithmetic benchmark, the
+coefficient gap or the classification of its one-dimensional translates.
+
+\section{Levels, placements and constructions}\label{sec:levels}
+The condition $\hh(t)\in\Z$ on an integer $t$ is equivalent to
+$t\equiv0,1\pmod 3$. Its positive solutions, in order, are $s_0,s_1,\ldots$.
+All others are $1-s_j$. Each level $g_j$ therefore has precisely two
+parameters. In particular, if $R=\floor{\sqrt{24N+1}}$, then
+\begin{equation}\label{eq:floor}
+ L=\floor{\frac{2\floor{(1+R)/2}+1}{3}} .
+\end{equation}
+Indeed the largest possible positive parameter is bounded by
+$\floor{(1+R)/2}$, and the formula counts the two allowed classes
+modulo three up to this bound.
+
+The estimate $3j+2\le2s_j\le3j+3$ gives
+\[
+ 3j^2\le8g_j\le3(j+1)^2.
+\]
+Since $g_{L-1}\le N<g_L$, it follows that
+\[
+ 3(2L-2)^2\le32N<3(2L+2)^2 .
+\]
+This proves the error estimate in Theorem~\ref{thm:unrestricted} for
+$2L$ at every $N$. We shall use
+\begin{equation}\label{eq:large}
+ (2L-2)^2>10N\qquad (N\ge10000).
+\end{equation}
+In fact $g_{63}=1520$, so $L\ge64$, and then
+$10N<15(L+1)^2/4<4(L-1)^2$.
+
+For $d\in\Z$ define the block of levels and its parameter set by
+\[
+ J_d=\{j\ge0:0\le d+g_j\le N\},\qquad
+ P_d=\bigcup_{j\in J_d}\{s_j,1-s_j\}.
+\]
+The indices in $J_d$ are consecutive. The block may be empty.
+
+\begin{lemma}[Translated intervals]\label{lem:placement}
+Every $J_d$ has size at most $L$. When $L\ge3$, equality holds precisely
+for the two placements in Theorem~\ref{thm:unrestricted}, with $d$
+in place of $y_0$ and $i$ the first index.
+\end{lemma}
+\begin{proof}
+The formulas in \eqref{eq:heights} give
+\[
+ s_{j+2}=s_j+3,\qquad g_{j+2}-g_j=s_j+1,\qquad
+ 1\le g_{j+1}-g_j\le j+1.
+\]
+We first show $g_{i+h}\ge g_i+g_h$ for all $i,h\ge0$. The cases
+$i=0,1$ follow from $g_0=0$, $g_1=1$ and the one-step lower bound.
+Increasing $i$ by two increases $g_{i+h}-g_i$ by $s_{i+h}-s_i\ge0$.
+If $i,h\ge2$ we have the stronger inequality
+\begin{equation}\label{eq:extra}
+ g_{i+h}-g_i\ge g_{h+1}.
+\end{equation}
+Indeed put $j=i-2$. Then
+$g_{i+h}-g_i=g_{j+h}-g_j+s_{j+h}-s_j$, and
+$s_{j+h}-s_j\ge\floor{3h/2}\ge h+1\ge g_{h+1}-g_h$.
+
+A block of $L+1$ levels would span at least $g_L>N$.
+A block of $L$ levels starting at $i\ge2$ is ruled out by
+\eqref{eq:extra} with $h=L-1$. At $i=0$ we obtain
+$0\le d\le N-g_{L-1}$. At $i=1$ we need $d<0$, $d+1\ge0$ and
+$d+g_L\le N$, which give $d=-1$ and $g_L=N+1$. Conversely each
+listed placement fits the stated $L$ consecutive levels.
+\end{proof}
+
+\key{Constructions.}
+For \eqref{eq:axis} we have $\disc=-36K^4$. The two extreme
+parameters are $1-S$ and $S$, so the horizontal inequalities in
+Theorem~\ref{thm:unrestricted} are exactly the conditions for all $2L$
+points to fit. Such a placement exists for $N\ge25$. Take $K=1$,
+$i=y_0=0$ and $x_0=S-1$. This works since
+$2S-1\le\sqrt{24N+1}\le N$.
+
+For \eqref{eq:diagonal} we have $\disc=-36$ and $\abs b=2$.
+The identity
+\[
+ \hh(t+3)-\hh(t)=t+1
+\]
+gives the equation and shows that our pairs are distinct. Each listed
+$t$ belongs to $P_{y_0}$, and $t+3$ belongs to $P_{x_0}$. For the
+positive parameters this is $s_j+3=s_{j+2}$. For $1-s_j$ with
+$j\ge2$ the translated parameter is $1-s_{j-2}$, and the first two
+negative-side parameters $0,-2$ translate to $3,1$. Thus all $2L-2$
+points are present. The upper bounds below will prove that these
+constructions have no additional grid points.
+
+\section{Five points and an integral equation}\label{sec:model}
+\begin{lemma}\label{lem:model}
+Suppose $N\ge7$ and $F=0$ is nonsingular with at least five points in
+$\grid_N$. Then $F$ is a nonzero real multiple of a primitive integral
+polynomial all of whose coefficients have absolute value at most $N^{16}$.
+\end{lemma}
+\begin{proof}
+No three of the points are collinear. Indeed a quadratic vanishing at
+three distinct points of a line vanishes on that line. Translating
+one point of the line to the origin, write the linear part as $ux+vy$
+and a direction of the line as $(X,Y)\ne(0,0)$. Then
+\[
+ aX^2+bXY+cY^2=0,\qquad uX+vY=0 .
+\]
+These equalities imply $-cu^2+buv-av^2=0$. If $(u,v)\ne(0,0)$,
+substitute a multiple of $(v,-u)$ for $(X,Y)$. The case $(u,v)=(0,0)$
+is immediate. As the translated constant term vanishes, this would
+give $\disc=0$, since translation preserves $\disc$.
+
+Fix five grid points on the conic. Evaluation there has rank five on
+the six-dimensional real vector space of polynomials of degree at most
+two. To isolate the value at any one point, pair the other four and
+take the product of the equations of the two joining lines. That
+product is nonzero at the chosen point and can be normalized to one.
+Thus the common kernel is one-dimensional.
+
+For each of the $(N^{16}+1)^6$ polynomials with coefficients in
+$\{0,\ldots,N^{16}\}$ record its five values. Each is an integer in
+$[0,7N^{18})$. Since
+\[
+ (7N^{18})^5\le N^{95}<N^{96}<(N^{16}+1)^6,
+\]
+two records coincide. Subtract the corresponding polynomials and
+divide out common prime factors. We obtain a nonzero primitive integral
+polynomial in the kernel with the claimed height bound. It is proportional
+to $F$ and nonsingular because $\disc$ is homogeneous of degree three
+in the coefficients.
+\end{proof}
+
+We use a standard divisor estimate in two places. Write $\tau(m)$ for
+the number of positive divisors of a positive integer $m$. For each
+fixed positive integer $k$, eventually $\tau(m)^k\le m$. To see this,
+for fixed $r$ compare $(a+1)^r$ with $p^a$ at each prime power.
+The latter dominates if $p\ge2^r$, since $a+1\le2^a$. For each
+smaller prime the ratio is bounded as $a$ varies. Multiplication gives
+$\tau(m)^r\le C_r m$. Use $r=k+1$ and distinguish
+$\tau(m)\le C_r$ from $\tau(m)>C_r$. Consequently
+\begin{equation}\label{eq:div}
+ \max_{1\le m\le N^A}\tau(m)=N^{o(1)}
+\end{equation}
+for every fixed $A>0$, uniformly down to $m=1$.
+
+\section{A norm equation with arbitrary signs}\label{sec:norm}
+\begin{lemma}\label{lem:norm}
+Let $D$ be a nonzero squarefree integer, allowing $D=1$ and $D<0$.
+For $M\in\Z\setminus\{0\}$, the number of integral solutions to
+$X^2-DY^2=M$ with $\abs X,\abs Y\le H$ is at most
+\[
+ \tau(\abs M)^2\left(2+2\floor{\log_2(H^2+1)}\right)^2.
+\]
+\end{lemma}
+\begin{proof}
+Record $g=\gcd(X,Y)>0$, a divisor of $\abs M$. For fixed $g$, put
+$(u,v)=(X/g,Y/g)$ and $n=M/g^2$. Then $u^2-Dv^2=n$ and
+$\gcd(u,v)=1$. In particular $\gcd(v,n)=1$.
+
+Choose one primitive solution $(a,b)$ in this group and attach to each
+solution $(u,v)$ the divisor $d=\gcd(ub-av,n)$. Write $f=n/d$.
+From
+\[
+ (ub-av)(ub+av)=n(b^2-v^2)
+\]
+and $\gcd((ub-av)/d,f)=1$ we get $f\mid ub+av$.
+Put $h=\gcd(d,f)$. Then $h^2\mid n$ and $h\mid 2av$, so $h\mid2a$,
+whence $h^2\mid4Db^2$. Because $\gcd(b,n)=1$, we have
+$h^2\mid4D$. Squarefreeness gives $h\mid4$.
+
+For two solutions $(u,v),(u',v')$ with the same $d$, let
+$J=uu'-Dvv'$. Both $d$ and $f$ divide $J$. Indeed multiply by
+$b^2$ and substitute $ub\equiv av$ and $u'b\equiv av'$ modulo $d$,
+or their negatives modulo $f$. In either case the result is congruent
+to $(a^2-Db^2)vv'=nvv'$, and $b$ is a unit modulo either divisor.
+Thus $n=df\mid hJ$, so $n\mid4J$. With
+\[
+ t=(u-u')^2-D(v-v')^2=2n-2J
+\]
+this gives $n\mid2t$.
+
+For each of $u,v$ also record its sign bit (nonnegative or negative)
+and the integer $\floor{\log_2(z^2+1)}$ for that coordinate $z$.
+Equal records imply $z^2+1<2(z'^2+1)$, hence $z^2\le2z'^2$ by
+integrality, and conversely. The signs agree, so
+$4\abs{z-z'}\le\abs{z+z'}$.
+For solutions with all records equal, put
+\[
+ A=(u-u')^2,\quad B=(v-v')^2,\quad
+ P=(u+u')^2,\quad Q=(v+v')^2.
+\]
+We have $P\ge16A$ and $Q\ge16B$. Subtracting the two norm equations
+and squaring gives $AP=D^2BQ$, while $P-DQ=4n-t$. Hence
+\[
+ tP=(t-4n)DB,\qquad tDQ=(t-4n)A .
+\]
+If $t\ne0$ then $\abs n\le2\abs t$, so $\abs{t-4n}\le9\abs t$.
+This gives $16A\le9\abs D B$ and $16\abs D B\le9A$, forcing
+$A=B=0$, a contradiction. For $t=0$ the same identities immediately
+give $A=B=0$. The records are therefore injective. The two divisors
+$g,d$ each have at most $\tau(\abs M)$ choices, and the two coordinate
+records give the remaining factors.
+\end{proof}
+
+\begin{proposition}\label{prop:nonparabola}
+Uniformly over nonsingular real conics with $\Delta\ne0$ we have
+$n_N(F)\le N^{o(1)}$.
+\end{proposition}
+\begin{proof}
+With fewer than five points there is nothing to prove. Use
+Lemma~\ref{lem:model} and denote the resulting integral equation
+again by $F$. Choose $k\in\{-1,0,1\}$ such that
+$a'=a+bk+ck^2\ne0$. Failure at all three values would force
+$a=b=c=0$. In the coordinates $(x,y')=(x,y-kx)$ the other
+coefficients are $b'=b+2ck$, $c'=c$, $d'=d+ke$, $e'=e$, $f'=f$.
+Both $\Delta$ and $\disc$ are unchanged.
+Completing the square on $F=0$ gives
+\begin{align*}
+ U&=\Delta y'+b'd'-2a'e,\qquad V=2a'x+b'y'+d',\\
+ U^2-\Delta V^2&=-4a'\disc\ne0.
+\end{align*}
+The map $(x,y)\mapsto(U,V)$ is injective since $\Delta a'\ne0$.
+Extract $\Delta=w^2D$ with $D$ squarefree and $w\ne0$.
+Writing $R=N^{16}$, direct bounds give
+\[
+ \abs\Delta\le5R^2,\quad \abs U\le16R^4,\quad
+ \abs V\le8R^2,\quad \abs{4a'\disc}\le96R^4 .
+\]
+Thus $\abs U,\abs{wV},\abs{4a'\disc}\le N^{128}$ for $N\ge2$.
+Apply Lemma~\ref{lem:norm} to the coordinates $U,wV$ and use
+\eqref{eq:div}. Equivalently, for every fixed positive integer $r$
+we eventually have $n_N(F)^r\le N$ uniformly in $F$.
+\end{proof}
+
+\section{One integer parameter for a parabola}\label{sec:parameter}
+It suffices from now on to consider a set of $n\ge2L-2$ distinct
+grid points on a nonsingular conic, for $N$ sufficiently large.
+By Lemma~\ref{lem:model}, Proposition~\ref{prop:nonparabola} and
+\eqref{eq:large}, we may take $F$ primitive integral of height at most
+$N^{16}$ with $\Delta=0$.
+
+\subsection{An integral change of coordinates}
+There are integers $A,u,v$ with $\gcd(u,v)=1$ such that
+\[
+ F(x,y)=A(ux+vy)^2+dx+ey+f .
+\]
+If $a=0$, then $b=0$ and we can take $(u,v)=(0,1)$.
+Otherwise take $(u,v)$ in the direction $(2a,b)$, reduced to coprime
+integers. We have $2av=bu$, $bv=2cu$, and hence $av^2=cu^2$.
+Thus $u^2\mid a$, and $A=a/u^2$ gives the assertion.
+
+Since $\disc=-A(ue-vd)^2$, both $A$ and $ue-vd$ are nonzero.
+Choose the common sign of $u,v$ so that $m=ue-vd>0$, and complete
+the pair by $w,z\in\Z$ with $uz-vw=1$. Put
+\[
+ t=ux+vy,\quad r=wx+zy,\quad J=dz-ew .
+\]
+Then $x=zt-vr$, $y=ur-wt$ and the equation is
+\[
+ At^2+Jt+f+mr=0.
+\]
+The parameter $t$ determines $r$ and therefore determines the point.
+Also $\abs u,\abs v\le N^{16}$ by the pure square coefficients, so
+$m\le2N^{32}\le N^{40}$.
+
+Fix a reference point $(x_*,y_*)$ with parameters $(t_*,r_*)$.
+Write $B=2At_*+J$ and $h=t-t_*$. Subtraction gives
+\begin{equation}\label{eq:difference}
+ h(Ah+B)=m(r_*-r),\qquad \gcd(m,A,B)=1 .
+\end{equation}
+Indeed a common prime would divide $J$ and hence $d=uJ+wm$ and
+$e=vJ+zm$. The reference equation then forces it to divide $f$,
+contradicting primitivity.
+
+\subsection{Removing the common square factor}
+\begin{lemma}\label{lem:compress}
+Let $g$ be the largest positive integer with $g^2\mid m$ and $g\mid B$.
+Write $m=g^2M$ and $B=gU$. Then
+\[
+ m\mid h(Ah+B)
+ \quad\Longleftrightarrow\quad
+ h=gs\ \text{ for some }s\in\Z\text{ with }M\mid s(As+U).
+\]
+Moreover $\gcd(M,A,U)=1$, and if $p^2\mid M$ for a prime $p$,
+then $p\nmid U$.
+\end{lemma}
+\begin{proof}
+If $p\mid g$, reduction of the original congruence modulo $p$ gives
+$p\mid Ah^2$, hence $p\mid h$ by \eqref{eq:difference}. Substitute
+$h=ph'$, $B=pB'$ and cancel $p^2$. The new modulus $m/p^2$ and
+coefficients $A,B'$ still have no common prime. Repeating with
+$g/p$ in place of $g$ proves $g\mid h$. Direct substitution now
+gives the equivalence. The coprimality assertion follows as before,
+and $p^2\mid M$, $p\mid U$ would allow $gp$ in place of $g$.
+\end{proof}
+
+Our points now have distinct integral parameters $s$, including zero.
+Equation \eqref{eq:difference} gives $M(r_*-r)=s(As+U)$ and
+\begin{equation}\label{eq:windows}
+ \begin{aligned}
+ M(x-x_*)&=vA s^2+(zMg+vU)s,\\
+ M(y-y_*)&=-uA s^2+(-wMg-uU)s.
+ \end{aligned}
+\end{equation}
+In particular both coordinates use the same parameter and the same
+modulus. For each parameter define its label
+\[
+ \mathcal L(s)=\{p\text{ prime}:p\mid M,\ p\mid s\}.
+\]
+
+\begin{lemma}\label{lem:spacing}
+Equal labels imply $M\mid s-s'$.
+\end{lemma}
+\begin{proof}
+Consider a prime power $p^k\Vert M$. If $p$ divides both parameters,
+the assertion modulo $p$ is immediate. For $k\ge2$,
+Lemma~\ref{lem:compress} gives $p\nmid U$, so
+$p\nmid As+U$ and $p\nmid As'+U$. Thus $p^k$ divides both parameters.
+If $p$ divides neither, then $p^k$ divides $As+U$ and $As'+U$.
+In this case $p\nmid A$ by coprimality, and subtraction gives
+$p^k\mid s-s'$. The result follows for the full modulus.
+\end{proof}
+
+\section{The gap below the maximal density}\label{sec:gap}
+Let $\alpha$ be the number of labels used by our points. With
+$\omega(M)$ the number of distinct prime factors of $M$,
+\begin{equation}\label{eq:labels}
+ \alpha\le 2^{\omega(M)}\le\tau(M),\qquad
+ 100\alpha^2\le N
+\end{equation}
+for all sufficiently large $N$, uniformly since $M\le N^{40}$ by
+construction and \eqref{eq:div} applies.
+
+Consider either coordinate $W$ in \eqref{eq:windows} with nonzero
+quadratic coefficient, writing
+\[
+ M(W-W_*)=a_0 s^2+b_0s,\qquad R=\abs{a_0}\ge1 .
+\]
+At least one such coordinate exists.
+\begin{lemma}\label{lem:four}
+For all sufficiently large $N$, if $n^2>10N$ then
+$M=6$, $R=1$ and $\alpha=4$.
+\end{lemma}
+\begin{proof}
+Split the parameters according to the sign of $2a_0s+b_0$, assigning
+zero to the nonnegative side. Two on the same side satisfy
+\[
+ \abs{a_0(s-s')}\le\abs{a_0(s+s')+b_0}
+\]
+by squaring. Consequently $R(s-s')^2\le M\abs{W-W'}\le MN$.
+On each side and for each label, Lemma~\ref{lem:spacing} spaces the
+parameters by multiples of $M$. Subtracting the smallest and dividing
+by $M$ gives distinct integers between zero and
+$k=\floor{\sqrt{N/(MR)}}$. Hence
+\begin{equation}\label{eq:side}
+ n\le 2\alpha(k+1),\qquad MRk^2\le N .
+\end{equation}
+The additive one is needed even when the parameter interval is shorter
+than the modulus.
+
+Except when $(M,R,\alpha)=(6,1,4)$ we have
+\begin{equation}\label{eq:rate}
+ 15\alpha^2\le32MR .
+\end{equation}
+Indeed $4^{\omega(M)}/M$ is bounded by the product of $4/p$ over
+the primes dividing $M$. The primes $2,3$ give a combined factor
+$8/3$. Each prime at least five contributes a factor at most $4/5$.
+Omitting either small prime gives at most $2$, and a repeated prime
+at least halves the ratio. This leaves just
+$M=6$, for which $R\ge2$ or $\alpha\le3$ implies \eqref{eq:rate}.
+
+Using $8(k+1)^2\le9k^2+72$ and
+\eqref{eq:labels}--\eqref{eq:rate} in the nonexceptional case, we get
+\[
+ n^2\le\tfrac92\alpha^2k^2+36\alpha^2
+ \le\left(\tfrac92\cdot\tfrac{32}{15}+\tfrac{36}{100}\right)N
+ <10N .
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:profile}
+If $n^2>10N$, every quadratic coordinate $W$ in \eqref{eq:windows}
+has, after a possible reflection, the form
+\begin{equation}\label{eq:profile}
+ W=d_W+\hh(s+\beta_W),\qquad d_W,\beta_W\in\Z .
+\end{equation}
+All parameters $s+\beta_W$ belong to $P_{d_W}$. There is at least one
+parameter $s$ not divisible by three, in addition to $s=0$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:four} reflect $W$ if necessary so that
+$6(W-W_*)=s(s+B')$ for an integer $B'$. All four subsets of $\{2,3\}$
+occur as labels. The empty label gives an $s$ coprime to six. It follows
+that $s+B'\equiv0\pmod6$ and $\gcd(B',6)=1$. Thus
+$\beta_W=(B'+1)/2$ is integral, with $\beta_W\equiv0,1\pmod3$.
+We can take $d_W=W_*-\hh(\beta_W)$, proving \eqref{eq:profile}.
+The assertion about $P_{d_W}$ follows from $0\le W\le N$.
+\end{proof}
+
+In particular $n\le\abs{P_{d_W}}\le2L$ by Lemma~\ref{lem:placement}.
+Together with \eqref{eq:large} and the construction this proves
+the unrestricted numerical maximum.
+
+\section{Equality in the unrestricted problem}\label{sec:equality}
+Suppose $n=2L$. For each quadratic coordinate in
+\eqref{eq:profile}, the set of realized parameters $s+\beta_W$
+must be the whole of $P_{d_W}$. In particular the smallest and
+largest values sum to one. The points with smallest and largest
+$s$ therefore have the same $W$ coordinate. If both coordinates
+were quadratic they would agree in both coordinates, contradicting
+distinctness. Hence one of $u,v$ vanishes in \eqref{eq:windows}.
+
+Interchange the axes if necessary so that $v=0$. Now $u=\pm1$,
+$t=ux$, and $t-t_*=gs$. Reflect $x$ if needed so that it increases
+with $s$. After the possible reflection of $y$ from
+Proposition~\ref{prop:profile}, relabel $s+\beta_y$ as $r$.
+We obtain
+\[
+ x=x_0+Kr,\qquad y=y_0+\hh(r),\qquad K=g\ge1
+\]
+with integral offsets. Lemma~\ref{lem:placement} gives the two
+vertical placements. Both extreme parameters occur, so their
+horizontal coordinates give the claimed inequalities.
+
+This also identifies the whole equation. The quadratic part in
+the oriented coordinates is a nonzero multiple of $x^2$.
+In coordinates $X=x-x_0$, $Y=y-y_0$ write the equation as
+$\lambda X^2+\mu X+\nu Y+\delta=0$. Each full block contains
+the parameters $3,-2,4$, giving the three points
+$(3K,1),(-2K,1),(4K,2)$. Substitution gives
+$\mu=-\lambda K$, $\nu=-6\lambda K^2$ and $\delta=0$.
+Thus the equation is proportional to \eqref{eq:axis}.
+This completes the proof of Theorem~\ref{thm:unrestricted}.
+
+\section{Matching two coordinate windows}\label{sec:oblique}
+Assume $b\ne0$ and $n\ge2L-2$. Then $u$ and $v$ are both nonzero, so
+by \eqref{eq:large} and Proposition~\ref{prop:profile} we have
+\begin{equation}\label{eq:both}
+ x=d_x+\hh(s+\beta_x),\qquad y=d_y+\hh(s+\beta_y)
+\end{equation}
+after independent reflections. The two shifts are distinct, for
+otherwise $x-y$ would be constant and our nonsingular conic would
+contain three collinear points. Equivalently, if the shifts were equal
+then at most one of each pair of opposite parameters could occur,
+giving $n\le L$.
+
+We have $\beta_x\equiv\beta_y\pmod3$. Indeed $s=0$ occurs, so
+both shifts lie in the classes $0,1$ modulo three. If they were
+different modulo three, the two conditions
+$s+\beta_x,s+\beta_y\equiv0,1\pmod3$ would force every $s$ to
+be divisible by three, contrary to Proposition~\ref{prop:profile}.
+By symmetry suppose $h=\beta_x-\beta_y>0$, so $h\ge3$.
+Set $t=s+\beta_y$. The two parameters are $t$ and $t+h$.
+
+\begin{lemma}[The two endpoints]\label{lem:ends}
+For $N$ sufficiently large, \eqref{eq:both} with $h\ge3$ and
+$n\ge2L-2$ implies
+\[
+ h=3,\qquad n=2L-2,\qquad
+ 0\le d_x,d_y\le N-g_{L-1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $S_x$ and $S_y$ be the largest parameters in $P_{d_x}$ and
+$P_{d_y}$, respectively. The corresponding minima are $1-S_x$
+and $1-S_y$. Each set has at most $2L$ elements and at least $2L-2$,
+of which at most two are missing. Its block contains at least three
+levels. Since $s_{j+2}=s_j+3$, the largest three parameters in
+each set span three units, and the smallest three do also.
+
+At least one of the three largest $y$ parameters occurs, so
+$S_y-3+h\le S_x$. At least one of the three smallest $x$ parameters
+occurs, so $1-S_x+3-h\ge1-S_y$. Hence
+\[
+ S_y-3+h\le S_x,\qquad S_x-3+h\le S_y.
+\]
+As $h\ge3$, both inequalities are equalities, $h=3$, and
+$S_x=S_y$.
+
+It follows that exactly the two largest $y$ parameters and the two
+smallest $x$ parameters are missing. Indeed those two at either end
+would translate beyond the corresponding limit, and there is room
+for no other omissions. Thus both parameter sets have size $2L$,
+and $n=2L-2$.
+
+Each full block contains the level $g_2=2$ by
+Lemma~\ref{lem:placement}. In particular the $y$ parameter $-3$
+occurs, so $0$ occurs as an $x$ parameter. The $x$ parameter $4$
+occurs, so $1$ occurs as a $y$ parameter. Therefore $d_x,d_y\ge0$.
+Both blocks start at zero, as claimed.
+\end{proof}
+
+With $X=x-d_x$ and $Y=y-d_y$ we now have
+$X=\hh(t+3)$ and $Y=\hh(t)$, hence $X-Y=t+1$.
+This gives \eqref{eq:diagonal}. The equation is symmetric in
+$X,Y$, so the temporary choice of which shift is larger imposes
+no further orientation condition. There are at least five points,
+and the uniqueness argument in Lemma~\ref{lem:model} makes the
+original equation proportional to this one. The construction in
+Section~\ref{sec:levels} supplies $2L-2$ distinct points for every
+admissible copy and the upper bound permits no others. This proves
+Theorem~\ref{thm:oblique}.
+
+\section{An alternative reduction to arithmetic progressions}\label{sec:alternate}
+The following argument locates the dependence on earlier arithmetic
+results more precisely. It is independent of the formal proof above.
+Keep Lemma~\ref{lem:model}, the nonparabolic bound and the elementary
+geometry of the endpoint argument. To recover the density reduction
+via \eqref{eq:ap}, use the uniform estimate from \cite{Koc} or the
+argument in \cite[Section~2]{Krav}. For fixed $A$, positive $q\le T^A$,
+$a\ge0$, $\gcd(a,q)=1$ and $q\ne24$, it gives
+\begin{equation}\label{eq:koc}
+ Q(T,q,a)\le \tfrac32\sqrt T+O_A(T^{1/4}).
+\end{equation}
+Here the number $\rho$ of roots of $z^2\equiv a\pmod q$ satisfies
+$15\rho^2\le32q$ away from $24$. The end correction is $O(\rho)$
+and $\rho\le2^{\omega(q)+1}$, so \eqref{eq:div} controls it uniformly.
+The constant $3/2$ is a convenient relaxation. The strict separation
+from $\sqrt{8/3}$ is what matters, even to distinguish $L-1$ hits.
+
+\key{Normalization.}
+Take $T=N+1$. The step in \eqref{eq:ap} is polynomially bounded by
+Lemma~\ref{lem:model}. Orient the row coordinate so the step is positive,
+and discard the prefix preceding the first square. Divide by the
+largest square in the gcd of start and step. The remaining progression
+has the form $v(A_0+B_0j)$ with $v$ squarefree and
+$\gcd(A_0,B_0)=1$. Because its first term is a square, $v\mid A_0$
+and $\gcd(v,B_0)=1$. Every square now occurs at an index divisible
+by $v$. Substituting $j=vi$ and dividing by $v^2$ leaves the primitive
+progression $A_0/v+B_0i$ of length at most $\lceil T/v\rceil$.
+This operation preserves the square hits, including a possible zero.
+
+If $v\ge2$, pad to length $\lceil T/2\rceil$ and apply
+\eqref{eq:koc} or the step-$24$ bound from Lemma~\ref{lem:placement}.
+The step is still bounded by a fixed power of the padded length.
+This gives fewer than $L-1$ hits for large $N$. For $v=1$ pad to
+length $T$ and use \eqref{eq:koc} again. Since $n\ge2L-2$
+requires at least $L-1$ hits in each relevant coordinate, the only
+possibility is $v=1$, $B_0=24$. A unit square modulo $24$ is
+$1$, so upon restoring the prefix and common square factor, the
+right-hand side of \eqref{eq:ap} has the form
+\[
+ B^2\bigl(24(y-d_y)+1\bigr),\qquad 0<B\in\Z,\quad d_y\in\Z.
+\]
+Each grid point thus gives a signed integer square root of
+$24(y-d_y)+1$. Writing the root as $2t-1$ yields
+$y=d_y+\hh(t)$, with $t$ integral and affine linear in $(x,y)$.
+Different grid points have different $t$ since the original left
+side before squaring has nonzero $x$ coefficient.
+
+\key{The second coordinate.}
+When $b\ne0$ the same argument with $x$ and $y$ interchanged
+gives $x=d_x+\hh(r)$. The linear parts of the two signed roots
+are proportional since $b^2=4ac$. Hence $r=\lambda t+\mu$ with
+$\lambda\ne0$. Each realized parameter set omits at most two
+members of some $P_d$. Among the positive parameters in a block
+of at least $L-1$ levels there are at least three disjoint pairs
+of consecutive integers, since every other gap is one. At least
+one such pair survives. Thus both $\lambda$ and $\lambda^{-1}$
+are integers. Replace $r$ by $1-r$ if necessary to get
+$r=t+\mu$ with $\mu\in\Z$. The surviving consecutive pair forces
+$\mu\equiv0\pmod3$. A zero shift would put all the points on a line.
+Lemma~\ref{lem:ends} now applies after possibly switching coordinates.
+This recovers the two-point loss and the diagonal classification.
+
+If $b=0$, the nonzero quadratic coefficient may be taken to be $a$.
+Then $x$ is affine in $t$, and the occurrence of consecutive
+parameters again forces integral slope and intercept. At $2L$ points,
+the placement and fit conditions follow as in Section~\ref{sec:equality}.
+The two possible families of vertical placements are the translates
+of \cite[Section~3]{Krav}, with the length convention $T=N+1$.
+The use of polynomial height throughout this section avoids any
+need for an estimate on unrestricted common differences.
+
+\section{Formal statements and scope}\label{sec:lean}
+Import \id{Grid31}. The joint statements are in
+\id{Grid31.Grid.GridConics}, in the namespace \id{Directions.Grid}. The theorem \id{grid\_conics} asserts that
+for all sufficiently large $N$ the structures \id{Sharp N} and
+\id{Oblique.Sharp N} both hold. Each gives a uniform upper bound,
+attainment, both directions of the classification and the exact
+grid trace of every listed equation. The theorem \id{grid\_gap}
+compares the two greatest attainable cardinalities directly.
+The statements concern real coefficients and the closed lattice
+square. The eventual threshold is uniform in the equation.
+We do not give a numerical value for it.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\toprule
+\textbf{Argument} & \textbf{Selected Lean declarations}\\
+\midrule
+Levels and translations &
+\leanlist{\id{count\_formula}, \id{count\_error}, \id{span\_extra}, \id{placement\_of\_full}}\\
+Integral model & \leanlist{\id{Model.real\_model}, \id{integralModel}}\\
+Divisor and norm estimates &
+\leanlist{\id{smallDivisors}, \id{Pell.Family.bound}, \id{Pell.uniform}}\\
+Parameter and modulus &
+\leanlist{\id{Form.frame}, \id{compress}, \id{Reduced.spacing}, \id{Frame.Scale.chart}}\\
+Counting and normalization &
+\leanlist{\id{Window.count}, \id{Window.rigid}, \id{Window.profile}, \id{parabola\_upper}}\\
+Unrestricted equality &
+\leanlist{\id{single\_axis}, \id{parabola\_witness}, \id{Shape.matches\_of\_witness}}\\
+Two windows &
+\leanlist{\id{Oblique.Near.match\_windows}, \id{Oblique.aligned}, \id{Oblique.parabola}}\\
+Diagonal equation and trace &
+\leanlist{\id{Oblique.Copy.identify}, \id{Oblique.Copy.trace\_card}}\\
+Theorem~\ref{thm:unrestricted} &
+\leanlist{\id{grid\_maximum}, \id{grid\_asymptotic}, \id{grid\_equality}, \id{grid\_full}}\\
+Theorem~\ref{thm:oblique} &
+\leanlist{\id{grid\_oblique\_maximum}, \id{grid\_oblique\_equality}, \id{grid\_oblique\_full}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formalization uses integers for the lattice, with the height
+numerator \id{height t} equal to $t(t-1)$. It records the placements
+in \id{Shape} and \id{Oblique.Copy}. The matching conditions specify
+a nonzero scalar multiple at every real pair $(x,y)$. The proofs even
+start with an arbitrary subset of the grid on the conic having at least
+the asserted maximum size, and identify that subset with the entire
+listed trace. The supplementary deduction in Section~\ref{sec:alternate}
+and the historical comparison are expository.
+
+\medskip
+\noindent\key{Contributions and attribution.}
+\href{https://github.com/cahos7381}{@cahos7381} initiated and directed
+the Few Directions Project. OpenAI Codex developed the arguments,
+searched the literature and public proof repositories, formalized the
+proofs and prepared this manuscript. The grid question arose in the
+study of planar projections of integer boxes. The five-point interpolation
+in \id{ModelUnique.lean} adapts the project's earlier
+\href{https://github.com/cahos7381/few-directions/blob/cad13c74c09315b51aaf369e73af644d99c88528/Directions/Occupancy/HullFive.lean}{\id{HullFive.lean}}
+to integer pairs. The formalization uses Lean~4 and Mathlib.
+This is a research draft. Independent review of the proofs, the formal
+statements and the literature comparison is welcome.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{BP}
+E.~Bombieri and J.~Pila,
+\href{https://people.maths.ox.ac.uk/pila/Ovals.pdf}{\emph{The number of integral points on arcs and ovals}},
+Duke Math.~J. \textbf{59} (1989), 337--357.
+
+\bibitem{CCDN}
+W.~Castryck, R.~Cluckers, P.~Dittmann and K.~H.~Nguyen,
+\href{https://arxiv.org/pdf/1904.13109}{\emph{The dimension growth conjecture,
+polynomial in the degree and without logarithmic factors}},
+arXiv:1904.13109 (2019).
+
+\bibitem{GX}
+E.~Gonz\'alez-Jim\'enez and X.~Xarles,
+\href{https://doi.org/10.1112/S1461157013000259}{\emph{On a conjecture of Rudin
+on squares in arithmetic progressions}},
+LMS J.~Comput.~Math. \textbf{17} (2014), 58--76.
+\href{https://arxiv.org/pdf/1301.5122}{Preprint}.
+
+\bibitem{HT}
+L.~Hajdu and Sz.~Tengely,
+\href{https://doi.org/10.1007/s11139-020-00331-5}{\emph{Powers in arithmetic progressions}},
+Ramanujan J., published online in 2021.
+\href{https://d-nb.info/1229902422/34}{Full text}.
+
+\bibitem{Hen}
+A.~Henriksson,
+\href{https://github.com/ad-he-nx/strong-super-strong-rudin-lean/tree/4137d59996089609c9ca5d5a8fefc28098d5166f}{\emph{Strong and super-strong Rudin on two ranges and a finite criterion}},
+public Lean development (2026), revision \id{4137d599}.
+See \href{https://github.com/ad-he-nx/strong-super-strong-rudin-lean/blob/4137d59996089609c9ca5d5a8fefc28098d5166f/RudinSolution.lean}{\id{RudinSolution.lean}},
+especially \id{strong\_ranges}.
+
+\bibitem{Koc}
+V.~Koc,
+\href{https://github.com/vincentkoc/solved-conjectures/blob/1b550b81d0bfb47077a068c22091aa87aa14c66e/research/wikipedia/rudin-squares/POLYNOMIAL-DIFFERENCES.md}{\emph{Squares in progressions with polynomially bounded difference}},
+public note and Lean development (2026), revision \id{1b550b81}.
+See \href{https://github.com/vincentkoc/solved-conjectures/blob/1b550b81d0bfb47077a068c22091aa87aa14c66e/research/wikipedia/rudin-squares/RudinPolynomialExtremal.lean}{\id{RudinPolynomialExtremal.lean}}.
+
+\bibitem{KS}
+S.~V.~Konyagin and I.~E.~Shparlinski,
+\href{https://arxiv.org/pdf/1012.1444v2}{\emph{On the convex hull of the points on modular hyperbolas}},
+arXiv:1012.1444v2 (2010).
+
+\bibitem{Krav}
+A.~Kravatskiy,
+\href{https://github.com/alexlegeartis/RudinConjecture/blob/d914ac1eac6ae511e6a06e571e1b433faf36bc7d/research/notes/eventual-classification.md}{\emph{Eventual classification of strong Rudin maximizers}},
+public research note dated 13 December 2026, archived in revision \id{d914ac1e}.
+\end{thebibliography}
+
+\end{document}

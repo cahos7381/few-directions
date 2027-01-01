@@ -1,0 +1,155 @@
+\unit{6}{Qualitative flatness from a single translation}
+
+\subunit{Statement and the inputs from the anchor estimates}
+
+Let the table of slopes of a product $X_0\times Y_0$ have size $M$. At rank $i$ the endpoints are $x_i,y_i$, the slope is $f_i=f(i)$ and the normalized horizontal coordinates are $v(x_i),v(y_i)$. Every horizontal difference $v(y)-v(x)$ is at least $1/8$. An $H$-sample is a window $[a,a+n)\subset[0,M)$, $n>0$, $H\ge1$, on which the rows of degree outside
+\[
+ \left[\frac n{1000|X_0|},\frac{Hn}{|X_0|}\right]
+\]
+account for at most $n/100$ ranks. Let $E=E([a,a+n))$ be the weighted sum of row and column discrepancies over all resolutions defined in \S{}2. The window is $\delta$-fine if each slope value occurs at most $\delta n$ times there.
+
+\par\smallskip\noindent \textbf{Claim.} For every $H\ge1$ and $\varepsilon>0$ there are integers $z,N$ and a number $\delta>0$ such that, for every table and every $m\ge N$, the following holds. Put
+\[
+ n=(2z+1)m,\qquad b=a+zm.
+\]
+If the parent $[a,a+n)$ is an $H$-sample, is $\delta$-fine and has $E\le\delta$, then $\omega(b,m)\le\varepsilon$. The constants are independent of the product and of $a,m$.
+
+We recall the three inputs used in the proof.
+
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 1.}For every $\eta>0$ there exist $\sigma,\delta_0>0$ and $N_0$ depending only on $H,\eta$ such that every $\delta_0$-fine $H$-sample with $n\ge N_0$ and $E\le\delta_0$ satisfies
+\[
+    a\le i\le j\le a+n,\quad j-i\ge\eta n
+    \quad\Longrightarrow\quad f_j-f_i>\sigma S,
+    \qquad
+    S=f_{a+\lfloor7n/8\rfloor}-f_{a+\lfloor n/8\rfloor}.
+    \tag{6.1}
+\]
+This is the non-collapse estimate of \S{}5. Both rank endpoints are permitted.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 2.}Fix $\ell\ge0$, put $\alpha=2^{-\ell}$, and suppose $200E\le\beta\alpha$ for some $\beta>0$. Any two subwindows of length at least $\beta n$ contain ranks $i,j$, respectively, forming an admissible pair. They have $y_i=y_j$ and $|v(x_i)-v(x_j)|\le\alpha$. Admissibility is symmetric.
+\par\noindent\hangindent=1.55em\makebox[1.55em][l]{\bfseries 3.}For such a pair, let $Z_i$ consist of the ranks in row $x_i$ whose column velocities lie in the $\ell$-bin of $v(y_i)$, and define $Z_j$ similarly. Put $V_i=|Z_i\cap[a,a+n)|$, $V_j=|Z_j\cap[a,a+n)|$. These are positive. For any two rank intervals $P,Q$, if every $k\in Z_i\cap P\cap[a,a+n)$ has its opposite corner $k'=\operatorname{rank}(x_j,y_k)$ in $Q\cap[a,a+n)$, then
+\[
+       \mu(P)\le c\,\mu(Q)+D_\ell(H)E,\qquad
+       c=V_j/V_i,\qquad \mu(P)=|P\cap[a,a+n)|/n.
+       \tag{6.2}
+\]
+In the reversed direction the coefficient is $1/c$. One can take
+\[
+    B_\ell=100\cdot2^\ell,\qquad
+    D_\ell(H)=2(100 B_\ell/\alpha)(1+1000 B_\ell H).
+\]
+Indeed the corner map is injective in one row and lands in $Z_j$. The two anchor tests have absolute counting errors at most $2(100 B_\ell/\alpha)E$ times the corresponding volumes. Divide by $V_i$ and use $V_j/V_i\le1000B_\ell H$.
+
+These inputs are \leanname{NoCollapseEnd.\allowbreak{}lean}, \leanname{no\_\allowbreak{}collapse}, \leanname{AnchorPair.\allowbreak{}lean}, \leanname{Table.\allowbreak{}Sample.\allowbreak{}pair} and \leanname{AnchorTransfer.\allowbreak{}lean}, \leanname{Table.\allowbreak{}Pair.\allowbreak{}transport}. The definitions of the constants are in \leanname{AnchorWeight.\allowbreak{}lean} and \leanname{AnchorTransfer.\allowbreak{}lean}.
+
+\subunit{Three choices of rank fraction}
+
+Choose $z\ge100$ so large that $51\tau\le\varepsilon$, where $\tau=1/(2z+1)=m/n$. Use (6.1) three times in the following order.
+
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Take $\eta_1=\tau^2/4$ and call the resulting separation $\sigma_1$. Fix a positive integer $U$ with $U\sigma_1\ge1$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Take $\eta_2=\tau/(6U)$ and call the separation $\sigma_2$. Fix a positive integer $Q$ with $Q\sigma_2\ge1$.\par
+\par\noindent\hangindent=1.2em\makebox[1.2em][l]{\color{teal}$\bullet$}Take $\eta_3=\tau^2/(12(Q+1))$ and call the separation $\sigma_3$.\par
+
+Choose $\ell$ so that $16\alpha\le\min(\sigma_1,\sigma_3)$. Choose $\delta>0$ at most all three discrepancy and fineness thresholds and so small that
+\[
+ \delta\le\eta_1,\qquad 200\delta\le\eta_2\alpha,\qquad
+ D_\ell(H)\delta\le\eta_3.
+\]
+Take $N$ large enough for all three applications of (6.1) and for $m\ge6U$, $\eta_1n\ge1$, $\eta_3n\ge1$. This order permits arbitrarily small separation constants in (6.1).
+
+\subunit{The distribution function and the central region}
+
+Use the strict distribution function
+\[
+ G(s)=n^{-1}|\{i\in[a,a+n): f_i<s\}|,\qquad
+ \mu[x,y)=G(y)-G(x)
+\]
+for $x\le y$. We use the same $\mu$ for the corresponding interval of ranks. Monotonicity and fineness give, for every $a\le i\le a+n$,
+\[
+  (i-a)/n-\delta\le G(f_i)\le(i-a)/n.
+  \tag{6.3}
+\]
+Also, if (6.1) holds and $\eta n\ge1$, then
+\[
+  0\le y-x\le\sigma S\quad\Longrightarrow\quad \mu[x,y)\le2\eta.
+  \tag{6.4}
+\]
+Indeed, more than $2\eta n$ ranks in the interval would give first and last ranks at distance at least $\eta n$, contradicting (6.1).
+
+Write
+\[
+ A=f_{a+\lfloor n/4\rfloor},\quad B=f_{a+n-\lfloor n/4\rfloor},
+ \qquad X=f_b,\quad Y=f_{b+m}.
+\]
+The first application of (6.1) shows that $S>0$, $A\le X<Y\le B$, and
+\[
+ A-f_a>\sigma_1S,\qquad f_{a+n}-B>\sigma_1S,\qquad B-A\le S.
+\]
+For the last inequality use monotonicity and the ordering of the indicated ranks. The two gaps in rank from $A$ to $X$ and from $Y$ to $B$ are at least $n/6$ since $z\ge100$. By (6.3),
+\[
+ \mu[X,Y)\le 2\tau,\qquad \mu[A,X)\ge1/8,\qquad \mu[Y,B)\ge1/8.
+ \tag{6.5}
+\]
+
+\subunit{One pair gives the same translation on every interval}
+
+Set $w=\lfloor m/(3U)\rfloor$. The $U$ consecutive windows of length $3w$ starting at $b$ have total span at most $Y-X\le S$ by telescoping. One has span at most $S/U\le\sigma_1S$. Its first and last thirds have length $w\ge m/(6U)=\eta_2 n$. The second input gives admissible anchors $i,j$ in these two thirds. They are at least $w$ ranks apart. By the second application of (6.1), their separation $h$ satisfies
+\[
+   0<\sigma_2S<h=f_j-f_i\le\sigma_1S,\qquad Y-X<Qh.
+   \tag{6.6}
+\]
+
+For $k\in Z_i$ with $f_k\in[A,B]$ the rectangle identity reads
+\[
+\begin{aligned}
+ (v(y_k)-v(x_j))(f_{k'}-f_k-h)
+ &= (v(y_i)-v(y_k))h\\
+ &\quad +(v(x_j)-v(x_i))(f_k-f_i).
+\end{aligned}
+\]
+Each velocity difference on the right has absolute value at most $\alpha$, and both slope factors have absolute value at most $S$. The coefficient on the left is at least $1/8$. Hence $|f_{k'}-f_k-h|\le R=16\alpha S$.
+
+Let $I=[x,y)$ and $I+h$ lie in $[A,B]$. The image of the ranks in $Z_i$ above $I$ has slopes in $[x+h-R,y+h+R)$. Both endpoints of this enlarged interval are strictly between $f_a$ and $f_{a+n}$, by $R\le\sigma_1 S$. Thus the image lies in the parent rank window. Each added piece has mass at most $2\eta_3$ by (6.4), since $R\le\sigma_3 S$. Apply (6.2) and repeat with $i,j$ reversed and displacement $-h$. This gives
+\[
+  \mu(I)\le c(\mu(I+h)+4\eta_3)+\eta_3,\qquad
+  \mu(I+h)\le c^{-1}(\mu(I)+4\eta_3)+\eta_3.
+\]
+Put $(p,q)=(1,c)$ if $c\le1$ and $(p,q)=(c^{-1},1)$ otherwise. The same $p,q\in(0,1]$, with $\max(p,q)=1$, give the following uniform estimate on all such intervals.
+\[
+ |p\mu(I)-q\mu(I+h)|\le5\eta_3.
+ \tag{6.7}
+\]
+
+\subunit{Calibration and recovery of the chord}
+
+If $r\le Q$ is a nonnegative integer and $I,I+rh\subset[A,B]$, summing (6.7) multiplied at step $j$ by $p^{r-1-j}q^j$ gives
+\[
+ |p^r\mu(I)-q^r\mu(I+rh)|\le5r\eta_3\le\tau^2.
+ \tag{6.8}
+\]
+Set $t=rh\le Y-X$ and abbreviate $P=p^r$, $Q'=q^r$. The comparison on $[A,X)$ yields
+\[
+ (P-Q')\mu[A,X)\le 2\tau Q'+\tau^2
+\]
+since $\mu[A+t,X+t)\le\mu[A,X)+2\tau$. For the opposite sign apply (6.8) to $[X,B-t)$ and use
+\[
+ \mu[X,B-t)\le\mu[X+t,B)+2\tau,\qquad \mu[X+t,B)\ge1/8 .
+\]
+It follows from (6.5) that $|P-Q'|\le24\tau$. For intervals $I,I+t\subset[X,Y]$, both masses are at most $2\tau$. Since either $P=1$ or $Q'=1$, (6.8) becomes
+\[
+ |\mu(I)-\mu(I+t)|\le \tau^2+24\tau\cdot2\tau=49\tau^2.
+\]
+For $d\ge0$ and $X\le s-d\le s+d\le Y$, choose $t=rh\le d<t+h$. By (6.6) we may take $r\le Q$. Use the preceding estimate for $I=[s-d,s)$ and replace $I+t$ by $[s,s+d)$. Each of the two changed pieces has length at most $h\le\sigma_1S$ and mass at most $2\eta_1=\tau^2/2$. Consequently
+\[
+ |G(s-d)-2G(s)+G(s+d)|\le50\tau^2 .
+ \tag{6.9}
+\]
+
+Subtract the chord joining $(X,G(X))$ to $(Y,G(Y))$, leaving a bounded function $R_0$ with both endpoint values zero. At each $s\in[X,Y]$, take $d=\min(s-X,Y-s)$ in (6.9). One of the outer values of $R_0$ vanishes, so
+$2|R_0(s)|\le\sup_{[X,Y]}|R_0|+50\tau^2$. Taking the supremum gives $\sup|R_0|\le50\tau^2$. No continuity of $G$ is needed. At $s=f_{b+j}$ put $\theta=(s-X)/(Y-X)\in[0,1]$. Substituting (6.3) in the chord estimate gives
+\[
+ \tau\left|\theta-\frac jm\right|
+ \le50\tau^2+4\delta\le51\tau^2 .
+\]
+Taking the maximum over $0\le j\le m$ proves the claim.
+
+\formal{In \leanname{CoarseCDF.\allowbreak{}lean} and \leanname{CoarseCenter.\allowbreak{}lean} the central estimates are \leanname{cdf\_\allowbreak{}rank}, \leanname{Spread.\allowbreak{}modulus}, \leanname{Center.\allowbreak{}frame} and \leanname{Center.\allowbreak{}interior}. The anchors and transport are \leanname{anchor\_\allowbreak{}pair} in \leanname{CoarseAnchor.\allowbreak{}lean} and \leanname{shift\_\allowbreak{}error}, \leanname{pair\_\allowbreak{}motion} in \leanname{CoarseTransport.\allowbreak{}lean}. The iteration and calibration are \leanname{Motion.\allowbreak{}power} in \leanname{CoarseMotion.\allowbreak{}lean} and \leanname{Motion.\allowbreak{}calibrated}, \leanname{Motion.\allowbreak{}nearly\_\allowbreak{}equal}, \leanname{Motion.\allowbreak{}second} in \leanname{CoarseCollar.\allowbreak{}lean}. The chord estimate is \leanname{flat\_\allowbreak{}of\_\allowbreak{}cdf} in \leanname{CoarseRecover.\allowbreak{}lean}, using \leanname{second\_\allowbreak{}sup} from \leanname{SmoothChord.\allowbreak{}lean}. The full calculation is assembled in \leanname{CoarseFlight.\allowbreak{}lean}, \leanname{CoarseScale.\allowbreak{}lean} and \leanname{CoarseEnd.\allowbreak{}lean}, ending with \leanname{NoCollapse.\allowbreak{}coarseFlat}.}

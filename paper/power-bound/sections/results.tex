@@ -1,0 +1,155 @@
+\begin{theorem}[Principal conic or long lines]\label{th:main}
+Fix an integer $D\ge1$. There is an integer $k=k(D)\ge1$ such that for each
+real $C<D+1$, and all sufficiently large $n$ depending on $D,C$, every
+set $P$ with $m\le Cn$ satisfies exactly one of the following.
+\begin{enumerate}
+\item $b(P)\le2D+1$. There is a trace $X$ on a nondegenerate conic
+with $|P\setminus X|\le 2D-1$. Every conic subset meeting $X$ in at least
+five points is contained in $X$. In particular every conic subset of more
+than $2D+3$ points is contained in $X$, which is the unique largest conic
+subset. When $D\ge2$ and $P$ is in general position the loss is at most $2D-2$.
+\item $b(P)>2D+1$. Then $n\le b(P)^k$.
+\end{enumerate}
+For every fixed $0<\eta\le1$ there is a $\delta(D,\eta)>0$ such that in
+the second alternative, once $n$ is sufficiently large in terms of $D,C,\eta$,
+every $Y\subseteq P$ with $|Y|\ge\eta n$ has $b(Y)\ge n^{\delta(D,\eta)}$.
+\end{theorem}
+
+The exponent can be chosen before $C$ varies through $[D,D+1)$. Near the
+right end of this interval there is also a uniform version with an additive
+condition on $m$ in \pointer{M5}{Section M5}. When $C<1$, Ungar's lower bound
+$m\ge2\lfloor n/2\rfloor$ for a noncollinear set \cite{Ungar} shows that
+only collinear sets remain for large $n$.
+
+For example, suppose $m\le 2n$ and $n$ is sufficiently large. Either a
+nondegenerate conic misses at most three points,
+or some line contains at least $n^\delta$ points. Five points on a line
+are compatible with the conic alternative. Six force a large line even in
+any chosen half of the set. The line found in that half need not be the one
+that contained the original six.
+
+\begin{corollary}[Small line sizes]\label{th:spectrum}
+For $D\le C<D+1$ there is a $k=k(D)\ge1$ such that, for all sufficiently
+large $n$, the possible values of $b(P)$ satisfying $b(P)^k<n$ under the
+constraint $m\le Cn$ are exactly
+\[
+                       2,3,\ldots,2D+1.
+\]
+For every such $n$ there is one example with $m\le Dn$, $b(P)=2D+1$
+and largest conic subset of size exactly $n-2D+1$.
+\end{corollary}
+
+\begin{corollary}[Disjoint subsets]\label{th:cover}
+In the second case of Theorem~\ref{th:main}, one can cover all but fewer
+than $\eta n$ points by disjoint collinear subsets, each of size at least
+$n^{\delta(D,\eta)}$. Their supporting lines may intersect.
+\end{corollary}
+\begin{proof}
+As long as the remainder has size at least $\eta n$, apply the last part
+of the theorem to the remainder. One may take all its points on the line
+found at this step.
+\end{proof}
+
+\begin{theorem}[Dependence on the budget]\label{th:box}
+Fix an integer $d\ge2$ and put $C_d=2^{d-1}/\zeta(d)$.
+For arbitrarily large integers $q$ there is an $n=q^d$ point set with
+\[
+      m<C_d n,\qquad b(P)\le q,\qquad
+      |X|\le 2q\quad\text{for every conic subset }X\subseteq P.
+\]
+Consequently, for any $C\ge C_d$ and any $\delta>1/d$, no conclusion
+$|X|\ge c n^\delta$ holds uniformly for large $n$ with $m\le Cn$,
+even if the constant $c>0$ is allowed to depend on $C$ and $\delta$.
+In particular there is no single positive exponent for all linear budgets.
+\end{theorem}
+
+The examples are generic plane projections of integer boxes.
+The quadratic polynomials in this test are defined on the target plane.
+The thresholds $C_2=12/\pi^2$, $C_3=4/\zeta(3)$ and $C_4=8/\zeta(4)$ already
+give three different restrictions. No optimality of these coefficients is asserted.
+
+\formal{The main statements are \leanname{Power.elekes\_power},
+\leanname{Power.principal\_dichotomy}, \leanname{Power.dense\_alternative},
+\leanname{Power.density}, \leanname{Power.small\_spectrum},
+\leanname{Power.simultaneous\_sharpness},
+\leanname{Box.projected\_box\_zeta} and \leanname{Box.exponent\_obstruction\_zeta}.
+These and other Lean references suppress initial namespaces.
+Here the common prefix is \leanname{Directions.BandGap.Lift}.}
+
+\unit{M2}{What changes when the line bound grows}
+Elekes's question \cite{Elekes99,Elekes02} has several scales.
+Conjecture 3.31 of \cite{Elekes02} asks for six points and permits a pair
+of lines. The paragraph following the conjecture suggests, in turn, any
+fixed number and a power depending on the direction ratio. It also asks
+for a linear fraction in convex position. See the quotation after
+Conjecture 14 in \cite{Solymosi}. Solymosi's Theorem 15 proves the
+convex-position statement under a density assumption on the pairs.
+We require the direction bound for \emph{all} pairs and make no convexity
+assumption. The square lattice, credited there to Simonovits, precludes
+a linear fraction without a geometric restriction. For a related use of the
+ordering of points in convex position, see Konyagin, Passant and Rudnev
+\cite{KPR}, who count distinct angles at vertices of the set.
+
+The preceding paper of this project \cite{III} proves a sharp principal
+conic theorem with any fixed upper bound on $b(P)$. It implies the
+fixed-cardinality assertion immediately. If $b(P)\ge r$ use a line.
+Otherwise apply the theorem with line bound $r$. The resulting starting
+size may grow arbitrarily fast with $r$. That reasoning alone gives no
+power.
+
+Here is a useful formulation of what is needed. For each integer $E\ge2$
+let $\mathcal P_E(P)$ mean that some $X\subseteq P$ is in general position,
+is on a conic, has $|P\setminus X|\le 2E-1$, and contains every conic subset
+of $P$ of size greater than $2E+3$.
+\begin{proposition}[Integer reduction]\label{th:core}
+For every $E\ge2$ there exist integers $k\ge1$ and $N$ such that
+\[
+ n\ge N,\qquad m\le En
+ \quad\Longrightarrow\quad
+ \mathcal P_E(P)\quad\text{or}\quad n\le b(P)^k .
+ \tag{M.1}
+\]
+\end{proposition}
+The angular and dynamical arguments prove this assertion. The sharp real
+threshold and robustness under taking dense subsets are then short consequences
+of the existing results on a large conic trace. These consequences use
+the full direction count, including slopes outside the bounded chart employed
+in the dynamical argument.
+
+\subunit{A guide to the proof}
+Suppose (M.1) fails. We can choose larger and larger boards with
+$b(P)=n^{o(1)}$ and with no subset of positive density in general position.
+Rotating a projection through the actual slope list gives a sequence of
+permutations. At a slope we reverse \emph{each entire block} of points whose
+projections tie. Simultaneous reversals are kept together.
+A uniformly chosen time and rank yield a stationary limit. Some ranks move
+with positive probability, and that forces more than one asymptotic speed
+on a positive part of the law.
+
+The remaining possibilities require different information.
+\begin{itemize}
+\item With exactly two speeds, arbitrarily long finite observations provide
+many nearly parallel alignments. A localization argument and two inverse
+estimates show that some of those alignments must be visible to points in
+a short list of directions. Their separation properties forbid this.
+\item With three or more speeds and a repeated speed, a contact can be
+followed to many other particles of positive frequency. A count of
+these contacts contradicts a uniform bound on an exceptional set of ranks.
+\item With an injective speed function there are no repetitions to count.
+We first establish rigidity of the recovered clock. Its algebraic
+constraints leave at most one partner per particle per physical reversal,
+reducing this case to a bounded-step obstruction.
+\end{itemize}
+The first two arguments use a common finite estimate on angular observations.
+Its proof needs an interval of scales between the line occupancy and the
+ambient size. The subpower bound provides that interval for every fixed
+set of parameters. It does not provide a computable value of $k(E)$ in this
+proof.
+
+The main proof uses the previous project's stationary-process framework
+and the corresponding Lean supplement \cite{III,Frontier}. The current
+argument closes the two-speed and the injective cases left open in that
+supplement and handles the repeated-speed case with the same angular estimates.
+The compactness and rigidity questions here are related to those in recent
+work of Sarkar \cite{SarkarLine,SarkarCubic}. Those works concern visibility
+and collinear triples. Their conclusions do not supply (M.1).

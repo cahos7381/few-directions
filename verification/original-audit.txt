@@ -1,4 +1,4 @@
-2503 Lean files, source and lockfile SHA-256 de23a5f0034d13d06d03e5c3ab81be028ec1a8dbeac43153d9fe1eef0b6fc6ae
+2503 Lean files, source and lockfile SHA-256 b889f140fa662e1cb27fd48daa28c8b7ac4dbeaf30f98299c26c7447fc24dcf0
 + lake env lean --version
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 + lake build Directions
