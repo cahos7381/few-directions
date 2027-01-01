@@ -112,7 +112,7 @@ In Paper V the pairs are rational and sorted, $0<r\le t<1$. For $c=\cot(\pi r)+\
 
 The [BibTeX file](citation.bib) includes the manuscripts, companion notes and their Lean sources. The first pair points to the [version 0.2.0 source snapshot](https://github.com/cahos7381/few-directions/tree/b45eddefb6f08013c71b20d077cc06fc53794f9e). The second pair points to the [version 0.3.0 source snapshot](https://github.com/cahos7381/few-directions/tree/1827eb848effe62845a12e52180a7d4f057c8fdc). The entries for Papers III through V and the accompanying studies link to the [version 0.4.0 source snapshot](https://github.com/cahos7381/few-directions/tree/cad13c74c09315b51aaf369e73af644d99c88528).
 
-For the 0.5.0 results, use `FewDirections2027Power`, `FewDirections2027Critical`, `FewDirections2027Excess` or `FewDirections2027Grid` and give the theorem name or guide section. For the common formalization cite `FewDirections2027Lean` and the Lean declaration.
+For the [0.5.0 results](https://github.com/cahos7381/few-directions/tree/d38440dbffba108376988aa0b7f21a9d25307a15), use `FewDirections2027Power`, `FewDirections2027Critical`, `FewDirections2027Excess` or `FewDirections2027Grid` and give the theorem name or guide section. For the common formalization cite `FewDirections2027Lean` and the Lean declaration.
 
 * For R1–R4, use `FewDirections2026Rigidity` with the theorem or corollary number. For example, use `\cite[Theorem~16.5]{FewDirections2026Rigidity}` for the minimum in R4.
 * For R5 or a proof checked in Lean, use `FewDirections2026Lean` and name the declaration. If you used a different revision, give its commit.
